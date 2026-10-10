@@ -9,7 +9,9 @@
 置顶／再次抽回、自身消耗和后续正常输入。范围与中文清单见
 [C1 收口](CardExpansionWave1CC1Closure.md)。证据提交 `3091762` 后用户明确
 确认“C1 验收通过，封板”，关闭原计划最终回执门槛。本批只同步文档，
-不重跑有效门槛、不展开 Wave 1D；C1 收口分支尚未合入 main，未 push。
+不重跑有效门槛、不展开 Wave 1D。随后按用户要求，本地 main 从
+`3a6c894` 快进至封板 `b9e1b5e`，C1 收口四个提交全部合入，无冲突，
+外部 Native HUD 资产保持，未 push；合并后仅补文档回执。
 
 2026-10-10 **G9 COMPLETE／VALIDATED／SEALED，G9-F COMPLETE／VALIDATED**：
 封板交付 `b0fc8c8`，运行时代码 `50b7e24`，审查起点 `b7570aa`；A–E 构建、受影响

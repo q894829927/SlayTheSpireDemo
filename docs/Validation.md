@@ -21,6 +21,9 @@ Base 选中／抽回 9，Upgraded 选中／抽回 1；后续实际防御正常�
 该回执关闭原计划最终用户确认门槛，C1 COMPLETE／VALIDATED／SEALED。
 封板只改文档，复用 `a2c314a` 的实际构建／自动化／PIE，未重新运行；代理
 实操与用户对完整结果的最终验收分别记录，不虚称用户亲自跑了新增 PIE。
+随后按用户要求，本地 main 从 `3a6c894` 快进至封板 `b9e1b5e`，无冲突。
+合并后核对 Source／Content／Config／Plugins 与封板分支完全一致，外部
+HUD SHA256 保持；只更新合并回执，不重新运行有效构建／自动化／PIE。
 详细范围和中文清单见 [C1 收口](CardExpansionWave1CC1Closure.md)。
 
 ## G9-F 证据审查与封板 — 2026-10-10

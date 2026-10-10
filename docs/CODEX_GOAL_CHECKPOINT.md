@@ -1,8 +1,8 @@
 # Checkpoint — Wave 1C-C1 Warcry closure
 
-## 当前继续点：G9 已合并本地主分支，C1 收口完成并封板
+## 当前继续点：G9 与已封板 C1 收口均已合入本地主分支
 
-2026-10-10，合并前／合并后代码 HEAD 均为 `3a6c894`；本地 main 已从
+2026-10-10，原 G9 合并前／合并后代码 HEAD 均为 `3a6c894`；本地 main 已从
 `15920e7` 快进，无冲突，未 push。C1 分支
 `codex/wave1c-c1-warcry-closure`，起点 `3a6c894`。已核对当前 Effect 和显式
 Selection 边界，旧 Outer 查找已被后续重构取代；补足升级后实际选择数量
@@ -24,8 +24,11 @@ Idle／解锁、能量 3、弃牌 2、消耗 1，无残留 job。临时工具两
 “C1 验收通过，封板”，关闭原 Warcry 计划第 15 节最终回执门槛。
 C1 COMPLETE／VALIDATED／SEALED，无剩余 C1 待办。本批只补文档封板，
 未重复构建／Automation／PIE；G9 仍 SEALED，无新 G9 验收。
-本地 main 的 G9 合并 HEAD 为 `3a6c894`，C1 收口交付留在当前分支，
-未 push。下一步由用户指定新目标；不自动进入 Wave 1D 或其他独立范围。
+随后用户要求合并到主分支，本地 main 已由 `3a6c894` 快进至 C1 封板
+`b9e1b5e`，四个收口提交完整保留，无冲突。本检查点批次是合并后的文档
+回执，当前工作分支 main；Source／Content／Config／Plugins 与封板分支
+完全一致，复用上述有效验证，未新增构建／Automation／PIE，未 push。
+下一步由用户指定新目标，无阻塞；不自动进入 Wave 1D 或其他独立范围。
 外部 HUD SHA256 保持，
 唯一无关资产变更保留并排除提交；Saved／生成文件不提交，每批独立本地
 commit，不 push，不展开其他卡牌或多敌人。以下为执行历史。
