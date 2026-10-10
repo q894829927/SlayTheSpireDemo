@@ -17,8 +17,10 @@ Base 选中／抽回 9，Upgraded 选中／抽回 1；后续实际防御正常�
 `Saved/C1ClosureVisualEvidence/`，日志 `Saved/Logs/C1ClosurePIE.log`；临时
 工具的受保护成员／错误选牌入口失败如实记录，改为公开显示和真实按钮
 后完成，未修改或重放 Gameplay。自有编辑器 57232 正常关闭。
-状态 IMPLEMENTED／VALIDATED；原计划最终用户封板回执仍为
-USER ACTION REQUIRED，不能把代理 PIE 冒充用户反馈。无需重跑已过门槛。
+证据提交 `3091762` 后，用户于 2026-10-10 明确回复“C1 验收通过，封板”。
+该回执关闭原计划最终用户确认门槛，C1 COMPLETE／VALIDATED／SEALED。
+封板只改文档，复用 `a2c314a` 的实际构建／自动化／PIE，未重新运行；代理
+实操与用户对完整结果的最终验收分别记录，不虚称用户亲自跑了新增 PIE。
 详细范围和中文清单见 [C1 收口](CardExpansionWave1CC1Closure.md)。
 
 ## G9-F 证据审查与封板 — 2026-10-10

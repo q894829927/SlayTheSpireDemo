@@ -9,10 +9,11 @@ IMPLEMENTATION AUTHORED
 BUILD PASS (2026-09-08 review)
 FOCUSED AUTOMATION PASS (7/7, 2026-09-08 review)
 HISTORICAL PIE REQUIREMENT SATISFIED BY 2026-10-10 C1 CLOSURE
-C1 NOT SEALED
+C1 COMPLETE / VALIDATED / SEALED (2026-10-10 INDEPENDENT CLOSURE)
 ```
 
-当前状态（2026-10-10）：**IMPLEMENTED／VALIDATED／待最终用户封板确认**，
+当前状态（2026-10-10）：**COMPLETE／VALIDATED／SEALED**，用户对证据提交
+`3091762` 明确确认“C1 验收通过，封板”，
 见 [C1 收口](CardExpansionWave1CC1Closure.md)。当前 Effect 显式注入交互边界
 delegate，Writer 显式传播；Native 普通选牌与强制候选路由隔离，G9 强制
 选择清空未执行输入。末尾 2026-09-08 review 的 Queue Outer／FastInput
@@ -170,7 +171,7 @@ The previously reported C1 Build PASS and 6/6 focused Automation PASS are invali
 [x] 实际 Native 候选按钮可选新抽入的牌，选满仍等待明确确认
 [x] 精确选中实例到达 DrawPile 顶部，下一次 Draw Action 抽回同一实例
 [x] 战吼通用消耗一次，后续正常输入恢复
-[ ] 最终用户封板回执：USER ACTION REQUIRED
+[x] 最终用户封板回执：2026-10-10 明确确认“C1 验收通过，封板”
 ```
 
 No unrelated C0/Phase6/Phase7 aggregate rerun is required unless a concrete failure implicates those contracts.

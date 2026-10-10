@@ -7,11 +7,12 @@ Status:
 ```text
 USER-AUTHORIZED AMENDMENT / IMPLEMENTED / MERGED TO main VIA PR #18
 PRESENTATION CONTRACT SUPERSEDED INTO SHARED G5 OWNERSHIP PATH
-FINAL STANDALONE C1 SEAL NOT RECORDED
+C1 COMPLETE / VALIDATED / SEALED (2026-10-10 INDEPENDENT CLOSURE)
 ```
 
 2026-10-10 独立收口已完成规定构建、聚焦自动化和 Base／Upgraded Native
-PIE：**IMPLEMENTED／VALIDATED／待最终用户封板确认**。当前实测证据见
+PIE，证据提交 `3091762` 后用户明确回复“C1 验收通过，封板”：
+**COMPLETE／VALIDATED／SEALED**。当前实测证据及最终回执见
 [C1 收口](CardExpansionWave1CC1Closure.md)，本修订的配置／Gameplay 合同不变。
 
 Merge evidence:
@@ -283,6 +284,7 @@ This amendment does not itself authorize automatic modification of user-owned pr
 历史 PR #18、边界 7/7 和共享 G4+G5 用户视觉验收仍为历史证据。
 2026-10-10 收口新增真实升级三／零／canonical 执行证明；一次聚焦范围为
 C1 8 项＋共享边界 2 项，共 10/10，另实际完成 Base／Upgraded Native PIE。
-证据不相加，不冒充最终用户封板回执；当前唯一剩余项见收口文档。
+证据不相加。用户随后确认“C1 验收通过，封板”，无剩余 C1 门槛；实际
+代理 PIE 与最终用户回执分开记录，见收口文档。
 
 No Build, Automation, or PIE gate may be marked PASS without actual execution evidence.

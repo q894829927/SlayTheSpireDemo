@@ -1,14 +1,15 @@
 # Development Phases
 
-2026-10-10 **Wave 1C-C1／Warcry IMPLEMENTED／VALIDATED／待最终用户封板确认**：用户先要求将 G9
+2026-10-10 **Wave 1C-C1／Warcry COMPLETE／VALIDATED／SEALED**：用户先要求将 G9
 合并到主分支，再收口 C1。本地 `main` 快进至 `3a6c894`；新工作分支
 `codex/wave1c-c1-warcry-closure`。C1 原实现已合入，本批补升级执行测试及
 独立 Base／Upgraded PIE，复用有效 G5／G6／G9 证据。
 测试提交 `a2c314a`，规定生成／构建通过，聚焦 C1／共享边界 10/10 成功、
 无警告；该 HEAD 的两次生产 Native PIE 通过抽牌后选择、明确确认、精确
 置顶／再次抽回、自身消耗和后续正常输入。范围与中文清单见
-[C1 收口](CardExpansionWave1CC1Closure.md)。原计划最终用户封板回执为
-唯一剩余项，不重跑已通过门槛，当前不标 SEALED、不展开 Wave 1D。
+[C1 收口](CardExpansionWave1CC1Closure.md)。证据提交 `3091762` 后用户明确
+确认“C1 验收通过，封板”，关闭原计划最终回执门槛。本批只同步文档，
+不重跑有效门槛、不展开 Wave 1D；C1 收口分支尚未合入 main，未 push。
 
 2026-10-10 **G9 COMPLETE／VALIDATED／SEALED，G9-F COMPLETE／VALIDATED**：
 封板交付 `b0fc8c8`，运行时代码 `50b7e24`，审查起点 `b7570aa`；A–E 构建、受影响
@@ -235,7 +236,7 @@ This document records project progress, implementation history and durable phase
 - **Phase 8 Combo Architecture Validation is design-refined and DEFERRED. It is not a blocker for Card Expansion.** Authority: `docs/Phase8ComboArchitectureDesign.md`.
 - **Card Upgrade STS-Style Refactor is COMPLETE / VALIDATED / SEALED.** Authority: `docs/CardUpgradeSTSStyleRefactor.md`. The former `FCardUpgradeConfig` foundation is historical and superseded.
 - **Card Face Visual Style (CFV) is COMPLETE / USER-ACCEPTED / SEALED.** Authority: `docs/CardFaceVisualStyleImplementation.md`. The sealed model uses orthogonal CardType / CardRarity / CardColor / Upgrade State metadata, a narrow `UCardFaceStyleSet` Presentation configuration asset, Red-only production authoring for this slice, and incremental future color authoring for confirmed multi-class expansion.
-- **Production Card Expansion is ACTIVE.** Wave 1A, Wave 1B, Wave 1C-A and Wave 1C-B are COMPLETE / VALIDATED / SEALED. Wave 1C-C0 — Select-Exhaust Generalization is COMPLETE / VALIDATED / SEALED (`docs/CardExpansionWave1CC0Execution.md`). Wave 1C-C1 Hand→DrawPileTop / Warcry was merged to `main` by PR #18 (`ffbc164905a875bea5c9ab3dfe0a07df5068b8cc`); its 2026-10-10 independent closure has passed Build, focused Automation and Base/Upgraded Native PIE (`docs/CardExpansionWave1CC1Closure.md`). It is IMPLEMENTED / VALIDATED, awaiting the dedicated plan's final user seal receipt. The former True Grit C1 plan is superseded and inactive.
+- **Production Card Expansion is ACTIVE.** Wave 1A, Wave 1B, Wave 1C-A and Wave 1C-B are COMPLETE / VALIDATED / SEALED. Wave 1C-C0 — Select-Exhaust Generalization is COMPLETE / VALIDATED / SEALED (`docs/CardExpansionWave1CC0Execution.md`). Wave 1C-C1 Hand→DrawPileTop / Warcry was merged to `main` by PR #18 (`ffbc164905a875bea5c9ab3dfe0a07df5068b8cc`); its 2026-10-10 independent closure passed Build, focused Automation and Base/Upgraded Native PIE, then received explicit final user acceptance (`docs/CardExpansionWave1CC1Closure.md`). C1 is COMPLETE / VALIDATED / SEALED. The former True Grit C1 plan is superseded and inactive.
 
 ## Phase 1 — Minimal Combat Loop
 
@@ -486,7 +487,7 @@ Phase 8 may be resumed later as an integration gate after card architecture has 
 
 ## Card Expansion / Upgrade Foundation
 
-Status: **UPGRADE REFACTOR COMPLETE / VALIDATED / SEALED; PRODUCTION CARD EXPANSION ACTIVE — WAVE 1A/1B/1C-A/1C-B/C0 SEALED; C1 IMPLEMENTED / VALIDATED / AWAITING FINAL USER SEAL RECEIPT**
+Status: **UPGRADE REFACTOR COMPLETE / VALIDATED / SEALED; PRODUCTION CARD EXPANSION ACTIVE — WAVE 1A/1B/1C-A/1C-B/C0/C1 COMPLETE / VALIDATED / SEALED**
 
 Upgrade authority: `docs/CardUpgradeSTSStyleRefactor.md`. `docs/CardUpgradeFoundationDesign.md` and the former `FCardUpgradeConfig` implementation are historical context, not current implementation instructions.
 
@@ -503,7 +504,7 @@ Card-expansion authority chain:
 
 The sealed ordinary-card model is one immutable `UCardData`, one `Effects[]` composition, typed Base/Upgraded values and the sole runtime `bUpgraded` bit. Upgrade names/colors remain presentation formatting of frozen state. Do not reopen this model for Card Expansion or restore the former upgrade configuration fields. Repeatable upgrade remains outside this sealed ordinary-card scope.
 
-Phase 8 is not a prerequisite for Card Expansion. Production Card Expansion has sealed Wave 1A, Wave 1B, Wave 1C-A, Wave 1C-B and Wave 1C-C0. C1 moved the exact Hand→DrawPileTop / post-Draw current-Hand selection capability forward and was merged to `main` by PR #18 (`ffbc164905a875bea5c9ab3dfe0a07df5068b8cc`). The original True Grit C1 plan is superseded; True Grit remains a thin future content consumer of already-generalized primitives. The independent 2026-10-10 C1 Build, focused Automation and Native PIE evidence establishes VALIDATED; the final standalone user seal receipt remains pending. Wave 1D, Card Trigger Source Expansion, multi-enemy work and Phase 8 remain outside the current slice unless separately authorized.
+Phase 8 is not a prerequisite for Card Expansion. Production Card Expansion has sealed Wave 1A, Wave 1B, Wave 1C-A, Wave 1C-B, Wave 1C-C0 and Wave 1C-C1. C1 moved the exact Hand→DrawPileTop / post-Draw current-Hand selection capability forward and was merged to `main` by PR #18 (`ffbc164905a875bea5c9ab3dfe0a07df5068b8cc`). The original True Grit C1 plan is superseded; True Grit remains a thin future content consumer of already-generalized primitives. The independent 2026-10-10 C1 Build, focused Automation, Native PIE and final user receipt establish COMPLETE / VALIDATED / SEALED. Wave 1D, Card Trigger Source Expansion, multi-enemy work and Phase 8 remain outside the current slice unless separately authorized.
 
 ## Card Face Visual Style
 

@@ -8,12 +8,13 @@ Status:
 HISTORICAL DESIGN / IMPLEMENTED AND MERGED TO main VIA PR #18
 C0 PREDECESSOR COMPLETE / VALIDATED / SEALED
 PARTIALLY SUPERSEDED BY CONFIGURABLE-DRAW-PILE-TOP AMENDMENT
-FINAL STANDALONE C1 SEAL NOT RECORDED
+C1 COMPLETE / VALIDATED / SEALED (2026-10-10 INDEPENDENT CLOSURE)
 ```
 
-2026-10-10 独立收口：**IMPLEMENTED／VALIDATED／待最终用户封板确认**。
+2026-10-10 独立收口：**COMPLETE／VALIDATED／SEALED**。
 测试提交 `a2c314a` 的工程生成、Editor 构建、聚焦 C1／共享边界 10/10 和
-Base／Upgraded 生产 Native PIE 已通过；当前证据和唯一剩余回执见
+Base／Upgraded 生产 Native PIE 已通过，证据提交 `3091762` 后用户明确确认
+“C1 验收通过，封板”；当前证据及最终回执见
 [C1 收口](CardExpansionWave1CC1Closure.md)。本文件正文保留历史设计，数量
 与当前 Selection 视觉仍服从后续修订；本次没有新增运行时机制。
 
@@ -585,8 +586,8 @@ Do not implement C1-9 as part of the Effect slice by default.
 - [x] Native 基础战吼：先展示抽牌、新牌可选、明确确认、准确置顶与通用消耗。
 - [x] Native 战吼+：真实升级、抽两张后再选、新牌准确置顶并再次抽回、后续正常输入。
 - [x] C0／Wave 1C 前置及共享 G5／G6 视觉门槛：复用未失效的封板证据。
-- [ ] 最终独立 C1 用户封板确认：USER ACTION REQUIRED，用户审核上述完成结果后给出回执，无需重跑已通过 PIE。
+- [x] 最终独立 C1 用户封板确认：2026-10-10 明确回执“C1 验收通过，封板”，无需重跑已通过 PIE。
 
-当前状态为 **IMPLEMENTED／VALIDATED／待最终用户封板确认**。C1 实现已由
+当前状态为 **COMPLETE／VALIDATED／SEALED**。C1 实现已由
 PR #18 合入 main；收口分支为 `codex/wave1c-c1-warcry-closure`。不能把 merge
-或代理 PIE 写成用户亲自验收／最终封板确认，收到回执后补文档提交。
+写成用户亲自跑了新增 PIE；代理实操证据与用户最终回执分别记录。

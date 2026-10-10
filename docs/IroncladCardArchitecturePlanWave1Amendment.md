@@ -8,7 +8,7 @@
 CURRENT ORDERING AMENDMENT
 WAVE 1C-C0 COMPLETE / VALIDATED / SEALED
 WAVE 1C-C1 HAND→DRAWPILETOP CAPABILITY IMPLEMENTED / MERGED TO main VIA PR #18
-WAVE 1C-C1 INDEPENDENT CLOSURE VALIDATED / AWAITING FINAL USER SEAL RECEIPT
+WAVE 1C-C1 INDEPENDENT CLOSURE COMPLETE / VALIDATED / SEALED
 FORMER TRUE GRIT C1 PLAN SUPERSEDED / NOT ACTIVE
 SUPERSEDES STALE FOUNDATION-0 / WAVE-1 SCHEDULING ONLY
 ```
@@ -115,7 +115,7 @@ Wave 1C-C1 / PR #18
 - shared Presentation integration used by the Warcry-style flow
 ```
 
-Wave 1C / C0 的通用行为 seal 仍以 C++ / Automation / PIE 合同为 authority；二进制 CardData 资产本身不取代 generic architecture authority。C1 已合入 `main`；2026-10-10 独立收口的构建、10/10 聚焦自动化及 Base／Upgraded Native PIE 已通过，见 [C1 收口](CardExpansionWave1CC1Closure.md)。当前为 IMPLEMENTED／VALIDATED，最终用户封板回执待补，不能仅凭 merge 或代理 PIE 标 SEALED。
+Wave 1C / C0 的通用行为 seal 仍以 C++ / Automation / PIE 合同为 authority；二进制 CardData 资产本身不取代 generic architecture authority。C1 已合入 `main`；2026-10-10 独立收口的构建、10/10 聚焦自动化及 Base／Upgraded Native PIE 已通过，证据提交 `3091762` 后用户明确确认“C1 验收通过，封板”，当前 COMPLETE／VALIDATED／SEALED，见 [C1 收口](CardExpansionWave1CC1Closure.md)。
 
 Production Card Expansion 从当前 `main` 继续，不重做这些已存在能力。
 
@@ -323,7 +323,7 @@ Existing `USelectExhaustHandCardEffect` UCLASS identity is retained for serializ
 
 C0 final acceptance recorded on 2026-09-08 includes Editor Build, focused C0 Automation 20/20, Wave 1C regression 13/13, Player multi-select PIE, Random multi-select PIE, Burning Pact regression PIE and user seal confirmation.
 
-### Wave 1C-C1 — Hand→DrawPileTop / Warcry capability — IMPLEMENTED / VALIDATED
+### Wave 1C-C1 — Hand→DrawPileTop / Warcry capability — COMPLETE / VALIDATED / SEALED
 
 The former C1 True Grit plan is explicitly superseded and inactive:
 
@@ -371,11 +371,11 @@ The fixed-exact-one and in-place-fade statements in the original plan were super
 本次聚焦 C1 8 项＋共享边界 2 项，10/10 通过
 本次基础／升级战吼生产 Native PIE 通过
 共享 G4+G5／G6 已封板证据保持有效
-最终独立 C1 用户封板回执：USER ACTION REQUIRED
+最终独立 C1 用户封板回执：2026-10-10“C1 验收通过，封板”
 ```
 
-实际证据见 [C1 收口](CardExpansionWave1CC1Closure.md)。C1 为 IMPLEMENTED／
-VALIDATED，最终用户回执收到前不标 SEALED；不展开后续 slice。
+实际证据见 [C1 收口](CardExpansionWave1CC1Closure.md)。C1 为 COMPLETE／
+VALIDATED／SEALED；封板不自动展开后续 slice。
 
 ### True Grit — future thin content consumer, not the active C1 architecture slice
 
@@ -567,8 +567,7 @@ Wave 1C-C0 — Select-Exhaust Generalization
 Wave 1C-C1 — Hand→DrawPileTop / Warcry capability
 → IMPLEMENTED
 → MERGED TO MAIN (PR #18 / ffbc164905a875bea5c9ab3dfe0a07df5068b8cc)
-→ VALIDATED (2026-10-10 INDEPENDENT BUILD / AUTOMATION / NATIVE PIE)
-→ AWAITING FINAL USER SEAL RECEIPT
+→ COMPLETE / VALIDATED / SEALED (2026-10-10 BUILD / AUTOMATION / NATIVE PIE / USER RECEIPT)
 
 Former Wave 1C-C1 — True Grit plan
 → SUPERSEDED / NOT ACTIVE
@@ -649,8 +648,7 @@ Wave 1C-C0
 → COMPLETE / VALIDATED / SEALED
 
 Wave 1C-C1
-→ IMPLEMENTED / MERGED / VALIDATED
-→ AWAITING FINAL USER SEAL RECEIPT
+→ COMPLETE / VALIDATED / SEALED
 
 True Grit C1 plan
 → SUPERSEDED / NOT ACTIVE
