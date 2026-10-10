@@ -1,5 +1,16 @@
 # Validation
 
+## C1／Warcry 收口测试增补 — 2026-10-10
+
+G9 已快进本地 main 至 `3a6c894`，C1 分支约定 `dbe6f9d`；本次唯一 C++
+修改为测试，运行时和资产未改。真实升级 Action 的新用例补足升级数量
+三／零、错误数量不部分提交、逆序输入 canonical 置顶和一次清理。
+规定生成／Editor 构建 9.83／419.70 秒成功；一次聚焦 C1 与共享边界
+10/10 成功，零警告／失败／未运行。报告 `Saved/AutomationReports/C1Closure/index.json`，
+日志 `Saved/Logs/C1ClosureAutomation.log`；验证时 `dbe6f9d` 加最终测试修改。
+独立 Base／Upgraded PIE 尚待本次补足，不从自动化宣称 C1 封板。
+详细范围和中文清单见 [C1 收口](CardExpansionWave1CC1Closure.md)。
+
 ## G9-F 证据审查与封板 — 2026-10-10
 
 审查 HEAD `b7570aa`，运行时代码 `50b7e24`，封板交付 `b0fc8c8`。本批仅文档，按执行

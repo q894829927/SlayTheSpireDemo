@@ -5,6 +5,7 @@
 #include "Actions/BattleActionQueue.h"
 #include "Actions/DeferredSelectionAction.h"
 #include "Actions/DrawCardAction.h"
+#include "Actions/UpgradeCardAction.h"
 #include "Battle/BattleManager.h"
 #include "Battle/BattleSelectionRequest.h"
 #include "Battle/BattleTextResolver.h"
@@ -368,6 +369,82 @@ bool FWave1CC1EffectConfigAndFinishTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("Top card is the second canonical selected RuntimeId"), Deck->GetDrawCards().Last()->GetRuntimeId(), SecondSelectedRuntimeId);
 	TestEqual(TEXT("Card directly below top is the first canonical selected RuntimeId"),
 		Deck->GetDrawCards()[Deck->GetDrawCards().Num() - 2]->GetRuntimeId(), FirstSelectedRuntimeId);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+	FWave1CC1UpgradedExecutionTest,
+	"SlayTheSpireDemo.CardExpansion.Wave1CC1.DrawPileTop.Effect.UpgradedExecutionAndCanonicalOrder",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+
+bool FWave1CC1UpgradedExecutionTest::RunTest(const FString& Parameters)
+{
+	for (const int32 UpgradedCount : { 0, 3 })
+	{
+		FBattleFixture Fixture;
+		UCardData* Definition = Fixture.CreateEffectCard(TEXT("C1UpgradedEffect"), 2, UpgradedCount);
+		if (!TestTrue(TEXT("Upgrade fixture starts"), Fixture.Start({ Definition,
+			MakePlainCard(Fixture.World, TEXT("C1UpgradeA")),
+			MakePlainCard(Fixture.World, TEXT("C1UpgradeB")),
+			MakePlainCard(Fixture.World, TEXT("C1UpgradeC")) }))) return false;
+		UDeckRuntime* Deck = Fixture.Battle->GetDeckRuntimeForTesting();
+		UCardInstance* Played = Fixture.FindHandCard(TEXT("C1UpgradedEffect"));
+		if (!TestNotNull(TEXT("Exact effect instance is in Hand"), Played)) return false;
+
+		// Use the authoritative upgrade Action, not direct mutation/reinitialization
+		// of an in-battle instance or its shared definition.
+		UBattleActionQueue* UpgradeQueue = NewObject<UBattleActionQueue>(Fixture.World);
+		UUpgradeCardAction* Upgrade = NewObject<UUpgradeCardAction>(UpgradeQueue);
+		Upgrade->Initialize(Played);
+		if (!TestTrue(TEXT("Upgrade enqueues"), UpgradeQueue->AddToBack(Upgrade))
+			|| !TestTrue(TEXT("Upgrade queue starts"), UpgradeQueue->StartProcessing())
+			|| !TestTrue(TEXT("Upgrade finishes"), Upgrade->IsFinished())
+			|| !TestTrue(TEXT("Runtime instance is upgraded"), Played->IsUpgraded())) return false;
+		const auto* Effect = Cast<USelectHandCardToDrawPileTopEffect>(Definition->Effects[0]);
+		TestEqual(TEXT("Shared Base value is unchanged"), Effect->BaseSelectionCount, 2);
+		TestEqual(TEXT("Shared upgraded value is unchanged"), Effect->UpgradedSelectionCount, UpgradedCount);
+		if (!TestTrue(TEXT("Upgraded effect play is accepted"),
+			Fixture.Battle->RequestPlayCard(Played, nullptr).IsAcceptedForResolution())) return false;
+
+		FPendingCardSelectionReadView View;
+		if (UpgradedCount == 0)
+		{
+			TestFalse(TEXT("Upgraded zero count creates no pending selection"),
+				BattleSelectionRequest::TryBuildPendingCardSelectionReadView(Fixture.Battle, View));
+			TestEqual(TEXT("Zero count leaves all three candidates in Hand"), Deck->GetHandCount(), 3);
+			TestEqual(TEXT("Zero count moves no cards to DrawPile"), Deck->GetDrawCount(), 0);
+		}
+		else
+		{
+			if (!TestTrue(TEXT("Upgraded count creates a current-Hand decision"),
+				BattleSelectionRequest::TryBuildPendingCardSelectionReadView(Fixture.Battle, View))) return false;
+			TestEqual(TEXT("Gameplay uses upgraded three, not Base two"), View.RequiredCount, 3);
+			if (!TestEqual(TEXT("Three canonical candidates exist"), View.CandidateRuntimeIds.Num(), 3)) return false;
+			TestFalse(TEXT("Submitting the old Base count is rejected"),
+				BattleSelectionRequest::SubmitPendingCardSelection(Fixture.Battle,
+					{ View.CandidateRuntimeIds[0], View.CandidateRuntimeIds[1] }));
+			TestEqual(TEXT("Rejected count leaves Hand untouched"), Deck->GetHandCount(), 3);
+			TestEqual(TEXT("Rejected count causes no partial moves"), Deck->GetDrawCount(), 0);
+			if (!TestTrue(TEXT("Reverse input resolves through canonical Gameplay selection"),
+				BattleSelectionRequest::SubmitPendingCardSelection(Fixture.Battle,
+					{ View.CandidateRuntimeIds[2], View.CandidateRuntimeIds[1], View.CandidateRuntimeIds[0] }))) return false;
+			TestEqual(TEXT("Exactly three cards transfer"), Deck->GetDrawCount(), 3);
+			TestEqual(TEXT("All selected candidates leave Hand"), Deck->GetHandCount(), 0);
+			for (int32 Index = 0; Index < 3; ++Index)
+				TestEqual(TEXT("DrawPile preserves canonical insertion order"),
+					Deck->GetDrawCards()[Index]->GetRuntimeId(), View.CandidateRuntimeIds[Index]);
+			UCardInstance* NextDraw = nullptr;
+			if (TestTrue(TEXT("Verification next draw commits"), Deck->TryDrawTopCardCommit(NextDraw).bCommitted)
+				&& TestNotNull(TEXT("Verification next draw returns a card"), NextDraw))
+				TestEqual(TEXT("Top is last canonical card, independent of reverse input"),
+					NextDraw->GetRuntimeId(), View.CandidateRuntimeIds[2]);
+		}
+		Fixture.Battle->FlushScheduledReadStateReadyForTesting();
+		TestFalse(TEXT("No decision remains"), Fixture.Battle->GetSelectionResolver()->HasPendingSelection());
+		TestFalse(TEXT("Selection/cleanup does not fault Gameplay"), Fixture.Battle->GetActionQueueForTesting()->IsResolutionFaulted());
+		TestTrue(TEXT("Upgraded played card finishes normally"), Deck->GetDiscardCards().Contains(Played));
+		TestEqual(TEXT("Cleanup occurs once"), Deck->GetDiscardCount(), 1);
+	}
 	return true;
 }
 

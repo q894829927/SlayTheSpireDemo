@@ -53,8 +53,20 @@ B／D1／D2 沿用默认开启，不延长动画或保存资产。
 
 ## 当前继续点
 
-契约批次无新构建／Automation／PIE。当前编辑器 PID 69844 正在运行 PIE，
-已请求用户保存并关闭后才构建新增测试；不强制结束未知未保存工作。
+契约提交 `dbe6f9d`；用户确认已保存并关闭编辑器 69844 后才构建。
+新增测试 `Effect.UpgradedExecutionAndCanonicalOrder` 使用真实 Upgrade Action，
+覆盖升级数量三／零、错误 Base 数量拒绝、零部分移动、逆序输入仍按
+canonical 顺序置顶、准确下一次抽牌以及一次清理。不修改运行时代码。
+
+规定工程生成／Development Editor 构建均成功：9.83／419.70 秒，日志
+`Saved/Logs/C1ClosureProjectFiles.log`、`C1ClosureBuild.log`。
+一次聚焦自动化实际 **10 成功、0 警告／失败／未运行**：C1 8 项、共享
+边界 2 项，报告 `Saved/AutomationReports/C1Closure/index.json`，日志
+`Saved/Logs/C1ClosureAutomation.log`。验证时 HEAD `dbe6f9d` 加本批唯一
+测试修改；本批提交后继续补 Base／Upgraded 生产 PIE，C1 尚未封板。
+
+独立视觉检查没有在该测试批次运行，不用 Automation 代替 PIE。HUD 资产
+和旧有效 G9 证据保持，未重跑无关历史范围。
 HUD 资产 SHA256 为
 `F896F7B59A91D4EC86AD73973451E19012B7523EE7D1D1ECEE2B570894E20F81`。
 Saved／生成文件不提交，每个完整批次独立 commit，不 push。

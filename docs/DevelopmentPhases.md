@@ -4,7 +4,9 @@
 合并到主分支，再收口 C1。本地 `main` 快进至 `3a6c894`；新工作分支
 `codex/wave1c-c1-warcry-closure`。C1 原实现已合入，本批补升级执行测试及
 独立 Base／Upgraded PIE，复用有效 G5／G6／G9 证据，未封板、不展开 Wave 1D。
-范围、中文清单与继续点见 [C1 收口](CardExpansionWave1CC1Closure.md)。
+测试增补及规定生成／构建已通过，聚焦 C1／共享边界 10/10 成功，无警告；
+独立 Base／Upgraded 生产 PIE 正在补足。范围与中文清单见
+[C1 收口](CardExpansionWave1CC1Closure.md)，未封板。
 
 2026-10-10 **G9 COMPLETE／VALIDATED／SEALED，G9-F COMPLETE／VALIDATED**：
 封板交付 `b0fc8c8`，运行时代码 `50b7e24`，审查起点 `b7570aa`；A–E 构建、受影响
