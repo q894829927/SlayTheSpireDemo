@@ -1,4 +1,19 @@
-# Checkpoint — G9-F evidence and seal
+# Checkpoint — Wave 1C-C1 Warcry closure
+
+## 当前继续点：G9 已合并本地主分支，开始 C1 独立验收收口
+
+2026-10-10，合并前／合并后代码 HEAD 均为 `3a6c894`；本地 main 已从
+`15920e7` 快进，无冲突，未 push。C1 分支
+`codex/wave1c-c1-warcry-closure`，起点 `3a6c894`。已核对当前 Effect 和显式
+Selection 边界，旧 Outer 查找已被后续重构取代；补足升级后实际选择数量
+的执行测试，再规定生成／构建和聚焦 C1 Automation、独立 Base／Upgraded
+Native PIE。范围和当前中文清单见 `CardExpansionWave1CC1Closure.md`。
+
+当前没有新构建／测试；编辑器 69844 正在 PIE，已请求保存并关闭后才能
+编译新增测试。先完成不依赖关闭的约定和测试修改，不能抢占未保存工作。
+C1 尚未封板；G9 仍 SEALED，无新 G9 验收。外部 HUD SHA256 保持，
+唯一无关资产变更保留并排除提交；Saved／生成文件不提交，每批独立本地
+commit，不 push，不展开其他卡牌或多敌人。以下为执行历史。
 
 ## 当前继续点：G9 A–F 完成并封板
 

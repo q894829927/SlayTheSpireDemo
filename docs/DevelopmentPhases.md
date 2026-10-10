@@ -1,5 +1,11 @@
 # Development Phases
 
+2026-10-10 **Wave 1C-C1／Warcry 独立收口 IN PROGRESS**：用户先要求将 G9
+合并到主分支，再收口 C1。本地 `main` 快进至 `3a6c894`；新工作分支
+`codex/wave1c-c1-warcry-closure`。C1 原实现已合入，本批补升级执行测试及
+独立 Base／Upgraded PIE，复用有效 G5／G6／G9 证据，未封板、不展开 Wave 1D。
+范围、中文清单与继续点见 [C1 收口](CardExpansionWave1CC1Closure.md)。
+
 2026-10-10 **G9 COMPLETE／VALIDATED／SEALED，G9-F COMPLETE／VALIDATED**：
 封板交付 `b0fc8c8`，运行时代码 `50b7e24`，审查起点 `b7570aa`；A–E 构建、受影响
 自动化和人工门槛均有有效闭合证据。F 只做文档审查，未重新运行 UE。
