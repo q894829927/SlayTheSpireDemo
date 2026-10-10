@@ -1,6 +1,6 @@
 # Checkpoint — Wave 1C-C1 Warcry closure
 
-## 当前继续点：G9 已合并本地主分支，开始 C1 独立验收收口
+## 当前继续点：G9 已合并本地主分支，C1 验证通过、待最终封板回执
 
 2026-10-10，合并前／合并后代码 HEAD 均为 `3a6c894`；本地 main 已从
 `15920e7` 快进，无冲突，未 push。C1 分支
@@ -9,13 +9,20 @@ Selection 边界，旧 Outer 查找已被后续重构取代；补足升级后实
 的执行测试，再规定生成／构建和聚焦 C1 Automation、独立 Base／Upgraded
 Native PIE。范围和当前中文清单见 `CardExpansionWave1CC1Closure.md`。
 
-约定提交 `dbe6f9d`。用户已保存并关闭 69844；升级真实执行／canonical
+约定提交 `dbe6f9d`，最终测试提交／本次 PIE 验证 HEAD `a2c314a`，当前为
+其文档证据后继；运行时代码仍 `50b7e24`。用户已保存并关闭 69844；升级真实执行／canonical
 顺序新用例已完成。规定生成／Editor 构建 9.83／419.70 秒成功，一次
 聚焦 C1 8 项＋共享边界 2 项，10/10 成功，无警告／失败／未运行；日志
 和报告见 C1 收口文档。验证时 `dbe6f9d` 加该唯一测试修改，运行时未改。
-本测试／证据批次提交后，下一步启动生产 Native Base／Upgraded PIE，
-通过正常 HUD 与现有真实升级 Action 验证抽牌后选择、明确确认、置顶、
-自身消耗及准确抽回。C1 尚未封板；G9 仍 SEALED，无新 G9 验收。
+在 `a2c314a` 完成生产 Native Base／Upgraded PIE，B／D1／D2 默认 true。
+正常 HUD 与现有真实 Upgrade／Draw Action 证明抽牌后选择、明确确认、
+置顶、自身消耗和准确抽回：Base 9、Upgraded 1；升级后正常防御也完成，
+Idle／解锁、能量 3、弃牌 2、消耗 1，无残留 job。临时工具两次路由／
+观测错误如实保留在日志，不是运行时代码修复；实际按钮时间线成功。
+自有编辑器 57232 正常关闭。C1 为 IMPLEMENTED／VALIDATED，唯一剩余项
+是原 Warcry 计划第 15 节最终用户封板回执（USER ACTION REQUIRED）。
+下一步用户审核 C1 收口结果后确认验收通过，再只补文档封板 commit；
+无需重复构建／Automation／PIE。G9 仍 SEALED，无新 G9 验收。
 外部 HUD SHA256 保持，
 唯一无关资产变更保留并排除提交；Saved／生成文件不提交，每批独立本地
 commit，不 push，不展开其他卡牌或多敌人。以下为执行历史。

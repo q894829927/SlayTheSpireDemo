@@ -10,6 +10,10 @@ PRESENTATION CONTRACT SUPERSEDED INTO SHARED G5 OWNERSHIP PATH
 FINAL STANDALONE C1 SEAL NOT RECORDED
 ```
 
+2026-10-10 独立收口已完成规定构建、聚焦自动化和 Base／Upgraded Native
+PIE：**IMPLEMENTED／VALIDATED／待最终用户封板确认**。当前实测证据见
+[C1 收口](CardExpansionWave1CC1Closure.md)，本修订的配置／Gameplay 合同不变。
+
 Merge evidence:
 
 ```text
@@ -264,23 +268,21 @@ The interactive boundary still exists only to ensure the player sees the committ
 
 This amendment does not itself authorize automatic modification of user-owned production `.uasset` or `.umap` files by tooling. Production asset changes remain explicit user-authoring / user-authorization work.
 
-## Updated C1 acceptance points
+## 更新后的 C1 验收内容
 
-The durable C1 acceptance contract remains:
+持续有效的通过条件：
 
-- Draw is visibly presented before Selection becomes interactive;
-- newly drawn legal Hand cards are selectable;
-- selecting RequiredCount cards does not auto-submit;
-- explicit Confirm submits the exact selected RuntimeIds once;
-- selected cards visibly move from Hand to the DrawPile anchor;
-- Hand→DrawPile does not use the old in-place fade requirement;
-- multi-select transition order follows committed canonical record order;
-- the Selection animation path is generic/reusable and contains no Warcry/Effect-specific branch;
-- Warcry cleanup reuses the existing generic Exhaust animation;
-- no dedicated Warcry Exhaust/fade animation is added;
-- normal later Effects / FinishCardPlay continue after the Selection continuation;
-- Gameplay remains authoritative under Presentation skip/degradation according to the shared constraints.
+- 抽牌可见过程完成后，Selection 才可交互，新抽入的合法 Hand 牌可选。
+- 选满 RequiredCount 不自动提交；明确确认只提交一次精确 RuntimeId。
+- 选中牌经共享 Hand／SelectionArea 路径移动到 DrawPile 锚点，沿用当前 G5／G6 所有权，不恢复旧原地淡出。
+- 多选转场按正式 canonical 记录顺序执行，不以点击顺序决定置顶结果。
+- Selection 动画保持通用复用，无 Warcry／Effect 专用分支；战吼自身走通用 Exhaust。
+- Selection continuation 后正常执行后续 Effects／FinishCardPlay。
+- Skip／降级仍按共享协议保持 Gameplay 唯一权威。
 
-Recorded repository evidence includes C1 implementation merged by PR #18, Development Editor build PASS and the focused `SlayTheSpireDemo.CardExpansion.Wave1CC1.DrawPileTop` 7/7 Automation boundary review. The later G4+G5 user PIE acceptance also confirms the shared exact visible SelectionArea→DrawPile transition has no flashback/duplicate/ghost/clipping/stuck-input regression. These facts must not be conflated with a standalone final C1 seal: no dedicated final C1 user-seal record is currently present.
+历史 PR #18、边界 7/7 和共享 G4+G5 用户视觉验收仍为历史证据。
+2026-10-10 收口新增真实升级三／零／canonical 执行证明；一次聚焦范围为
+C1 8 项＋共享边界 2 项，共 10/10，另实际完成 Base／Upgraded Native PIE。
+证据不相加，不冒充最终用户封板回执；当前唯一剩余项见收口文档。
 
 No Build, Automation, or PIE gate may be marked PASS without actual execution evidence.

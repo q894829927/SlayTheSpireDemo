@@ -8,9 +8,16 @@ Status:
 IMPLEMENTATION AUTHORED
 BUILD PASS (2026-09-08 review)
 FOCUSED AUTOMATION PASS (7/7, 2026-09-08 review)
-PIE RECHECK REQUIRED
+HISTORICAL PIE REQUIREMENT SATISFIED BY 2026-10-10 C1 CLOSURE
 C1 NOT SEALED
 ```
+
+当前状态（2026-10-10）：**IMPLEMENTED／VALIDATED／待最终用户封板确认**，
+见 [C1 收口](CardExpansionWave1CC1Closure.md)。当前 Effect 显式注入交互边界
+delegate，Writer 显式传播；Native 普通选牌与强制候选路由隔离，G9 强制
+选择清空未执行输入。末尾 2026-09-08 review 的 Queue Outer／FastInput
+风险是历史实现评审，已被后续统一 Selection 与 Native/G9 实现取代，不能
+解释为本次仍待修复的现行实现。正文是原迁移过程，不能覆盖现行协议。
 
 ## 1. Player-visible failure
 
@@ -154,15 +161,16 @@ The C1 focused prefix therefore increases from **6 tests to 7 tests**.
 
 The previously reported C1 Build PASS and 6/6 focused Automation PASS are invalidated by this C++/test change.
 
-Run only the invalidated Gates:
+原修复后的门槛；本次收口只补独立视觉证据，复用有效共享协议：
 
 ```text
-[x] Development Editor Win64 Build PASS
-[x] SlayTheSpireDemo.CardExpansion.Wave1CC1.DrawPileTop 7/7 PASS
-[ ] Warcry PIE: Draw visibly completes before Selection becomes interactive
-[ ] newly drawn card is selectable
-[ ] chosen exact card reaches DrawPile top
-[ ] Warcry later cleanup remains correct
+[x] Development Editor Win64 构建通过（2026-10-10 新测试批次）
+[x] 聚焦 C1 8 项＋共享边界 2 项，10/10 通过（历史 7/7 不相加）
+[x] 基础／升级战吼抽牌可见过程完成后再开放选择
+[x] 实际 Native 候选按钮可选新抽入的牌，选满仍等待明确确认
+[x] 精确选中实例到达 DrawPile 顶部，下一次 Draw Action 抽回同一实例
+[x] 战吼通用消耗一次，后续正常输入恢复
+[ ] 最终用户封板回执：USER ACTION REQUIRED
 ```
 
 No unrelated C0/Phase6/Phase7 aggregate rerun is required unless a concrete failure implicates those contracts.

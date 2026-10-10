@@ -1,6 +1,6 @@
 # Validation
 
-## C1／Warcry 收口测试增补 — 2026-10-10
+## C1／Warcry 独立收口验证 — 2026-10-10
 
 G9 已快进本地 main 至 `3a6c894`，C1 分支约定 `dbe6f9d`；本次唯一 C++
 修改为测试，运行时和资产未改。真实升级 Action 的新用例补足升级数量
@@ -8,7 +8,17 @@ G9 已快进本地 main 至 `3a6c894`，C1 分支约定 `dbe6f9d`；本次唯一
 规定生成／Editor 构建 9.83／419.70 秒成功；一次聚焦 C1 与共享边界
 10/10 成功，零警告／失败／未运行。报告 `Saved/AutomationReports/C1Closure/index.json`，
 日志 `Saved/Logs/C1ClosureAutomation.log`；验证时 `dbe6f9d` 加最终测试修改。
-独立 Base／Upgraded PIE 尚待本次补足，不从自动化宣称 C1 封板。
+最终测试提交 `a2c314a`；在该 HEAD 完成独立 Base／Upgraded 生产 Native
+`L_Battle_RuinedCitadel` PIE，B／D1／D2 实例均默认 true，无资产保存。
+真实升级 Action 后冻结战吼为升级态、抽两张；实际候选／确认按钮证实
+选满不自动提交，准确置顶、通用自身消耗一次和再次抽回同一 RuntimeId。
+Base 选中／抽回 9，Upgraded 选中／抽回 1；后续实际防御正常打出，Idle／
+解锁、Energy=3、Discard=2、Exhaust=1。时间线和截图位于
+`Saved/C1ClosureVisualEvidence/`，日志 `Saved/Logs/C1ClosurePIE.log`；临时
+工具的受保护成员／错误选牌入口失败如实记录，改为公开显示和真实按钮
+后完成，未修改或重放 Gameplay。自有编辑器 57232 正常关闭。
+状态 IMPLEMENTED／VALIDATED；原计划最终用户封板回执仍为
+USER ACTION REQUIRED，不能把代理 PIE 冒充用户反馈。无需重跑已过门槛。
 详细范围和中文清单见 [C1 收口](CardExpansionWave1CC1Closure.md)。
 
 ## G9-F 证据审查与封板 — 2026-10-10

@@ -3,7 +3,7 @@
 日期：2026-10-10。用户要求先合并 G9 到主分支，再进行 C1 收口。
 本地 `main` 已由 `15920e7` 快进至 `3a6c894`，无冲突、没有 push；全部
 原 G9 提交保留。C1 工作分支 `codex/wave1c-c1-warcry-closure`，起点
-`3a6c894`。状态：**验收收口进行中／尚未封板**。
+`3a6c894`。状态：**IMPLEMENTED／VALIDATED／待最终用户封板确认**。
 
 ## 范围和依据
 
@@ -33,8 +33,9 @@ Gameplay。现有 Native 输入在未展示的强制选择期间拒绝普通选�
    证据，补足 C1 独立 Base／Upgraded 生产 Native PIE 时间线。升级走项目
    已有 `TestUpgradeFirstHandCard` 的真实 Action，不直接改实例／定义。
    不能实际完成的视觉门槛标为 USER ACTION REQUIRED。
-5. 实际门槛满足后统一 C1 状态／架构引用／Validation／检查点并收口。
-   用户本轮要求收口是执行授权，不能冒充其亲自跑了新增 PIE。
+5. 实际门槛满足后统一 C1 状态／设计引用／Validation／检查点。
+   原 Warcry 计划第 15 节还要求最终用户封板确认；本轮收口要求是执行
+   授权，不能冒充其亲自跑了新增 PIE 或已经给出 C1 最终验收回执。
 
 ## 中文验收清单
 
@@ -51,7 +52,7 @@ B／D1／D2 沿用默认开启，不延长动画或保存资产。
 独立 C1 Base／Upgraded PIE 是本批补足项，不重新要求已关闭的 G9 运动视口
 验收。通用多选 Group 视觉复用已封板 G6，精确数值和身份由自动化证明。
 
-## 当前继续点
+## 自动化证据
 
 契约提交 `dbe6f9d`；用户确认已保存并关闭编辑器 69844 后才构建。
 新增测试 `Effect.UpgradedExecutionAndCanonicalOrder` 使用真实 Upgrade Action，
@@ -63,10 +64,79 @@ canonical 顺序置顶、准确下一次抽牌以及一次清理。不修改运�
 一次聚焦自动化实际 **10 成功、0 警告／失败／未运行**：C1 8 项、共享
 边界 2 项，报告 `Saved/AutomationReports/C1Closure/index.json`，日志
 `Saved/Logs/C1ClosureAutomation.log`。验证时 HEAD `dbe6f9d` 加本批唯一
-测试修改；本批提交后继续补 Base／Upgraded 生产 PIE，C1 尚未封板。
+测试修改；最终测试提交 `a2c314a`。运行时代码仍为 `50b7e24`，后续只改
+文档和 Saved 中的临时观测工具，按执行政策不重跑有效构建／自动化。
 
-独立视觉检查没有在该测试批次运行，不用 Automation 代替 PIE。HUD 资产
-和旧有效 G9 证据保持，未重跑无关历史范围。
+实际测试名为 C1 的 `Description.BaseUpgrade`、
+`Effect.ConfigurableExactNAndFinish`、`Effect.UpgradedExecutionAndCanonicalOrder`、
+`Move.HandToDrawTopCommit`、`Presentation.DrawBeforeSelectionBoundary`、
+`Presentation.HandToDrawTopReducer`、`Selection.CountZeroAndClamp`、
+`Selection.UsesPostPriorActionHand`，以及共享 Selection 的
+`EmptyPlayerSelectionNeedsNoBoundary`、`PlayerRequiresInteractiveBoundary`。
+不将历史 7/7、G6 或 G9 报告相加，也不将旧本地单项报告冒充完整范围。
+
+## 本次生产 Native PIE 证据
+
+2026-10-10，实际 HEAD `a2c314a`，自有 UE 5.8 编辑器 PID 57232，生产
+`L_Battle_RuinedCitadel`，浮动 PIE，994×648 窗口；引擎截图 1491×972。
+实际 HUD 为 `WBP_BattleHUD_Native_C`，两次实例读取 B／D1／D2 均为 true，
+无运行时配置覆盖、无动画时长／速度修改、未保存任何资产。
+MCP 完成会话启动、对象读取和 Slate 检查；实际候选和确认操作使用
+Native 按钮。MCP 确认点击返回 true 但未推进界面，改用 Computer Use
+点击真实按钮，未用返回值代替 Gameplay／冻结显示证据。
+
+观测工具只读取冻结 ViewModel／公开 Widget；出牌走正常 HUD 入口。
+升级与验证抽牌使用已有 `TestUpgradeFirstHandCard`／`TestDrawCard`，由真实
+Gameplay Action 执行，不直接改实例、CardData 或私有 Deck。
+
+| 检查内容 | 实际结果 |
+|---|---|
+| 基础战吼抽牌后再选择 | 打出 RuntimeId 11 后抽牌堆显示 6→5，新牌 9（燃烧契约）出现，战吼自身不在候选；选择提示从 0/1→1/1。 |
+| 基础战吼明确确认 | 点击候选后仍等待确认，Exhaust 为 0；实际确认后选中牌从 SelectionArea 移向左下抽牌堆锚点，战吼走独立消耗。完成后 Draw=6、Exhaust=1、Idle、输入解锁、Host 无 job。 |
+| 基础战吼精确置顶 | 正常 Draw Action 后 Draw=5，下一张回到 Hand 的仍为 RuntimeId 9；无重复 Widget／残留。 |
+| 战吼+真实升级 | 先正常打出 Strike 4，再用真实 Upgrade Action 升级 Hand 首张 Warcry 11；冻结 `bUpgraded=true`，描述为抽 2 张牌。 |
+| 战吼+抽牌与确认 | Draw 6→4，新牌 9、1 全部到 Hand 后显示 0/1；实际点击新牌 1（防御）后停留 1/1，没有自动提交。确认后 Draw=5、Exhaust=1、Idle／解锁、Host 无 job。 |
+| 战吼+精确置顶与后续输入 | 下一次 Draw Action 抽回同一个 RuntimeId 1，Draw=4；随后通过实际卡牌／玩家按钮正常打出防御，Energy 4→3、Discard 1→2、格挡 5，回到 Idle，Exhaust 仍为 1。 |
+
+上述数值与身份来自冻结 DTO 时间线／自动化；界面、移动方向、无重复残留
+及恢复后的可操作性由本次实际按钮操作和截图补足，未伪造用户人工反馈。
+升级配置三／零和多选 canonical 顺序由自动化证明；多子动画视觉复用
+已封板 G6，不重复运行未受本次测试修改影响的 GC／Skip／视口门槛。
+
+本地证据（Saved 不纳入提交）：
+
+- `Saved/Logs/C1ClosurePIE.log`，两次 PIE 实际完成及退出记录。
+- `Saved/C1ClosureBaseHUD.json`、`C1ClosureUpgradedHUD.json`：默认读取。
+- `Saved/C1ClosureContinuedInput.json`：后续防御完成的 Idle／输入与计数。
+- `Saved/C1ClosureVisualEvidence/BaseTimeline.json`、`UpgradedTimeline.json`。
+- `BaseActualSelectedWaitingConfirm.jpg`、`BaseWarcryComplete.png`、
+  `BaseExactSelectedCardDrawnAgain.png`。
+- `UpgradedPostDrawSelectionBeforeCandidateClick.png`、
+  `UpgradedActualSelectedWaitingConfirm.jpg`、`UpgradedWarcryComplete.png`、
+  `UpgradedExactSelectedCardDrawnAgain.png`、`UpgradedContinuedNormalPlay.jpg`。
+
+时间线 SHA256：Base
+`9A46F5CA1B9FE2766509C3C9BD30936E8BB49D89A20A216FF63005EE0BFC1B32`；
+Upgraded `BB1DAF0A87F7C77F2FE442448643186B5FC6A6F156822D4A6518AE0D718E4B8A`。
+
+临时工具两次操作错误保留在原日志中：首先读取受保护的 `Txt_Feedback`
+成员被拒绝（尚未请求 Gameplay），改为公开 TextBlock；其次把普通选牌
+UFUNCTION 当作强制选择入口，被既有隔离规则拒绝。改用实际候选按钮后
+沿同一基础战吼时间线完成，没有重放 Gameplay，也没有修改运行时代码。
+基础时间线因此带有旧工具 ERROR 和反馈；不将其隐瞒为“日志零错误”。
+引擎 Shot 是异步截图，基础完成截图紧随验证 Draw 请求，计数以对应
+冻结时间线为准；升级完成截图在下一次 Draw 请求前独立保存。
+
+## 最终继续点
+
+代码、构建、受影响自动化和本次独立 Base／Upgraded Native PIE 均已通过。
+唯一剩余项是原计划第 15 节的最终用户封板回执：**USER ACTION REQUIRED**。
+用户可审核上述结果／本地截图后确认“C1 验收通过”；不要求重新执行已
+完成的 PIE。收到明确回执后，只补文档封板 commit，不重跑无效重复门槛。
+当前不标 SEALED，不进入 Wave 1D 或其他独立工作。
+
+PIE 已停止，自有编辑器正常关闭；HUD 资产和旧有效 G9 证据保持，未重跑
+无关历史范围。
 HUD 资产 SHA256 为
 `F896F7B59A91D4EC86AD73973451E19012B7523EE7D1D1ECEE2B570894E20F81`。
 Saved／生成文件不提交，每个完整批次独立 commit，不 push。

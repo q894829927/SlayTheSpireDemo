@@ -11,6 +11,12 @@ PARTIALLY SUPERSEDED BY CONFIGURABLE-DRAW-PILE-TOP AMENDMENT
 FINAL STANDALONE C1 SEAL NOT RECORDED
 ```
 
+2026-10-10 独立收口：**IMPLEMENTED／VALIDATED／待最终用户封板确认**。
+测试提交 `a2c314a` 的工程生成、Editor 构建、聚焦 C1／共享边界 10/10 和
+Base／Upgraded 生产 Native PIE 已通过；当前证据和唯一剩余回执见
+[C1 收口](CardExpansionWave1CC1Closure.md)。本文件正文保留历史设计，数量
+与当前 Selection 视觉仍服从后续修订；本次没有新增运行时机制。
+
 Historical development branch:
 
 ```text
@@ -568,28 +574,19 @@ Do not implement C1-9 as part of the Effect slice by default.
 
 ---
 
-## 15. Validation / seal gates
+## 15. 验证与封板门槛
 
-Historical C1 seal requirements remain:
+本次独立收口结果，完整执行 HEAD／配置／证据见
+[C1 收口](CardExpansionWave1CC1Closure.md)：
 
-```text
-[recorded PASS] SlayTheSpireDemoEditor Win64 Development Build
-[recorded PASS] Wave1CC1.DrawPileTop focused Automation (7/7 in boundary review)
-[covered by focused suite] exact next-draw identity regression
-[covered by focused suite] deferred post-Draw candidate regression
-[Selection Presentation evidence exists] Native HUD exact visible Hand/SelectionArea→DrawPile transfer
-[not recorded here as standalone C1 seal] transient/production Warcry Base PIE
-[not recorded here as standalone C1 seal] transient/production Warcry Upgraded PIE
-[C0 separately sealed] existing C0 / Wave1C predecessor gate
-[not recorded] final standalone C1 user seal confirmation
-```
+- [x] 按规定生成工程并构建 SlayTheSpireDemoEditor Win64 Development。
+- [x] 一次聚焦自动化：C1 8 项、共享边界 2 项，共 10/10，通过且无警告。
+- [x] 精确下一次抽牌、抽牌后的当前 Hand 候选、升级数量三／零和 canonical 顺序。
+- [x] Native 基础战吼：先展示抽牌、新牌可选、明确确认、准确置顶与通用消耗。
+- [x] Native 战吼+：真实升级、抽两张后再选、新牌准确置顶并再次抽回、后续正常输入。
+- [x] C0／Wave 1C 前置及共享 G5／G6 视觉门槛：复用未失效的封板证据。
+- [ ] 最终独立 C1 用户封板确认：USER ACTION REQUIRED，用户审核上述完成结果后给出回执，无需重跑已通过 PIE。
 
-Current interpretation:
-
-```text
-IMPLEMENTED / MERGED TO main VIA PR #18
-NOT AN ACTIVE DEVELOPMENT BRANCH
-FINAL STANDALONE C1 SEAL NOT ESTABLISHED BY EXISTING DOCUMENTATION
-```
-
-Do not downgrade the merged implementation to “not started”, and do not upgrade merge status into a fabricated `COMPLETE / VALIDATED / SEALED` claim.
+当前状态为 **IMPLEMENTED／VALIDATED／待最终用户封板确认**。C1 实现已由
+PR #18 合入 main；收口分支为 `codex/wave1c-c1-warcry-closure`。不能把 merge
+或代理 PIE 写成用户亲自验收／最终封板确认，收到回执后补文档提交。

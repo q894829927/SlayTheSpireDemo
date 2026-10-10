@@ -8,6 +8,7 @@
 CURRENT ORDERING AMENDMENT
 WAVE 1C-C0 COMPLETE / VALIDATED / SEALED
 WAVE 1C-C1 HAND→DRAWPILETOP CAPABILITY IMPLEMENTED / MERGED TO main VIA PR #18
+WAVE 1C-C1 INDEPENDENT CLOSURE VALIDATED / AWAITING FINAL USER SEAL RECEIPT
 FORMER TRUE GRIT C1 PLAN SUPERSEDED / NOT ACTIVE
 SUPERSEDES STALE FOUNDATION-0 / WAVE-1 SCHEDULING ONLY
 ```
@@ -114,7 +115,7 @@ Wave 1C-C1 / PR #18
 - shared Presentation integration used by the Warcry-style flow
 ```
 
-Wave 1C / C0 的通用行为 seal 仍以 C++ / Automation / PIE 合同为 authority；二进制 CardData 资产本身不取代 generic architecture authority。C1 已合入 `main`，但现有仓库文档没有独立的最终 C1 user-seal 记录，因此不能仅凭 merge 把 C1 标成 `COMPLETE / VALIDATED / SEALED`。
+Wave 1C / C0 的通用行为 seal 仍以 C++ / Automation / PIE 合同为 authority；二进制 CardData 资产本身不取代 generic architecture authority。C1 已合入 `main`；2026-10-10 独立收口的构建、10/10 聚焦自动化及 Base／Upgraded Native PIE 已通过，见 [C1 收口](CardExpansionWave1CC1Closure.md)。当前为 IMPLEMENTED／VALIDATED，最终用户封板回执待补，不能仅凭 merge 或代理 PIE 标 SEALED。
 
 Production Card Expansion 从当前 `main` 继续，不重做这些已存在能力。
 
@@ -322,7 +323,7 @@ Existing `USelectExhaustHandCardEffect` UCLASS identity is retained for serializ
 
 C0 final acceptance recorded on 2026-09-08 includes Editor Build, focused C0 Automation 20/20, Wave 1C regression 13/13, Player multi-select PIE, Random multi-select PIE, Burning Pact regression PIE and user seal confirmation.
 
-### Wave 1C-C1 — Hand→DrawPileTop / Warcry capability — IMPLEMENTED / MERGED TO MAIN
+### Wave 1C-C1 — Hand→DrawPileTop / Warcry capability — IMPLEMENTED / VALIDATED
 
 The former C1 True Grit plan is explicitly superseded and inactive:
 
@@ -362,17 +363,19 @@ prior Draw / Shuffle completes
 
 The fixed-exact-one and in-place-fade statements in the original plan were superseded by the configurable amendment and shared Selection Presentation constraints.
 
-Current evidence boundary：
+当前证据边界：
 
 ```text
-implementation merged to main
-Development Editor build PASS recorded
-Wave1CC1.DrawPileTop focused Automation 7/7 PASS recorded
-shared G4+G5 SelectionArea→DrawPile visual path later user-accepted
-final standalone C1 user seal record: NOT PRESENT
+实现已由 PR #18 合入 main
+2026-10-10 规定生成／Development Editor 构建通过
+本次聚焦 C1 8 项＋共享边界 2 项，10/10 通过
+本次基础／升级战吼生产 Native PIE 通过
+共享 G4+G5／G6 已封板证据保持有效
+最终独立 C1 用户封板回执：USER ACTION REQUIRED
 ```
 
-Therefore C1 must not be described as “not started”, but merge status must also not be upgraded into an unsupported standalone `COMPLETE / VALIDATED / SEALED` claim.
+实际证据见 [C1 收口](CardExpansionWave1CC1Closure.md)。C1 为 IMPLEMENTED／
+VALIDATED，最终用户回执收到前不标 SEALED；不展开后续 slice。
 
 ### True Grit — future thin content consumer, not the active C1 architecture slice
 
@@ -564,7 +567,8 @@ Wave 1C-C0 — Select-Exhaust Generalization
 Wave 1C-C1 — Hand→DrawPileTop / Warcry capability
 → IMPLEMENTED
 → MERGED TO MAIN (PR #18 / ffbc164905a875bea5c9ab3dfe0a07df5068b8cc)
-→ FINAL STANDALONE C1 SEAL NOT RECORDED
+→ VALIDATED (2026-10-10 INDEPENDENT BUILD / AUTOMATION / NATIVE PIE)
+→ AWAITING FINAL USER SEAL RECEIPT
 
 Former Wave 1C-C1 — True Grit plan
 → SUPERSEDED / NOT ACTIVE
@@ -645,8 +649,8 @@ Wave 1C-C0
 → COMPLETE / VALIDATED / SEALED
 
 Wave 1C-C1
-→ IMPLEMENTED / MERGED
-→ FINAL STANDALONE USER SEAL NOT RECORDED
+→ IMPLEMENTED / MERGED / VALIDATED
+→ AWAITING FINAL USER SEAL RECEIPT
 
 True Grit C1 plan
 → SUPERSEDED / NOT ACTIVE
@@ -654,6 +658,9 @@ True Grit C1 plan
 
 本状态同步 **不自动授权新的 Card Expansion slice**。进入 Wave 1D、True Grit production content、Card Trigger Source Expansion、multi-enemy、Exhume 等工作前，应由对应 dedicated authority / user authorization 明确打开范围。
 
-当前另一个独立进行中的 Selection Presentation initiative 已完成 G0-G5，并以 **G6 parallel N-child Group playback** 为 next active stage；它的 authority 是 `docs/SelectionPresentationGroupImplementationPlan.md`，不应与本 Wave 1 Card Expansion ordering amendment 混为一个授权边界。
+独立 Selection Presentation 已完成 G0–G9 并封板，G9 交付见
+`docs/SelectionPresentationG9FSeal.md`；共享 Group 仍由
+`docs/SelectionPresentationGroupImplementationPlan.md` 定义。它们不与本
+Wave 1 Card Expansion ordering amendment 混为一个授权边界。
 
 Wave 1D、Card Trigger Source Expansion、multi-enemy、Exhume zone-move surface 与 Phase 8 均不因 C0/C1 已落地而自动展开。
