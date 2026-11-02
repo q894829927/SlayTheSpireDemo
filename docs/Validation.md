@@ -17,6 +17,9 @@
 | 受影响聚焦 Automation | UE MCP 前缀 `SlayTheSpireDemo.Metroidvania`：8／8 Success、0 错误、0 警告，合计 1.817153 s；`Saved/Metroidvania3CAutomation.json` |
 | 真实新地图动态状态 | Enhanced Input Action 注入 4／4 通过、`passed=true`，实测中位 59.99952 FPS；`Saved/Metroidvania3CPIE.json` |
 | 场景与资源组装 | 已保存独立 `L_MV_3CLab`、六个脚本自有 Actor（两个靶、四个路标）、`M_MV3CSurface` 和四个 SoundWave；`Saved/Metroidvania3CLabSetup.json`、`Saved/Logs/Metroidvania3CEditorFinal.log` |
+| 双实例保存冲突恢复 | 单实例下地图、材质强制保存均成功，6 个生成 Actor、靶 101／102 与 4 个音频完整，未重建 Actor；`Saved/Metroidvania3CSaveRecovery.json` |
+| 作者脚本预检 | 5／5 定向检查通过；只执行 AST 抽取的路径／唯一实例预检，无 Unreal 装配或资产写入；`Saved/Metroidvania3CAuthoringPreflight.json` |
+| 保存后重载／最短 PIE | 从磁盘重载后 6 个生成 Actor 齐全、map／material 不脏；`MVGameMode`／`MVCharacter_0` 与靶 101／102 可运行，PIE 启动 0.146 s；`Saved/Metroidvania3CSaveRecoveryMCP.json`、`Saved/Logs/Metroidvania3CSaveRecovery.log` |
 
 八项 Automation 包含四组既有 Movement 回归与四组 Melee 测试，不记成八项新增近战测试，
 也不与 P1 历史测试累加。动态报告证明真实地图中的攻击、训练靶生命／恢复和输入生命周期状态，
@@ -26,19 +29,35 @@
 后续变更仅影响表现，最终构建已通过；按验证政策复用未受影响的状态门禁，未重复运行，
 不能将这些报告写成最后表现修正后重新执行的证据。
 
-首次场景组装采用通用 World 复制入口时触发 GC fatal，记录于 `Saved/Logs/Metroidvania3CEditor.log`。
+首次场景组装采用通用 World 复制入口时触发 GC fatal，保留于 `Saved/Logs/Metroidvania3CEditor-backup-2026.11.02-06.49.46.log`。
 作者脚本已改用 `NewLevelFromTemplate`，后续原生组装与保存成功；该失败属于已替换的地图复制流程，
 不混作当前 Gameplay 测试失败或仍存在的运行阻塞。
 原 `L_MV_MovementLab` 的 SHA 与 git 内容匹配，未修改其地图资产；Native HUD 既有用户修改已保护。
 本批未引入第三方角色／录音，四个 WAV 由保留的固定 seed 标准库生成器原创合成。
 
+后续两个同项目 Editor 并行，新实例重放旧自动装配 hook，在地图／材质保存时出现 Error 32 文件共享冲突。
+此时中断装配的内存地图已经移除旧生成 Actor；没有将它直接保存覆盖完整磁盘地图。
+完整地图、材质、失败临时文件及日志已备份到 `Saved/Recovery/Metroidvania3C_20261102_170829/`。
+自动装配 hook 与一次性恢复保存 hook 均已退役为无写入提示，已执行恢复脚本保留在上述备份目录的
+`mv_3c_recovery_verify.executed.py`。作者脚本增加完整项目路径、唯一实例与未保存输出检查；
+双实例拒绝、路径归一化、查询失败拒绝、不可读进程拒绝、当前单实例识别五项定向检查均通过。
+旧 GC Fatal 与本次 Error 32 分别记录，不把当前保存失败说成新一次 GC 崩溃。
+
+单实例恢复保存后通过 UE MCP 重新从磁盘载入：6 个生成 Actor 齐全，地图／材质 `is_dirty=false`。
+最短 PIE 运行时同样有 6 个生成 Actor、`MVCharacter_0`，靶身份 101／102、MaxHealth 均为 3；
+日志没有 Error 32、GC Fatal、`LogPython Error` 或 `LogWindows Error`。
+MCP 重启后的旧会话失效已重新连接解决。此次未重建 Actor，未重跑有效 Gameplay／Action 测试或构建 C++。
+地图由 UE 原生重保存产生的真实变更纳入修复提交，SHA-256 为
+`6648f39de7ab9f23d2ea616af49f7ff480289dfb73ea4a4c2a17e330729bdd82`；材质字节、P1 源图及 Native HUD 用户资产保持。
+保存冲突恢复已通过，不扩大为 3C 音画／物理按键人工验收。
+
 ### 人工 PIE 门禁
 
 状态：**USER ACTION REQUIRED：3C 音画、物理键鼠与手感待用户试玩，未取得人工通过回执，未封板。**
 
-最终供用户试玩的会话为编辑器进程 `28100`，已打开
-`/Game/SlayTheSpireDemo/Metroidvania/Maps/L_MV_3CLab`，日志 `Saved/Logs/Metroidvania3CManual.log`，
-没有运行自动输入脚本。用户在此图使用 A／D、Space、Shift、鼠标左键和 R，检查即时起跳、
+保存恢复后的单 Editor 会话已打开
+`/Game/SlayTheSpireDemo/Metroidvania/Maps/L_MV_3CLab` 并完成最短 PIE，日志 `Saved/Logs/Metroidvania3CSaveRecovery.log`，
+没有运行自动装配或输入脚本。用户在此图使用 A／D、Space、Shift、鼠标左键和 R，检查即时起跳、
 长短跳／二段跳、移动跳攻、单击／快速点击／按住左键、攻向与刀光、冲刺互斥及复位。
 通过条件为动作可读且响应自然，每刀只扣一次 HP，挥空／命中可区分，声音不过载，
 训练靶归零后恢复，镜头与文字保持可读，R／落坑后没有残留动作或补刀。

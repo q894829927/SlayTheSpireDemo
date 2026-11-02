@@ -1,6 +1,6 @@
 # 平台人物 3C-A：跳跃、近战与表现实施方案
 
-日期：2026-11-02。起点：`828d31c`。状态：**3C-A 实现、构建与自动状态门禁已通过；物理按键、音效、动画视觉与手感待用户验收，未封板**。
+日期：2026-11-02。起点：`828d31c`。状态：**3C-A 实现与自动状态门禁通过，双实例保存冲突已恢复并通过保存／重载／PIE 检查；物理按键、音效、动画视觉与手感待用户验收，未封板**。
 
 ## 1. 目标与范围
 
@@ -66,12 +66,16 @@ R／落坑复位、EndPlay 清除当前攻击和缓冲。训练靶死亡只触�
 ## 5. 装配、回退与验证顺序
 
 1. 完成原生实现和聚焦测试，按根 AGENTS 的 UE 5.8 命令生成项目文件及构建。
-2. 重开项目，原生启动参数运行 `tools/setup_metroidvania_3c_lab.py`，创建并保存专属材质、音频和新地图。
+2. 仅在需要组装资源时，确认同项目只有当前 Editor，且地图与专属输出没有未保存修改，再显式运行 `tools/setup_metroidvania_3c_lab.py`。正常试玩直接打开已保存的 `L_MV_3CLab`，不重放装配脚本。
 3. 用 UE MCP 核对新地图、GameMode、训练靶身份／生命与资源，运行 `SlayTheSpireDemo.Metroidvania` 受影响聚焦测试。
 4. 在真实 3C 地图用 Action 输入注入检查攻击、HP、恢复与输入生命周期；用户再判断动画、声音和键鼠手感。
 5. 记录真实结果，完成独立本地提交，不 push；不能用自动化代替人工验收。
 
-作者脚本只重建自身标签的对象，只保存指定地图及专属资源。发现未保存地图时停止，不保存／丢弃用户修改。
+作者脚本在访问装配子系统或修改对象前，先按规范化后的完整 `.uproject` 路径检查唯一 Editor；
+发现双实例、无法识别的进程或查询失败时拒绝写入。它还会拒绝未保存地图及已有未保存修改的专属材质／音频。
+确认可装配后只重建自身标签的对象，只保存指定地图及专属资源，不保存／丢弃用户修改。
+任务临时自动装配及恢复保存 hook 均已退役，崩溃恢复重放旧启动命令也只输出退役提示，
+不再自动组装、保存或注册输入验证。
 原 P1 地图保持独立，可用于受影响移动回归；需要回退本批时按本地提交回退，绝不通过 Legacy UI 恢复。
 
 ## 6. 验收清单
@@ -88,6 +92,9 @@ R／落坑复位、EndPlay 清除当前攻击和缓冲。训练靶死亡只触�
 | 缓冲／恢复 | 单槽缓冲只执行一次、过期取消、复位清除意图，销毁后无幽灵命中 | 通过：`Melee.BufferAndReset` |
 | 地图资源 | 新地图、两个靶、材质和四个音频真实创建并能载入 | 通过：独立 3C 地图、6 个自身生成 Actor、主材质与 4 个 SoundWave 已保存，清单见第 7 节 |
 | 真实地图 Action PIE | 当前 Controller 输入实际触发攻击、空中命中、前摇复位与训练靶自动恢复 | 4／4 通过，实测中位 59.9995 FPS；仅报告当前实测帧率 |
+| 保存恢复 | 单 Editor 下完整地图、材质均保存成功；不把中断装配留下的半成品内存地图直接覆盖磁盘 | 通过：地图／材质强制保存均为 true，6 个生成 Actor 与两个靶身份完整，`actors_rebuilt=false` |
+| 作者脚本前置检查 | 精确项目路径、双实例拒绝及无法确认所有权时拒绝写入 | 通过：5／5 定向检查；仅执行 AST 抽取的预检，没有导入 Unreal 或执行装配主体 |
+| 保存后重载与 PIE | 从磁盘重开地图，资源不脏；能使用原生角色与 GameMode 启动 PIE | 通过：重载后 6 个生成 Actor、map／material 均不脏；PIE 有原生角色、两靶 101／102，启动 0.146 s |
 
 8／8 Automation 与 4／4 Action PIE 均在最终纯表现修正前执行。
 最后修改仅涉及可视姿态同步、剑与剑弧角度及音量，不改变上述 Gameplay／物理合同；
@@ -140,7 +147,7 @@ R／落坑复位、EndPlay 清除当前攻击和缓冲。训练靶死亡只触�
 `3b139d02128be4c34fbee2436f275b4c14f84e4f9c8c83c6be2a48a505c5231c`，与 Git 中一致，没有修改源地图资产。
 
 首次使用通用资产复制 World 后载入地图，在编辑器垃圾回收阶段触发 `World Memory Leaks` Fatal，
-日志为 `Saved/Logs/Metroidvania3CEditor.log`。作者脚本已改用正式关卡接口
+日志保留于 `Saved/Logs/Metroidvania3CEditor-backup-2026.11.02-06.49.46.log`。作者脚本已改用正式关卡接口
 `LevelEditorSubsystem.new_level_from_template`；重开编辑器后地图与资源成功创建保存。
 这是作者脚本的地图复制路径修正，没有因此修改或重复构建 C++。
 
@@ -179,7 +186,46 @@ R／落坑复位、EndPlay 清除当前攻击和缓冲。训练靶死亡只触�
 本次实测中位 59.9995 FPS，只报告该轮实际采样，不据此证明真实地图 30／60／120 三档均运行过。
 脚本结束已通过 Reset Action 返回出生点，后台 CPU 节流已恢复，没有保存配置。
 
-### 7.5 证据边界与交付状态
+### 7.5 双实例保存冲突与恢复
+
+后续另一个 Editor 用旧启动命令重新运行装配脚本，当时同项目已有试玩实例。
+新实例保存 `M_MV3CSurface` 与 `L_MV_3CLab` 时均出现 Windows **Error 32／sharing violation**：
+占用文件不能被移动到保存临时目录。实际日志为 `Saved/Logs/Metroidvania3CEditor.log`，
+稳定备份为 `Saved/Recovery/Metroidvania3C_20261102_170829/save_failure.log`。
+这是双实例下重复装配导致的保存冲突；最新 CrashContext 仍是先前通用 World 复制的 GC Fatal，
+不是本次又发生相同崩溃的证据。
+
+中断的脚本在保存材质失败前已移除自身旧 Actor，因此没有在解锁后直接保存该半成品内存地图。
+恢复前先在 `Saved/Recovery/Metroidvania3C_20261102_170829/` 备份完整地图
+`L_MV_3CLab.complete.umap`、材质 `M_MV3CSurface.complete.uasset`、失败临时文件和日志。
+随后收敛为单实例，载入完整的已保存地图，核对对象后再强制保存，没有重建训练 Actor。
+
+| 恢复检查 | 实际结果与证据 |
+|---|---|
+| 完整地图与资源保存 | `Saved/Metroidvania3CSaveRecovery.json`：地图、材质保存均为 true；SpawnId `[101,102]`、6 个生成 Actor、4 个 SoundWave，`actors_rebuilt=false` |
+| 前置检查定向验证 | `Saved/Metroidvania3CAuthoringPreflight.json`：5／5 通过，详见下文；未导入 `unreal`，未执行装配主体，资产写入为 0 |
+| 从磁盘重新载入 | UE MCP `load_level` 成功；6 个生成 Actor 齐全，地图与材质 `is_dirty=false`；`Saved/Metroidvania3CSaveRecoveryMCP.json` |
+| 恢复后最短 PIE | UE MCP 启动成功、`IsPIERunning=true`；6 个生成 Actor 均在 `UEDPIE_0_L_MV_3CLab`，存在 `MVCharacter_0`，两靶的 SpawnId 为 101／102、MaxHealth 均为 3 |
+
+前置检查的五项实际范围是：`actual_dual_editor_snapshot_rejected`、`normalized_exact_project_path`、
+`query_failure_rejected`、`unreadable_process_rejected` 与 `live_single_editor_identified`。
+它们验证路径及实例所有权判断，不冒充再次执行完整作者脚本。
+
+恢复日志为 `Saved/Logs/Metroidvania3CSaveRecovery.log`：使用 `MVGameMode`，PIE 启动 0.146 s；
+该次日志没有 Error 32、GC Fatal、`LogPython Error` 或 `LogWindows Error`。
+曾出现的 MCP 旧会话失效已通过重新初始化连接恢复，不属于资源保存或 Gameplay 故障。
+此次只补充保存、重载及最短 PIE 门禁，没有重跑未受影响的 8／8 Automation 或 4／4 Action 状态检查，也无需重建 C++。
+
+`Saved/mv_3c_bootstrap.py` 与本次执行过的 `Saved/mv_3c_recovery_verify.py` 均已替换为无写入的退役提示；
+恢复保存脚本的已执行版本保留在上述备份目录的 `mv_3c_recovery_verify.executed.py`。
+这样旧装配命令与当前恢复命令在将来被重放时，都不会再次修改或保存项目资产。
+
+地图经 UE 原生重新保存后，SHA-256 为
+`6648f39de7ab9f23d2ea616af49f7ff480289dfb73ea4a4c2a17e330729bdd82`，该真实资产变更纳入本次修复提交；
+材质字节未变，P1 源地图及既有 Native HUD 用户资产的 SHA 保持。
+恢复后保留单实例的干净 PIE 供用户试玩，没有自动装配或输入脚本运行；这一最短运行检查不代替第 6 节音画与手感验收。
+
+### 7.6 证据边界与交付状态
 
 自动状态证据先于最后纯表现修改，按政策有效复用，未在最终表现构建后重复执行。
 音效 WAV 格式和峰值、资源载入、C++ Automation 及 Action 注入不证明物理按键路由、
