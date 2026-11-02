@@ -300,3 +300,16 @@ latest-only runtime binding 将当前 `RuntimeId/TargetId` 映射到弱对象，
 正常 UI 使用正式的 Query/Request API。Query 只是建议性的；Request 会重新校验当前权威状态。`AcceptedForResolution` 不代表播放已经完成。
 
 Widget 不使用 `QueueEmpty`/idle 作为公开完成协议。`BattleManager` 发布连贯的 Battle 级 Ready edge。公开 notification 绝不会在发起该 accepted Request 的调用返回前重入触发。
+
+## 10. 独立实时平台玩法
+
+用户于 2026-11-02 采纳专用[平台玩法设计](MetroidvaniaDesign.md)，从
+[P1 移动灰盒](MetroidvaniaP1Implementation.md) 开始实施。这是现有 Runtime 模块内的独立单人实时领域，
+由专属地图的 GameMode Override 选择。CharacterMovement 与平台 Gameplay 对象拥有移动及其权威状态；
+UI、相机、动画和表现回调不能拥有或延迟 Gameplay 提交。平台移动不使用卡牌 BattleActionQueue、
+BattleEvent、Status 或历史 Presentation 播放协议。P1 能力开关仅用于灰盒调试，不是探索进度。
+
+卡牌战斗保持现有严格确定性。平台领域按经过的模拟时间处理动作，在适用场景使用稳定身份和明确排序，
+并验证 30／60／120 FPS 下的路线可达性与能力规则。平台不承诺跨帧率或跨机器精确回放及锁步模拟；
+帧率可达性检查不能证明这些更强性质。平台拥有自己的输入上下文，退出时只移除自身上下文，
+现有默认地图与其他玩法的输入、UI 所有权保持原有契约。

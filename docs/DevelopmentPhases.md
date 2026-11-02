@@ -1,5 +1,24 @@
 # Development Phases
 
+2026-11-02 **独立平台玩法：P0 契约已落实／P1 COMPLETE／VALIDATED**：
+用户采纳 2.5D 平台探索方案，要求先实现跳跃、冲刺、二段跳与镜头，攻击改为鼠标左键。
+当前范围仅 P1，P2～P4 尚未开始。旧执行环境的目录访问阻塞已解除，规定项目生成／Editor 构建通过；
+移动验证构建 13.36 s，四组聚焦移动 Automation 4／4 通过，无错误或警告。
+原生 `MVGameMode` 已载入并绑定，作者脚本实际运行并保存 27 个生成 Actor 与 6 个专属材质。
+真实地图通过 Enhanced Input Action 注入取得三档共 18 个不同场景的有效分组证据；
+原报告仅 30／60 组帧率有效，120 组独立补跑后 6／6 通过，实测中位 116.712 FPS（临时 50% 渲染比例）。
+原报告 `passed=false` 保留，不累加重叠测试，也不证明原生分辨率稳定 120 FPS。
+用户报告移动时墙上 3D 文字模糊，已仅关闭平台相机运动模糊，最终 Editor 构建 13.18 s 通过，
+用户确认“已改善，文字可读”，该可读性项目为 `USER_REPORTED_PASS`。四组 Automation 与 18 项动态状态证据
+在该相机表现修改前取得，按政策复用，未重复运行。
+用户随后对明确列举操作并链接完整验收清单的问题回复“其余项目也全部通过”，
+人工手感、物理按键、HUD 视觉与镜头清单全部记为 `USER_REPORTED_PASS`，P1 实现与验收通过。
+没有 packaged-game／Shipping 证据，未标记 SEALED。本批以独立本地提交交付，不 push，不进入 P2。
+按用户要求优先使用 UE MCP，需要人工键鼠操作的验收由用户完成。
+平台实时领域与卡牌严格确定性分别遵守专用边界，不改变下列已完成卡牌阶段。
+方案见 [平台玩法设计](MetroidvaniaDesign.md)，当前执行与中文验收清单见
+[P1 移动灰盒](MetroidvaniaP1Implementation.md)。
+
 2026-10-10 **Wave 1C-C1／Warcry COMPLETE／VALIDATED／SEALED**：用户先要求将 G9
 合并到主分支，再收口 C1。本地 `main` 快进至 `3a6c894`；新工作分支
 `codex/wave1c-c1-warcry-closure`。C1 原实现已合入，本批补升级执行测试及

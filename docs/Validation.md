@@ -1,5 +1,56 @@
 # Validation
 
+## 平台玩法 P1 移动灰盒 — 2026-11-02（COMPLETE／VALIDATED）
+
+本次新增独立平台移动实现、四组聚焦 Automation 与专属灰盒资产。旧执行环境的目录访问失败
+不再构成当前阻塞。规定 UE 5.8 项目生成通过，8.28 s，日志 `Saved/Logs/MetroidvaniaP1ProjectFiles.log`。
+首次实际编译的 Controller `C4458` 遮蔽问题修正后，Editor 构建通过，8.15 s，
+日志 `Saved/Logs/MetroidvaniaP1Build.log`。测试世界修正后的移动验证构建再次通过，13.36 s，
+日志 `Saved/Logs/MetroidvaniaP1BuildFixture.log`。
+
+聚焦前缀 `SlayTheSpireDemo.Metroidvania.Movement` 的首次运行因测试世界同步 Tick 未推进
+`GFrameCounter` 而失败；按引擎测试世界模式修复帧推进、结束清理，保留原业务断言后，
+在重启后的 UE MCP 会话重新发现并运行完整前缀：**4／4 通过、0 失败、0 跳过、0 警告**，
+合计 0.809 s。逐项结果 `Saved/MetroidvaniaP1AutomationFixture.json`；执行日志
+`Saved/Logs/MetroidvaniaP1EditorFinal.log`。四项为 `JumpBudgetAndCoyote`、`BufferedJumpAndCut`、
+`DashSweepAndTiming`、`AirDashCooldownAndReset`，失败和重跑批次不累加。
+
+原生 `MVGameMode` 已成功载入并绑定 `L_MV_MovementLab`。作者脚本已实际执行，输出
+`MV_MOVEMENT_LAB_SAVED` 并保存 27 个生成 Actor、6 个材质；旧的编译提示路标已移除。
+清单 `Saved/MetroidvaniaLabSetup.json` 记录出生点 `(0,0,100)`、600 cm 断口与 240 cm 高台，
+作者日志 `Saved/Logs/MetroidvaniaP1Editor.log`。早先碰撞 trace 与视口证据仅证明场景布局。
+
+真实地图 PIE 已通过当前运行时 Enhanced Input Action 注入执行路线、能力门、撞墙及复位场景。
+首轮 `Saved/MetroidvaniaP1PIE.json` 的 18 项行为全部通过、`error=null`，但 120 目标实际中位
+仅 82.717 FPS，未达到目标 ±15% 条件，报告总值保持 **`passed=false`**，不记作整批通过。
+其中有效 30／60 两组各六项的实际中位分别为 29.99985／59.99952 FPS，予以复用。
+仅补跑 120 组：`Saved/MetroidvaniaP1PIE_120.json` 为 **6／6 通过**、`passed=true`、`error=null`，
+实际中位 116.71198 FPS，在同一 ±15% 条件内。三档合计 **18 个不同场景**有有效分组通过证据，
+不将重叠 120 补跑累加为 24 项。日志为 `Saved/Logs/MetroidvaniaP1EditorFinal.log` 和
+`Saved/Logs/MetroidvaniaP1Editor120.log`，执行脚本 `tools/validate_metroidvania_movement_pie.py` 支持可选 `120` 参数。
+
+120 补跑临时使用 `r.ScreenPercentage=50`、`r.Editor.Viewport.OverridePIEScreenPercentage=0`；
+结束已恢复本次原值 `0`／`1`，`t.MaxFPS=0`，后台节流也已恢复，没有保存配置。
+此证据证明实测帧率下的真实地图动态规则与碰撞，不证明原生分辨率 120 FPS 性能、物理按键、
+HUD 视觉或主观镜头／手感。按用户要求优先使用 UE MCP，人工键鼠操作与体验由用户验收，
+其通过依据为下述明确回执，自动验证与用户体验证据分别记录。
+
+用户随后报告移动时墙上 3D 文字模糊。已仅在 `AMVCharacter::CalcCamera` 输出中覆盖
+`MotionBlurAmount=0`，全局 Config、TSR 和移动规则未改。该修正后的最终 Editor 构建通过，
+13.18 s，日志 `Saved/Logs/MetroidvaniaP1BuildCamera.log`；重启编辑器日志
+`Saved/Logs/MetroidvaniaP1EditorManual.log`。用户随后明确确认“已改善，文字可读”，
+本项记为 **USER_REPORTED_PASS**，关闭移动时墙上 3D 文字可读性复验。
+上述四组 Automation 与 18 个动态场景在相机修正前执行，因其 Gameplay／物理证明范围未受影响，
+按验证政策复用，未重复运行，不能称为相机修正后重新跑过的通过记录。
+
+用户随后针对明确列举移动、长短跳、二段跳、冲刺、镜头跟随、不穿墙、落坑／R 复位、
+1／2 开关、鼠标左键并链接完整第 6 节清单的问题，明确回复“其余项目也全部通过”。
+两条回执共同关闭人工清单，全部记为 **USER_REPORTED_PASS**。P1 实现与验收 **COMPLETE／VALIDATED**，
+无剩余人工待办；不把用户回执写成代理实操或新增自动运行记录。
+没有 packaged-game／Shipping 证据，不扩大为原生分辨率 120 FPS 性能证明；没有单独封板授权，不标记 SEALED。
+完整证据、范围及中文清单见 [P1 实施记录](MetroidvaniaP1Implementation.md)。
+本批以独立本地提交交付，不 push，不进入 P2；既有卡牌证据不变。
+
 ## C1／Warcry 独立收口验证 — 2026-10-10
 
 G9 已快进本地 main 至 `3a6c894`，C1 分支约定 `dbe6f9d`；本次唯一 C++

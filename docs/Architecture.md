@@ -367,3 +367,20 @@ Latest-only runtime bindings map current RuntimeId/TargetId to weak objects sole
 Normal UI uses formal Query/Request APIs. Query is advisory; Request revalidates current authoritative state. `AcceptedForResolution` does not mean playback has completed.
 
 Widgets do not use QueueEmpty/idle as their public completion protocol. BattleManager publishes coherent battle-level Ready edges. Public notifications never fire re-entrantly before the originating accepted Request returns.
+
+## 10. Independent Real-Time Platform Gameplay
+
+The user adopted the dedicated [Metroidvania design](MetroidvaniaDesign.md) on 2026-11-02,
+starting with [P1 movement](MetroidvaniaP1Implementation.md). This is a separate single-player
+real-time domain within the existing runtime module, selected by its map's GameMode override.
+CharacterMovement and platform Gameplay objects own movement and their authoritative state;
+UI, camera, animation and cosmetic callbacks cannot own or delay Gameplay commits.
+Platform movement does not use the card BattleActionQueue, BattleEvent, Status or historical
+Presentation playback protocols. P1 ability toggles are lab controls, not exploration progress.
+
+Card combat retains its existing strict determinism. The platform domain uses elapsed simulation
+time and stable identity/explicit ordering where applicable, and validates traversal and ability
+rules at 30/60/120 FPS. It does not promise exact cross-frame-rate or cross-machine replay or
+lockstep simulation; frame-rate traversal checks cannot establish those stronger properties.
+The platform domain owns its input context and removes only that context on exit, with no change
+to existing default maps or other modes' input and UI ownership.
