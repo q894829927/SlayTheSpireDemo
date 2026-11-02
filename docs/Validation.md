@@ -1,6 +1,6 @@
 # Validation
 
-## 2026-11-03 Manny 原生角色接入（自动门禁通过／人工待验）
+## 2026-11-03 Manny 原生角色接入（COMPLETE／VALIDATED）
 
 规定 UE 5.8 工程生成 PASS（9.64 s）；首次构建因局部变量遮蔽 C4458 失败，修正命名后 Editor 增量构建 PASS（7.78 s）。
 原生载入验证确认 29 个模板包与本机来源 SHA 一致、无缺失 `/Game` 硬依赖，六个动作同骨架且时长有效，角色 CDO 使用 Manny 与 `UMVAnimInstance`。
@@ -13,8 +13,9 @@
 初次在旧 PIE 中因训练靶不满血未满足前置条件，未注入输入；MCP 重开干净 PIE 后完成上述通过结果。
 
 来源、原生载入、Automation 与 Action PIE 证据位于 `docs/references/metroidvania/manny/`，精确日志与边界见
-[Manny 实施记录](MetroidvaniaMannyImplementation.md)。**`USER ACTION REQUIRED`**：在 `L_MV_3CLab` 实测跑跳、二段跳、冲刺、
-左右地面／空中挥剑及 R 复位，确认动画衔接、握剑、脚底和手感。当前未收到本批通过回执，未封板，不声称 packaged-game／Shipping 验证。
+[Manny 实施记录](MetroidvaniaMannyImplementation.md)。用户于 2026-11-03 对干净 `L_MV_3CLab` 的本批物理键鼠清单回复：**“全部正常，通过”**。
+人工通过范围为 A／D、轻点／长按 Space、二段跳、Shift、左右地面／空中挥剑、挥剑时 R 后重攻，以及脚底、握剑、跑跳／落地衔接、挥剑方向和原有操作手感。
+实现提交 `f45cb96` 的本批接入已验收完成；本次只记录回执并核对文档，不重跑仍有效的构建／Automation／PIE，不声称完整 P2、packaged-game／Shipping 验证。
 
 ## 2026-11-03 B 猫 Tripo GLB（静态检查已完成／用户停止后续修整）
 

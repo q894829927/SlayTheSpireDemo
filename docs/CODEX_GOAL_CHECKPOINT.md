@@ -1,8 +1,8 @@
 # Checkpoint — Manny 原生角色与动画接入
 
-日期：2026-11-03。分支：main。当前 HEAD（本批提交前）：6328230。
-本批交付提交用 `git log -1 -- docs/MetroidvaniaMannyImplementation.md` 定位。
-状态：实现、规定工程生成／构建、原生资源载入、11 项 Automation 与 4 项真实 Action PIE 通过；静态运行姿态已观察，用户物理键鼠／连续动画手感验收待回执，未封板。
+日期：2026-11-03。分支：main。当前 HEAD（验收文档提交前）：f45cb96。
+Manny 实现提交：f45cb96；本次验收记录提交用 `git log -1 -- docs/MetroidvaniaMannyImplementation.md` 定位。
+状态：COMPLETE／VALIDATED。实现、规定工程生成／构建、原生资源载入、11 项 Automation 与 4 项真实 Action PIE 通过；用户对本批连续动画／物理键鼠／手感清单回复“全部正常，通过”。
 
 ## 已完成与实际证据
 
@@ -18,13 +18,14 @@
 - UE MCP 实际 PIE 近景：idle-editor.png、recovery-right-editor.png、recovery-left-editor.png、fall-editor.png；pose JSON 显示参考 root 归零。静态握剑、左右前下方收招及空中收膝已观察，不能替代连续过渡／人工手感。
 - 两图 L_MV_3CLab、L_MV_MovementLab，M_MV3CSurface 和预存 Native HUD 修改 SHA 均与 Saved/MannyBefore.json 相同；没有重建或保存旧地图。
 - 临时 preview bridge 已 retire 并解除暂停，启动文件改为无回调提示；后台节流恢复 true。通过 MCP 停止检查 PIE、重开干净 PIE，正常镜头恢复默认 1600／前视 120；没有自动输入脚本运行。
+- 用户于 2026-11-03 确认本批完整试玩清单“全部正常，通过”：A/D、轻点／长按 Space、二段跳、Shift、左右地面／空中左键、挥剑时 R 后重攻；脚底、握剑、动画衔接、攻向和原有手感均通过。此次只记录回执，不重跑有效门禁。
 
 ## 下一步与边界
 
-- USER ACTION REQUIRED：当前干净 L_MV_3CLab PIE 由用户操作，验收 A/D、轻点／长按 Space、二段跳、Shift、左右地面／空中左键及挥剑时 R 后重攻；确认脚底、握剑、动画衔接、攻向及手感。已发送异步清单，尚无本批通过回执。
+- 本批人工门禁已完成，没有剩余验收阻塞；等待用户指定后续开发目标，不自动推进其余 P2。
 - 若用户指出具体视觉问题，只调整受影响表现，按政策重跑失效门禁；不要重复全部既有 PASS，不把旧 P1 通过扩展成本批动画通过。
 - 本批不做猫造型、换装、完整 P2、packaged-game／Shipping；Tripo／Cat-B 路线停止，历史文件保留。
-- 实施提交可明确人工待验；不得写成全部封板，不 push。
+- 实现与本批人工验收均已完成；本次形成独立验收文档提交，不 push。
 
 ## 保留与排除项
 

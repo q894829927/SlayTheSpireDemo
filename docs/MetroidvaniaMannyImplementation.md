@@ -1,6 +1,6 @@
 # 平台角色 Manny：原生动画接入
 
-日期：2026-11-03。状态：**原生实现、生成／构建、资源载入、11／11 聚焦自动化与 4／4 Action PIE 状态检查通过；已观察静态持剑／左右挥击／空中姿态，连续动画、物理键鼠与手感仍待用户验收，未封板。**
+日期：2026-11-03。状态：**本批 COMPLETE／VALIDATED；实现提交 `f45cb96`。生成／构建、资源载入、11／11 聚焦自动化及 4／4 Action PIE 通过，用户确认完整 Manny 清单“全部正常，通过”，人工验收记为 `USER_REPORTED_PASS`。**
 
 ## 1. 目标与边界
 
@@ -35,8 +35,7 @@ Manny 是本批可试玩人物，不代表已制作猫外形、两套服装、�
 动画模式为 `IgnoreRootMotion`，骨骼网格与所有纯表现几何不参与移动／命中碰撞。
 自建图另在 component 空间将 `root` 的平移／旋转锁回实际参考姿势，抑制模板 root 轨道引起的视觉漂移；
 不修改共享序列资源，胶囊仍由 CharacterMovement 推进。左右挥击及下落的运行态快照中，根骨 component 平移为零、旋转为单位四元数；
-这证明已采样姿态符合锁定目标，连续动作的完整观感仍待用户检查。
-右手握点、挥剑方向、脚底及过渡的最终观感仍由实际镜头和用户试玩验证。
+这证明已采样姿态符合锁定目标；连续动作、右手握点、挥剑方向、脚底及过渡的本批观感由第 4 节用户试玩回执确认。
 
 ## 3. 自动门禁与执行顺序
 
@@ -44,19 +43,21 @@ Manny 是本批可试玩人物，不代表已制作猫外形、两套服装、�
 |---|---|---|
 | 1 | 按根规则使用 UE 5.8 捆绑 .NET 先生成工程，再构建 `SlayTheSpireDemoEditor Win64 Development` | 项目生成 9.64 s 通过；修正后构建 7.78 s 通过 |
 | 2 | UE 原生载入角色／动画类及真实模板资源，核对依赖、骨架和动画可用，无载入错误 | `ExecutePythonScript` 实际验证通过；29 包可载入，无缺失的 `/Game` 硬依赖 |
-| 3 | 载入原 `L_MV_3CLab`，核对现有地图与训练靶，确认原生角色呈现 Manny；不重新运行装配生成脚本 | 原图／靶核对通过；4／4 Action PIE 通过，静态姿态已观察，完整观感待人工 |
+| 3 | 载入原 `L_MV_3CLab`，核对现有地图与训练靶，确认原生角色呈现 Manny；不重新运行装配生成脚本 | 原图／靶核对及 4／4 Action PIE 通过；静态姿态已观察，用户观感验收通过 |
 | 4 | 执行 `SlayTheSpireDemo.Metroidvania` 聚焦套件，覆盖既有四组 Movement、四组 Melee 与新增 Manny 接入测试 | 11／11 Success、0 错误；101 条缺网格 `hand_r` 警告详见第 5 节 |
-| 5 | 用户用物理键鼠在原图检查跑跳、持剑、左右挥击与复位 | `USER ACTION REQUIRED` |
-| 6 | 相关检查与文档完成后形成独立本地提交，不 push；人工结果可明确待验 | 纳入本批独立提交；用 `git log -1 -- docs/MetroidvaniaMannyImplementation.md` 定位，人工仍待验 |
+| 5 | 用户用物理键鼠在原图检查跑跳、持剑、左右挥击与复位 | `USER_REPORTED_PASS`，2026-11-03 回执“全部正常，通过” |
+| 6 | 以独立本地提交交付，不 push | 原实现提交为 `f45cb96`；本次仅补人工验收文档，不将后续文档提交误记为实现提交 |
 
 新增 [MetroidvaniaMannyTests.cpp](../Source/SlayTheSpireDemoTests/Private/MetroidvaniaMannyTests.cpp) 只验证新增合同：
 真实 mesh／skeleton 与原生动画实例、无碰撞／Root Motion 权限、右手剑挂接及旧体块移除，
 表现缺失后的 Gameplay 退化，以及命中表现中复位后可继续攻击。
 不复制既有八组能力规则，也不以自动化参数断言代替动画质量验收。
 
-## 4. 用户最短 PIE 验收
+## 4. 用户 PIE 验收回执
 
-状态：**`USER ACTION REQUIRED`；当前没有本批人工通过回执。**
+状态：**`USER_REPORTED_PASS`**。2026-11-03，用户对完整 Manny 清单明确回复：**“全部正常，通过”**。
+该回执对应实现 `f45cb96`，覆盖 A／D 移动、长短跳／二段跳、Shift 冲刺、左右地面／空中挥剑、
+挥剑时按 R 后再次攻击，以及脚底、握剑、衔接、方向和手感。以下三项人工清单均据此关闭。
 
 自动输入 bridge 已退役，后台 CPU 节流已恢复为 true；已通过 MCP 重开干净 PIE 供用户试玩。
 
@@ -64,7 +65,7 @@ Manny 是本批可试玩人物，不代表已制作猫外形、两套服装、�
 2. 朝左右分别移动、地面／空中点击左键。预期剑握在右手，挥剑与攻向一致，原生动作和局部右臂衔接可读，每刀命中节奏保持。
 3. 在挥剑或命中时按 R，再次移动和攻击。预期没有残留刀光、火花或僵住姿态，角色能立即继续操作。
 
-反馈须说明通过与否及具体操作／异常；静态截图不单独证明物理输入、过渡、音效或主观手感。
+上述人工通过来自用户试玩回执；静态截图和 Action 注入仍只证明各自记录的范围。
 本批不要求 packaged-game／Shipping，也没有此类证据；不将本批完成写成整个 P2 完成。
 
 ## 5. 实际证据
@@ -79,6 +80,7 @@ Manny 是本批可试玩人物，不代表已制作猫外形、两套服装、�
 | MCP 聚焦 Automation | 11／11 Success、0 错误、总计 3.200039 s；[automation.json](references/metroidvania/manny/automation.json)。真实运行含 101 条无网格 `hand_r` 警告，见下文 |
 | 真实地图 Action PIE | `held_attack`、`air_attack`、`windup_reset`、`death_timer` 四项全部通过，`passed=true`、`error=null`、复位返回出生点；[action-pie.json](references/metroidvania/manny/action-pie.json) |
 | 原生截图与运行态姿态 | UE MCP `CaptureEditorImage` 取得四张静态图，另保留左右回收／下落的真实骨骼快照；具体链接见下文 |
+| 用户物理键鼠与观感 | 2026-11-03 对第 4 节完整 Manny 清单回复“全部正常，通过”；`USER_REPORTED_PASS`，对应原实现 `f45cb96` |
 
 以上资源检查由 UE 原生启动参数 `ExecutePythonScript` 执行，脚本完成后正常退出。
 复制来源及哈希见来源清单，运行载入结果见 `assets-validation.json`；没有重存模板资源或重建旧训练场。
@@ -104,4 +106,5 @@ Action PIE 使用当前 Controller 的 Enhanced Input Action 注入，覆盖按�
 [左向快照](references/metroidvania/manny/pose-recovery-left.json) 与
 [下落快照](references/metroidvania/manny/pose-fall.json) 中的 `root` 均为 component 平移 `(0,0,0)`、单位旋转。
 这些证据只覆盖已观察的静态姿态和采样状态，不能证明连续过渡、物理按键、音效或用户手感。
-本批剩余人工门禁见第 4 节；未取得用户回执前不记为人工通过或封板。
+本批人工门禁已由第 4 节用户回执关闭，Manny 接入为 COMPLETE／VALIDATED，不扩大为完整 P2 完成。
+本次仅更新验收文档，沿用未受影响的生成／构建、资源、Automation 与 Action PIE 证据，未重新运行 UE 检查。
