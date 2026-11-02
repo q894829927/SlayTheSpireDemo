@@ -1,6 +1,28 @@
 # Validation
 
-## 2026-11-02 B 猫比例草模（Cat-B／M1，静态检查通过／造型待确认）
+## 2026-11-03 B 猫 Tripo GLB（静态检查已完成／用户停止后续修整）
+
+用户已明确停止该源的后续修整，改找免费现成角色；本节保留已完成检查的历史证据，不再等待采用或造型回执。
+此前用户提供 GLB 检查疑似外观变形，实际通过 Blender MCP 导入独立 `CatB_Tripo_Inspection`，
+原 `Scene`、`CatB_M1_Blockout`、`CatB_M1_Blockout_v2` 的对象和变换、原当前文件路径均保持；后台 Blender 原生重开渲染。
+源文件未修改；项目副本为 `Content/SlayTheSpireDemo/Metroidvania/Characters/CatB/Source/Tripo/CatB_Tripo_Original.glb`，
+SHA-256 为 `c2d5109ed4ded4978ef6689dc65201a77543c25bd5bf912fd01e9f2607b248df`，与用户原文件一致。
+
+实际证据位于 `docs/references/metroidvania/cat-b/tripo-inspection/`：
+`glb-metadata.json` 记录一个 mesh／primitive／材质、56,199 顶点、100,610 三角面、三张嵌入 4096×4096 贴图，
+无 skin、骨架、动画或形态键；有两个零面积三角面。坐标、UV 和法线数据有限，法线单位化；这些数据检查不证明视觉或变形质量。
+`import-report.json` 确认 Blender 5.2.3 LTS 实际导入、身高 1 m、未修网格、未导入 UE 及原现场保护。
+`render-report.json` 记录十张 900×1000 对照图：原 PBR、白模、关闭法线和中性材质，几何未改。
+中性材质保留 baseColor／UV，固定 roughness=0.7、metallic=0、关闭 normal，仅为诊断预览，不是成品 PBR 修复，也未写回源文件。
+
+实际可见白模主体完整，可作为修整基底；头眉眼颜色／口鼻灰斑、手指黏连、扁带状尾巴和裤靴鼓包仍需修整。
+原 PBR 呈湿亮并放大局部凹凸，关闭法线有所改善；未将此观察写成网格、造型或材质验收通过。
+同相机、同几何的对照图保留供历史查看；当前不再安排该输入的采用或造型验收。没有绑定、姿势变形、换装或 UE 可玩验收。
+当前 GLB 只记录生成器 `Tripo`，没有 H 算法版本标记；“H2.5”是用户描述，不由当前生成面板推断该文件的算法版本。
+V1 造型为 `USER_REPORTED_FAIL`；V2 由用户取消继续修订，未验收、未提交并保留，旧静态数值证据不撤销。
+本批没有 UE 变更，依执行政策未运行 UE 构建、Automation 或 PIE。完整发现、证据链接和中文对照步骤见 [Tripo 检查记录](MetroidvaniaCatTripoInspection.md)。
+
+## 2026-11-02 B 猫比例草模（Cat-B／M1 历史，静态技术检查通过／V1 造型后续被否决）
 
 用户授权从 M0 进入比例草模。实际通过 Blender MCP 在独立 `CatB_M1_Blockout` 场景制作静态猫角色，
 以项目场景及依赖单独写出，再由隔离后台 Blender 原生保存为普通 `.blend`，重新打开验证通过。
@@ -20,7 +42,7 @@ Blender 5.2.3 LTS 实测耳尖总高 174.511 cm、头顶 159.9405 cm、约 5.734
 原生保存后的后台重开检查使用 `--python-exit-code 1`，没有 `Library file` 警告。
 制作、调用与验证源码分别为 `tools/build_cat_b_blockout.py`、`tools/blender_mcp_call.py`、`tools/validate_cat_b_blockout.py`。
 
-**USER ACTION REQUIRED**：查看实际模型及预览，确认猫脸、比例、两上衣与单右肩甲造型；尚无用户验收回执。
+用户后续明确反馈“完全不像呀”，V1 造型为 **`USER_REPORTED_FAIL`**。上述静态技术证据保留，但不代表外观通过；V2 修订后来由用户取消，未验收、未提交。
 本轮仅静态曲面／分件比例草模，无骨架、蒙皮、动画、FBX 或 UE 导入，未替换现有 3C 角色／地图／Gameplay。
 没有运行 UE 构建、Automation 或 PIE，不把静态切换记成蒙皮或游戏内换装通过；3C-A 原人工待验状态保持。
 尺寸定义、容差、真实交付链接与最短打开／切换步骤见 [M1 实施记录](MetroidvaniaCatBlockoutM1.md)。

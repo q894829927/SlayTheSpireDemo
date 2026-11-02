@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "source_sha256": "c2d5109ed4ded4978ef6689dc65201a77543c25bd5bf912fd01e9f2607b248df",
+  "original_download_and_project_archive_identical": true,
+  "imported_positions_match_source_after_axis_conversion": true,
+  "coordinate_comparison_decimal_places": 6,
+  "vertex_count": 56199,
+  "native_axis_conversion": "glTF (x,y,z) -> Blender (x,-z,y)",
+  "original_scene_objects_and_matrices_unchanged": true,
+  "original_filepath_unchanged": true,
+  "geometry_repairs_performed": false
+}

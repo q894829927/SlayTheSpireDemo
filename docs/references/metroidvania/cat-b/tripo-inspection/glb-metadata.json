@@ -1,0 +1,283 @@
+{
+  "source": "C:\\Users\\zhang\\Downloads\\anthropomorphic cat 3d model.glb",
+  "bytes": 9283156,
+  "sha256": "c2d5109ed4ded4978ef6689dc65201a77543c25bd5bf912fd01e9f2607b248df",
+  "glb_version": 2,
+  "asset": {
+    "version": "2.0",
+    "generator": "Tripo"
+  },
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "tripo_node_66ee105d-44a3-4c74-a1f3-c9c817e8ce86",
+      "mesh": 0
+    }
+  ],
+  "mesh_count": 1,
+  "primitive_count": 1,
+  "vertex_count_sum_of_primitives": 56199,
+  "triangle_count": 100610,
+  "meshes": [
+    {
+      "index": 0,
+      "name": "meshes[0]",
+      "primitives": [
+        {
+          "primitive": 0,
+          "mode": 4,
+          "material": 0,
+          "vertices": 56199,
+          "indices": 301830,
+          "triangles": 100610,
+          "index_component_type": 5125,
+          "invalid_indices": 0,
+          "triangle_index_count_divisible_by_three": true,
+          "repeated_index_triangles": 0,
+          "near_zero_area_triangles": 2,
+          "attribute_counts_match": true,
+          "attributes": {
+            "POSITION": {
+              "accessor": 0,
+              "count": 56199,
+              "type": "VEC3",
+              "component_type": 5126,
+              "normalized": false,
+              "nonfinite_vectors": 0,
+              "actual_min": [
+                -0.3269195258617401,
+                0.0,
+                -0.2841339111328125
+              ],
+              "actual_max": [
+                0.3269195258617401,
+                1.0,
+                0.2841339111328125
+              ],
+              "declared_min": [
+                -0.3269195258617401,
+                0.0,
+                -0.2841339111328125
+              ],
+              "declared_max": [
+                0.3269195258617401,
+                1.0,
+                0.2841339111328125
+              ],
+              "bounds_match_declared": true
+            },
+            "NORMAL": {
+              "accessor": 1,
+              "count": 56199,
+              "type": "VEC3",
+              "component_type": 5126,
+              "normalized": false,
+              "nonfinite_vectors": 0,
+              "actual_min": [
+                -0.9998451471328735,
+                -1.0,
+                -1.0
+              ],
+              "actual_max": [
+                1.0,
+                0.9999690055847168,
+                1.0
+              ],
+              "declared_min": [
+                -0.9998451471328735,
+                -1.0,
+                -1.0
+              ],
+              "declared_max": [
+                1.0,
+                0.9999690055847168,
+                1.0
+              ],
+              "bounds_match_declared": true,
+              "length_min": 0.9999999161271997,
+              "length_max": 1.0000001508958218,
+              "zero_length_count": 0,
+              "non_unit_count_tolerance_0_02": 0
+            },
+            "TEXCOORD_0": {
+              "accessor": 2,
+              "count": 56199,
+              "type": "VEC2",
+              "component_type": 5126,
+              "normalized": false,
+              "nonfinite_vectors": 0,
+              "actual_min": [
+                0.0,
+                0.0
+              ],
+              "actual_max": [
+                1.0,
+                1.0
+              ],
+              "declared_min": [
+                0.0,
+                0.0
+              ],
+              "declared_max": [
+                1.0,
+                1.0
+              ],
+              "bounds_match_declared": true,
+              "outside_unit_square_vectors": 0
+            }
+          },
+          "has_joint_weights": false,
+          "morph_target_count": 0,
+          "extensions": {},
+          "near_zero_area_definition": "Cross product squared <= maximum POSITION extent^4 * 1e-24; extent is 1.0 in this file.",
+          "near_zero_area_examples": [
+            {
+              "triangle_index": 7544,
+              "vertex_indices": [
+                4078,
+                4075,
+                4079
+              ],
+              "positions": [
+                [
+                  0.18876643478870392,
+                  0.199676513671875,
+                  -0.1670227348804474
+                ],
+                [
+                  0.18875117599964142,
+                  0.19964599609375,
+                  -0.1670227348804474
+                ],
+                [
+                  0.18876643478870392,
+                  0.199676513671875,
+                  -0.1670227348804474
+                ]
+              ],
+              "cross_length_squared": 0.0,
+              "exact_zero_area": true
+            },
+            {
+              "triangle_index": 7545,
+              "vertex_indices": [
+                4078,
+                4079,
+                4080
+              ],
+              "positions": [
+                [
+                  0.18876643478870392,
+                  0.199676513671875,
+                  -0.1670227348804474
+                ],
+                [
+                  0.18876643478870392,
+                  0.199676513671875,
+                  -0.1670227348804474
+                ],
+                [
+                  0.18762202560901642,
+                  0.201751708984375,
+                  -0.1670227348804474
+                ]
+              ],
+              "cross_length_squared": 0.0,
+              "exact_zero_area": true
+            }
+          ],
+          "exact_zero_area_triangles": 2
+        }
+      ]
+    }
+  ],
+  "skin_count": 0,
+  "skins": [],
+  "animation_count": 0,
+  "animations": [],
+  "materials": [
+    {
+      "name": "tripo_material_66ee105d-44a3-4c74-a1f3-c9c817e8ce86",
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 0
+        },
+        "metallicRoughnessTexture": {
+          "index": 1
+        }
+      },
+      "normalTexture": {
+        "index": 2
+      }
+    }
+  ],
+  "textures": [
+    {
+      "source": 0,
+      "sampler": 0
+    },
+    {
+      "source": 1,
+      "sampler": 1
+    },
+    {
+      "source": 2,
+      "sampler": 2
+    }
+  ],
+  "images": [
+    {
+      "index": 0,
+      "name": "anthropomorphic_cat_3d_model_basecolor.jpg",
+      "mime_type": "image/jpeg",
+      "embedded": true,
+      "bytes": 1908526,
+      "format": "JPEG",
+      "width": 4096,
+      "height": 4096,
+      "bit_depth": 8,
+      "components": 3
+    },
+    {
+      "index": 1,
+      "name": "anthropomorphic_cat_3d_model_rm.jpg",
+      "mime_type": "image/jpeg",
+      "embedded": true,
+      "bytes": 1886365,
+      "format": "JPEG",
+      "width": 4096,
+      "height": 4096,
+      "bit_depth": 8,
+      "components": 3
+    },
+    {
+      "index": 2,
+      "name": "anthropomorphic_cat_3d_model_normal.png",
+      "mime_type": "image/png",
+      "embedded": true,
+      "bytes": 2480535,
+      "format": "PNG",
+      "width": 4096,
+      "height": 4096,
+      "bit_depth": 8,
+      "color_type": 2
+    }
+  ],
+  "extensions_used": [
+    "KHR_materials_volume",
+    "FB_ngon_encoding"
+  ],
+  "extensions_required": [],
+  "extension_payload_locations": [],
+  "recognized_compression_extensions": [],
+  "external_dependencies": [],
+  "semantic_parts_note": "文件只有一个网格节点／primitive／材质，没有上衣、肩甲、身体或剑的独立命名部件；是否有可分离几何岛需后续拓扑检查，不能由本次元数据确认。",
+  "limitations": "只读检查原始GLB与可解码属性，不证明视觉造型、蒙皮变形质量或完整glTF规范合规；UV超出0..1本身不必然错误。",
+  "source_unchanged_after_read": true
+}

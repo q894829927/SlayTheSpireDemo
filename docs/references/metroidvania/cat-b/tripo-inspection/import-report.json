@@ -1,0 +1,77 @@
+{
+  "source_sha256": "c2d5109ed4ded4978ef6689dc65201a77543c25bd5bf912fd01e9f2607b248df",
+  "source_path": "C:\\Users\\zhang\\Downloads\\anthropomorphic cat 3d model.glb",
+  "scene": "CatB_Tripo_Inspection",
+  "blender": "5.2.3 LTS",
+  "mesh_objects": [
+    {
+      "name": "tripo_node_66ee105d-44a3-4c74-a1f3-c9c817e8ce86",
+      "vertices": 56199,
+      "polygons": 100610,
+      "triangles": 100610,
+      "materials": [
+        "tripo_material_66ee105d-44a3-4c74-a1f3-c9c817e8ce86"
+      ]
+    }
+  ],
+  "imported_bounds_m": [
+    [
+      -0.3269195258617401,
+      -0.2841339111328125,
+      0.0
+    ],
+    [
+      0.3269195258617401,
+      0.2841339111328125,
+      1.0
+    ]
+  ],
+  "imported_height_m": 1.0,
+  "armature_count": 0,
+  "animation_object_count": 0,
+  "images": [
+    {
+      "name": "anthropomorphic_cat_3d_model_basecolor.jpg",
+      "size": [
+        4096,
+        4096
+      ],
+      "channels": 4,
+      "colorspace": "sRGB",
+      "packed": true
+    },
+    {
+      "name": "anthropomorphic_cat_3d_model_normal.png",
+      "size": [
+        4096,
+        4096
+      ],
+      "channels": 4,
+      "colorspace": "Non-Color",
+      "packed": true
+    },
+    {
+      "name": "anthropomorphic_cat_3d_model_rm.jpg",
+      "size": [
+        4096,
+        4096
+      ],
+      "channels": 4,
+      "colorspace": "Non-Color",
+      "packed": true
+    }
+  ],
+  "source_bytes_unchanged": true,
+  "previous_scene_objects_and_transforms_unchanged": true,
+  "previous_filepath_unchanged": true,
+  "previous_scenes": [
+    "CatB_M1_Blockout",
+    "CatB_M1_Blockout_v2",
+    "Scene"
+  ],
+  "mesh_repairs_performed": false,
+  "ue_imported": false,
+  "source_archive_path": "Content/SlayTheSpireDemo/Metroidvania/Characters/CatB/Source/Tripo/CatB_Tripo_Original.glb",
+  "source_algorithm_version_embedded": false,
+  "source_algorithm_description": "用户描述为H2.5，文件仅标记Tripo生成器；无法独立确认H版本。"
+}

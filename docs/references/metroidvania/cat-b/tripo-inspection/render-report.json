@@ -1,0 +1,65 @@
+{
+  "source_sha256": "c2d5109ed4ded4978ef6689dc65201a77543c25bd5bf912fd01e9f2607b248df",
+  "renders": [
+    {
+      "camera": "ThreeQuarter",
+      "mode": "full",
+      "path": "docs\\references\\metroidvania\\cat-b\\tripo-inspection\\overview-textured.png"
+    },
+    {
+      "camera": "ThreeQuarter",
+      "mode": "clay",
+      "path": "docs\\references\\metroidvania\\cat-b\\tripo-inspection\\overview-clay.png"
+    },
+    {
+      "camera": "Front",
+      "mode": "full",
+      "path": "docs\\references\\metroidvania\\cat-b\\tripo-inspection\\front-textured.png"
+    },
+    {
+      "camera": "Front",
+      "mode": "clay",
+      "path": "docs\\references\\metroidvania\\cat-b\\tripo-inspection\\front-clay.png"
+    },
+    {
+      "camera": "Profile",
+      "mode": "clay",
+      "path": "docs\\references\\metroidvania\\cat-b\\tripo-inspection\\profile-clay.png"
+    },
+    {
+      "camera": "Head",
+      "mode": "full",
+      "path": "docs\\references\\metroidvania\\cat-b\\tripo-inspection\\head-textured.png"
+    },
+    {
+      "camera": "Head",
+      "mode": "normal_off",
+      "path": "docs\\references\\metroidvania\\cat-b\\tripo-inspection\\head-normal-off.png"
+    },
+    {
+      "camera": "Head",
+      "mode": "clay",
+      "path": "docs\\references\\metroidvania\\cat-b\\tripo-inspection\\head-clay.png"
+    },
+    {
+      "camera": "ThreeQuarter",
+      "mode": "neutral",
+      "path": "docs\\references\\metroidvania\\cat-b\\tripo-inspection\\overview-neutral-material.png"
+    },
+    {
+      "camera": "Head",
+      "mode": "neutral",
+      "path": "docs\\references\\metroidvania\\cat-b\\tripo-inspection\\head-neutral-material.png"
+    }
+  ],
+  "geometry_modified": false,
+  "normal_links_tested": 1,
+  "clay_uses_same_geometry_and_vertex_normals": true,
+  "neutral_material": {
+    "base_color_and_uv_unchanged": true,
+    "roughness": 0.7,
+    "metallic": 0,
+    "normal_map": false,
+    "production_material_repair": false
+  }
+}
