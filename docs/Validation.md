@@ -1,5 +1,31 @@
 # Validation
 
+## 2026-11-02 B 猫比例草模（Cat-B／M1，静态检查通过／造型待确认）
+
+用户授权从 M0 进入比例草模。实际通过 Blender MCP 在独立 `CatB_M1_Blockout` 场景制作静态猫角色，
+以项目场景及依赖单独写出，再由隔离后台 Blender 原生保存为普通 `.blend`，重新打开验证通过。
+源文件为 `Content/SlayTheSpireDemo/Metroidvania/Characters/CatB/Source/CatB_M1_Blockout.blend`，
+最终 SHA-256 为 `41cefb7865c702b34079d4391e1e374e3cbfec4728b562cff959f0d055739147`。
+
+Blender 5.2.3 LTS 实测耳尖总高 174.511 cm、头顶 159.9405 cm、约 5.73456 头身；
+肩／袖接合宽 47.4 cm、含右肩甲 52.7126 cm、腰带扣中心 90.2 cm，均通过本轮定义的静态检查。
+尾部控制截面中心折线约 70 cm，武器父空间刃尖至柄尾 85 cm；前者不冒充细分表面弧长。
+四种“上衣 01／02 × 右肩甲开／关”状态全部通过：上衣互斥、共享身体／裤靴对象身份与数据及变换保持，
+肩甲独立开关。最终采用 Layer Collection `exclude` 一次切换视口／渲染。
+
+实际证据位于 `docs/references/metroidvania/cat-b/m1-blockout/`：
+`validation.json` 为 `passed=true`；`measurements.json` 记录场景清单；`live-preservation.json` 记录
+实时 MCP 核对原 Scene 中 Camera／Cube／Light 的类型和变换、原文件路径均未改变。
+导出的最终文件仅含项目场景，没有带入原默认对象。六张 900×1000 EEVEE 渲染覆盖两上衣各装上／卸下肩甲、正面与严格侧面。
+原生保存后的后台重开检查使用 `--python-exit-code 1`，没有 `Library file` 警告。
+制作、调用与验证源码分别为 `tools/build_cat_b_blockout.py`、`tools/blender_mcp_call.py`、`tools/validate_cat_b_blockout.py`。
+
+**USER ACTION REQUIRED**：查看实际模型及预览，确认猫脸、比例、两上衣与单右肩甲造型；尚无用户验收回执。
+本轮仅静态曲面／分件比例草模，无骨架、蒙皮、动画、FBX 或 UE 导入，未替换现有 3C 角色／地图／Gameplay。
+没有运行 UE 构建、Automation 或 PIE，不把静态切换记成蒙皮或游戏内换装通过；3C-A 原人工待验状态保持。
+尺寸定义、容差、真实交付链接与最短打开／切换步骤见 [M1 实施记录](MetroidvaniaCatBlockoutM1.md)。
+下方 M0 条目保留其设计交付阶段的历史证据。
+
 ## 2026-11-02 B 猫造型与规格（Cat-B／M0）
 
 用户已选定拟人灰猫 B 方向，本轮范围是确定画风、尺寸、两上衣共用结构、裤靴、可拆肩甲、武器配色与动作清单。

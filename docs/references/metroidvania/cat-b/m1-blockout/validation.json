@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "blender": "5.2.3 LTS",
+  "scene": "CatB_M1_Blockout",
+  "saved_file_reopened": "Content\\SlayTheSpireDemo\\Metroidvania\\Characters\\CatB\\Source\\CatB_M1_Blockout.blend",
+  "blend_sha256": "41cefb7865c702b34079d4391e1e374e3cbfec4728b562cff959f0d055739147",
+  "only_project_scene_exported": true,
+  "original_default_objects_exported": false,
+  "dimensions_m": {
+    "ear_tip_height": 1.7451109886169434,
+    "crown_height": 1.59940505027771,
+    "head_to_crown_ratio": 5.734557112919654,
+    "shoulder_join_width": 0.473999947309494,
+    "armored_shoulder_join_width": 0.5271256864070892,
+    "belt_buckle_center_z": 0.9020000100135803,
+    "tail_control_centerline": 0.7000001401201881,
+    "sword_centerline": 0.8499999940395355
+  },
+  "measurement_definitions": {
+    "height": "Evaluated body and boot-sole bounds, including ear bevels.",
+    "shoulder_width": "Shoulder/sleeve join volume width, excluding A-pose arm span.",
+    "tail": "Polyline through means of the six 16-vertex source rings; not the subdivided surface arc length.",
+    "sword": "Blade to pommel span measured in sword-parent space before presentation rotation."
+  },
+  "wardrobe_states": [
+    {
+      "top": 1,
+      "shoulder": true,
+      "shared_objects_unchanged": true,
+      "visible_meshes": 85
+    },
+    {
+      "top": 1,
+      "shoulder": false,
+      "shared_objects_unchanged": true,
+      "visible_meshes": 84
+    },
+    {
+      "top": 2,
+      "shoulder": true,
+      "shared_objects_unchanged": true,
+      "visible_meshes": 87
+    },
+    {
+      "top": 2,
+      "shoulder": false,
+      "shared_objects_unchanged": true,
+      "visible_meshes": 86
+    }
+  ],
+  "renders": [
+    "docs\\references\\metroidvania\\cat-b\\m1-blockout\\top01-armor-on.png",
+    "docs\\references\\metroidvania\\cat-b\\m1-blockout\\top01-armor-off.png",
+    "docs\\references\\metroidvania\\cat-b\\m1-blockout\\top02-armor-on.png",
+    "docs\\references\\metroidvania\\cat-b\\m1-blockout\\top02-armor-off.png",
+    "docs\\references\\metroidvania\\cat-b\\m1-blockout\\front.png",
+    "docs\\references\\metroidvania\\cat-b\\m1-blockout\\profile.png"
+  ],
+  "finite_mesh_coordinates": true,
+  "rig_created": false,
+  "animations_created": false,
+  "ue_imported": false,
+  "visual_acceptance": "USER ACTION REQUIRED: 比例草模造型待用户查看；不代表成品或动作验收。"
+}

@@ -1,0 +1,14 @@
+{
+  "original_scene": "Scene",
+  "original_objects_unchanged": [
+    "Camera",
+    "Cube",
+    "Light"
+  ],
+  "original_file_path_unchanged": true,
+  "live_scene": "CatB_M1_Blockout",
+  "view_3d_available": true,
+  "default_top": 1,
+  "default_shoulder_enabled": true,
+  "blender": "5.2.3 LTS"
+}

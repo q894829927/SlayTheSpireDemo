@@ -1,0 +1,38 @@
+{
+  "stage": "M1 static proportion blockout",
+  "scene": "CatB_M1_Blockout",
+  "blend": "Content\\SlayTheSpireDemo\\Metroidvania\\Characters\\CatB\\Source\\CatB_M1_Blockout.blend",
+  "blender": "5.2.3 LTS",
+  "engine": "BLENDER_EEVEE",
+  "original_file_path": "",
+  "original_scenes_preserved": [
+    "Scene"
+  ],
+  "original_objects_preserved": true,
+  "only_project_scene_written": true,
+  "object_count": 121,
+  "mesh_count": 96,
+  "collections": [
+    "01_Base_Body",
+    "02_Common_Pants_Boots_Gloves",
+    "03_Top_01_Jacket",
+    "04_Top_02_Vest",
+    "05_ShoulderArmor_R_Detachable",
+    "06_Sword_01"
+  ],
+  "tail_centerline_length_m": 0.6999999838596268,
+  "sword_centerline_length_m": 0.85,
+  "head_source_z_m": [
+    1.32,
+    1.6
+  ],
+  "ear_tip_source_z_m": 1.74,
+  "waist_center_z_m": 0.9,
+  "rig_created": false,
+  "animations_created": false,
+  "ue_imported": false,
+  "default_top": 1,
+  "default_shoulder_enabled": true,
+  "face_volumes_joined": true,
+  "visibility_control": "Layer Collection exclude; garment hide_render remains false"
+}
