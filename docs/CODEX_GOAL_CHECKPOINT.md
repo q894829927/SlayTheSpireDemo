@@ -1,33 +1,33 @@
-# Checkpoint — Cat-B Tripo 源模型静态检查
+# Checkpoint — Manny 原生角色与动画接入
 
-日期：2026-11-03。分支：main。检查开始 HEAD：2aae9a4850769cd4db317845c2f690ae73f8e439。
-本批交付提交使用 git log -1 -- docs/MetroidvaniaCatTripoInspection.md 定位。
-状态：Tripo GLB 静态诊断完成后，用户决定停止该模型的后续修整，改找免费的现成人物模型；不再等待Tripo外观回执。
+日期：2026-11-03。分支：main。当前 HEAD（本批提交前）：6328230。
+本批交付提交用 `git log -1 -- docs/MetroidvaniaMannyImplementation.md` 定位。
+状态：实现、规定工程生成／构建、原生资源载入、11 项 Automation 与 4 项真实 Action PIE 通过；静态运行姿态已观察，用户物理键鼠／连续动画手感验收待回执，未封板。
 
 ## 已完成与实际证据
 
-- 专用记录 docs/MetroidvaniaCatTripoInspection.md，规格、DevelopmentPhases、Validation 及旧 M1 历史状态已同步。
-- 用户原文件 C:/Users/zhang/Downloads/anthropomorphic cat 3d model.glb 未改；同字节副本在 Content/SlayTheSpireDemo/Metroidvania/Characters/CatB/Source/Tripo/CatB_Tripo_Original.glb。
-- SHA256：c2d5109ed4ded4978ef6689dc65201a77543c25bd5bf912fd01e9f2607b248df。
-- 实际单网格/单材质，56,199 顶点、100,610 三角面，三张内嵌 4096² 贴图，无骨架/权重/动画/形态键；原归一化总高1m，未校准174cm。
-- 发现2个零面积面，未自动修复。原索引164个分量，按每轴1e-6坐标归并后全局连通；分量不等于可换衣物。分析未改变模型顶点。
-- MCP 创建独立 CatB_Tripo_Inspection，原3个场景对象/矩阵及原当前文件路径保持。全部导入坐标与GLB经原生(x,y,z)->(x,-z,y)转换后相符（小数后6位）。
-- 本地工作文件 Saved/CatB_Tripo_Inspection.blend 已原生保存、重开；只含检查场景，未带入用户旧场景；不提交Saved。
-- docs/references/metroidvania/cat-b/tripo-inspection/ 有10张900×1000实际模型图、glb-metadata/import-report/render-report/geometry-preservation/connectivity JSON。
-- 相同几何/相机对比原PBR、关闭法线、白模、中性材质。中性图roughness=.7、metallic=0、normal off且原baseColor/UV不变；仅诊断对照，未作为完整材质修复写回GLB。
-- 静态结论：主体可作修整基底；原湿亮反射/法线放大凹凸，另有脸部颜色、手指/握剑、扁尾巴和裤靴局部形体问题。
+- 当前专用合同：docs/MetroidvaniaMannyImplementation.md；DevelopmentPhases、Validation、猫规格及旧 3C 记录已链接当前路线。
+- 29 个原字节 Manny 模板资源，86,279,201 bytes，保留 /Game/Characters/Mannequins 路径及原 Epic 权利；来源、SHA 与原生载入结果位于 docs/references/metroidvania/manny/。
+- AMVCharacter 构造接入 SKM_Manny_Simple／UMVAnimInstance；原生动画图使用待机、跑步、起跳、下落、落地及冲刺原序列；root 锁回参考姿势，IgnoreRootMotion；右手持剑与局部臂／手指挥击。
+- 原 CharacterMovement、胶囊、镜头、输入、UMVMeleeComponent 时序与伤害权威保持；剑、火花、刀光和声音无 Gameplay 权限。
+- 规定项目生成 PASS 9.64 s；首次构建 C4458 局部变量遮蔽失败，改为 ReferenceSkeleton 后 Editor 构建 PASS 7.78 s。日志 Saved/Logs/MetroidvaniaMannyProjectFiles.log、MetroidvaniaMannyBuildFixed.log。
+- 原生验证 29／29 包载入成功、同 SHA、无缺失 /Game 硬依赖；6 序列同骨架且时长有效，CDO 使用 Manny／MVAnimInstance。
+- UE MCP 聚焦 SlayTheSpireDemo.Metroidvania：Movement 4＋Melee 4＋Manny 3，11／11 PASS，0 errors，101 条缺少 mesh 时的 hand_r 警告（故意移除模型测试 100、Melee.BufferAndReset 1）；证据 automation.json。
+- 干净 L_MV_3CLab 真实 Enhanced Input Action 检查 4／4 PASS：按住只出一刀、空中命中、前摇复位、靶归零后恢复；结束由 Reset Action 返回出生点，无错误，中位约 60 FPS。证据 action-pie.json，不代表三档帧率门禁。
+- 初次 Action 检查旧 PIE 的靶非满血，前置断言退出且未注入；重开干净 PIE 后通过，不改测试条件或代码。
+- UE MCP 实际 PIE 近景：idle-editor.png、recovery-right-editor.png、recovery-left-editor.png、fall-editor.png；pose JSON 显示参考 root 归零。静态握剑、左右前下方收招及空中收膝已观察，不能替代连续过渡／人工手感。
+- 两图 L_MV_3CLab、L_MV_MovementLab，M_MV3CSurface 和预存 Native HUD 修改 SHA 均与 Saved/MannyBefore.json 相同；没有重建或保存旧地图。
+- 临时 preview bridge 已 retire 并解除暂停，启动文件改为无回调提示；后台节流恢复 true。通过 MCP 停止检查 PIE、重开干净 PIE，正常镜头恢复默认 1600／前视 120；没有自动输入脚本运行。
 
 ## 下一步与边界
 
-- 当前任务改为查找免费现成角色：拟人猫优先，已有骨架/跑跳近战动作、下载格式和许可明确，可换装结构优先。用户未指定候选，不自动下载或导入新素材。
-- Tripo原建议的材质/手尾剑修整、分件/基础体、A Pose/低模、统一骨架/动画/UE接入均未执行；此路线已按用户要求停止。保留源和诊断证据。
-- 100,610三角面略超Tripo已公布的人形100,000三角面门槛，绑定前需降低；不能从无骨架源文件证明变形质量。
-- GLB只标生成器Tripo，未内嵌H版本；H2.5仅为用户描述。
-- 未修改UE C++/地图/Gameplay，本批没有UE构建、Automation、PIE或实际游戏视角/手感验收，不重跑历史证据。
+- USER ACTION REQUIRED：当前干净 L_MV_3CLab PIE 由用户操作，验收 A/D、轻点／长按 Space、二段跳、Shift、左右地面／空中左键及挥剑时 R 后重攻；确认脚底、握剑、动画衔接、攻向及手感。已发送异步清单，尚无本批通过回执。
+- 若用户指出具体视觉问题，只调整受影响表现，按政策重跑失效门禁；不要重复全部既有 PASS，不把旧 P1 通过扩展成本批动画通过。
+- 本批不做猫造型、换装、完整 P2、packaged-game／Shipping；Tripo／Cat-B 路线停止，历史文件保留。
+- 实施提交可明确人工待验；不得写成全部封板，不 push。
 
 ## 保留与排除项
 
-- V1 造型 USER_REPORTED_FAIL；V1 源SHA256仍为41cefb7865c702b34079d4391e1e374e3cbfec4728b562cff959f0d055739147。旧数值检查仅历史证据。
-- 用户已取消的V2仍保留未提交：tools/build_cat_b_blockout.py 修改、tools/cat_b_head.py、新V2 .blend和m1-revision2目录；不混入本批提交、不继续细化。
-- Content/SlayTheSpireDemo/UI/Widgets/WBP_BattleHUD_Native.uasset为预存用户修改；排除提交，不覆盖。之前/本批核对SHA256应为F896F7B59A91D4EC86AD73973451E19012B7523EE7D1D1ECEE2B570894E20F81。
-- 只提交本批源GLB副本、检查脚本、诊断证据和相关文档；不push，不提交Saved/工具安装目录/UE生成文件。
+- Content/SlayTheSpireDemo/UI/Widgets/WBP_BattleHUD_Native.uasset 是预存用户修改；SHA256 F896F7B59A91D4EC86AD73973451E19012B7523EE7D1D1ECEE2B570894E20F81，排除提交，不覆盖。
+- 用户取消的 V2 保留未提交：tools/build_cat_b_blockout.py 修改、tools/cat_b_head.py、CatB_M1_Blockout_v2.blend、docs/references/metroidvania/cat-b/m1-revision2/。不继续细化，不混入本批。
+- 仅提交 Manny 源码、29 原包、相关脚本、测试、证据和文档；不提交 Saved、Binaries、Intermediate、项目生成文件或工具安装目录。

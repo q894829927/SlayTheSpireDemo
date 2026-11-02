@@ -1,0 +1,215 @@
+{
+  "passed": true,
+  "error": null,
+  "assets": [
+    {
+      "package": "/Game/Characters/Mannequins/Anims/Unarmed/Jog/MF_Unarmed_Jog_Fwd",
+      "class": "AnimSequence",
+      "source_sha256_matches": true,
+      "same_mannequin_skeleton": true,
+      "length": 1.7666666507720947,
+      "enable_root_motion": true,
+      "force_root_lock": true
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Anims/Unarmed/Jump/MM_Dash",
+      "class": "AnimSequence",
+      "source_sha256_matches": true,
+      "same_mannequin_skeleton": true,
+      "length": 0.9666666388511658,
+      "enable_root_motion": true,
+      "force_root_lock": false
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Anims/Unarmed/Jump/MM_Fall_Loop",
+      "class": "AnimSequence",
+      "source_sha256_matches": true,
+      "same_mannequin_skeleton": true,
+      "length": 3.0,
+      "enable_root_motion": false,
+      "force_root_lock": true
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Anims/Unarmed/Jump/MM_Jump",
+      "class": "AnimSequence",
+      "source_sha256_matches": true,
+      "same_mannequin_skeleton": true,
+      "length": 0.8666666746139526,
+      "enable_root_motion": false,
+      "force_root_lock": true
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Anims/Unarmed/Jump/MM_Land",
+      "class": "AnimSequence",
+      "source_sha256_matches": true,
+      "same_mannequin_skeleton": true,
+      "length": 0.8666666746139526,
+      "enable_root_motion": false,
+      "force_root_lock": true
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Anims/Unarmed/MM_Idle",
+      "class": "AnimSequence",
+      "source_sha256_matches": true,
+      "same_mannequin_skeleton": true,
+      "length": 7.566666603088379,
+      "enable_root_motion": false,
+      "force_root_lock": false
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Materials/M_Mannequin",
+      "class": "Material",
+      "source_sha256_matches": true
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Materials/Manny/MI_Manny_01_New",
+      "class": "MaterialInstanceConstant",
+      "source_sha256_matches": true
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Materials/Manny/MI_Manny_02_New",
+      "class": "MaterialInstanceConstant",
+      "source_sha256_matches": true
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Materials/Quinn/MI_Quinn_01",
+      "class": "MaterialInstanceConstant",
+      "source_sha256_matches": true
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Materials/Quinn/MI_Quinn_02",
+      "class": "MaterialInstanceConstant",
+      "source_sha256_matches": true
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple",
+      "class": "SkeletalMesh",
+      "source_sha256_matches": true,
+      "same_mannequin_skeleton": true
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple",
+      "class": "SkeletalMesh",
+      "source_sha256_matches": true,
+      "same_mannequin_skeleton": true
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Meshes/SK_Mannequin",
+      "class": "Skeleton",
+      "source_sha256_matches": true
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Rigs/CR_Mannequin_Body",
+      "class": "ControlRigBlueprint",
+      "source_sha256_matches": true
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Rigs/PA_Mannequin",
+      "class": "PhysicsAsset",
+      "source_sha256_matches": true
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Textures/Manny/T_Manny_01_BN",
+      "class": "Texture2D",
+      "source_sha256_matches": true
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Textures/Manny/T_Manny_01_D",
+      "class": "Texture2D",
+      "source_sha256_matches": true
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Textures/Manny/T_Manny_01_MRA",
+      "class": "Texture2D",
+      "source_sha256_matches": true
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Textures/Manny/T_Manny_02_BN",
+      "class": "Texture2D",
+      "source_sha256_matches": true
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Textures/Manny/T_Manny_02_D",
+      "class": "Texture2D",
+      "source_sha256_matches": true
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Textures/Manny/T_Manny_02_MRA",
+      "class": "Texture2D",
+      "source_sha256_matches": true
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Textures/Quinn/T_Quinn_01_D",
+      "class": "Texture2D",
+      "source_sha256_matches": true
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Textures/Quinn/T_Quinn_01_MRA",
+      "class": "Texture2D",
+      "source_sha256_matches": true
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Textures/Quinn/T_Quinn_01_N",
+      "class": "Texture2D",
+      "source_sha256_matches": true
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Textures/Quinn/T_Quinn_02_D",
+      "class": "Texture2D",
+      "source_sha256_matches": true
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Textures/Quinn/T_Quinn_02_MRA",
+      "class": "Texture2D",
+      "source_sha256_matches": true
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Textures/Quinn/T_Quinn_02_N",
+      "class": "Texture2D",
+      "source_sha256_matches": true
+    },
+    {
+      "package": "/Game/Characters/Mannequins/Textures/Shared/T_UE_Logo_M",
+      "class": "Texture2D",
+      "source_sha256_matches": true
+    }
+  ],
+  "missing_hard_dependencies": [],
+  "map_modified": false,
+  "actors_rebuilt": false,
+  "assets_saved": false,
+  "native_class": "/Script/SlayTheSpireDemo.MVCharacter",
+  "native_animation_class": "/Script/SlayTheSpireDemo.MVAnimInstance",
+  "default_mesh": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+  "editor_map": "/Game/SlayTheSpireDemo/Metroidvania/Maps/L_MV_3CLab.L_MV_3CLab",
+  "training_targets": [
+    {
+      "actor": "MV3CLab_TrainingTarget_1",
+      "spawn_id": 101,
+      "max_health": 3
+    },
+    {
+      "actor": "MV3CLab_TrainingTarget_2",
+      "spawn_id": 102,
+      "max_health": 3
+    }
+  ],
+  "preserved_files": [
+    {
+      "path": "Content/SlayTheSpireDemo/Metroidvania/Maps/L_MV_3CLab.umap",
+      "sha256": "6648f39de7ab9f23d2ea616af49f7ff480289dfb73ea4a4c2a17e330729bdd82"
+    },
+    {
+      "path": "Content/SlayTheSpireDemo/Metroidvania/Maps/L_MV_MovementLab.umap",
+      "sha256": "3b139d02128be4c34fbee2436f275b4c14f84e4f9c8c83c6be2a48a505c5231c"
+    },
+    {
+      "path": "Content/SlayTheSpireDemo/Metroidvania/Materials/M_MV3CSurface.uasset",
+      "sha256": "d4ca1ab8c76732b95444c87ba711118ff627a6018ed7068f0a78044d4d472dac"
+    },
+    {
+      "path": "Content/SlayTheSpireDemo/UI/Widgets/WBP_BattleHUD_Native.uasset",
+      "sha256": "f896f7b59a91d4ec86ad73973451e19012b7523ee7d1d1ecee2b570894e20f81"
+    }
+  ]
+}

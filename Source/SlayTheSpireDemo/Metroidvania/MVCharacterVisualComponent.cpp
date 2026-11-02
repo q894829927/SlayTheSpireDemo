@@ -1,35 +1,31 @@
 #include "MVCharacterVisualComponent.h"
 
+#include "MVAnimInstance.h"
 #include "MVCharacter.h"
 #include "MVHealthComponent.h"
 #include "Components/SceneComponent.h"
+#include "Components/SkeletalMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Engine/SkeletalMesh.h"
 #include "Engine/StaticMesh.h"
+#include "Engine/World.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Materials/MaterialInterface.h"
 #include "Sound/SoundBase.h"
 
-namespace
-{
-	constexpr float SwordIdlePitch = -25.0f;
-	constexpr float SwordReadyPitch = -60.0f;
-	constexpr float SwordFinishPitch = -125.0f;
-}
-
 UMVCharacterVisualComponent::UMVCharacterVisualComponent()
 {
 	PrimaryComponentTick.bCanEverTick = true;
-	PrimaryComponentTick.TickGroup = TG_PostPhysics;
+	PrimaryComponentTick.TickGroup = TG_PostUpdateWork;
 }
 
-USceneComponent* UMVCharacterVisualComponent::MakeJoint(const TCHAR* Name, USceneComponent* Parent, const FVector& Location)
+USceneComponent* UMVCharacterVisualComponent::MakeJoint(const TCHAR* Name, USceneComponent* Parent)
 {
 	USceneComponent* Joint = NewObject<USceneComponent>(Character, FName(Name));
 	Character->AddInstanceComponent(Joint);
 	Joint->SetupAttachment(Parent);
-	Joint->SetRelativeLocation(Location);
 	Joint->RegisterComponent();
 	return Joint;
 }
@@ -73,59 +69,40 @@ void UMVCharacterVisualComponent::BeginPlay()
 	Surface = LoadObject<UMaterialInterface>(nullptr,
 		TEXT("/Game/SlayTheSpireDemo/Metroidvania/Materials/M_MV3CSurface"), nullptr, LOAD_NoWarn | LOAD_Quiet);
 	UStaticMesh* Cube = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
-	UStaticMesh* Sphere = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Sphere.Sphere"));
 	UStaticMesh* Cylinder = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
-	UMaterialInstanceDynamic* Armor = MakeMaterial(FLinearColor(0.035f, 0.09f, 0.14f));
-	UMaterialInstanceDynamic* Joints = MakeMaterial(FLinearColor(0.015f, 0.025f, 0.035f));
-	UMaterialInstanceDynamic* Steel = MakeMaterial(FLinearColor(0.25f, 0.36f, 0.42f));
-	UMaterialInstanceDynamic* Brass = MakeMaterial(FLinearColor(0.7f, 0.32f, 0.08f));
-	UMaterialInstanceDynamic* Visor = MakeMaterial(FLinearColor(0.05f, 0.8f, 1.0f), 1.5f);
-	UMaterialInstanceDynamic* Blade = MakeMaterial(FLinearColor(1.0f, 0.65f, 0.25f), 1.1f);
-	ArcMaterial = MakeMaterial(FLinearColor(1.0f, 0.42f, 0.08f), 2.0f);
+	UMaterialInstanceDynamic* Grip = MakeMaterial(FLinearColor(0.035f, 0.025f, 0.02f));
+	UMaterialInstanceDynamic* Brass = MakeMaterial(FLinearColor(0.65f, 0.35f, 0.09f));
+	UMaterialInstanceDynamic* Steel = MakeMaterial(FLinearColor(0.52f, 0.6f, 0.68f), 0.04f);
+	ArcMaterial = MakeMaterial(FLinearColor(1.0f, 0.6f, 0.2f), 1.5f);
 	SparkMaterial = MakeMaterial(FLinearColor(1.0f, 0.85f, 0.45f), 3.0f);
-
-	VisualRoot = MakeJoint(TEXT("MVVisualRoot"), Character->GetRootComponent(), FVector(0, 0, -88));
-	Hips = MakeJoint(TEXT("MVHips"), VisualRoot, FVector(0, 0, 78));
-	MakeMesh(TEXT("MVPelvis"), Hips, Cube, FVector::ZeroVector, FVector(0.32f, 0.28f, 0.22f), Armor);
-	MakeMesh(TEXT("MVBelt"), Hips, Cube, FVector(0, 0, 5), FVector(0.36f, 0.30f, 0.06f), Brass);
-	Torso = MakeJoint(TEXT("MVTorso"), Hips, FVector(0, 0, 10));
-	MakeMesh(TEXT("MVChest"), Torso, Cube, FVector(0, 0, 25), FVector(0.44f, 0.32f, 0.48f), Armor);
-	MakeMesh(TEXT("MVChestInset"), Torso, Cube, FVector(7, 17, 27), FVector(0.16f, 0.035f, 0.20f), Visor);
-	MakeMesh(TEXT("MVBackInset"), Torso, Cube, FVector(7, -17, 27), FVector(0.16f, 0.035f, 0.20f), Visor);
-	Head = MakeJoint(TEXT("MVHead"), Torso, FVector(0, 0, 49));
-	MakeMesh(TEXT("MVNeck"), Head, Cylinder, FVector(0, 0, 3), FVector(0.14f, 0.14f, 0.16f), Joints);
-	MakeMesh(TEXT("MVHelmet"), Head, Sphere, FVector(0, 0, 18), FVector(0.36f, 0.34f, 0.36f), Armor);
-	MakeMesh(TEXT("MVNearVisor"), Head, Cube, FVector(7, 15, 20), FVector(0.26f, 0.06f, 0.095f), Visor);
-	MakeMesh(TEXT("MVFarVisor"), Head, Cube, FVector(7, -15, 20), FVector(0.26f, 0.06f, 0.095f), Visor);
-	MakeMesh(TEXT("MVHelmetCrest"), Head, Cube, FVector(-3, 0, 37), FVector(0.18f, 0.10f, 0.055f), Brass);
-
-	for (int32 Index = 0; Index < 2; ++Index)
+	VisualRoot = MakeJoint(TEXT("MVVisualRoot"), Character->GetRootComponent());
+	USkeletalMeshComponent* Body = Character->GetMesh();
+	Sword = MakeJoint(TEXT("MVSword"), Body);
+	Sword->AttachToComponent(Body, FAttachmentTransformRules::KeepRelativeTransform, TEXT("hand_r"));
+	if (const USkeletalMesh* BodyMesh = Body->GetSkeletalMeshAsset())
 	{
-		const float Side = Index == 0 ? 1.0f : -1.0f;
-		const FString Prefix = Index == 0 ? TEXT("MVNear") : TEXT("MVFar");
-		USceneComponent* Upper = MakeJoint(*(Prefix + TEXT("Shoulder")), Torso, FVector(0, Side * 24, 42));
-		UpperArms.Add(Upper);
-		MakeMesh(*(Prefix + TEXT("Pauldron")), Upper, Cube, FVector(0, 0, -3), FVector(0.24f, 0.23f, 0.20f), Steel);
-		MakeMesh(*(Prefix + TEXT("UpperArm")), Upper, Cube, FVector(0, 0, -17), FVector(0.15f, 0.16f, 0.29f), Armor);
-		USceneComponent* Elbow = MakeJoint(*(Prefix + TEXT("Elbow")), Upper, FVector(0, 0, -30));
-		Forearms.Add(Elbow);
-		MakeMesh(*(Prefix + TEXT("Forearm")), Elbow, Cube, FVector(0, 0, -13), FVector(0.18f, 0.18f, 0.27f), Steel);
-		MakeMesh(*(Prefix + TEXT("Glove")), Elbow, Sphere, FVector(0, 0, -28), FVector(0.18f), Joints);
-		USceneComponent* Thigh = MakeJoint(*(Prefix + TEXT("Hip")), Hips, FVector(0, Side * 12, -4));
-		Thighs.Add(Thigh);
-		MakeMesh(*(Prefix + TEXT("Thigh")), Thigh, Cube, FVector(0, 0, -18), FVector(0.21f, 0.22f, 0.36f), Armor);
-		USceneComponent* Knee = MakeJoint(*(Prefix + TEXT("Knee")), Thigh, FVector(0, 0, -37));
-		Shins.Add(Knee);
-		MakeMesh(*(Prefix + TEXT("Kneecap")), Knee, Sphere, FVector(3, 0, 0), FVector(0.20f), Brass);
-		MakeMesh(*(Prefix + TEXT("Shin")), Knee, Cube, FVector(0, 0, -14), FVector(0.18f, 0.19f, 0.29f), Steel);
-		MakeMesh(*(Prefix + TEXT("Boot")), Knee, Cube, FVector(8, 0, -32), FVector(0.29f, 0.21f, 0.12f), Joints);
+		const FReferenceSkeleton& Skeleton = BodyMesh->GetRefSkeleton();
+		const int32 Middle = Skeleton.FindBoneIndex(TEXT("middle_01_r"));
+		const int32 Hand = Skeleton.FindBoneIndex(TEXT("hand_r"));
+		if (Middle != INDEX_NONE && Hand != INDEX_NONE)
+		{
+			FTransform FingerInHand = Skeleton.GetRefBonePose()[Middle];
+			int32 Parent = Skeleton.GetParentIndex(Middle);
+			while (Parent != Hand && Parent != INDEX_NONE)
+			{
+				FingerInHand *= Skeleton.GetRefBonePose()[Parent];
+				Parent = Skeleton.GetParentIndex(Parent);
+			}
+			if (Parent == Hand) { PalmLocation = FingerInHand.GetTranslation() * 0.65f; }
+		}
 	}
-	Sword = MakeJoint(TEXT("MVSword"), Forearms[0], FVector(0, 0, -30));
-	MakeMesh(TEXT("MVSwordGrip"), Sword, Cylinder, FVector(0, 0, -4), FVector(0.065f, 0.065f, 0.20f), Joints);
-	MakeMesh(TEXT("MVSwordGuard"), Sword, Cube, FVector(0, 0, 7), FVector(0.27f, 0.085f, 0.065f), Brass);
-	MakeMesh(TEXT("MVSwordBlade"), Sword, Cube, FVector(0, 0, 47), FVector(0.095f, 0.055f, 0.75f), Blade);
-	MakeMesh(TEXT("MVSwordTip"), Sword, Sphere, FVector(0, 0, 84), FVector(0.09f, 0.05f, 0.10f), Blade);
-	ArcRoot = MakeJoint(TEXT("MVArcRoot"), VisualRoot, FVector::ZeroVector);
+	Sword->SetRelativeLocation(PalmLocation + SwordGripOffset);
+	Sword->SetRelativeRotation(SwordGripRotation);
+	MakeMesh(TEXT("MVSwordGrip"), Sword, Cylinder, FVector(0, 0, -4), FVector(0.055f, 0.055f, 0.18f), Grip);
+	MakeMesh(TEXT("MVSwordGuard"), Sword, Cube, FVector(0, 0, 6), FVector(0.24f, 0.075f, 0.055f), Brass);
+	MakeMesh(TEXT("MVSwordBlade"), Sword, Cube, FVector(0, 0, 43), FVector(0.075f, 0.035f, 0.70f), Steel);
+	MakeMesh(TEXT("MVSwordTip"), Sword, Cube, FVector(0, 0, 79), FVector(0.045f, 0.025f, 0.035f), Steel);
+	ArcRoot = MakeJoint(TEXT("MVArcRoot"), VisualRoot);
 	for (int32 Index = 0; Index < 7; ++Index)
 	{
 		UStaticMeshComponent* Segment = MakeMesh(*FString::Printf(TEXT("MVArc%d"), Index), ArcRoot, Cube,
@@ -146,7 +123,8 @@ void UMVCharacterVisualComponent::BeginPlay()
 	LandSound = LoadObject<USoundBase>(nullptr, TEXT("/Game/SlayTheSpireDemo/Metroidvania/Audio/S_MV3C_Land"), nullptr, LOAD_NoWarn | LOAD_Quiet);
 	if (UMVMeleeComponent* Melee = Character->GetMelee())
 	{
-		AddTickPrerequisiteComponent(Melee);
+		Body->AddTickPrerequisiteComponent(Melee);
+		AddTickPrerequisiteComponent(Body);
 		Melee->OnAttackStarted.AddUniqueDynamic(this, &UMVCharacterVisualComponent::HandleAttackStarted);
 		Melee->OnHit.AddUniqueDynamic(this, &UMVCharacterVisualComponent::HandleHit);
 	}
@@ -157,7 +135,8 @@ void UMVCharacterVisualComponent::EndPlay(const EEndPlayReason::Type EndPlayReas
 {
 	if (Character && Character->GetMelee())
 	{
-		RemoveTickPrerequisiteComponent(Character->GetMelee());
+		Character->GetMesh()->RemoveTickPrerequisiteComponent(Character->GetMelee());
+		RemoveTickPrerequisiteComponent(Character->GetMesh());
 		Character->GetMelee()->OnAttackStarted.RemoveDynamic(this, &UMVCharacterVisualComponent::HandleAttackStarted);
 		Character->GetMelee()->OnHit.RemoveDynamic(this, &UMVCharacterVisualComponent::HandleHit);
 	}
@@ -171,23 +150,37 @@ void UMVCharacterVisualComponent::PlaySound(USoundBase* Sound, const FVector& Lo
 
 void UMVCharacterVisualComponent::ResetVisuals()
 {
-	LandingRemaining = PosePauseRemaining = SparkRemaining = 0.0f;
-	CachedAttackPhase = EMVMeleePhase::Idle;
-	CachedAttackProgress = 0.0f;
-	Stride = PoseClock = 0.0f;
+	SparkRemaining = 0.0f;
+	PosePauseUntil = -1.0;
+	FrozenAttackPhase = EMVMeleePhase::Idle;
+	FrozenAttackProgress = 0.0f;
+	SwordTipTrail.Reset();
 	PreviousJumpCount = Character ? Character->JumpCurrentCount : 0;
 	bWasGrounded = Character && Character->GetCharacterMovement()->IsMovingOnGround();
 	PreviousVerticalSpeed = 0.0f;
 	for (UStaticMeshComponent* Segment : ArcSegments) { Segment->SetVisibility(false); }
 	for (UStaticMeshComponent* Spark : Sparks) { Spark->SetVisibility(false); }
-	if (VisualRoot) { VisualRoot->SetRelativeScale3D(FVector::OneVector); }
+	if (Character)
+	{
+		if (UMVAnimInstance* Animation = Cast<UMVAnimInstance>(Character->GetMesh()->GetAnimInstance()))
+		{
+			Animation->ResetVisualAnimation();
+		}
+	}
+}
+
+void UMVCharacterVisualComponent::GetAttackPose(EMVMeleePhase& OutPhase, float& OutProgress) const
+{
+	const UMVMeleeComponent* Melee = Character ? Character->GetMelee() : nullptr;
+	const bool bFrozen = Melee && Melee->IsAttacking() && GetWorld() && GetWorld()->GetTimeSeconds() < PosePauseUntil;
+	OutPhase = bFrozen ? FrozenAttackPhase : Melee ? Melee->GetPhase() : EMVMeleePhase::Idle;
+	OutProgress = bFrozen ? FrozenAttackProgress : Melee ? Melee->GetPhaseProgress() : 0.0f;
 }
 
 void UMVCharacterVisualComponent::HandleAttackStarted()
 {
-	PosePauseRemaining = 0.0f;
-	CachedAttackPhase = EMVMeleePhase::Windup;
-	CachedAttackProgress = 0.0f;
+	PosePauseUntil = -1.0;
+	SwordTipTrail.Reset();
 	if (Character) { PlaySound(SwingSound, Character->GetActorLocation()); }
 }
 
@@ -196,114 +189,55 @@ void UMVCharacterVisualComponent::HandleHit(UMVHealthComponent* Target, FVector 
 	if (!IsValid(Target)) { return; }
 	if (Character && Character->GetMelee())
 	{
-		// A confirmed hit must hold its current pose, never last frame's windup.
-		CachedAttackPhase = Character->GetMelee()->GetPhase();
-		CachedAttackProgress = Character->GetMelee()->GetPhaseProgress();
+		FrozenAttackPhase = Character->GetMelee()->GetPhase();
+		FrozenAttackProgress = Character->GetMelee()->GetPhaseProgress();
 	}
 	if (SparkRemaining <= 0.0f) { PlaySound(HitSound, ImpactPoint); }
 	ImpactLocation = ImpactPoint;
 	SparkRemaining = 0.12f;
-	PosePauseRemaining = 0.035f;
+	PosePauseUntil = GetWorld() ? GetWorld()->GetTimeSeconds() + 0.035 : -1.0;
 }
 
 void UMVCharacterVisualComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
-	if (!Character || !VisualRoot) { return; }
-	const float Step = FMath::Max(0.0f, DeltaTime);
+	if (!Character || !Sword) { return; }
 	const FVector Velocity = Character->GetVelocity();
 	const bool bGrounded = Character->GetCharacterMovement()->IsMovingOnGround();
-	if (Character->JumpCurrentCount > PreviousJumpCount && Velocity.Z > 100.0f)
-	{
-		PlaySound(JumpSound, Character->GetActorLocation());
-	}
-	if (bGrounded && !bWasGrounded && PreviousVerticalSpeed < -150.0f)
-	{
-		LandingRemaining = FMath::Max(0.01f, LandingResponseTime);
-		PlaySound(LandSound, Character->GetActorLocation());
-	}
+	if (Character->JumpCurrentCount > PreviousJumpCount && Velocity.Z > 100.0f) { PlaySound(JumpSound, Character->GetActorLocation()); }
+	if (bGrounded && !bWasGrounded && PreviousVerticalSpeed < -150.0f) { PlaySound(LandSound, Character->GetActorLocation()); }
 	PreviousJumpCount = Character->JumpCurrentCount;
 	PreviousVerticalSpeed = Velocity.Z;
 	bWasGrounded = bGrounded;
-	LandingRemaining = FMath::Max(0.0f, LandingRemaining - Step);
-	PosePauseRemaining = FMath::Max(0.0f, PosePauseRemaining - Step);
-	UMVMeleeComponent* Melee = Character->GetMelee();
-	if (PosePauseRemaining <= 0.0f || !Melee || !Melee->IsAttacking())
-	{
-		CachedAttackPhase = Melee ? Melee->GetPhase() : EMVMeleePhase::Idle;
-		CachedAttackProgress = Melee ? Melee->GetPhaseProgress() : 0.0f;
-	}
-	const float Speed = FMath::Clamp(FMath::Abs(Velocity.X) / 600.0f, 0.0f, 1.0f);
-	PoseClock += Step;
-	Stride += Step * 2.0f * PI * StrideCyclesPerSecond * Speed;
-	const float Alpha = 1.0f - FMath::Exp(-FMath::Max(1.0f, AnimationFollowSpeed) * Step);
-	const float Landing = LandingRemaining > 0.0f ? FMath::Sin(PI * LandingRemaining / FMath::Max(0.01f, LandingResponseTime)) : 0.0f;
-	VisualRoot->SetRelativeScale3D(FVector(1.0f + Landing * 0.07f, 1.0f + Landing * 0.07f, 1.0f - Landing * 0.14f));
-	const float Bob = bGrounded ? FMath::Abs(FMath::Sin(Stride)) * Speed * 2.0f : 0.0f;
-	Hips->SetRelativeLocation(FVector(0, 0, 78.0f + Bob));
-	Torso->SetRelativeLocation(FVector(0, 0, 10.0f + FMath::Sin(PoseClock * 2.4f) * 0.4f * (1.0f - Speed)));
-	const float Lean = Character->IsDashing() ? -22.0f : bGrounded ? -8.0f * Speed : FMath::Clamp(-Velocity.Z * 0.007f, -7.0f, 7.0f);
-	Torso->SetRelativeRotation(FMath::Lerp(Torso->GetRelativeRotation(), FRotator(Lean, 0, 0), Alpha));
-	Head->SetRelativeRotation(FRotator(-Lean * 0.3f, 0, 0));
-	const int32 NearHand = Character->GetFacingSign() >= 0.0f ? 0 : 1;
-	if (WeaponHand != NearHand)
-	{
-		WeaponHand = NearHand;
-		Sword->AttachToComponent(Forearms[WeaponHand], FAttachmentTransformRules::KeepRelativeTransform);
-		Sword->SetRelativeLocation(FVector(0, 0, -30));
-	}
-	float SwordPitch = SwordIdlePitch;
-	const float Progress = FMath::SmoothStep(0.0f, 1.0f, CachedAttackProgress);
-	for (int32 Index = 0; Index < 2; ++Index)
-	{
-		const float Wave = FMath::Sin(Stride + (Index == 0 ? 0.0f : PI));
-		const float HipPitch = bGrounded ? Wave * Speed * 32.0f : Index == 0 ? 42.0f : -25.0f;
-		const float KneePitch = bGrounded ? FMath::Max(0.0f, -Wave) * Speed * 42.0f : Index == 0 ? 76.0f : 42.0f;
-		Thighs[Index]->SetRelativeRotation(FMath::Lerp(Thighs[Index]->GetRelativeRotation(), FRotator(HipPitch, 0, 0), Alpha));
-		Shins[Index]->SetRelativeRotation(FMath::Lerp(Shins[Index]->GetRelativeRotation(), FRotator(KneePitch, 0, 0), Alpha));
-		float Shoulder = Index == WeaponHand ? 14.0f : -Wave * Speed * 24.0f;
-		float Elbow = Index == WeaponHand ? 75.0f : 18.0f;
-		if (Index == WeaponHand)
-		{
-			switch (CachedAttackPhase)
-			{
-			case EMVMeleePhase::Windup:
-				Shoulder = FMath::Lerp(14.0f, 75.0f, Progress); Elbow = FMath::Lerp(75.0f, 65.0f, Progress);
-				SwordPitch = FMath::Lerp(SwordIdlePitch, SwordReadyPitch, Progress); break;
-			case EMVMeleePhase::Active:
-				Shoulder = FMath::Lerp(75.0f, 55.0f, Progress); Elbow = FMath::Lerp(65.0f, 15.0f, Progress);
-				SwordPitch = FMath::Lerp(SwordReadyPitch, SwordFinishPitch, Progress); break;
-			case EMVMeleePhase::Recovery:
-				Shoulder = FMath::Lerp(55.0f, 14.0f, Progress); Elbow = FMath::Lerp(15.0f, 75.0f, Progress);
-				SwordPitch = FMath::Lerp(SwordFinishPitch, SwordIdlePitch, Progress); break;
-			default: break;
-			}
-			Sword->SetRelativeRotation(FRotator(SwordPitch - Shoulder - Elbow, 0, 0));
-		}
-		UpperArms[Index]->SetRelativeRotation(FRotator(Shoulder, 0, 0));
-		Forearms[Index]->SetRelativeRotation(FRotator(Elbow, 0, 0));
-	}
-	UpdateEffects(Step, CachedAttackPhase, CachedAttackProgress);
+	Sword->SetRelativeLocation(PalmLocation + SwordGripOffset);
+	Sword->SetRelativeRotation(SwordGripRotation);
+	EMVMeleePhase Phase;
+	float Progress;
+	GetAttackPose(Phase, Progress);
+	UpdateEffects(FMath::Max(0.0f, DeltaTime), Phase);
 }
 
-void UMVCharacterVisualComponent::UpdateEffects(float DeltaTime, EMVMeleePhase Phase, float Progress)
+void UMVCharacterVisualComponent::UpdateEffects(float DeltaTime, EMVMeleePhase Phase)
 {
-	const bool bShowArc = Phase == EMVMeleePhase::Active && Progress > 0.01f;
-	ArcRoot->SetWorldLocation(Sword->GetComponentLocation());
-	ArcRoot->SetWorldRotation(Torso->GetComponentRotation());
-	const float ArcEnd = FMath::Lerp(SwordReadyPitch, SwordFinishPitch, FMath::SmoothStep(0.0f, 1.0f, Progress));
+	if (Phase == EMVMeleePhase::Active)
+	{
+		// Sample the actual held blade after this frame's skeletal pose, in either facing direction.
+		SwordTipTrail.Add(Sword->GetComponentTransform().TransformPosition(FVector(0, 0, 80)));
+		if (SwordTipTrail.Num() > ArcSegments.Num() + 1) { SwordTipTrail.RemoveAt(0); }
+	}
+	else { SwordTipTrail.Reset(); }
 	for (int32 Index = 0; Index < ArcSegments.Num(); ++Index)
 	{
 		UStaticMeshComponent* Segment = ArcSegments[Index];
-		Segment->SetVisibility(bShowArc);
-		if (!bShowArc) { continue; }
-		const float AngleA = FMath::DegreesToRadians(FMath::Lerp(SwordReadyPitch, ArcEnd, static_cast<float>(Index) / ArcSegments.Num()));
-		const float AngleB = FMath::DegreesToRadians(FMath::Lerp(SwordReadyPitch, ArcEnd, static_cast<float>(Index + 1) / ArcSegments.Num()));
-		const FVector A(-FMath::Sin(AngleA) * 76.0f, 2.0f, FMath::Cos(AngleA) * 76.0f);
-		const FVector B(-FMath::Sin(AngleB) * 76.0f, 2.0f, FMath::Cos(AngleB) * 76.0f);
-		Segment->SetRelativeLocation((A + B) * 0.5f);
-		Segment->SetRelativeRotation(FRotationMatrix::MakeFromZ(B - A).Rotator());
-		Segment->SetRelativeScale3D(FVector(0.025f, 0.045f, FMath::Max(0.001f, static_cast<float>((B - A).Size()) / 100.0f)));
+		const bool bShow = Index + 1 < SwordTipTrail.Num();
+		Segment->SetVisibility(bShow);
+		if (!bShow) { continue; }
+		const FVector A = SwordTipTrail[Index];
+		const FVector B = SwordTipTrail[Index + 1];
+		if (A.Equals(B, 0.01f)) { Segment->SetVisibility(false); continue; }
+		Segment->SetWorldLocation((A + B) * 0.5f);
+		Segment->SetWorldRotation(FRotationMatrix::MakeFromZ(B - A).Rotator());
+		Segment->SetWorldScale3D(FVector(0.025f, 0.045f, FMath::Max(0.001f, static_cast<float>((B - A).Size()) / 100.0f)));
 	}
 	SparkRemaining = FMath::Max(0.0f, SparkRemaining - DeltaTime);
 	const float Age = 1.0f - SparkRemaining / 0.12f;

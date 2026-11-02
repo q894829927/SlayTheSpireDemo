@@ -1,18 +1,31 @@
 #include "MVCharacter.h"
 
+#include "MVAnimInstance.h"
 #include "MVCharacterMovementComponent.h"
 #include "MVCharacterVisualComponent.h"
 #include "MVMeleeComponent.h"
 #include "Camera/CameraTypes.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
+#include "Engine/SkeletalMesh.h"
 #include "Engine/World.h"
 
 AMVCharacter::AMVCharacter(const FObjectInitializer& ObjectInitializer)
 	: Super(ObjectInitializer.SetDefaultSubobjectClass<UMVCharacterMovementComponent>(ACharacter::CharacterMovementComponentName))
 {
 	GetCapsuleComponent()->InitCapsuleSize(34.0f, 88.0f);
-	GetMesh()->SetHiddenInGame(true);
+	GetMesh()->SetSkeletalMeshAsset(LoadObject<USkeletalMesh>(nullptr,
+		TEXT("/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple")));
+	GetMesh()->SetHiddenInGame(false);
+	GetMesh()->SetRelativeLocation(FVector(0.0f, 0.0f, -88.0f));
+	GetMesh()->SetRelativeRotation(FRotator(0.0f, -90.0f, 0.0f));
+	GetMesh()->SetRelativeScale3D(FVector(0.95f));
+	GetMesh()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	GetMesh()->SetGenerateOverlapEvents(false);
+	GetMesh()->SetCanEverAffectNavigation(false);
+	GetMesh()->SetAnimInstanceClass(UMVAnimInstance::StaticClass());
+	GetMesh()->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
+	GetMesh()->PrimaryComponentTick.TickGroup = TG_PostPhysics;
 	bUseControllerRotationYaw = false;
 	bUseControllerRotationPitch = false;
 	bUseControllerRotationRoll = false;

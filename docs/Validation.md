@@ -1,5 +1,21 @@
 # Validation
 
+## 2026-11-03 Manny 原生角色接入（自动门禁通过／人工待验）
+
+规定 UE 5.8 工程生成 PASS（9.64 s）；首次构建因局部变量遮蔽 C4458 失败，修正命名后 Editor 增量构建 PASS（7.78 s）。
+原生载入验证确认 29 个模板包与本机来源 SHA 一致、无缺失 `/Game` 硬依赖，六个动作同骨架且时长有效，角色 CDO 使用 Manny 与 `UMVAnimInstance`。
+两张原地图、3C 材质及预存 Native HUD 用户改动均保持原 SHA；没有重建路线、训练靶或重存模板资源。
+
+通过 UE MCP 发现并执行 `SlayTheSpireDemo.Metroidvania`：Movement 4＋Melee 4＋Manny 3，**11／11 PASS、0 errors**。
+共 101 条缺少 mesh 时读取 `hand_r` 的警告：故意移除模型的 Manny 退化测试 100 条、`Melee.BufferAndReset` 1 条；不记为无警告运行。
+真实 PIE 的 Enhanced Input Action 检查 **4／4 PASS**：按住只出一刀、单跳空中命中、前摇复位无幽灵伤害、训练靶归零后实际等待恢复。
+测试结束由 Reset Action 回出生点，报告无错误；实测中位约 60 FPS，仅证明本次运行，不作为 30／60／120 三档结果。
+初次在旧 PIE 中因训练靶不满血未满足前置条件，未注入输入；MCP 重开干净 PIE 后完成上述通过结果。
+
+来源、原生载入、Automation 与 Action PIE 证据位于 `docs/references/metroidvania/manny/`，精确日志与边界见
+[Manny 实施记录](MetroidvaniaMannyImplementation.md)。**`USER ACTION REQUIRED`**：在 `L_MV_3CLab` 实测跑跳、二段跳、冲刺、
+左右地面／空中挥剑及 R 复位，确认动画衔接、握剑、脚底和手感。当前未收到本批通过回执，未封板，不声称 packaged-game／Shipping 验证。
+
 ## 2026-11-03 B 猫 Tripo GLB（静态检查已完成／用户停止后续修整）
 
 用户已明确停止该源的后续修整，改找免费现成角色；本节保留已完成检查的历史证据，不再等待采用或造型回执。
