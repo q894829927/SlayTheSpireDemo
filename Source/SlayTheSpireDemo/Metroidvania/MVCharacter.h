@@ -4,8 +4,10 @@
 #include "GameFramework/Character.h"
 #include "MVCharacter.generated.h"
 
-class UStaticMeshComponent;
 class UMVCharacterMovementComponent;
+class UMVCharacterVisualComponent;
+class UMVMeleeComponent;
+class UMVHealthComponent;
 
 /** Single-player realtime movement. Lab abilities are not permanent world progress. */
 UCLASS()
@@ -48,6 +50,10 @@ public:
 	float GetDashCooldownRemaining() const;
 	UFUNCTION(BlueprintPure, Category = "Metroidvania|Movement")
 	UMVCharacterMovementComponent* GetMVMovement() const;
+	UFUNCTION(BlueprintPure, Category = "Metroidvania|Melee")
+	UMVMeleeComponent* GetMelee() const { return Melee; }
+	UFUNCTION(BlueprintPure, Category = "Metroidvania|Movement")
+	float GetFacingSign() const { return FacingSign; }
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Metroidvania|Jump", meta = (ClampMin = "0"))
 	float CoyoteTime = 0.10f;
@@ -74,12 +80,14 @@ private:
 	friend class UMVCharacterMovementComponent;
 	void HandleMovementUpdated();
 	void ApplyReleasedJumpCut();
+	UFUNCTION()
+	void HandleMeleeHit(UMVHealthComponent* Target, FVector ImpactPoint);
 	double MovementTime() const;
 
 	UPROPERTY(VisibleAnywhere, Category = "Metroidvania|Visual")
-	TObjectPtr<UStaticMeshComponent> Body;
-	UPROPERTY(VisibleAnywhere, Category = "Metroidvania|Visual")
-	TObjectPtr<UStaticMeshComponent> FacingMarker;
+	TObjectPtr<UMVCharacterVisualComponent> Visual;
+	UPROPERTY(VisibleAnywhere, Category = "Metroidvania|Melee")
+	TObjectPtr<UMVMeleeComponent> Melee;
 
 	bool bLabDashEnabled = true;
 	bool bLabDoubleJumpEnabled = true;
@@ -92,4 +100,5 @@ private:
 	double CoyoteExpiresAt = -1.0;
 	FVector StartLocation = FVector::ZeroVector;
 	FVector CameraFocus = FVector::ZeroVector;
+	double LastMeleeHitAt = -1.0;
 };

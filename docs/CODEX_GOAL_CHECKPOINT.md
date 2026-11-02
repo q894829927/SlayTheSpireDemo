@@ -1,33 +1,42 @@
-# Checkpoint — 平台玩法 P1 移动灰盒
+# Checkpoint — 平台人物 3C-A
 
-日期：2026-11-02。分支：main。
-本批实施前 HEAD：2fd6422939554b6928d686d18b503c2f315eb911。
-状态：P1 实现、地图装配、构建、聚焦 Automation、动态路线状态验证及用户人工验收全部完成（COMPLETE／VALIDATED）。不自动封板或进入 P2。
+日期：2026-11-02。分支：main。本批实施前 HEAD：828d31c53137e2eca6e9260190d3d469ae50517d。
+状态：实现、构建、自动状态门禁通过；物理键鼠、音画和主观手感等待用户反馈。未验收、未封板。
+范围：本次用户要求的人物3C、跳跃与普通近战，属于P2子集，不是完整P2。
 
 ## 已完成
 
-- 独立实时领域契约与范围见 docs/MetroidvaniaDesign.md；当前实施及中文验收清单见 docs/MetroidvaniaP1Implementation.md。
-- 规定 UE 5.8 bundled .NET 项目生成成功，8.28 s，Saved/Logs/MetroidvaniaP1ProjectFiles.log。旧目录访问阻塞没有重现。
-- Controller 局部变量遮蔽 AController::Character 的 C4458 已修正。运行代码构建8.15 s；测试世界修正构建13.36 s；相机修正后最终构建13.18 s，均成功。日志依次为 Saved/Logs/MetroidvaniaP1Build.log、MetroidvaniaP1BuildFixture.log、MetroidvaniaP1BuildCamera.log。
-- 新原生 MVGameMode 已载入；setup_metroidvania_lab.py 实际执行成功，MV_MOVEMENT_LAB_SAVED，地图 GameMode 真实绑定，保存27个生成Actor和6个材质。Saved/MetroidvaniaLabSetup.json、Saved/Logs/MetroidvaniaP1Editor.log。
-- 首次移动测试因夹具同步 Tick 未更新 GFrameCounter 失败，已按引擎 FTestWorldWrapper 模式修复帧计数和 EndPlay。重建后四组 SlayTheSpireDemo.Metroidvania.Movement 全部成功，4/4、零错误/警告，总0.809 s；Saved/MetroidvaniaP1AutomationFixture.json。
-- 真实地图 Enhanced Input Action 注入：原报告 Saved/MetroidvaniaP1PIE.json 的18个行为场景全成功，但目标120实际仅82.717 FPS，整批passed=false。只复用其中30/60各6项，实际中位29.99985/59.99952 FPS。
-- 仅补跑120档6项，Saved/MetroidvaniaP1PIE_120.json 为passed=true、6/6，实际中位116.71198 FPS，在既定15%容差内。三档为18个不同场景，不把重复120计为24。
-- 120补跑临时使用50%渲染比例；结束已通过MCP确认恢复 r.ScreenPercentage=0、PIE比例覆盖=1、t.MaxFPS=0、后台节流=true，没有保存配置。此证据不证明原渲染设置能达到120 FPS。
-- 动态日志 Saved/Logs/MetroidvaniaP1EditorFinal.log 和 MetroidvaniaP1Editor120.log。作者脚本与动态脚本均通过bundled Python AST检查。
-- 用户反馈移动时墙上3D文字模糊；MCP确认默认运动模糊开启、quality4、TSR。MVCharacter::CalcCamera 已只对该相机设置 MotionBlurAmount=0 和完整混合权重，不改全局抗锯齿。最终构建通过，用户复验确认“已改善，文字可读”。
-- 随后用户对其余人工验收明确回复“其余项目也全部通过”。物理按键、移动能力、镜头、碰撞、复位及输入提示记为 USER_REPORTED_PASS；人工验收关闭，不把代理脚本当人工证据。
-- 相机修改只涉及表现，既有运动规则与动态路线状态证据按 ValidationExecutionPolicy 复用，没有重复运行或声称最终相机版本重新跑过这些测试。
+- 专用合同与中文清单：docs/Metroidvania3CImplementation.md。
+- 跳跃保持P1物理；左键接入0.08/0.10/0.16s普通近战，0.12s单槽点击缓冲。
+- MVMeleeComponent拥有攻击计时、扫掠、同刀去重、显式SpawnId排序、隔墙/背后拒绝与缓冲。攻击期间可移动跳跃但固定攻向，与冲刺双向互斥；R/落坑/EndPlay清理。
+- MVHealthComponent拥有训练对象生命；两个3HP训练靶归零约1.2s重置，不挡玩家，不包含玩家受伤/复活或敌人AI。
+- MVCharacterVisualComponent自制分节持剑人形与程序动画、剑弧/火花/命中反馈；所有视觉网格无碰撞。最终表现Tick显式依赖Melee，命中先采当前姿态，剑与剑弧统一-60至-125度生效轨迹；音量0.35。没有修改World/Actor TimeDilation。
+- 生成器实际创建四个原创WAV，合计59,270字节，mono/16-bit/44100Hz、峰28835、固定seed；保留生成器和源文件，没有引入外部素材包。
+- 规定项目生成PASS7.76s，Saved/Logs/Metroidvania3CProjectFiles.log。
+- 实现构建PASS71.08s，Saved/Logs/Metroidvania3CBuild.log；最终纯表现修正构建PASS13.76s，Saved/Logs/Metroidvania3CBuildVisual.log。
+- UE Python实际保存新L_MV_3CLab、2靶+4路标、专属材质和4个SoundWave。清单Saved/Metroidvania3CLabSetup.json；日志Saved/Logs/Metroidvania3CEditorFinal.log。
+- 首次通用World资产复制再Load导致UE GC Fatal，Saved/Logs/Metroidvania3CEditor.log；作者脚本改用LevelEditorSubsystem.new_level_from_template后已成功。P1源图没有修改，SHA与git一致。
+- 聚焦SlayTheSpireDemo.Metroidvania共8/8 Success，零错误警告，1.817153s；Saved/Metroidvania3CAutomation.json。含4个既有Movement回归和4个新Melee组。
+- 真实3C地图Action输入4/4通过：按住只一刀、跳攻不重置次数、前摇复位无幽灵命中、归零后真实计时恢复；Saved/Metroidvania3CPIE.json。实测中位59.9995FPS，不宣称三档真实地图性能。
+- 上述状态证据早于最后纯表现调整，按ValidationExecutionPolicy复用，没有重复执行或声称新head重跑。
+- 三个作者/验证Python脚本AST通过。当前原生UI预览Saved/Metroidvania3CPreview.png来自最终构建的真实PIE截图，只证明静态显示，不证明音效/手感。
 
-## 当前状态与下一步
+## 当前编辑器与用户反馈
 
-- 用户要求尽量不用电脑控制，优先 UE MCP；人工键鼠和主观观察由用户完成。用户另明确授权代理可以自动正常关闭UE；关闭前仍须保护未保存内容。
-- 最终相机版本已载入 lab，日志 Saved/Logs/MetroidvaniaP1EditorManual.log；当前为用户自行操作的干净PIE，无自动角色控制脚本。
-- 本批没有剩余 P1 验收待办。120目标的有效动态状态证据使用50%渲染比例，不承诺原生渲染设置能达到120 FPS；没有执行包装版或Shipping验收。
-- 本批完成独立本地提交，不push；交付HEAD为包含本检查点与P1实施记录的同批提交，用 git log -1 -- docs/MetroidvaniaP1Implementation.md 核对。不自动开始P2；后续工作等待用户新的范围指示。
+- Editor进程28100：加载L_MV_3CLab，当前已运行干净PIE，日志Saved/Logs/Metroidvania3CManual.log。
+- 自动输入脚本已结束；最终启动只挂一次只读截图回调，现已执行并注销。用户可以自由试玩。
+- USER ACTION REQUIRED：用户用实际键鼠确认跳跃、移动/跳攻、单击/双击/按住左键、攻向/刀光、攻冲互斥、声音和镜头，以及R/落坑恢复。已有异步反馈请求，不要将无回复当作通过。
+- 优先UE MCP/原生命令行/UE Python，不做电脑控制。用户已明确授权需要编译时代理可自动正常关闭UE，仍需保护未保存内容。
+
+## 下一步与提交
+
+- 完成当前实现的独立本地提交，允许人工验收明确待办，不push；交付HEAD可用git log -1 -- docs/Metroidvania3CImplementation.md定位。
+- 收到问题后只修受影响合同并执行比例适当的构建/验证；用户明确通过前不标记COMPLETE/VALIDATED/SEALED。
+- 不自动展开其余P2、P3/P4、存档或包装版任务。
 
 ## 工作区保护
 
-- Content/SlayTheSpireDemo/UI/Widgets/WBP_BattleHUD_Native.uasset 是任务前用户修改，必须排除提交。本批未编辑或保存，SHA256仍为 F896F7B59A91D4EC86AD73973451E19012B7523EE7D1D1ECEE2B570894E20F81。
-- 仅提交平台Source、专属Content、作者/验证脚本及相关文档；排除Saved、Intermediate、生成解决方案等本地文件。
-- 未修改既有默认地图、插件、Build设置或Legacy资产；既有卡牌封板证据不变。
+- Content/SlayTheSpireDemo/UI/Widgets/WBP_BattleHUD_Native.uasset是任务前已有用户修改，必须排除提交；本批未编辑/保存，SHA256仍为F896F7B59A91D4EC86AD73973451E19012B7523EE7D1D1ECEE2B570894E20F81。
+- P1源地图SHA256仍为3B139D02128BE4C34FBEE2436F275B4C14F84E4F9C8C83C6BE2A48A505C5231C，与828d31c的LFS对象一致。
+- 只提交本批Source、专属新Content、脚本及相关文档；排除Saved/Intermediate/生成解决方案等本地文件。
+- 没有改默认地图、Build依赖、插件、全局渲染配置或Legacy资产。P1历史与卡牌历史证据保留。

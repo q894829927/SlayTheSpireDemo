@@ -27,7 +27,7 @@ private:
 	void ResetPressed();
 	void ToggleDash();
 	void ToggleDoubleJump();
-	void AttackReserved();
+	void AttackPressed();
 	AMVCharacter* GetMVCharacter() const;
 	void RemoveMappingContext();
 

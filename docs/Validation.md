@@ -1,5 +1,51 @@
 # Validation
 
+## 平台人物 3C-A 跳跃与近战 — 2026-11-02（实现及自动门禁通过／人工待验）
+
+本批承接已验收 P1，新增自制关节剑士、程序动画、剑弧／命中火花、四个原创短音及普通近战训练场。
+近战使用 0.08 s 前摇、0.10 s 生效、0.16 s 后摇和 0.12 s 单槽缓冲；同一刀同一目标至多扣血一次，
+按稳定 `SpawnId` 排序，检查遮挡，锁定该刀朝向，并与冲刺双向互斥。
+训练靶为 3 HP，归零后约 1.2 s 恢复。本批是 P2 的近战子集，未交付完整敌人、玩家受伤／复活或存档点。
+
+### 自动化门禁及实际证据
+
+| 项目 | 实际结果与证据 |
+|---|---|
+| 规定项目生成 | PASS，7.76 s；`Saved/Logs/Metroidvania3CProjectFiles.log` |
+| 首轮含 Gameplay 实现的 Editor 构建 | PASS，71.08 s；`Saved/Logs/Metroidvania3CBuild.log` |
+| 最后表现修正后的 Editor 构建 | PASS，13.76 s；`Saved/Logs/Metroidvania3CBuildVisual.log` |
+| 受影响聚焦 Automation | UE MCP 前缀 `SlayTheSpireDemo.Metroidvania`：8／8 Success、0 错误、0 警告，合计 1.817153 s；`Saved/Metroidvania3CAutomation.json` |
+| 真实新地图动态状态 | Enhanced Input Action 注入 4／4 通过、`passed=true`，实测中位 59.99952 FPS；`Saved/Metroidvania3CPIE.json` |
+| 场景与资源组装 | 已保存独立 `L_MV_3CLab`、六个脚本自有 Actor（两个靶、四个路标）、`M_MV3CSurface` 和四个 SoundWave；`Saved/Metroidvania3CLabSetup.json`、`Saved/Logs/Metroidvania3CEditorFinal.log` |
+
+八项 Automation 包含四组既有 Movement 回归与四组 Melee 测试，不记成八项新增近战测试，
+也不与 P1 历史测试累加。动态报告证明真实地图中的攻击、训练靶生命／恢复和输入生命周期状态，
+不证明物理键鼠、音画或主观手感；约 60 FPS 的本次运行不等同于新地图 30／60／120 三档通过。
+
+上述 Automation 与动态状态证据在最后的可视部件更新同步、剑角及播放音量 `0.35` 修正前取得。
+后续变更仅影响表现，最终构建已通过；按验证政策复用未受影响的状态门禁，未重复运行，
+不能将这些报告写成最后表现修正后重新执行的证据。
+
+首次场景组装采用通用 World 复制入口时触发 GC fatal，记录于 `Saved/Logs/Metroidvania3CEditor.log`。
+作者脚本已改用 `NewLevelFromTemplate`，后续原生组装与保存成功；该失败属于已替换的地图复制流程，
+不混作当前 Gameplay 测试失败或仍存在的运行阻塞。
+原 `L_MV_MovementLab` 的 SHA 与 git 内容匹配，未修改其地图资产；Native HUD 既有用户修改已保护。
+本批未引入第三方角色／录音，四个 WAV 由保留的固定 seed 标准库生成器原创合成。
+
+### 人工 PIE 门禁
+
+状态：**USER ACTION REQUIRED：3C 音画、物理键鼠与手感待用户试玩，未取得人工通过回执，未封板。**
+
+最终供用户试玩的会话为编辑器进程 `28100`，已打开
+`/Game/SlayTheSpireDemo/Metroidvania/Maps/L_MV_3CLab`，日志 `Saved/Logs/Metroidvania3CManual.log`，
+没有运行自动输入脚本。用户在此图使用 A／D、Space、Shift、鼠标左键和 R，检查即时起跳、
+长短跳／二段跳、移动跳攻、单击／快速点击／按住左键、攻向与刀光、冲刺互斥及复位。
+通过条件为动作可读且响应自然，每刀只扣一次 HP，挥空／命中可区分，声音不过载，
+训练靶归零后恢复，镜头与文字保持可读，R／落坑后没有残留动作或补刀。
+反馈须说明通过与否、具体操作和观察；截图不单独证明连续运动、声音或键鼠手感。
+完整范围、操作清单及后续状态见 [3C-A 实施记录](Metroidvania3CImplementation.md)。
+P1 已有人工通过记录保留；本批不将其扩展成新增 3C 的人工通过，也不声明完整 P2 完成。
+
 ## 平台玩法 P1 移动灰盒 — 2026-11-02（COMPLETE／VALIDATED）
 
 本次新增独立平台移动实现、四组聚焦 Automation 与专属灰盒资产。旧执行环境的目录访问失败

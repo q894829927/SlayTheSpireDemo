@@ -1,13 +1,12 @@
 #include "MVCharacter.h"
 
 #include "MVCharacterMovementComponent.h"
+#include "MVCharacterVisualComponent.h"
+#include "MVMeleeComponent.h"
 #include "Camera/CameraTypes.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
-#include "Components/StaticMeshComponent.h"
-#include "Engine/StaticMesh.h"
 #include "Engine/World.h"
-#include "UObject/ConstructorHelpers.h"
 
 AMVCharacter::AMVCharacter(const FObjectInitializer& ObjectInitializer)
 	: Super(ObjectInitializer.SetDefaultSubobjectClass<UMVCharacterMovementComponent>(ACharacter::CharacterMovementComponentName))
@@ -20,18 +19,8 @@ AMVCharacter::AMVCharacter(const FObjectInitializer& ObjectInitializer)
 	JumpMaxCount = 2;
 	JumpMaxHoldTime = 0.0f;
 
-	static ConstructorHelpers::FObjectFinder<UStaticMesh> Cube(TEXT("/Engine/BasicShapes/Cube.Cube"));
-	Body = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("LabBody"));
-	Body->SetupAttachment(GetCapsuleComponent());
-	Body->SetStaticMesh(Cube.Object);
-	Body->SetRelativeScale3D(FVector(0.50f, 0.45f, 1.45f));
-	Body->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-	FacingMarker = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("FacingMarker"));
-	FacingMarker->SetupAttachment(GetCapsuleComponent());
-	FacingMarker->SetStaticMesh(Cube.Object);
-	FacingMarker->SetRelativeLocation(FVector(34.0f, 0.0f, 25.0f));
-	FacingMarker->SetRelativeScale3D(FVector(0.20f, 0.50f, 0.20f));
-	FacingMarker->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	Melee = CreateDefaultSubobject<UMVMeleeComponent>(TEXT("Melee"));
+	Visual = CreateDefaultSubobject<UMVCharacterVisualComponent>(TEXT("Visual"));
 }
 
 void AMVCharacter::BeginPlay()
@@ -40,8 +29,7 @@ void AMVCharacter::BeginPlay()
 	StartLocation = GetActorLocation();
 	StartLocation.Y = 0.0f;
 	JumpMaxCount = bLabDoubleJumpEnabled ? 2 : 1;
-	Body->SetVectorParameterValueOnMaterials(TEXT("Color"), FVector(0.08f, 0.55f, 0.95f));
-	FacingMarker->SetVectorParameterValueOnMaterials(TEXT("Color"), FVector(1.0f, 0.55f, 0.05f));
+	Melee->OnHit.AddDynamic(this, &AMVCharacter::HandleMeleeHit);
 }
 
 double AMVCharacter::MovementTime() const
@@ -61,7 +49,7 @@ void AMVCharacter::MoveHorizontal(float Value)
 		return;
 	}
 	Value = FMath::Clamp(Value, -1.0f, 1.0f);
-	if (!FMath::IsNearlyZero(Value))
+	if (!FMath::IsNearlyZero(Value) && !Melee->IsAttacking())
 	{
 		FacingSign = Value > 0.0f ? 1.0f : -1.0f;
 		SetActorRotation(FRotator(0.0f, FacingSign > 0.0f ? 0.0f : 180.0f, 0.0f));
@@ -168,7 +156,7 @@ void AMVCharacter::OnMovementModeChanged(EMovementMode PrevMovementMode, uint8 P
 
 bool AMVCharacter::RequestDash()
 {
-	return bLabDashEnabled && GetMVMovement()->RequestDash(FacingSign);
+	return bLabDashEnabled && !Melee->IsAttacking() && GetMVMovement()->RequestDash(FacingSign);
 }
 
 bool AMVCharacter::IsDashing() const
@@ -198,6 +186,8 @@ void AMVCharacter::SetLabDoubleJumpEnabled(bool bEnabled)
 
 void AMVCharacter::ResetToStart()
 {
+	Melee->CancelAttack();
+	LastMeleeHitAt = -1.0;
 	bJumpRequestPending = false;
 	bJumpInputHeld = false;
 	bJumpCutAvailable = false;
@@ -212,6 +202,7 @@ void AMVCharacter::ResetToStart()
 	FacingSign = 1.0f;
 	SetActorRotation(FRotator::ZeroRotator);
 	bCameraInitialized = false;
+	Visual->ResetVisuals();
 }
 
 void AMVCharacter::HandleMovementUpdated()
@@ -245,8 +236,19 @@ void AMVCharacter::CalcCamera(float DeltaTime, FMinimalViewInfo& OutResult)
 	OutResult.FOV = CameraFOV;
 	OutResult.ProjectionMode = ECameraProjectionMode::Perspective;
 	OutResult.bConstrainAspectRatio = false;
+	const double HitAge = MovementTime() - LastMeleeHitAt;
+	if (LastMeleeHitAt >= 0.0 && HitAge < 0.08)
+	{
+		// A small, cosmetic impulse. The focus and movement state remain untouched.
+		OutResult.Location.X += FacingSign * 3.0f * FMath::Sin(HitAge / 0.08 * PI) * FMath::Exp(-HitAge * 22.0);
+	}
 	// Keep the lab's world-space route labels readable while the camera follows.
 	OutResult.PostProcessBlendWeight = 1.0f;
 	OutResult.PostProcessSettings.bOverride_MotionBlurAmount = true;
 	OutResult.PostProcessSettings.MotionBlurAmount = 0.0f;
+}
+
+void AMVCharacter::HandleMeleeHit(UMVHealthComponent* Target, FVector ImpactPoint)
+{
+	LastMeleeHitAt = MovementTime();
 }

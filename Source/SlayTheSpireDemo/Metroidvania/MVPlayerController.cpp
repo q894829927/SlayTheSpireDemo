@@ -1,6 +1,7 @@
 #include "MVPlayerController.h"
 
 #include "MVCharacter.h"
+#include "MVMeleeComponent.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "Engine/LocalPlayer.h"
@@ -69,7 +70,7 @@ void AMVPlayerController::SetupInputComponent()
 	EnhancedInput->BindAction(ResetAction, ETriggerEvent::Started, this, &AMVPlayerController::ResetPressed);
 	EnhancedInput->BindAction(ToggleDashAction, ETriggerEvent::Started, this, &AMVPlayerController::ToggleDash);
 	EnhancedInput->BindAction(ToggleDoubleJumpAction, ETriggerEvent::Started, this, &AMVPlayerController::ToggleDoubleJump);
-	EnhancedInput->BindAction(AttackAction, ETriggerEvent::Started, this, &AMVPlayerController::AttackReserved);
+	EnhancedInput->BindAction(AttackAction, ETriggerEvent::Started, this, &AMVPlayerController::AttackPressed);
 
 	if (ULocalPlayer* LocalPlayer = GetLocalPlayer())
 	{
@@ -147,7 +148,7 @@ void AMVPlayerController::ToggleDoubleJump()
 	if (AMVCharacter* MVCharacter = GetMVCharacter()) { MVCharacter->SetLabDoubleJumpEnabled(!MVCharacter->IsLabDoubleJumpEnabled()); }
 }
 
-void AMVPlayerController::AttackReserved()
+void AMVPlayerController::AttackPressed()
 {
-	ClientMessage(TEXT("Left mouse attack is reserved for P2. P1 tests movement only."));
+	if (AMVCharacter* MVCharacter = GetMVCharacter()) { MVCharacter->GetMelee()->RequestAttack(); }
 }

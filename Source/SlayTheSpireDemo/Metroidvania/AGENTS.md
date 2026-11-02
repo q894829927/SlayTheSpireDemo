@@ -13,9 +13,11 @@ recommended real-time implementation on 2026-11-02 and requested P1 first.
   does not promise exact cross-frame-rate or cross-machine replay. Validate
   traversal and ability rules at the specified frame rates instead.
 - UI, camera, animation and cosmetics cannot own or delay Gameplay mutations.
-- P1 is a movement laboratory. Dash/double-jump toggles are lab-only controls;
-  formal exploration unlocks belong to P3. Attack is reserved for left mouse
-  button and belongs to P2.
+- P1 is the validated movement laboratory. Dash/double-jump toggles remain
+  lab-only controls; formal exploration unlocks belong to P3. The user authorized
+  the 3C-A melee initiative on 2026-11-02; its scoped contract and acceptance live
+  in `docs/Metroidvania3CImplementation.md`. Left mouse now requests native melee.
+  This does not authorize the rest of P2 or exploration/save progression.
 - Keep the existing runtime module and dependencies. Use the platform map's
   GameMode override; do not change existing maps, default entry points or input
   mappings owned by other modes.
