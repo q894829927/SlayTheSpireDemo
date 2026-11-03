@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "map_saved": false,
+  "character_saved": true,
+  "animation": {
+    "saved": true,
+    "removed_factory_event_nodes": [
+      "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/ABP_MVCharacter.ABP_MVCharacter:EventGraph.K2Node_Event_0 [K2Node_Event]",
+      "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/ABP_MVCharacter.ABP_MVCharacter:EventGraph.K2Node_CallFunction_0 [K2Node_CallFunction]"
+    ],
+    "compile_errors": 0,
+    "compile_warnings": 0,
+    "compile_messages": [],
+    "asset": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/ABP_MVCharacter.ABP_MVCharacter",
+    "parent_class": "/Script/SlayTheSpireDemo.MVAnimInstance",
+    "target_skeleton": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Meshes/SK_Mannequin.SK_Mannequin",
+    "preview_mesh": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+    "generated_class": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/ABP_MVCharacter.ABP_MVCharacter_C",
+    "blueprint_status": 3,
+    "ignore_root_motion": true,
+    "graph_count": 28,
+    "node_count": 144,
+    "state_count": 5,
+    "transition_count": 20,
+    "modify_bone_count": 19,
+    "write_or_call_nodes": 0,
+    "write_or_call_node_details": [],
+    "state_names": [
+      "DoubleJump",
+      "Fall",
+      "Grounded",
+      "Jump",
+      "Land"
+    ],
+    "clip_paths": [
+      "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/Unarmed/Jog/MF_Unarmed_Jog_Fwd.MF_Unarmed_Jog_Fwd",
+      "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/Unarmed/Jump/MM_Dash.MM_Dash",
+      "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/Unarmed/Jump/MM_Fall_Loop.MM_Fall_Loop",
+      "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/Unarmed/Jump/MM_Jump.MM_Jump",
+      "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/Unarmed/Jump/MM_Land.MM_Land",
+      "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/Unarmed/MM_Idle.MM_Idle"
+    ],
+    "state_machine_and_all_bones_reach_output": true,
+    "dash_evaluator_reaches_output": true,
+    "bone_rotation_bindings": [
+      "hand_r <- HandRotation",
+      "index_01_r <- FingerCurl",
+      "index_02_r <- FingerCurl",
+      "index_03_r <- FingerCurl",
+      "lowerarm_r <- ForearmRotation",
+      "middle_01_r <- FingerCurl",
+      "middle_02_r <- FingerCurl",
+      "middle_03_r <- FingerCurl",
+      "pinky_01_r <- FingerCurl",
+      "pinky_02_r <- FingerCurl",
+      "pinky_03_r <- FingerCurl",
+      "ring_01_r <- FingerCurl",
+      "ring_02_r <- FingerCurl",
+      "ring_03_r <- FingerCurl",
+      "root <- RootRotation",
+      "thumb_01_r <- ThumbCurl",
+      "thumb_02_r <- ThumbCurl",
+      "thumb_03_r <- ThumbCurl",
+      "upperarm_r <- UpperArmRotation"
+    ],
+    "baked_state_count": 5,
+    "baked_transition_count": 20,
+    "success": true,
+    "errors": []
+  },
+  "character": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/BP_MVCharacter",
+  "animation_class": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/ABP_MVCharacter.ABP_MVCharacter_C"
+}

@@ -59,7 +59,12 @@ try:
     report["native_animation_class"] = animation_class.get_path_name()
     report["default_mesh"] = mesh.get_editor_property("skeletal_mesh_asset").get_path_name()
     assert "SKM_Manny_Simple" in report["default_mesh"]
-    assert mesh.get_editor_property("anim_class") == animation_class
+    expected_animation = u.EditorAssetLibrary.load_blueprint_class(
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/ABP_MVCharacter")
+    assert expected_animation, "目标 AnimBP 生成类无法载入。"
+    assert u.load_asset("/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/ABP_MVCharacter").get_blueprint_parent_class() == animation_class
+    assert mesh.get_editor_property("anim_class") == expected_animation
+    report["default_animation_class"] = expected_animation.get_path_name()
     world = u.get_editor_subsystem(u.UnrealEditorSubsystem).get_editor_world()
     report["editor_map"] = world.get_path_name()
     assert "L_MV_3CLab" in report["editor_map"], "请在已有3C地图执行检查。"

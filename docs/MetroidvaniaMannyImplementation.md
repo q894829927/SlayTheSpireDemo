@@ -2,8 +2,13 @@
 
 日期：2026-11-03。原 Manny 接入状态：**COMPLETE／VALIDATED；实现提交 `f45cb96`。生成／构建、资源载入、11／11 聚焦自动化及 4／4 Action PIE 通过，用户确认完整 Manny 清单“全部正常，通过”，人工验收记为 `USER_REPORTED_PASS`。**
 
+当前后续路线已迁移到真实 AnimBP，原生类只保留快照／时钟和姿态数学，见 [状态机实施记录](MetroidvaniaStateMachineImplementation.md)。
+B 自动门禁已取得 12／12 通过及精确 AnimBP 受控 Pawn 证据；用户新反馈“攻击动作只有手动，其他部位没动，很僵硬”，
+当前 B 人工结果为 **`USER_REPORTED_FAIL`／表现修正中**，修正后复验为 `USER ACTION REQUIRED`。
+本文原生代理图和此前用户通过回执均保留其当时范围，不能替代本次 AnimBP 表现验收。
+
 随后用户追加的 Metroidvania 目录副本批次已完成：29 包复制／重映射、路径切换、构建、真实项目重载与 NativeAssembly 单项通过，见第 6 节。
-第 3～5 节保留原实现的有效历史证据；未受影响的行为及用户手感验收沿用，本次没有新增人工待验项目。
+第 3～5 节保留原实现的有效历史证据；该目录副本批次沿用未受影响的行为及用户手感验收，当时没有新增人工待验项目。
 
 ## 1. 目标与边界
 
@@ -31,11 +36,11 @@ Manny 是本批可试玩人物，不代表已制作猫外形、两套服装、�
 | 身体与骨架 | `Meshes/SKM_Manny_Simple`、`Meshes/SK_Mannequin` |
 | 待机／跑步 | `Anims/Unarmed/MM_Idle`、`Anims/Unarmed/Jog/MF_Unarmed_Jog_Fwd` |
 | 起跳／下落／落地／冲刺 | `Anims/Unarmed/Jump/MM_Jump`、`MM_Fall_Loop`、`MM_Land`、`MM_Dash` |
-| 动画类 | `UMVAnimInstance` 与自建原生代理图；只读移动／近战快照，动画资源须有 GC 强引用 |
+| 动画类 | 该批当时为 `UMVAnimInstance` 与自建原生代理图；只读移动／近战快照，动画资源须有 GC 强引用 |
 | 持剑／挥剑 | `MVSword` 附到身体 `hand_r`；局部右臂／手指修饰叠加在移动姿态上，骨盆与腿保留模板动作 |
 | 命中与复位 | 保留刀光／火花／短音；R、落坑或退出清理表现缓存，后续攻击不等待动画完成回调 |
 
-自建图使用 standalone sequence player、混合及 local／component 空间转换；节点在代理初始化前完成连线，
+该批当时的自建图使用 standalone sequence player、混合及 local／component 空间转换；节点在代理初始化前完成连线，
 登记需要的节点生命周期。`PreUpdate` 在游戏线程取得快照，工作线程只消费快照及节点数据。
 动画模式为 `IgnoreRootMotion`，骨骼网格与所有纯表现几何不参与移动／命中碰撞。
 自建图另在 component 空间将 `root` 的平移／旋转锁回实际参考姿势，抑制模板 root 轨道引起的视觉漂移；
@@ -150,8 +155,8 @@ Action PIE 使用当前 Controller 的 Enhanced Input Action 注入，覆盖按�
 `/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/BP_MVCharacter`，父类为 `/Script/SlayTheSpireDemo.MVCharacter`。
 内容浏览器中可打开 [BP_MVCharacter.uasset](../Content/SlayTheSpireDemo/Metroidvania/Characters/Manny/BP_MVCharacter.uasset)。
 
-该资产是可在编辑器中查看和放置的 **Character Blueprint**。动画仍使用原生 `UMVAnimInstance` 自建图，
-本批没有新增 AnimBP、动画状态机或 Blueprint Gameplay 行为。
+该资产是可在编辑器中查看和放置的 **Character Blueprint**。该 BP 补齐批次当时的动画仍使用原生 `UMVAnimInstance` 自建图，
+当时没有新增 AnimBP、动画状态机或 Blueprint Gameplay 行为；后续迁移见本文顶部交叉链接。
 UE MCP 实际 `read_graph_dsl` 确认 ConstructionScript 为空函数，EventGraph 仅有默认 BeginPlay／Overlap／Tick 入口且没有执行链，
 移动、攻击及表现继续继承原生实现。
 
@@ -174,7 +179,7 @@ Tick 后验证实际 Manny 副本网格与 `UMVAnimInstance`；原生角色 fixt
 两次只读 Python 检查曾因 API 名称与 UE 5.8 实际 getter 不符而停止，改用实际 getter 后通过；没有为此修改 BP 或 C++。
 PIE 核验完成后已通过 MCP 停止运行，选择并打开角色 BP，实际界面见 [bp-editor.png](references/metroidvania/manny/bp-editor.png)。
 该截图显示数据蓝图的默认值页面；如需查看组件及空图，可点击顶部 `Open Full Blueprint Editor`。
-这仍是角色 BP，动画继续使用原生 `UMVAnimInstance`；本批没有将动画图或状态机迁入 AnimBP。
+该批展示的是角色 BP，当时动画继续使用原生 `UMVAnimInstance`，尚未将动画图或状态机迁入 AnimBP。
 
 只读核验脚本为 [validate_metroidvania_character_bp.py](../tools/validate_metroidvania_character_bp.py)，
 启动检查不保存地图、不注入输入，一次性 PIE 装配检查结束后已退役回调；该证据不扩大为重复的物理操作或手感验收。

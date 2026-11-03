@@ -1,5 +1,23 @@
 # Validation
 
+## 2026-11-03 状态机迁移 B（自动门禁通过／人工 USER_REPORTED_FAIL，表现修正中）
+
+真实 `ABP_MVCharacter` 创建、编译保存及重载检查通过：父类为 `MVAnimInstance`，五态／20 转场、外层 Dash、19 个 ModifyBone 和六个本地片段采样已核对，无测试模块运行依赖。
+制作与转场修正证据为 [b-authoring.json](references/metroidvania/state-machine/b-authoring.json)、[b-transition-fix.json](references/metroidvania/state-machine/b-transition-fix.json)，重载见 [b-reload.json](references/metroidvania/state-machine/b-reload.json)。
+原模板、既有副本、地图及用户改动保持；本批定向更新角色 BP 动画类并新增 AnimBP，见 [b-preservation.json](references/metroidvania/state-machine/b-preservation.json)。
+
+最终 UE MCP 聚焦执行 **12／12 PASS、0 错误、101 条警告，3.7493181229 s**，见 [b-automation.json](references/metroidvania/state-machine/b-automation.json)。
+警告均为缺网格 `hand_r` 消息，实际归属为 `Manny.MissingPresentationCannotGateGameplay` 100 条、`Manny.ResetClearsPresentation` 1 条。
+该最终结果在 fixture 生命周期引用和转场中断设置修正后取得；12 项包括 Movement 4、Melee 4、Manny 4，不与历史 11 项累加。
+
+真实 `L_MV_3CLab` 的受控 Pawn 使用精确 `ABP_MVCharacter_C` 实例，角色／AnimBP 父类与 CDO 装配均正确；
+`passed=true`、`input_injected=false`、`assets_saved=false`、`map_modified=false`、`callback_retired=true`，见 [b-pie.json](references/metroidvania/state-machine/b-pie.json)。
+这是运行装配证据，没有重新执行旧 Action PIE，也不单独证明连续动作或手感。
+
+用户随后反馈“攻击动作只有手动，其他部位没动，很僵硬”，B 人工验收记为 **`USER_REPORTED_FAIL`**。
+当前修正全身攻击协同表现；上述是该修正前已取得的自动证据，人工门禁保持未通过。
+**USER ACTION REQUIRED**：修正后复验全身挥击、跑跳衔接、原手感及图调试观察；完整范围见 [状态机实施记录](MetroidvaniaStateMachineImplementation.md)。
+
 ## 2026-11-03 状态机迁移 A：行为准入（COMPLETE／VALIDATED）
 
 规定工程生成 PASS 8.97 s、Editor 构建 PASS 110.71 s，日志为 `Saved/Logs/StateAProjectFiles.log`、`StateABuild.log`。
@@ -10,7 +28,7 @@ UE MCP 显式执行 `SlayTheSpireDemo.Metroidvania` 的 11 项，**11／11 PASS�
 
 源／副本资源、角色 BP、两张原地图、材质、用户 HUD 与预存 Editor 配置 SHA 核对通过；未写入旧资产。
 初次 dirty 查询处于 PIE，UE 资产接口返回不可用；MCP 停止 PIE 后确认 BP 和地图均未修改，再正常关闭并构建。
-A 没有动画或布局变化，不新增人工视觉验收；B 的新 AnimBP 尚未获得任何本批通过结论。
+A 当时没有动画或布局变化，不新增人工视觉验收；后续 B 的自动证据及当前人工修正状态另列于上方。
 完整范围及 [自动化](references/metroidvania/state-machine/a-automation.json)、[保护证据](references/metroidvania/state-machine/a-preservation.json) 见 [实施记录](MetroidvaniaStateMachineImplementation.md)。
 
 ## 2026-11-03 可编辑角色 BP 入口（COMPLETE／VALIDATED）
@@ -23,7 +41,7 @@ EventGraph 仅有模板事件入口且无执行链；Gameplay 继承原生实现
 扩展的 `Manny.NativeAssembly` 通过 MCP 显式执行 **1／1 PASS、0 errors／warnings、0.61097753 s**，覆盖 BP 直接父类、
 GameMode 默认 Pawn 及额外生成的真实 BP 实例、网格和动画初始化。[bp-assembly.json](references/metroidvania/manny/bp-assembly.json)
 
-真实 `L_MV_3CLab` PIE 核对通过：Controller 控制 `BP_MVCharacter_C`，模型使用 Manny 副本，动画实际初始化为 `MVAnimInstance`；
+该批当时的真实 `L_MV_3CLab` PIE 核对通过：Controller 控制 `BP_MVCharacter_C`，模型使用 Manny 副本，动画实际初始化为 `MVAnimInstance`；
 BP 默认网格变换与原生默认值一致，状态为 `BS_UP_TO_DATE`。只读观察器结束后退役，无输入注入或地图保存。
 [bp-pie.json](references/metroidvania/manny/bp-pie.json)
 29 个原副本重载与 SHA 保持，目录唯一新增资产为角色 BP；原模板、旧地图、材质、用户 HUD 与预存 Editor 配置改动保持。
@@ -32,7 +50,7 @@ BP 默认网格变换与原生默认值一致，状态为 `BS_UP_TO_DATE`。只�
 只读检查脚本曾因父类字段未公开及 Controller 的 Python 接口名称不匹配失败，分别改用 UE 公开的
 `get_blueprint_parent_class`、`get_controlled_pawn` 后取得上述实际通过结果；没有为此改动 BP 或 C++ 行为，也未重跑已通过的编译／装配测试。
 PIE 已停止，角色 BP 已通过 MCP 打开；数据蓝图页面可点击 `Open Full Blueprint Editor` 进入完整编辑器。
-原 Gameplay／手感验收保持，本次没有动画状态图迁移或新的人工通过声明，详见 [实施记录](MetroidvaniaMannyImplementation.md)。
+该角色 BP 补齐批次保持原 Gameplay／手感验收，当时没有动画状态图迁移或新的人工通过声明，详见 [实施记录](MetroidvaniaMannyImplementation.md)。
 
 ## 2026-11-03 Manny 的 Metroidvania 目录副本（COMPLETE／VALIDATED）
 

@@ -155,6 +155,11 @@ bool FMVMannyAssemblyTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("原生角色实例装配 Manny 网格"), Mesh->GetSkeletalMeshAsset() == ExpectedMesh);
 	UMVAnimInstance* Animation = Cast<UMVAnimInstance>(Mesh->GetAnimInstance());
 	if (!TestNotNull(TEXT("角色实际初始化原生 MV 动画实例"), Animation)) { return false; }
+	UClass* ExpectedAnimation = LoadClass<UMVAnimInstance>(nullptr,
+		TEXT("/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/ABP_MVCharacter.ABP_MVCharacter_C"));
+	if (!TestNotNull(TEXT("真正的角色 AnimBP 生成类可载入"), ExpectedAnimation)) { return false; }
+	TestTrue(TEXT("实际动画类精确匹配 AnimBP，不能只依赖原生基类转换"), Animation->GetClass() == ExpectedAnimation);
+	TestTrue(TEXT("实际 AnimBP 包含可执行的 Locomotion 状态机"), Animation->GetStateMachineIndex(TEXT("Locomotion")) != INDEX_NONE);
 	for (UAnimSequence* Sequence : {Animation->IdleAnimation.Get(), Animation->RunAnimation.Get(),
 		Animation->JumpAnimation.Get(), Animation->FallAnimation.Get(), Animation->LandAnimation.Get(), Animation->DashAnimation.Get()})
 	{
@@ -201,6 +206,9 @@ bool FMVMannyAssemblyTest::RunTest(const FString& Parameters)
 		TestTrue(TEXT("蓝图实例 Tick 后使用 Manny 副本网格"), BlueprintCharacter->GetMesh()->GetSkeletalMeshAsset() == ExpectedMesh);
 		TestNotNull(TEXT("蓝图实例 Tick 后实际初始化原生 MV 动画"),
 			Cast<UMVAnimInstance>(BlueprintCharacter->GetMesh()->GetAnimInstance()));
+		TestTrue(TEXT("角色 BP 的实例也使用精确的 AnimBP 生成类"),
+			BlueprintCharacter->GetMesh()->GetAnimInstance()
+			&& BlueprintCharacter->GetMesh()->GetAnimInstance()->GetClass() == ExpectedAnimation);
 	}
 	return true;
 }
@@ -273,6 +281,84 @@ bool FMVMannyResetPresentationTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("复位后的下一刀正常命中，没有残留补刀"), Target->GetHealth(), 1);
 	Lab.Advance(0.3f);
 	TestFalse(TEXT("再次攻击可自然结束"), Lab.Character->GetMelee()->IsAttacking());
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FMVAnimBlueprintStateTest,
+	"SlayTheSpireDemo.Metroidvania.Manny.AnimBlueprintTransitions",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FMVAnimBlueprintStateTest::RunTest(const FString& Parameters)
+{
+	using namespace MetroidvaniaMannyTests;
+	FMannyWorld Lab;
+	Lab.Begin();
+	USkeletalMeshComponent* Mesh = Lab.Character->GetMesh();
+	UMVAnimInstance* Animation = Cast<UMVAnimInstance>(Mesh->GetAnimInstance());
+	if (!TestNotNull(TEXT("状态机测试取得实际动画实例"), Animation)) { return false; }
+	const int32 Machine = Animation->GetStateMachineIndex(TEXT("Locomotion"));
+	if (!TestTrue(TEXT("运行实例拥有烘焙后的状态机"), Machine != INDEX_NONE)) { return false; }
+	auto State = [&]() { return Animation->GetCurrentStateName(Machine); };
+	auto CheckRoot = [&]()
+	{
+		const FTransform Root = Mesh->GetSocketTransform(TEXT("root"), RTS_Component);
+		TestTrue(TEXT("实际动画输出根骨平移保持参考原点"), Root.GetLocation().IsNearlyZero(0.05f));
+		TestTrue(TEXT("实际动画输出根骨旋转保持参考姿势"), Root.GetRotation().Equals(FQuat::Identity, 0.001f));
+	};
+	TestEqual(TEXT("站稳后进入 Grounded"), State(), FName(TEXT("Grounded")));
+	const int32 JumpBefore = Animation->JumpSerial;
+	Lab.Character->PressJump();
+	Lab.Advance(0.05f);
+	TestEqual(TEXT("实际起跳进入 Jump 状态"), State(), FName(TEXT("Jump")));
+	TestTrue(TEXT("成功起跳更新只读序号"), Animation->JumpSerial != JumpBefore);
+	Lab.Character->ReleaseJump();
+	const int32 FirstJump = Animation->JumpSerial;
+	Lab.Character->PressJump();
+	Lab.Advance(0.035f);
+	TestEqual(TEXT("上升期间二段跳进入独立状态并重播"), State(), FName(TEXT("DoubleJump")));
+	TestTrue(TEXT("二段跳有新的成功序号且动作时间重新开始"),
+		Animation->JumpSerial != FirstJump && Animation->JumpAnimationTime < 0.08f);
+	Lab.Character->ReleaseJump();
+	CheckRoot();
+	bool bSawFall = false;
+	bool bSawLand = false;
+	for (int32 Index = 0; Index < 100; ++Index)
+	{
+		Lab.Advance(FMannyWorld::StepSeconds);
+		bSawFall |= State() == TEXT("Fall");
+		bSawLand |= State() == TEXT("Land");
+		if (bSawLand && State() == TEXT("Grounded")) { break; }
+	}
+	TestTrue(TEXT("实际下降和落地分别经过 Fall／Land"), bSawFall && bSawLand);
+	TestEqual(TEXT("落地表现结束返回 Grounded"), State(), FName(TEXT("Grounded")));
+	const int32 DashBefore = Animation->DashSerial;
+	TestTrue(TEXT("状态机场景可请求原生冲刺"), Lab.Character->RequestDash());
+	Lab.Advance(0.05f);
+	TestTrue(TEXT("冲刺通过独立覆盖层输出，序号和时间已更新"),
+		Animation->bIsDashing && Animation->DashBlendAlpha > 0.1f
+		&& Animation->DashSerial != DashBefore && Animation->DashAnimationTime < 0.09f);
+	CheckRoot();
+	const int32 ResetBefore = Animation->ResetSerial;
+	Lab.Character->ResetToStart();
+	TestTrue(TEXT("R 同步重绕全部六种动作采样时间"),
+		FMath::IsNearlyZero(Animation->IdleAnimationTime) && FMath::IsNearlyZero(Animation->RunAnimationTime)
+		&& FMath::IsNearlyZero(Animation->JumpAnimationTime) && FMath::IsNearlyZero(Animation->FallAnimationTime)
+		&& FMath::IsNearlyZero(Animation->LandingAnimationTime) && FMath::IsNearlyZero(Animation->DashAnimationTime));
+	// The fixture respawns above the floor; allow physics to land, then the 0.14 s cosmetic blend.
+	Lab.Advance(0.35f);
+	TestTrue(TEXT("R 清理覆盖层并更新复位序号"), Animation->ResetSerial != ResetBefore
+		&& !Animation->bIsDashing && Animation->DashBlendAlpha < 0.1f);
+	TestEqual(TEXT("R 后恢复地面动画"), State(), FName(TEXT("Grounded")));
+	USceneComponent* Sword = Lab.FindSceneComponent(TEXT("MVSword"));
+	if (TestNotNull(TEXT("新动画图仍有右手剑"), Sword))
+	{
+		for (const float Facing : {1.0f, -1.0f})
+		{
+			Lab.Advance(0.05f, Facing);
+			const FVector Expected = Lab.Character->GetActorQuat().RotateVector(Animation->ReadyPose.BladeDirection.GetSafeNormal());
+			TestTrue(TEXT("左右朝向的真实剑轴保持持剑修饰方向"), FVector::DotProduct(Sword->GetUpVector(), Expected) > 0.97f);
+		}
+	}
 	return true;
 }
 

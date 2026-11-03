@@ -20,7 +20,7 @@ struct FMeleeWorld
 {
 
 	UWorld* World = nullptr;
-	AMVCharacter* Character = nullptr;
+	TWeakObjectPtr<AMVCharacter> Character;
 	float StepSeconds;
 	const uint64 SavedFrameCounter = GFrameCounter;
 
@@ -94,7 +94,7 @@ struct FMeleeWorld
 
 	void Tick(float DeltaSeconds, float HorizontalInput = 0.0f)
 	{
-		if (IsValid(Character)) { Character->MoveHorizontal(HorizontalInput); }
+		if (Character.IsValid()) { Character->MoveHorizontal(HorizontalInput); }
 		World->Tick(LEVELTICK_All, DeltaSeconds);
 		++GFrameCounter;
 	}
@@ -314,11 +314,11 @@ bool FMVMeleeBufferAndResetTest::RunTest(const FString& Parameters)
 		UMVHealthComponent* Target = Lab.AddTarget(101, FVector(100, 0, 90));
 		Lab.Begin();
 		UMVMeleeComponent* Melee = Lab.Character->GetMelee();
-		Melee->OnAttackStarted.AddDynamic(Lab.Character, &AMVCharacter::ResetToStart);
+		Melee->OnAttackStarted.AddDynamic(Lab.Character.Get(), &AMVCharacter::ResetToStart);
 		TestTrue(TEXT("攻击开始监听者可以同步复位"), Lab.Character->RequestAttack());
 		Lab.Advance(0.60f);
 		TestEqual(TEXT("开始回调内复位不会留下幽灵命中"), Target->GetHealth(), 3);
-		Melee->OnAttackStarted.RemoveDynamic(Lab.Character, &AMVCharacter::ResetToStart);
+		Melee->OnAttackStarted.RemoveDynamic(Lab.Character.Get(), &AMVCharacter::ResetToStart);
 		TestTrue(TEXT("同步取消后新请求无需等待旧攻击"), Lab.Character->RequestAttack());
 		Lab.Advance(0.12f);
 		TestEqual(TEXT("同步取消后的新攻击正常提交"), Target->GetHealth(), 2);
@@ -333,7 +333,7 @@ bool FMVMeleeBufferAndResetTest::RunTest(const FString& Parameters)
 		Lab.Character->PressJump();
 		Lab.Character->MoveHorizontal(1.0f);
 		Lab.Character->EndPlay(EEndPlayReason::RemovedFromWorld);
-		TestTrue(TEXT("EndPlay 测试角色仍是有效对象，未依赖 Destroy 拦截"), IsValid(Lab.Character));
+		TestTrue(TEXT("EndPlay 测试角色仍是有效对象，未依赖 Destroy 拦截"), Lab.Character.IsValid());
 		TestTrue(TEXT("EndPlay 清理攻击、跳跃意图和移动输入"), !Melee->IsAttacking()
 			&& !Lab.Character->CanExecuteBufferedJump() && Lab.Character->GetPendingMovementInputVector().IsNearlyZero());
 		TestFalse(TEXT("EndPlay 后角色攻击入口保持关闭"), Lab.Character->RequestAttack());

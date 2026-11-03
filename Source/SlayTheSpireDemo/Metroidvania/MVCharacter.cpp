@@ -23,7 +23,10 @@ AMVCharacter::AMVCharacter(const FObjectInitializer& ObjectInitializer)
 	GetMesh()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	GetMesh()->SetGenerateOverlapEvents(false);
 	GetMesh()->SetCanEverAffectNavigation(false);
-	GetMesh()->SetAnimInstanceClass(UMVAnimInstance::StaticClass());
+	UClass* AnimationBlueprint = LoadClass<UMVAnimInstance>(nullptr,
+		TEXT("/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/ABP_MVCharacter.ABP_MVCharacter_C"),
+		nullptr, LOAD_NoWarn | LOAD_Quiet);
+	GetMesh()->SetAnimInstanceClass(AnimationBlueprint ? AnimationBlueprint : UMVAnimInstance::StaticClass());
 	GetMesh()->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
 	GetMesh()->PrimaryComponentTick.TickGroup = TG_PostPhysics;
 	bUseControllerRotationYaw = false;
@@ -132,6 +135,7 @@ void AMVCharacter::CheckJumpInput(float DeltaTime)
 	Super::CheckJumpInput(DeltaTime);
 	if (bWasJumping)
 	{
+		JumpAnimationSerial = JumpAnimationSerial == MAX_int32 ? 1 : JumpAnimationSerial + 1;
 		bJumpRequestPending = false;
 		CoyoteExpiresAt = -1.0;
 		bJumpCutAvailable = true;
@@ -184,6 +188,11 @@ bool AMVCharacter::RequestDash()
 bool AMVCharacter::RequestAttack()
 {
 	return CanRequestAttack() && Melee->RequestAttack();
+}
+
+void AMVCharacter::HandleDashStarted()
+{
+	DashAnimationSerial = DashAnimationSerial == MAX_int32 ? 1 : DashAnimationSerial + 1;
 }
 
 bool AMVCharacter::CanAcceptActionInput() const

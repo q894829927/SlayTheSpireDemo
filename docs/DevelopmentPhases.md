@@ -1,15 +1,22 @@
 # Development Phases
 
-2026-11-03 **状态机迁移 A 准入整理 COMPLETE／VALIDATED，B AnimBP 待实施**：
+2026-11-03 **状态机迁移 B：自动门禁通过，人工 USER_REPORTED_FAIL／攻击表现修正中**：
+真实 `ABP_MVCharacter` 已创建、编译保存并重载，原生类只提供快照／时钟／持剑数学；图中五态、20 转场、外层 Dash 与 19 个骨骼修饰已核对。
+最终聚焦自动化 **12／12 PASS、0 错误、101 条缺网格 `hand_r` 警告，3.7493181 s**；精确 AnimBP 的原图受控 Pawn 核验通过，无输入注入，观察回调已退役。
+用户随后反馈“攻击动作只有手动，其他部位没动，很僵硬”，B 人工结果为 **`USER_REPORTED_FAIL`**，当前进行全身攻击协同表现修正，玩法规则保持。
+**USER ACTION REQUIRED**：修正后复验攻击的身体协同、跑跳衔接与原手感；尚无 B 人工通过回执。
+实际证据和中文清单见 [状态机实施记录](MetroidvaniaStateMachineImplementation.md)。以下保留此前各批当时的结果。
+
+2026-11-03 **状态机迁移 A 准入整理 COMPLETE／VALIDATED**：
 用户已批准先整理入口，再迁移 AnimBP。角色统一请求与取消，组件兼容入口也检查相同跨动作准入；移动和近战保留各自权威状态与计时。
-规定生成／构建及本次聚焦 11／11 自动化通过；原资源、地图和用户改动 SHA 保持。A 没有新增视觉门禁，B 动画迁移完成后需要用户 PIE 验收。
+规定生成／构建及该批聚焦 11／11 自动化通过；原资源、地图和用户改动 SHA 保持。A 没有新增视觉门禁；后续 B 的当前人工结果见上文。
 方案与分批证据见 [状态机方案](MetroidvaniaStateMachinePlan.md)、[实施记录](MetroidvaniaStateMachineImplementation.md)。
 
 2026-11-03 **可编辑角色 BP 入口 COMPLETE／VALIDATED**：
 补齐 `/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/BP_MVCharacter`，直接继承原生 `MVCharacter`。
 现有平台 GameMode 默认生成此 BP，原生跑跳、近战与动画逻辑继续继承；该资产提供模型及参数的蓝图编辑入口。
 UE MCP 创建／编译／定向保存、规定工程生成／Editor 构建、扩展 `Manny.NativeAssembly` 和真实 `L_MV_3CLab` 受控 Pawn 检查通过。
-动画仍使用原生 `MVAnimInstance`，本批没有迁移 AnimBP 或开发新动作状态机；用法与证据见 [Manny 实施记录第 7 节](MetroidvaniaMannyImplementation.md#7-角色蓝图补齐)。
+该批当时动画仍使用原生 `MVAnimInstance`，没有迁移 AnimBP 或开发新动作状态机；后续 B 状态见顶部。用法与历史证据见 [Manny 实施记录第 7 节](MetroidvaniaMannyImplementation.md#7-角色蓝图补齐)。
 
 2026-11-03 **Manny 的 Metroidvania 目录副本 COMPLETE／VALIDATED**：
 按用户要求将模型、骨架、动作、材质及所需依赖共 29 包独立复制到

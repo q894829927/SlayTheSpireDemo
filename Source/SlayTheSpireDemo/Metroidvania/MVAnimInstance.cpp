@@ -2,12 +2,7 @@
 
 #include "MVCharacter.h"
 #include "MVCharacterVisualComponent.h"
-#include "Animation/AnimInstanceProxy.h"
-#include "Animation/AnimNode_SequencePlayer.h"
-#include "Animation/AnimNodeSpaceConversions.h"
 #include "Animation/AnimSequence.h"
-#include "AnimNodes/AnimNode_TwoWayBlend.h"
-#include "BoneControllers/AnimNode_ModifyBone.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Engine/SkeletalMesh.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -23,201 +18,6 @@ namespace
 		return Result;
 	}
 }
-
-struct FMVAnimInstanceProxy final : FAnimInstanceProxy
-{
-	using Super = FAnimInstanceProxy;
-	FAnimNode_SequencePlayer_Standalone Idle, Run, Jump, Fall, Land, Dash;
-	FAnimNode_TwoWayBlend GroundBlend, AirBlend, GroundAirBlend, LandBlend, DashBlend;
-	FAnimNode_ConvertLocalToComponentSpace ToComponent;
-	FAnimNode_ModifyBone RootLock;
-	FAnimNode_ModifyBone Arm[3];
-	FAnimNode_ModifyBone Fingers[15];
-	FAnimNode_ConvertComponentToLocalSpace ToLocal;
-	FQuat ReferenceArmRotation[3];
-	FVector ReferenceArmDirection[2];
-	bool bReferenceArmValid = false;
-	bool bWasGrounded = true;
-	bool bWasDashing = false;
-	int32 PreviousJumpCount = 0;
-	float LandingRemaining = 0.0f;
-	uint32 AppliedResetSerial = 0;
-
-	explicit FMVAnimInstanceProxy(UAnimInstance* Instance) : FAnimInstanceProxy(Instance)
-	{
-		for (FQuat& Rotation : ReferenceArmRotation) { Rotation = FQuat::Identity; }
-		for (FVector& Direction : ReferenceArmDirection) { Direction = FVector::ForwardVector; }
-		GroundBlend.A.SetLinkNode(&Idle); GroundBlend.B.SetLinkNode(&Run);
-		AirBlend.A.SetLinkNode(&Jump); AirBlend.B.SetLinkNode(&Fall);
-		GroundAirBlend.A.SetLinkNode(&GroundBlend); GroundAirBlend.B.SetLinkNode(&AirBlend);
-		LandBlend.A.SetLinkNode(&GroundAirBlend); LandBlend.B.SetLinkNode(&Land);
-		DashBlend.A.SetLinkNode(&LandBlend); DashBlend.B.SetLinkNode(&Dash);
-		ToComponent.LocalPose.SetLinkNode(&DashBlend);
-		// Lock only the visual root, preserving the pelvis/legs and the shared source assets.
-		RootLock.BoneToModify.BoneName = TEXT("root");
-		RootLock.TranslationMode = BMM_Replace;
-		RootLock.TranslationSpace = BCS_ComponentSpace;
-		RootLock.RotationMode = BMM_Replace;
-		RootLock.RotationSpace = BCS_ComponentSpace;
-		RootLock.Alpha = 0.0f;
-		RootLock.ComponentPose.SetLinkNode(&ToComponent);
-		const FName ArmBones[] = { TEXT("upperarm_r"), TEXT("lowerarm_r"), TEXT("hand_r") };
-		FAnimNode_Base* Previous = &RootLock;
-		for (int32 Index = 0; Index < 3; ++Index)
-		{
-			Arm[Index].BoneToModify.BoneName = ArmBones[Index];
-			Arm[Index].RotationMode = BMM_Replace;
-			Arm[Index].RotationSpace = BCS_ComponentSpace;
-			Arm[Index].ComponentPose.SetLinkNode(Previous);
-			Previous = &Arm[Index];
-		}
-		const TCHAR* FingerNames[] = { TEXT("thumb"), TEXT("index"), TEXT("middle"), TEXT("ring"), TEXT("pinky") };
-		for (int32 Finger = 0; Finger < 5; ++Finger)
-		{
-			for (int32 Joint = 0; Joint < 3; ++Joint)
-			{
-				FAnimNode_ModifyBone& Node = Fingers[Finger * 3 + Joint];
-				Node.BoneToModify.BoneName = FName(*FString::Printf(TEXT("%s_0%d_r"), FingerNames[Finger], Joint + 1));
-				Node.RotationMode = BMM_Additive;
-				Node.RotationSpace = BCS_ParentBoneSpace;
-				Node.ComponentPose.SetLinkNode(Previous);
-				Previous = &Node;
-			}
-		}
-		ToLocal.ComponentPose.SetLinkNode(Previous);
-	}
-
-	virtual FAnimNode_Base* GetCustomRootNode() override { return &ToLocal; }
-	virtual void GetCustomNodes(TArray<FAnimNode_Base*>& OutNodes) override
-	{
-		OutNodes.Append({ &Idle, &Run, &Jump, &Fall, &Land, &Dash, &GroundBlend, &AirBlend,
-			&GroundAirBlend, &LandBlend, &DashBlend, &ToComponent, &RootLock, &ToLocal });
-		for (FAnimNode_ModifyBone& Node : Arm) { OutNodes.Add(&Node); }
-		for (FAnimNode_ModifyBone& Node : Fingers) { OutNodes.Add(&Node); }
-	}
-
-	virtual void Initialize(UAnimInstance* Instance) override
-	{
-		UMVAnimInstance* Animation = CastChecked<UMVAnimInstance>(Instance);
-		Idle.SetSequence(Animation->IdleAnimation); Run.SetSequence(Animation->RunAnimation);
-		Jump.SetSequence(Animation->JumpAnimation); Fall.SetSequence(Animation->FallAnimation);
-		Land.SetSequence(Animation->LandAnimation); Dash.SetSequence(Animation->DashAnimation);
-		Jump.SetLoopAnimation(false); Land.SetLoopAnimation(false); Dash.SetLoopAnimation(false);
-		Super::Initialize(Instance);
-		CacheReferenceArm(Instance->GetSkelMeshComponent());
-	}
-
-	void CacheReferenceArm(const USkeletalMeshComponent* Mesh)
-	{
-		if (!Mesh || !Mesh->GetSkeletalMeshAsset()) { return; }
-		const FReferenceSkeleton& ReferenceSkeleton = Mesh->GetSkeletalMeshAsset()->GetRefSkeleton();
-		TArray<FTransform> ComponentPose = ReferenceSkeleton.GetRefBonePose();
-		for (int32 Index = 1; Index < ComponentPose.Num(); ++Index)
-		{
-			ComponentPose[Index] *= ComponentPose[ReferenceSkeleton.GetParentIndex(Index)];
-		}
-		const int32 RootIndex = ReferenceSkeleton.FindBoneIndex(TEXT("root"));
-		if (RootIndex != INDEX_NONE)
-		{
-			RootLock.Translation = ComponentPose[RootIndex].GetTranslation();
-			RootLock.Rotation = ComponentPose[RootIndex].GetRotation().Rotator();
-			RootLock.Alpha = 1.0f;
-		}
-		const int32 Upper = ReferenceSkeleton.FindBoneIndex(TEXT("upperarm_r"));
-		const int32 Lower = ReferenceSkeleton.FindBoneIndex(TEXT("lowerarm_r"));
-		const int32 Hand = ReferenceSkeleton.FindBoneIndex(TEXT("hand_r"));
-		if (Upper == INDEX_NONE || Lower == INDEX_NONE || Hand == INDEX_NONE) { return; }
-		ReferenceArmRotation[0] = ComponentPose[Upper].GetRotation();
-		ReferenceArmRotation[1] = ComponentPose[Lower].GetRotation();
-		ReferenceArmRotation[2] = ComponentPose[Hand].GetRotation();
-		ReferenceArmDirection[0] = (ComponentPose[Lower].GetLocation() - ComponentPose[Upper].GetLocation()).GetSafeNormal();
-		ReferenceArmDirection[1] = (ComponentPose[Hand].GetLocation() - ComponentPose[Lower].GetLocation()).GetSafeNormal();
-		bReferenceArmValid = true;
-	}
-
-	void ResetPlayers()
-	{
-		for (FAnimNode_SequencePlayer_Standalone* Player : { &Idle, &Run, &Jump, &Fall, &Land, &Dash })
-		{
-			Player->SetAccumulatedTime(0.0f);
-		}
-		GroundBlend.Alpha = AirBlend.Alpha = GroundAirBlend.Alpha = LandBlend.Alpha = DashBlend.Alpha = 0.0f;
-		LandingRemaining = 0.0f;
-		bWasGrounded = true;
-		bWasDashing = false;
-		PreviousJumpCount = 0;
-	}
-
-	virtual void PreUpdate(UAnimInstance* Instance, float DeltaSeconds) override
-	{
-		Super::PreUpdate(Instance, DeltaSeconds);
-		UMVAnimInstance* Animation = CastChecked<UMVAnimInstance>(Instance);
-		AMVCharacter* Owner = Cast<AMVCharacter>(Instance->TryGetPawnOwner());
-		if (!Owner) { return; }
-		const UCharacterMovementComponent* Movement = Owner->GetCharacterMovement();
-		UMVCharacterVisualComponent* Visual = Owner->FindComponentByClass<UMVCharacterVisualComponent>();
-		if (AppliedResetSerial != Animation->ResetSerial)
-		{
-			ResetPlayers();
-			AppliedResetSerial = Animation->ResetSerial;
-		}
-		const float Step = FMath::Max(0.0f, DeltaSeconds);
-		const FVector Velocity = Owner->GetVelocity();
-		const bool bGrounded = Movement->IsMovingOnGround();
-		const bool bDashing = Owner->IsDashing();
-		const float BlendAlpha = 1.0f - FMath::Exp(-Step / FMath::Max(0.01f, Animation->TransitionTime));
-		Animation->GroundSpeed = FMath::Abs(Velocity.X);
-		if (Owner->JumpCurrentCount > PreviousJumpCount && Velocity.Z > 0.0f) { Jump.SetAccumulatedTime(0.0f); }
-		if (bDashing && !bWasDashing) { Dash.SetAccumulatedTime(0.0f); }
-		if (bGrounded && !bWasGrounded && !bWasDashing)
-		{
-			Land.SetAccumulatedTime(0.0f);
-			LandingRemaining = Animation->LandingBlendTime;
-		}
-		else { LandingRemaining = FMath::Max(0.0f, LandingRemaining - Step); }
-		if (!bGrounded) { LandingRemaining = 0.0f; }
-		Run.SetPlayRate(FMath::Clamp(Animation->GroundSpeed / FMath::Max(1.0f, Animation->RunReferenceSpeed), 0.25f, 1.8f));
-		GroundBlend.Alpha = FMath::Lerp(GroundBlend.Alpha, FMath::Clamp(Animation->GroundSpeed / 150.0f, 0.0f, 1.0f), BlendAlpha);
-		AirBlend.Alpha = FMath::Lerp(AirBlend.Alpha, Velocity.Z > 10.0f ? 0.0f : 1.0f, BlendAlpha);
-		GroundAirBlend.Alpha = FMath::Lerp(GroundAirBlend.Alpha, bGrounded ? 0.0f : 1.0f, BlendAlpha);
-		LandBlend.Alpha = Land.GetSequence() ? FMath::Clamp(LandingRemaining / FMath::Max(0.01f, Animation->LandingBlendTime), 0.0f, 1.0f) : 0.0f;
-		DashBlend.Alpha = FMath::Lerp(DashBlend.Alpha, bDashing && Dash.GetSequence() ? 1.0f : 0.0f, BlendAlpha);
-		Animation->LocomotionState = bDashing ? TEXT("Dash") : !bGrounded ? (Velocity.Z > 10.0f ? TEXT("Jump") : TEXT("Fall"))
-			: LandingRemaining > 0.0f ? TEXT("Land") : Animation->GroundSpeed > 5.0f ? TEXT("Run") : TEXT("Idle");
-		Animation->AttackPhase = EMVMeleePhase::Idle;
-		Animation->AttackProgress = 0.0f;
-		if (Visual) { Visual->GetAttackPose(Animation->AttackPhase, Animation->AttackProgress); }
-		FMVSwordArmPose Pose = Animation->ReadyPose;
-		const float Progress = FMath::SmoothStep(0.0f, 1.0f, Animation->AttackProgress);
-		switch (Animation->AttackPhase)
-		{
-		case EMVMeleePhase::Windup: Pose = BlendArmPose(Animation->ReadyPose, Animation->WindupPose, Progress); break;
-		case EMVMeleePhase::Active: Pose = BlendArmPose(Animation->WindupPose, Animation->StrikePose, Progress); break;
-		case EMVMeleePhase::Recovery: Pose = BlendArmPose(Animation->StrikePose, Animation->ReadyPose, Progress); break;
-		default: break;
-		}
-		const FQuat CharacterToMesh = Instance->GetSkelMeshComponent()->GetRelativeRotation().Quaternion().Inverse();
-		const FVector Desired[] = { Pose.UpperArmDirection, Pose.ForearmDirection, Pose.BladeDirection };
-		const FVector HandAxis = Visual ? Visual->SwordGripRotation.RotateVector(FVector::UpVector) : FVector::UpVector;
-		for (int32 Index = 0; Index < 3; ++Index)
-		{
-			const FVector Reference = Index < 2 ? ReferenceArmDirection[Index] : ReferenceArmRotation[2].RotateVector(HandAxis);
-			const FVector Target = CharacterToMesh.RotateVector(Desired[Index]).GetSafeNormal();
-			Arm[Index].Alpha = bReferenceArmValid && !Target.IsNearlyZero() ? 1.0f : 0.0f;
-			if (Arm[Index].Alpha > 0.0f)
-			{
-				Arm[Index].Rotation = (FQuat::FindBetweenNormals(Reference, Target) * ReferenceArmRotation[Index]).Rotator();
-			}
-		}
-		for (int32 Index = 0; Index < 15; ++Index)
-		{
-			Fingers[Index].Rotation = Index < 3 ? Animation->ThumbCurl : Animation->FingerCurl;
-		}
-		PreviousJumpCount = Owner->JumpCurrentCount;
-		bWasGrounded = bGrounded;
-		bWasDashing = bDashing;
-	}
-};
 
 UMVAnimInstance::UMVAnimInstance()
 {
@@ -236,13 +36,179 @@ UMVAnimInstance::UMVAnimInstance()
 	StrikePose.BladeDirection = FVector(0.7f, 0.0f, -0.7f);
 }
 
-void UMVAnimInstance::ResetVisualAnimation()
+void UMVAnimInstance::NativeInitializeAnimation()
 {
-	++ResetSerial;
-	GroundSpeed = AttackProgress = 0.0f;
-	LocomotionState = TEXT("Idle");
-	AttackPhase = EMVMeleePhase::Idle;
+	Super::NativeInitializeAnimation();
+	RootMotionMode = ERootMotionMode::IgnoreRootMotion;
+	CacheReferencePose();
+	ResetVisualAnimation();
 }
 
-FAnimInstanceProxy* UMVAnimInstance::CreateAnimInstanceProxy() { return new FMVAnimInstanceProxy(this); }
-void UMVAnimInstance::DestroyAnimInstanceProxy(FAnimInstanceProxy* InProxy) { delete InProxy; }
+void UMVAnimInstance::ResetSnapshot()
+{
+	GroundSpeed = VerticalSpeed = AttackProgress = 0.0f;
+	bIsGrounded = bPlayGrounded = true;
+	bIsDashing = bPlayJump = bPlayDoubleJump = bPlayFall = bPlayLand = false;
+	JumpCount = 0;
+	LocomotionState = TEXT("Idle");
+	AttackPhase = EMVMeleePhase::Idle;
+	RunPlayRate = 0.25f;
+	GroundBlendAlpha = LandingAlpha = DashBlendAlpha = 0.0f;
+	IdleAnimationTime = RunAnimationTime = 0.0f;
+	JumpAnimationTime = FallAnimationTime = LandingAnimationTime = DashAnimationTime = 0.0f;
+	LandingRemaining = 0.0f;
+	bWasGrounded = true;
+	bWasDashing = false;
+}
+
+void UMVAnimInstance::ResetVisualAnimation()
+{
+	ResetSerial = ResetSerial == MAX_int32 ? 1 : ResetSerial + 1;
+	ResetSnapshot();
+	const AMVCharacter* Owner = Cast<AMVCharacter>(TryGetPawnOwner());
+	JumpSerial = Owner ? Owner->GetJumpAnimationSerial() : 0;
+	DashSerial = Owner ? Owner->GetDashAnimationSerial() : 0;
+	PreviousJumpSerial = JumpSerial;
+	PreviousDashSerial = DashSerial;
+	UpdateSwordPose(Owner ? Owner->FindComponentByClass<UMVCharacterVisualComponent>() : nullptr);
+}
+
+void UMVAnimInstance::CacheReferencePose()
+{
+	bReferenceArmValid = false;
+	RootLockAlpha = 0.0f;
+	RootTranslation = FVector::ZeroVector;
+	RootRotation = FRotator::ZeroRotator;
+	const USkeletalMeshComponent* Mesh = GetSkelMeshComponent();
+	if (!Mesh || !Mesh->GetSkeletalMeshAsset()) { return; }
+	const FReferenceSkeleton& ReferenceSkeleton = Mesh->GetSkeletalMeshAsset()->GetRefSkeleton();
+	TArray<FTransform> ComponentPose = ReferenceSkeleton.GetRefBonePose();
+	for (int32 Index = 1; Index < ComponentPose.Num(); ++Index)
+	{
+		ComponentPose[Index] *= ComponentPose[ReferenceSkeleton.GetParentIndex(Index)];
+	}
+	const int32 RootIndex = ReferenceSkeleton.FindBoneIndex(TEXT("root"));
+	if (RootIndex != INDEX_NONE)
+	{
+		RootTranslation = ComponentPose[RootIndex].GetTranslation();
+		RootRotation = ComponentPose[RootIndex].GetRotation().Rotator();
+		RootLockAlpha = 1.0f;
+	}
+	const int32 Upper = ReferenceSkeleton.FindBoneIndex(TEXT("upperarm_r"));
+	const int32 Lower = ReferenceSkeleton.FindBoneIndex(TEXT("lowerarm_r"));
+	const int32 Hand = ReferenceSkeleton.FindBoneIndex(TEXT("hand_r"));
+	if (Upper == INDEX_NONE || Lower == INDEX_NONE || Hand == INDEX_NONE) { return; }
+	ReferenceArmRotation[0] = ComponentPose[Upper].GetRotation();
+	ReferenceArmRotation[1] = ComponentPose[Lower].GetRotation();
+	ReferenceArmRotation[2] = ComponentPose[Hand].GetRotation();
+	ReferenceArmDirection[0] = (ComponentPose[Lower].GetLocation() - ComponentPose[Upper].GetLocation()).GetSafeNormal();
+	ReferenceArmDirection[1] = (ComponentPose[Hand].GetLocation() - ComponentPose[Lower].GetLocation()).GetSafeNormal();
+	bReferenceArmValid = true;
+}
+
+void UMVAnimInstance::UpdateSwordPose(const UMVCharacterVisualComponent* Visual)
+{
+	FMVSwordArmPose Pose = ReadyPose;
+	const float Progress = FMath::SmoothStep(0.0f, 1.0f, AttackProgress);
+	switch (AttackPhase)
+	{
+	case EMVMeleePhase::Windup: Pose = BlendArmPose(ReadyPose, WindupPose, Progress); break;
+	case EMVMeleePhase::Active: Pose = BlendArmPose(WindupPose, StrikePose, Progress); break;
+	case EMVMeleePhase::Recovery: Pose = BlendArmPose(StrikePose, ReadyPose, Progress); break;
+	default: break;
+	}
+	const USkeletalMeshComponent* Mesh = GetSkelMeshComponent();
+	const FQuat CharacterToMesh = Mesh ? Mesh->GetRelativeRotation().Quaternion().Inverse() : FQuat::Identity;
+	const FVector Desired[] = {Pose.UpperArmDirection, Pose.ForearmDirection, Pose.BladeDirection};
+	const FVector HandAxis = Visual ? Visual->SwordGripRotation.RotateVector(FVector::UpVector) : FVector::UpVector;
+	FRotator* Rotations[] = {&UpperArmRotation, &ForearmRotation, &HandRotation};
+	SwordPoseAlpha = bReferenceArmValid ? 1.0f : 0.0f;
+	for (int32 Index = 0; Index < 3; ++Index)
+	{
+		const FVector Reference = Index < 2 ? ReferenceArmDirection[Index] : ReferenceArmRotation[2].RotateVector(HandAxis);
+		const FVector Target = CharacterToMesh.RotateVector(Desired[Index]).GetSafeNormal();
+		if (!bReferenceArmValid || Target.IsNearlyZero())
+		{
+			SwordPoseAlpha = 0.0f;
+			*Rotations[Index] = FRotator::ZeroRotator;
+			continue;
+		}
+		*Rotations[Index] = (FQuat::FindBetweenNormals(Reference, Target) * ReferenceArmRotation[Index]).Rotator();
+	}
+}
+
+void UMVAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
+{
+	Super::NativeUpdateAnimation(DeltaSeconds);
+	const float Step = FMath::Max(0.0f, DeltaSeconds);
+	const AMVCharacter* Owner = Cast<AMVCharacter>(TryGetPawnOwner());
+	if (!Owner || !Owner->GetCharacterMovement())
+	{
+		// The AnimBP preview has a mesh but no gameplay pawn.
+		const float PreviousIdleTime = IdleAnimationTime;
+		ResetSnapshot();
+		const float IdleLength = IdleAnimation ? IdleAnimation->GetPlayLength() : 0.0f;
+		IdleAnimationTime = IdleLength > 0.0f ? FMath::Fmod(PreviousIdleTime + Step, IdleLength) : 0.0f;
+		UpdateSwordPose(nullptr);
+		return;
+	}
+	const bool bWasPlayingFall = bPlayFall;
+	const FVector Velocity = Owner->GetVelocity();
+	GroundSpeed = FMath::Abs(Velocity.X);
+	VerticalSpeed = Velocity.Z;
+	bIsGrounded = Owner->GetCharacterMovement()->IsMovingOnGround();
+	bIsDashing = Owner->IsDashing();
+	JumpCount = Owner->JumpCurrentCount;
+	JumpSerial = Owner->GetJumpAnimationSerial();
+	DashSerial = Owner->GetDashAnimationSerial();
+	const bool bNewJump = JumpSerial != PreviousJumpSerial;
+	const bool bNewDash = DashSerial != PreviousDashSerial || (bIsDashing && !bWasDashing);
+	const bool bLanded = bIsGrounded && !bWasGrounded && !bWasDashing && !bNewJump;
+
+	if (bLanded) { LandingRemaining = LandingBlendTime; }
+	else { LandingRemaining = FMath::Max(0.0f, LandingRemaining - Step); }
+	if (!bIsGrounded || bIsDashing || bNewJump) { LandingRemaining = 0.0f; }
+	const float BlendAlpha = 1.0f - FMath::Exp(-Step / FMath::Max(0.01f, TransitionTime));
+	RunPlayRate = FMath::Clamp(GroundSpeed / FMath::Max(1.0f, RunReferenceSpeed), 0.25f, 1.8f);
+	const float IdleLength = IdleAnimation ? IdleAnimation->GetPlayLength() : 0.0f;
+	const float RunLength = RunAnimation ? RunAnimation->GetPlayLength() : 0.0f;
+	IdleAnimationTime = IdleLength > 0.0f ? FMath::Fmod(IdleAnimationTime + Step, IdleLength) : 0.0f;
+	RunAnimationTime = RunLength > 0.0f ? FMath::Fmod(RunAnimationTime + Step * RunPlayRate, RunLength) : 0.0f;
+	GroundBlendAlpha = FMath::Lerp(GroundBlendAlpha, FMath::Clamp(GroundSpeed / 150.0f, 0.0f, 1.0f), BlendAlpha);
+	LandingAlpha = LandAnimation ? FMath::Clamp(LandingRemaining / FMath::Max(0.01f, LandingBlendTime), 0.0f, 1.0f) : 0.0f;
+	DashBlendAlpha = FMath::Lerp(DashBlendAlpha, bIsDashing && DashAnimation ? 1.0f : 0.0f, BlendAlpha);
+
+	// The locomotion state machine keeps running beneath the outer dash blend.
+	bPlayLand = bIsGrounded && LandingAlpha > 0.0f;
+	bPlayGrounded = bIsGrounded && !bPlayLand;
+	bPlayJump = !bIsGrounded && VerticalSpeed > 10.0f && JumpCount < 2;
+	bPlayDoubleJump = !bIsGrounded && VerticalSpeed > 10.0f && JumpCount >= 2;
+	bPlayFall = !bIsGrounded && VerticalSpeed <= 10.0f;
+
+	const float JumpLength = JumpAnimation ? JumpAnimation->GetPlayLength() : 0.0f;
+	// Outgoing evaluator poses keep advancing through the state-machine crossfade.
+	if (bNewJump) { JumpAnimationTime = 0.0f; }
+	else if (JumpSerial > 0) { JumpAnimationTime = FMath::Min(JumpAnimationTime + Step, JumpLength); }
+	const float FallLength = FallAnimation ? FallAnimation->GetPlayLength() : 0.0f;
+	FallAnimationTime = bPlayFall && !bWasPlayingFall ? 0.0f
+		: FallLength > 0.0f ? FMath::Fmod(FallAnimationTime + Step, FallLength) : 0.0f;
+	if (bLanded) { LandingAnimationTime = 0.0f; }
+	else if (LandAnimation && (bPlayLand || LandingAnimationTime > 0.0f))
+	{
+		LandingAnimationTime = FMath::Min(LandingAnimationTime + Step, LandAnimation->GetPlayLength());
+	}
+	if (bNewDash) { DashAnimationTime = 0.0f; }
+	else if (DashSerial > 0 && DashAnimation) { DashAnimationTime = FMath::Min(DashAnimationTime + Step, DashAnimation->GetPlayLength()); }
+
+	LocomotionState = bIsDashing ? TEXT("Dash") : !bIsGrounded ? (VerticalSpeed > 10.0f ? TEXT("Jump") : TEXT("Fall"))
+		: LandingRemaining > 0.0f ? TEXT("Land") : GroundSpeed > 5.0f ? TEXT("Run") : TEXT("Idle");
+	AttackPhase = EMVMeleePhase::Idle;
+	AttackProgress = 0.0f;
+	const UMVCharacterVisualComponent* Visual = Owner->FindComponentByClass<UMVCharacterVisualComponent>();
+	if (Visual) { Visual->GetAttackPose(AttackPhase, AttackProgress); }
+	UpdateSwordPose(Visual);
+	PreviousJumpSerial = JumpSerial;
+	PreviousDashSerial = DashSerial;
+	bWasGrounded = bIsGrounded;
+	bWasDashing = bIsDashing;
+}

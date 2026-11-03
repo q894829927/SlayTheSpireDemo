@@ -64,6 +64,9 @@ public:
 	UMVMeleeComponent* GetMelee() const { return Melee; }
 	UFUNCTION(BlueprintPure, Category = "Metroidvania|Movement")
 	float GetFacingSign() const { return FacingSign; }
+	/** Accepted motion facts for animation replay; these counters never grant abilities. */
+	int32 GetJumpAnimationSerial() const { return JumpAnimationSerial; }
+	int32 GetDashAnimationSerial() const { return DashAnimationSerial; }
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Metroidvania|Jump", meta = (ClampMin = "0"))
 	float CoyoteTime = 0.10f;
@@ -90,6 +93,7 @@ private:
 	friend class UMVCharacterMovementComponent;
 	bool CanAcceptActionInput() const;
 	void CancelActions();
+	void HandleDashStarted();
 	void HandleMovementUpdated();
 	void ApplyReleasedJumpCut();
 	UFUNCTION()
@@ -109,6 +113,8 @@ private:
 	bool bCameraInitialized = false;
 	bool bEndingPlay = false;
 	bool bCancellingActions = false;
+	int32 JumpAnimationSerial = 0;
+	int32 DashAnimationSerial = 0;
 	float FacingSign = 1.0f;
 	double JumpBufferExpiresAt = -1.0;
 	double CoyoteExpiresAt = -1.0;

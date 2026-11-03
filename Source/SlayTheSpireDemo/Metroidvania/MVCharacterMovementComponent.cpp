@@ -31,7 +31,7 @@ float UMVCharacterMovementComponent::GetDashCooldownRemaining() const
 
 bool UMVCharacterMovementComponent::RequestDash(float Direction)
 {
-	const AMVCharacter* Character = Cast<AMVCharacter>(CharacterOwner);
+	AMVCharacter* Character = Cast<AMVCharacter>(CharacterOwner);
 	if (!Character || !Character->CanRequestDash() || !HasValidData() || GetDashCooldownRemaining() > 0.0f
 		|| (!IsMovingOnGround() && !IsFalling()) || (!IsMovingOnGround() && bAirDashUsed)
 		|| !FMath::IsFinite(Direction) || FMath::IsNearlyZero(Direction)
@@ -44,6 +44,7 @@ bool UMVCharacterMovementComponent::RequestDash(float Direction)
 	DashTimeRemaining = DashDuration;
 	SetMovementMode(MOVE_Custom, DashMode);
 	Velocity = FVector(DashDirection * DashSpeed, 0.0f, 0.0f);
+	Character->HandleDashStarted();
 	return true;
 }
 

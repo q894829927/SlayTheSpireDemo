@@ -10,12 +10,18 @@ public class SlayTheSpireDemoTests : ModuleRules
 
 		PrivateDependencyModuleNames.AddRange(new string[]
 		{
+			"AnimGraph",
+			"AnimGraphRuntime",
 			"AssetRegistry",
+			"AssetTools",
+			"BlueprintGraph",
 			"Core",
 			"CoreUObject",
 			"Engine",
 			"InputCore",
+			"Json",
 			"UMG",
+			"UnrealEd",
 			"SlayTheSpireDemo"
 		});
 
