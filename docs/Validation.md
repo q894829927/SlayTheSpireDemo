@@ -1,6 +1,24 @@
 # Validation
 
-## 2026-11-03 状态机迁移 B（自动门禁通过／人工 USER_REPORTED_FAIL，表现修正中）
+## 2026-11-03 C：真实攻击片段与全身协同（自动门禁通过／攻击 USER_DEFERRED）
+
+已接入本地 `Combat/MM_Attack_01`，站立攻击采用全身片段，跑动／空中攻击保留底层腿部并叠加上身；
+制作、保存及重载通过，见 [c-authoring.json](references/metroidvania/state-machine/c-authoring.json)、[c-reload.json](references/metroidvania/state-machine/c-reload.json)。
+模板攻击片段来源记录见 [c-attack-source.json](references/metroidvania/state-machine/c-attack-source.json)。
+规定工程生成 PASS 8.14 s、Editor 构建 PASS 78.01 s；构建有 1 条 `GetObjectsWithOuter` 废弃 API 的 C4996 警告。
+
+最终 UE MCP 聚焦 **13／13 PASS、0 错误、100 条故障注入警告，3.7474827766 s**，见 [c-automation.json](references/metroidvania/state-machine/c-automation.json)。
+100 条警告全部归于 `Manny.MissingPresentationCannotGateGameplay` 的缺网格 `hand_r` 消息。
+新增真实骨骼集成检查覆盖站立脊柱／左臂协同、移动和空中腿部底层保留、Root 稳定及 Reset 后恢复 Ready；不把数值通过扩大为主观动作质量通过。
+原图的精确 AnimBP 受控 Pawn 核验通过，该只读核验脚本不注入输入、不修改地图或保存资源，回调已退役，见 [c-pie.json](references/metroidvania/state-machine/c-pie.json)。
+其后的临时预览桥执行过一次攻击采样，检查视角与状态在交互期间发生变化，未将该采样记为视觉通过；预览桥随后退役，再开启正常镜头的新 PIE 供用户验收。
+
+用户回执：“其余操作和图调试都正常”，对应 `USER_REPORTED_PASS`。
+攻击回执：“仍有问题，先暂时这样吧，下一步再调整”，对应 **`USER_DEFERRED`，攻击未通过**。
+本轮停止后续视觉调参并收口，后续攻击优化依用户安排；保留 B 先前的人工失败历史。
+本批不记为全面人工通过或封板，详细范围与保护记录见 [状态机实施记录](MetroidvaniaStateMachineImplementation.md)。
+
+## 2026-11-03 状态机迁移 B 历史（自动门禁通过／人工 USER_REPORTED_FAIL）
 
 真实 `ABP_MVCharacter` 创建、编译保存及重载检查通过：父类为 `MVAnimInstance`，五态／20 转场、外层 Dash、19 个 ModifyBone 和六个本地片段采样已核对，无测试模块运行依赖。
 制作与转场修正证据为 [b-authoring.json](references/metroidvania/state-machine/b-authoring.json)、[b-transition-fix.json](references/metroidvania/state-machine/b-transition-fix.json)，重载见 [b-reload.json](references/metroidvania/state-machine/b-reload.json)。
@@ -15,8 +33,8 @@
 这是运行装配证据，没有重新执行旧 Action PIE，也不单独证明连续动作或手感。
 
 用户随后反馈“攻击动作只有手动，其他部位没动，很僵硬”，B 人工验收记为 **`USER_REPORTED_FAIL`**。
-当前修正全身攻击协同表现；上述是该修正前已取得的自动证据，人工门禁保持未通过。
-**USER ACTION REQUIRED**：修正后复验全身挥击、跑跳衔接、原手感及图调试观察；完整范围见 [状态机实施记录](MetroidvaniaStateMachineImplementation.md)。
+这是该批当时的人工结果；随后实施 C，当前用户回执与停止调参决定见上方条目，历史 B 失败保留。
+上述报告仍属于 B 当时的自动证据，完整范围见 [状态机实施记录](MetroidvaniaStateMachineImplementation.md)。
 
 ## 2026-11-03 状态机迁移 A：行为准入（COMPLETE／VALIDATED）
 
@@ -28,7 +46,7 @@ UE MCP 显式执行 `SlayTheSpireDemo.Metroidvania` 的 11 项，**11／11 PASS�
 
 源／副本资源、角色 BP、两张原地图、材质、用户 HUD 与预存 Editor 配置 SHA 核对通过；未写入旧资产。
 初次 dirty 查询处于 PIE，UE 资产接口返回不可用；MCP 停止 PIE 后确认 BP 和地图均未修改，再正常关闭并构建。
-A 当时没有动画或布局变化，不新增人工视觉验收；后续 B 的自动证据及当前人工修正状态另列于上方。
+A 当时没有动画或布局变化，不新增人工视觉验收；后续 B／C 的自动证据及当前用户回执另列于上方。
 完整范围及 [自动化](references/metroidvania/state-machine/a-automation.json)、[保护证据](references/metroidvania/state-machine/a-preservation.json) 见 [实施记录](MetroidvaniaStateMachineImplementation.md)。
 
 ## 2026-11-03 可编辑角色 BP 入口（COMPLETE／VALIDATED）

@@ -135,7 +135,8 @@ bool FMVMannyAssemblyTest::RunTest(const FString& Parameters)
 		TEXT("/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/Unarmed/Jump/MM_Jump.MM_Jump"),
 		TEXT("/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/Unarmed/Jump/MM_Fall_Loop.MM_Fall_Loop"),
 		TEXT("/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/Unarmed/Jump/MM_Land.MM_Land"),
-		TEXT("/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/Unarmed/Jump/MM_Dash.MM_Dash")})
+		TEXT("/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/Unarmed/Jump/MM_Dash.MM_Dash"),
+		TEXT("/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/Combat/MM_Attack_01.MM_Attack_01")})
 	{
 		UAnimSequence* Sequence = LoadObject<UAnimSequence>(nullptr, Path);
 		if (TestNotNull(FString::Printf(TEXT("实际动画可载入：%s"), Path), Sequence))
@@ -161,7 +162,8 @@ bool FMVMannyAssemblyTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("实际动画类精确匹配 AnimBP，不能只依赖原生基类转换"), Animation->GetClass() == ExpectedAnimation);
 	TestTrue(TEXT("实际 AnimBP 包含可执行的 Locomotion 状态机"), Animation->GetStateMachineIndex(TEXT("Locomotion")) != INDEX_NONE);
 	for (UAnimSequence* Sequence : {Animation->IdleAnimation.Get(), Animation->RunAnimation.Get(),
-		Animation->JumpAnimation.Get(), Animation->FallAnimation.Get(), Animation->LandAnimation.Get(), Animation->DashAnimation.Get()})
+		Animation->JumpAnimation.Get(), Animation->FallAnimation.Get(), Animation->LandAnimation.Get(), Animation->DashAnimation.Get(),
+		Animation->AttackAnimation.Get()})
 	{
 		if (TestNotNull(TEXT("实际动画实例强持有各状态所需序列"), Sequence))
 		{
@@ -359,6 +361,160 @@ bool FMVAnimBlueprintStateTest::RunTest(const FString& Parameters)
 			TestTrue(TEXT("左右朝向的真实剑轴保持持剑修饰方向"), FVector::DotProduct(Sword->GetUpVector(), Expected) > 0.97f);
 		}
 	}
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FMVMannyFullBodyAttackTest,
+	"SlayTheSpireDemo.Metroidvania.Manny.FullBodyAttackIntegration",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FMVMannyFullBodyAttackTest::RunTest(const FString& Parameters)
+{
+	using namespace MetroidvaniaMannyTests;
+	FMannyWorld Lab;
+	// A second pawn follows the same locomotion input without attacking. Its evaluated
+	// component-space bones provide the baseline, including the same idle/run phases.
+	FActorSpawnParameters Spawn;
+	Spawn.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+	AMVCharacter* Control = Lab.World->SpawnActor<AMVCharacter>(FVector(1000, 0, 100), FRotator::ZeroRotator, Spawn);
+	if (!TestNotNull(TEXT("实际骨骼对照角色可生成"), Control)) { return false; }
+	Control->GetMVMovement()->bRunPhysicsWithNoController = true;
+	Lab.Begin();
+	USkeletalMeshComponent* Mesh = Lab.Character->GetMesh();
+	USkeletalMeshComponent* ControlMesh = Control->GetMesh();
+	UMVAnimInstance* Animation = Cast<UMVAnimInstance>(Mesh->GetAnimInstance());
+	if (!TestNotNull(TEXT("攻击集成测试取得实际 AnimBP 实例"), Animation)) { return false; }
+	UAnimSequence* Attack = LoadObject<UAnimSequence>(nullptr,
+		TEXT("/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/Combat/MM_Attack_01.MM_Attack_01"));
+	if (!TestNotNull(TEXT("真实攻击动画片段可载入"), Attack)) { return false; }
+	TestTrue(TEXT("实际实例绑定同骨架且有有效时长的攻击片段"), Animation->AttackAnimation == Attack
+		&& Attack->GetSkeleton() == Mesh->GetSkeletalMeshAsset()->GetSkeleton() && Attack->GetPlayLength() > 0.0f);
+	for (const TCHAR* Bone : {TEXT("root"), TEXT("spine_03"), TEXT("upperarm_l"), TEXT("hand_l"), TEXT("foot_l"), TEXT("foot_r")})
+	{
+		if (!TestTrue(FString::Printf(TEXT("实际骨架包含采样骨骼：%s"), Bone), Mesh->GetBoneIndex(Bone) != INDEX_NONE)) { return false; }
+	}
+	auto StepPair = [&](float Input = 0.0f)
+	{
+		Control->MoveHorizontal(Input);
+		Lab.Advance(FMannyWorld::StepSeconds, Input);
+	};
+	auto AdvancePair = [&](float Seconds, float Input = 0.0f)
+	{
+		for (int32 Index = 0; Index < FMath::CeilToInt(Seconds / FMannyWorld::StepSeconds); ++Index) { StepPair(Input); }
+	};
+	auto Bone = [](const USkeletalMeshComponent* Body, FName Name) { return Body->GetSocketTransform(Name, RTS_Component); };
+	auto Angle = [](const FTransform& A, const FTransform& B)
+	{
+		return FMath::RadiansToDegrees(static_cast<float>(A.GetRotation().AngularDistance(B.GetRotation())));
+	};
+	float MaxRootOffset = 0.0f;
+	float MaxRootAngle = 0.0f;
+	auto ObserveRoot = [&]()
+	{
+		const FTransform Root = Bone(Mesh, TEXT("root"));
+		MaxRootOffset = FMath::Max(MaxRootOffset, static_cast<float>(Root.GetLocation().Size()));
+		MaxRootAngle = FMath::Max(MaxRootAngle, Angle(Root, FTransform::Identity));
+	};
+	AdvancePair(0.20f);
+	TestTrue(TEXT("站地场景从真实地面开始"), Lab.Character->GetMVMovement()->IsMovingOnGround());
+	TestTrue(TEXT("站地攻击接受原生请求"), Lab.Character->RequestAttack());
+	float MaxSpineAngle = 0.0f;
+	float MaxLeftArmAngle = 0.0f;
+	float MaxLeftHandOffset = 0.0f;
+	float MaxStandingFullBody = 0.0f;
+	int32 StandingSamples = 0;
+	for (int32 Index = 0; Index < 14; ++Index)
+	{
+		StepPair();
+		ObserveRoot();
+		if (Animation->AttackPhase != EMVMeleePhase::Active) { continue; }
+		++StandingSamples;
+		MaxStandingFullBody = FMath::Max(MaxStandingFullBody, Animation->AttackFullBodyAlpha);
+		MaxSpineAngle = FMath::Max(MaxSpineAngle, Angle(Bone(Mesh, TEXT("spine_03")), Bone(ControlMesh, TEXT("spine_03"))));
+		MaxLeftArmAngle = FMath::Max(MaxLeftArmAngle, Angle(Bone(Mesh, TEXT("upperarm_l")), Bone(ControlMesh, TEXT("upperarm_l"))));
+		MaxLeftHandOffset = FMath::Max(MaxLeftHandOffset,
+			static_cast<float>(FVector::Dist(Bone(Mesh, TEXT("hand_l")).GetLocation(), Bone(ControlMesh, TEXT("hand_l")).GetLocation())));
+	}
+	TestTrue(TEXT("实际站地攻击进入生效窗口并形成全身覆盖"), StandingSamples > 0 && MaxStandingFullBody > 0.8f);
+	TestTrue(TEXT("站地攻击的真实脊柱输出明显区别于同相位待机"), MaxSpineAngle > 2.0f);
+	TestTrue(TEXT("站地攻击的真实左臂或左手参与协同"), MaxLeftArmAngle > 2.0f || MaxLeftHandOffset > 5.0f);
+	AddInfo(FString::Printf(TEXT("站地攻击实测：脊柱 %.2f 度，左臂 %.2f 度，左手 %.2f cm"),
+		MaxSpineAngle, MaxLeftArmAngle, MaxLeftHandOffset));
+
+	Lab.Character->ResetToStart();
+	Control->ResetToStart();
+	TestTrue(TEXT("R 同步清零攻击覆盖及采样时间"), FMath::IsNearlyZero(Animation->AttackAlpha)
+		&& FMath::IsNearlyZero(Animation->AttackFullBodyAlpha) && FMath::IsNearlyZero(Animation->AttackAnimationTime));
+	AdvancePair(0.35f);
+	USceneComponent* Sword = Lab.FindSceneComponent(TEXT("MVSword"));
+	if (TestNotNull(TEXT("复位后仍保留实际持剑组件"), Sword))
+	{
+		const FVector Ready = Lab.Character->GetActorQuat().RotateVector(Animation->ReadyPose.BladeDirection.GetSafeNormal());
+		TestTrue(TEXT("R 后实际输出恢复 Ready 持剑方向"), FVector::DotProduct(Sword->GetUpVector(), Ready) > 0.97f);
+	}
+	TestTrue(TEXT("R 后身体恢复同相位未攻击姿态"),
+		Angle(Bone(Mesh, TEXT("spine_03")), Bone(ControlMesh, TEXT("spine_03"))) < 2.0f
+		&& FVector::Dist(Bone(Mesh, TEXT("hand_l")).GetLocation(), Bone(ControlMesh, TEXT("hand_l")).GetLocation()) < 2.0f);
+
+	for (const bool bAirborne : {false, true})
+	{
+		Lab.Character->ResetToStart();
+		Control->ResetToStart();
+		AdvancePair(0.35f);
+		if (bAirborne)
+		{
+			Lab.Character->PressJump();
+			Control->PressJump();
+			StepPair(1.0f);
+			// Hold the jump so the whole active sample window remains airborne,
+			// after the stationary full-body contribution has faded out.
+			AdvancePair(0.15f, 1.0f);
+		}
+		else { AdvancePair(0.25f, 1.0f); }
+		const FTransform FeetBefore[] = {Bone(Mesh, TEXT("foot_l")), Bone(Mesh, TEXT("foot_r"))};
+		const float BeforeX = Lab.Character->GetActorLocation().X;
+		TestTrue(bAirborne ? TEXT("空中场景开始真实攻击") : TEXT("跑动场景开始真实攻击"), Lab.Character->RequestAttack());
+		float MaxFullBody = 0.0f;
+		float MinAttackAlpha = 1.0f;
+		float MaxLegOffsetError = 0.0f;
+		float MaxLegAngleError = 0.0f;
+		float MaxLegTravel = 0.0f;
+		float MaxLegAngle = 0.0f;
+		int32 Samples = 0;
+		for (int32 Index = 0; Index < 14; ++Index)
+		{
+			StepPair(1.0f);
+			ObserveRoot();
+			if (Animation->AttackPhase != EMVMeleePhase::Active) { continue; }
+			++Samples;
+			MaxFullBody = FMath::Max(MaxFullBody, Animation->AttackFullBodyAlpha);
+			MinAttackAlpha = FMath::Min(MinAttackAlpha, Animation->AttackAlpha);
+			for (int32 Foot = 0; Foot < 2; ++Foot)
+			{
+				const FName Name = Foot == 0 ? TEXT("foot_l") : TEXT("foot_r");
+				const FTransform Actual = Bone(Mesh, Name);
+				const FTransform Baseline = Bone(ControlMesh, Name);
+				MaxLegOffsetError = FMath::Max(MaxLegOffsetError, static_cast<float>(FVector::Dist(Actual.GetLocation(), Baseline.GetLocation())));
+				MaxLegAngleError = FMath::Max(MaxLegAngleError, Angle(Actual, Baseline));
+				MaxLegTravel = FMath::Max(MaxLegTravel, static_cast<float>(FVector::Dist(Actual.GetLocation(), FeetBefore[Foot].GetLocation())));
+				MaxLegAngle = FMath::Max(MaxLegAngle, Angle(Actual, FeetBefore[Foot]));
+			}
+		}
+		if (bAirborne)
+		{
+			Lab.Character->ReleaseJump();
+			Control->ReleaseJump();
+		}
+		TestTrue(bAirborne ? TEXT("空中攻击保持实际离地运动") : TEXT("跑动攻击保持 CharacterMovement 位移"),
+			Lab.Character->GetActorLocation().X > BeforeX + 5.0f
+			&& (bAirborne ? Lab.Character->GetMVMovement()->IsFalling() : Lab.Character->GetMVMovement()->IsMovingOnGround()));
+		TestTrue(TEXT("移动或空中生效段保持攻击层且全身覆盖趋低"), Samples > 0 && MinAttackAlpha > 0.95f && MaxFullBody < 0.15f);
+		TestTrue(TEXT("攻击时真实双脚保持未攻击对照的底层姿态"), MaxLegOffsetError < 2.0f && MaxLegAngleError < 2.0f);
+		if (!bAirborne) { TestTrue(TEXT("跑动攻击期间真实腿部仍连续运动"), MaxLegTravel > 5.0f || MaxLegAngle > 2.0f); }
+		AddInfo(FString::Printf(TEXT("%s攻击实测：脚部对照差 %.2f cm／%.2f 度，腿部变化 %.2f cm／%.2f 度"),
+			bAirborne ? TEXT("空中") : TEXT("跑动"), MaxLegOffsetError, MaxLegAngleError, MaxLegTravel, MaxLegAngle));
+	}
+	TestTrue(TEXT("三种攻击场景的真实根骨保持参考原点和旋转"), MaxRootOffset < 0.05f && MaxRootAngle < 0.1f);
 	return true;
 }
 

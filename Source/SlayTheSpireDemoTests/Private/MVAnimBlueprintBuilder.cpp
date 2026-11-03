@@ -3,6 +3,7 @@
 #include "Metroidvania/MVAnimInstance.h"
 #include "AnimGraphNode_ComponentToLocalSpace.h"
 #include "AnimGraphNode_LocalToComponentSpace.h"
+#include "AnimGraphNode_LayeredBoneBlend.h"
 #include "AnimGraphNode_ModifyBone.h"
 #include "AnimGraphNode_Root.h"
 #include "AnimGraphNode_SequenceEvaluator.h"
@@ -39,7 +40,11 @@
 #include "Misc/PackageName.h"
 #include "Serialization/JsonSerializer.h"
 #include "Serialization/JsonWriter.h"
+#include "Serialization/ArchiveUObject.h"
 #include "Subsystems/EditorAssetSubsystem.h"
+#include "UObject/Package.h"
+#include "UObject/UObjectHash.h"
+#include "UObject/UObjectGlobals.h"
 #include "UObject/UnrealType.h"
 
 namespace
@@ -47,6 +52,8 @@ namespace
 	const FString MannyRoot = TEXT("/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny");
 	const FString BlueprintPackage = MannyRoot + TEXT("/Anims/ABP_MVCharacter");
 	const FString BlueprintObject = BlueprintPackage + TEXT(".ABP_MVCharacter");
+	const FString OriginalAttackRoot = TEXT("/Game/Characters/Mannequins/Anims/Unarmed/Attack/");
+	const TCHAR* AttackNames[] = { TEXT("MM_Attack_01"), TEXT("MM_Attack_02"), TEXT("MM_Attack_03"), TEXT("MM_ChargedAttack") };
 	const TCHAR* StateNames[] = { TEXT("Grounded"), TEXT("Jump"), TEXT("DoubleJump"), TEXT("Fall"), TEXT("Land") };
 	const TCHAR* StateConditions[] = { TEXT("bPlayGrounded"), TEXT("bPlayJump"), TEXT("bPlayDoubleJump"), TEXT("bPlayFall"), TEXT("bPlayLand") };
 	const TCHAR* ClipNames[] = { TEXT("Unarmed/MM_Idle"), TEXT("Unarmed/Jog/MF_Unarmed_Jog_Fwd"),
@@ -80,6 +87,17 @@ namespace
 	void Require(bool bCondition, const FString& Message, TArray<FString>& Errors)
 	{
 		if (!bCondition) { Errors.Add(Message); }
+	}
+
+	bool IsLocalAttack(const UAnimSequence* Clip)
+	{
+		if (!Clip) { return false; }
+		for (const TCHAR* Name : AttackNames)
+		{
+			const FString Package = MannyRoot + TEXT("/Anims/Combat/") + Name;
+			if (Clip->GetPathName() == Package + TEXT(".") + Name) { return true; }
+		}
+		return false;
 	}
 
 	// All graph writes use the same native node/schema lifecycle as the editor.
@@ -161,6 +179,30 @@ namespace
 			Connect(Run, TEXT("Pose"), Blend, TEXT("B"));
 			return Blend;
 		}
+
+		UAnimGraphNode_LayeredBoneBlend* AttackPose(UEdGraph* Graph, UAnimGraphNode_Base* Base, UAnimSequence* Clip)
+		{
+			UAnimGraphNode_SequenceEvaluator* FullAttack = Evaluator(Graph, Clip, TEXT("AttackAnimationTime"), 500, 600);
+			UAnimGraphNode_TwoWayBlend* FullBlend = Add<UAnimGraphNode_TwoWayBlend>(Graph, 950, 0);
+			Bind(FullBlend, TEXT("Alpha"), TEXT("AttackFullBodyAlpha"), 4);
+			Connect(Base, TEXT("Pose"), FullBlend, TEXT("A"));
+			Connect(FullAttack, TEXT("Pose"), FullBlend, TEXT("B"));
+			UAnimGraphNode_SequenceEvaluator* UpperAttack = Evaluator(Graph, Clip, TEXT("AttackAnimationTime"), 950, 600);
+			UAnimGraphNode_LayeredBoneBlend* Layer = Add<UAnimGraphNode_LayeredBoneBlend>(Graph, 1400, 0,
+				[](UAnimGraphNode_LayeredBoneBlend& NewNode)
+				{
+					NewNode.Node.BlendMode = ELayeredBoneBlendMode::BranchFilter;
+					NewNode.Node.bMeshSpaceRotationBlend = true;
+					FBranchFilter Filter;
+					Filter.BoneName = TEXT("spine_01");
+					Filter.BlendDepth = 1;
+					NewNode.Node.LayerSetup[0].BranchFilters.Add(Filter);
+				});
+			Bind(Layer, TEXT("BlendWeights_0"), TEXT("AttackAlpha"), 5);
+			Connect(FullBlend, TEXT("Pose"), Layer, TEXT("BasePose"));
+			Connect(UpperAttack, TEXT("Pose"), Layer, TEXT("BlendPoses_0"));
+			return Layer;
+		}
 	};
 
 	void VisitUpstream(UEdGraphNode* Node, TSet<const UEdGraphNode*>& Visited)
@@ -178,10 +220,16 @@ namespace
 
 	FName LinkedMember(const UEdGraphNode* Node, FName Input)
 	{
-		const UEdGraphPin* Pin = Node->FindPin(Input, EGPD_Input);
+		const UEdGraphPin* Pin = Node ? Node->FindPin(Input, EGPD_Input) : nullptr;
 		const UK2Node_VariableGet* Getter = Pin && Pin->LinkedTo.Num() == 1
 			? Cast<UK2Node_VariableGet>(Pin->LinkedTo[0]->GetOwningNode()) : nullptr;
 		return Getter ? Getter->VariableReference.GetMemberName() : NAME_None;
+	}
+
+	UEdGraphNode* LinkedNode(const UEdGraphNode* Node, FName Input)
+	{
+		const UEdGraphPin* Pin = Node ? Node->FindPin(Input, EGPD_Input) : nullptr;
+		return Pin && Pin->LinkedTo.Num() == 1 ? Pin->LinkedTo[0]->GetOwningNode() : nullptr;
 	}
 
 	void Inspect(UAnimBlueprint* Blueprint, const TSharedRef<FJsonObject>& Report, TArray<FString>& Errors)
@@ -208,6 +256,8 @@ namespace
 		int32 NodeCount = 0, StateCount = 0, TransitionCount = 0, WriteNodeCount = 0;
 		int32 EditorInertialFallbackCount = 0, EditorNonstandardBlendCount = 0;
 		TArray<UAnimGraphNode_ModifyBone*> BoneNodes;
+		TArray<UAnimGraphNode_LayeredBoneBlend*> AttackLayers;
+		TArray<UAnimGraphNode_SequenceEvaluator*> AttackEvaluators;
 		TArray<FString> ObservedStates, ClipPaths, WriteNodeDetails, TransitionNodePaths;
 		TArray<UAnimGraphNode_StateMachine*> Machines;
 		for (UEdGraph* Graph : Graphs)
@@ -243,6 +293,12 @@ namespace
 				}
 				if (UAnimGraphNode_StateMachine* Machine = Cast<UAnimGraphNode_StateMachine>(Node)) { Machines.Add(Machine); }
 				if (UAnimGraphNode_ModifyBone* Bone = Cast<UAnimGraphNode_ModifyBone>(Node)) { BoneNodes.Add(Bone); }
+				if (UAnimGraphNode_LayeredBoneBlend* Layer = Cast<UAnimGraphNode_LayeredBoneBlend>(Node)) { AttackLayers.Add(Layer); }
+				if (UAnimGraphNode_SequenceEvaluator* Evaluator = Cast<UAnimGraphNode_SequenceEvaluator>(Node))
+				{
+					if (IsLocalAttack(Cast<UAnimSequence>(Evaluator->GetAnimationAsset()))
+						|| LinkedMember(Evaluator, TEXT("ExplicitTime")) == TEXT("AttackAnimationTime")) { AttackEvaluators.Add(Evaluator); }
+				}
 				if (UAnimGraphNode_AssetPlayerBase* Player = Cast<UAnimGraphNode_AssetPlayerBase>(Node))
 				{
 					if (UAnimationAsset* Clip = Player->GetAnimationAsset()) { ClipPaths.AddUnique(Clip->GetPathName()); }
@@ -271,12 +327,16 @@ namespace
 		Report->SetNumberField(TEXT("editor_nonstandard_blend_count"), EditorNonstandardBlendCount);
 		Report->SetNumberField(TEXT("modify_bone_count"), BoneNodes.Num());
 		Report->SetNumberField(TEXT("write_or_call_nodes"), WriteNodeCount);
+		const bool bHasAttack = !AttackLayers.IsEmpty() || !AttackEvaluators.IsEmpty();
+		Report->SetBoolField(TEXT("has_attack_graph"), bHasAttack);
+		Report->SetNumberField(TEXT("attack_layer_count"), AttackLayers.Num());
+		Report->SetNumberField(TEXT("attack_evaluator_count"), AttackEvaluators.Num());
 		SetStrings(Report, TEXT("write_or_call_node_details"), WriteNodeDetails);
 		SetStrings(Report, TEXT("state_names"), ObservedStates);
 		SetStrings(Report, TEXT("clip_paths"), ClipPaths);
 		Require(StateCount == 5 && TransitionCount == 20 && Machines.Num() == 1, TEXT("Incorrect editor state-machine topology"), Errors);
 		Require(EditorInertialFallbackCount == 0 && EditorNonstandardBlendCount == 0, TEXT("Editor transitions must use StandardBlend without inertialization fallback"), Errors);
-		Require(BoneNodes.Num() == 19 && WriteNodeCount == 0 && ClipPaths.Num() == 6, TEXT("Incorrect pose nodes or unexpected execution logic"), Errors);
+		Require(BoneNodes.Num() == 19 && WriteNodeCount == 0 && ClipPaths.Num() == (bHasAttack ? 7 : 6), TEXT("Incorrect pose nodes or unexpected execution logic"), Errors);
 
 		UEdGraph* AnimGraph = FindAnimGraph(Blueprint);
 		TArray<UAnimGraphNode_Root*> Roots;
@@ -298,6 +358,40 @@ namespace
 		Report->SetBoolField(TEXT("dash_evaluator_reaches_output"), bDashConnected);
 		Require(bOutputConnected, TEXT("Output does not include Locomotion and all 19 bone modifiers"), Errors);
 		Require(bDashConnected, TEXT("Timed Dash evaluator is disconnected from output"), Errors);
+		if (bHasAttack)
+		{
+			Require(AttackLayers.Num() == 1 && AttackEvaluators.Num() == 2, TEXT("Attack requires one layered blend and two evaluators"), Errors);
+			UAnimGraphNode_LayeredBoneBlend* Layer = AttackLayers.Num() == 1 ? AttackLayers[0] : nullptr;
+			const UAnimGraphNode_TwoWayBlend* FullBlend = Cast<UAnimGraphNode_TwoWayBlend>(LinkedNode(Layer, TEXT("BasePose")));
+			const UAnimGraphNode_TwoWayBlend* BaseDash = Cast<UAnimGraphNode_TwoWayBlend>(LinkedNode(FullBlend, TEXT("A")));
+			const UAnimGraphNode_SequenceEvaluator* FullAttack = Cast<UAnimGraphNode_SequenceEvaluator>(LinkedNode(FullBlend, TEXT("B")));
+			const UAnimGraphNode_SequenceEvaluator* UpperAttack = Cast<UAnimGraphNode_SequenceEvaluator>(LinkedNode(Layer, TEXT("BlendPoses_0")));
+			TArray<UAnimGraphNode_LocalToComponentSpace*> ToComponents;
+			if (AnimGraph) { AnimGraph->GetNodesOfClass(ToComponents); }
+			const bool bAttackChain = Layer && FullBlend && BaseDash && FullAttack && UpperAttack && FullAttack != UpperAttack
+				&& ToComponents.Num() == 1 && LinkedNode(ToComponents[0], TEXT("LocalPose")) == Layer
+				&& Reachable.Contains(Layer) && Reachable.Contains(FullAttack) && Reachable.Contains(UpperAttack)
+				&& LinkedMember(BaseDash, TEXT("Alpha")) == TEXT("DashBlendAlpha")
+				&& Machines.Num() == 1 && LinkedNode(BaseDash, TEXT("A")) == Machines[0]
+				&& LinkedMember(FullBlend, TEXT("Alpha")) == TEXT("AttackFullBodyAlpha")
+				&& LinkedMember(Layer, TEXT("BlendWeights_0")) == TEXT("AttackAlpha")
+				&& LinkedMember(FullAttack, TEXT("ExplicitTime")) == TEXT("AttackAnimationTime")
+				&& LinkedMember(UpperAttack, TEXT("ExplicitTime")) == TEXT("AttackAnimationTime")
+				&& FullAttack->Node.GetTeleportToExplicitTime() && UpperAttack->Node.GetTeleportToExplicitTime()
+				&& FullAttack->Node.GetGroupName().IsNone() && UpperAttack->Node.GetGroupName().IsNone()
+				&& IsLocalAttack(Cast<UAnimSequence>(FullAttack->GetAnimationAsset()))
+				&& FullAttack->GetAnimationAsset() == UpperAttack->GetAnimationAsset()
+				&& Defaults && Defaults->AttackAnimation == FullAttack->GetAnimationAsset();
+			const bool bAttackFilter = Layer && Layer->Node.BlendMode == ELayeredBoneBlendMode::BranchFilter
+				&& Layer->Node.bMeshSpaceRotationBlend && Layer->Node.BlendPoses.Num() == 1 && Layer->Node.BlendWeights.Num() == 1
+				&& Layer->Node.LayerSetup.Num() == 1 && Layer->Node.LayerSetup[0].BranchFilters.Num() == 1
+				&& Layer->Node.LayerSetup[0].BranchFilters[0].BoneName == TEXT("spine_01")
+				&& Layer->Node.LayerSetup[0].BranchFilters[0].BlendDepth == 1;
+			Report->SetBoolField(TEXT("attack_chain_reaches_output"), bAttackChain);
+			Report->SetBoolField(TEXT("attack_filter_valid"), bAttackFilter);
+			Report->SetStringField(TEXT("attack_animation"), Defaults ? GetPathNameSafe(Defaults->AttackAnimation) : TEXT("None"));
+			Require(bAttackChain && bAttackFilter, TEXT("Attack pose chain, snapshot bindings or spine filter are incorrect"), Errors);
+		}
 
 		TMap<FName, FName> ExpectedRotations = { { TEXT("root"), TEXT("RootRotation") }, { TEXT("upperarm_r"), TEXT("UpperArmRotation") },
 			{ TEXT("lowerarm_r"), TEXT("ForearmRotation") }, { TEXT("hand_r"), TEXT("HandRotation") } };
@@ -329,7 +423,7 @@ namespace
 					&& LinkedMember(Bone, TEXT("Translation")) == TEXT("RootTranslation")
 					&& LinkedMember(Bone, TEXT("Alpha")) == TEXT("RootLockAlpha");
 			}
-			if (bArm) { bValid &= LinkedMember(Bone, TEXT("Alpha")) == TEXT("SwordPoseAlpha"); }
+			if (bArm || (bHasAttack && !bRoot)) { bValid &= LinkedMember(Bone, TEXT("Alpha")) == TEXT("SwordPoseAlpha"); }
 			ObservedBones.Add(BoneName);
 			BoneBindings.Add(BoneName.ToString() + TEXT(" <- ") + LinkedMember(Bone, TEXT("Rotation")).ToString());
 			Require(bValid, TEXT("Incorrect bone mode, space or snapshot binding: ") + BoneName.ToString(), Errors);
@@ -363,6 +457,64 @@ namespace
 		Report->SetNumberField(TEXT("baked_nonstandard_blend_count"), BakedNonstandardBlendCount);
 		Require(BakedInertialFallbackCount == 0 && BakedNonstandardBlendCount == 0, TEXT("Baked transitions must use StandardBlend without inertialization fallback"), Errors);
 	}
+
+	void CompileAndSave(UAnimBlueprint* Blueprint, const TSharedRef<FJsonObject>& Report, TArray<FString>& Errors)
+	{
+		if (!Errors.IsEmpty()) { return; }
+		FBlueprintEditorUtils::MarkBlueprintAsStructurallyModified(Blueprint);
+		FCompilerResultsLog CompilerLog;
+		FKismetEditorUtilities::CompileBlueprint(Blueprint, EBlueprintCompileOptions::None, &CompilerLog);
+		Report->SetNumberField(TEXT("compile_errors"), CompilerLog.NumErrors);
+		Report->SetNumberField(TEXT("compile_warnings"), CompilerLog.NumWarnings);
+		TArray<FString> Messages;
+		for (const TSharedRef<FTokenizedMessage>& Message : CompilerLog.Messages) { Messages.Add(Message->ToText().ToString()); }
+		SetStrings(Report, TEXT("compile_messages"), Messages);
+		Require(CompilerLog.NumErrors == 0, TEXT("AnimBlueprint compilation failed; asset not saved"), Errors);
+		Inspect(Blueprint, Report, Errors);
+		if (Errors.IsEmpty())
+		{
+			const bool bSaved = GEditor->GetEditorSubsystem<UEditorAssetSubsystem>()->SaveLoadedAsset(Blueprint, false);
+			Report->SetBoolField(TEXT("saved"), bSaved);
+			Require(bSaved, TEXT("Saving the AnimBlueprint failed"), Errors);
+		}
+	}
+
+	// Read serialized soft references without loading optional editor source assets.
+	struct FSoftReferenceCollector final : FArchiveUObject
+	{
+		TArray<FSoftObjectPath> Paths;
+		FSoftReferenceCollector()
+		{
+			ArIsObjectReferenceCollector = true;
+			SetIsSaving(true);
+		}
+		using FArchiveUObject::operator<<;
+		virtual FArchive& operator<<(FSoftObjectPath& Path) override
+		{
+			if (!Path.IsNull()) { Paths.AddUnique(Path); }
+			return *this;
+		}
+		virtual bool ShouldSkipProperty(const FProperty* Property) const override
+		{
+			return Property->HasAnyPropertyFlags(CPF_Transient | CPF_Deprecated);
+		}
+	};
+
+	void CollectSequenceReferences(UAnimSequence* Sequence, TArray<UObject*>& HardReferences, TArray<FSoftObjectPath>& SoftReferences)
+	{
+		TArray<UObject*> Objects;
+		GetObjectsWithOuter(Sequence, Objects, true);
+		Objects.Add(Sequence);
+		FSoftReferenceCollector SoftCollector;
+		FReferenceFinder HardCollector(HardReferences, nullptr, false, true, false, true);
+		for (UObject* Object : Objects)
+		{
+			HardReferences.AddUnique(Object->GetClass());
+			HardCollector.FindReferences(Object);
+			Object->Serialize(SoftCollector);
+		}
+		SoftReferences = MoveTemp(SoftCollector.Paths);
+	}
 }
 
 FString UMVAnimBlueprintBuilder::BuildMannyAnimBlueprint()
@@ -383,10 +535,13 @@ FString UMVAnimBlueprintBuilder::BuildMannyAnimBlueprint()
 		Require(Clip && Clip->GetSkeleton() == Skeleton, TEXT("Missing or incompatible clip: ") + FString(ClipName), Errors);
 		Clips.Add(Clip);
 	}
+	UAnimSequence* Attack = GetDefault<UMVAnimInstance>()->AttackAnimation;
+	Require(IsLocalAttack(Attack) && Attack->GetSkeleton() == Skeleton, TEXT("Native AttackAnimation must select a prepared local Manny attack"), Errors);
 	const TCHAR* RequiredFields[] = { TEXT("bPlayGrounded"), TEXT("bPlayJump"), TEXT("bPlayDoubleJump"), TEXT("bPlayFall"), TEXT("bPlayLand"),
 		TEXT("GroundBlendAlpha"), TEXT("IdleAnimationTime"), TEXT("RunAnimationTime"), TEXT("JumpAnimationTime"), TEXT("FallAnimationTime"), TEXT("LandingAnimationTime"),
 		TEXT("LandingAlpha"), TEXT("DashAnimationTime"), TEXT("DashBlendAlpha"), TEXT("RootTranslation"), TEXT("RootRotation"), TEXT("RootLockAlpha"),
-		TEXT("UpperArmRotation"), TEXT("ForearmRotation"), TEXT("HandRotation"), TEXT("SwordPoseAlpha"), TEXT("ThumbCurl"), TEXT("FingerCurl") };
+		TEXT("UpperArmRotation"), TEXT("ForearmRotation"), TEXT("HandRotation"), TEXT("SwordPoseAlpha"), TEXT("ThumbCurl"), TEXT("FingerCurl"),
+		TEXT("AttackAnimationTime"), TEXT("AttackAlpha"), TEXT("AttackFullBodyAlpha") };
 	for (const TCHAR* FieldName : RequiredFields)
 	{
 		const FProperty* Field = FindFProperty<FProperty>(UMVAnimInstance::StaticClass(), FieldName);
@@ -474,8 +629,9 @@ FString UMVAnimBlueprintBuilder::BuildMannyAnimBlueprint()
 	Builder.Bind(DashBlend, TEXT("Alpha"), TEXT("DashBlendAlpha"), 4);
 	Builder.Connect(Machine, TEXT("Pose"), DashBlend, TEXT("A"));
 	Builder.Connect(Dash, TEXT("Pose"), DashBlend, TEXT("B"));
-	UAnimGraphNode_LocalToComponentSpace* ToComponent = Builder.Add<UAnimGraphNode_LocalToComponentSpace>(AnimGraph, 850, 0);
-	Builder.Connect(DashBlend, TEXT("Pose"), ToComponent, TEXT("LocalPose"));
+	UAnimGraphNode_LayeredBoneBlend* AttackLayer = Builder.AttackPose(AnimGraph, DashBlend, Attack);
+	UAnimGraphNode_LocalToComponentSpace* ToComponent = Builder.Add<UAnimGraphNode_LocalToComponentSpace>(AnimGraph, 1850, 0);
+	Builder.Connect(AttackLayer, TEXT("Pose"), ToComponent, TEXT("LocalPose"));
 	UAnimGraphNode_Base* Previous = ToComponent;
 	FName OutputPin = TEXT("ComponentPose");
 	for (int32 Index = 0; Index < 19; ++Index)
@@ -496,7 +652,7 @@ FString UMVAnimBlueprintBuilder::BuildMannyAnimBlueprint()
 			BoneName = FName(*FString::Printf(TEXT("%s_0%d_r"), Fingers[JointIndex / 3], JointIndex % 3 + 1));
 			RotationField = JointIndex < 3 ? TEXT("ThumbCurl") : TEXT("FingerCurl");
 		}
-		UAnimGraphNode_ModifyBone* Modifier = Builder.Add<UAnimGraphNode_ModifyBone>(AnimGraph, 1200 + Index * 450, 0,
+		UAnimGraphNode_ModifyBone* Modifier = Builder.Add<UAnimGraphNode_ModifyBone>(AnimGraph, 2200 + Index * 450, 0,
 			[Index, BoneName](UAnimGraphNode_ModifyBone& NewNode)
 			{
 				NewNode.Node.BoneToModify.BoneName = BoneName;
@@ -512,38 +668,23 @@ FString UMVAnimBlueprintBuilder::BuildMannyAnimBlueprint()
 			Builder.Bind(Modifier, TEXT("Translation"), TEXT("RootTranslation"), 1);
 			Builder.Bind(Modifier, TEXT("Alpha"), TEXT("RootLockAlpha"), 2);
 		}
-		else if (Index < 4) { Builder.Bind(Modifier, TEXT("Alpha"), TEXT("SwordPoseAlpha"), 2); }
+		else { Builder.Bind(Modifier, TEXT("Alpha"), TEXT("SwordPoseAlpha"), 2); }
 		Builder.Connect(Previous, OutputPin, Modifier, TEXT("ComponentPose"));
 		Previous = Modifier;
 		OutputPin = TEXT("Pose");
 	}
-	UAnimGraphNode_ComponentToLocalSpace* ToLocal = Builder.Add<UAnimGraphNode_ComponentToLocalSpace>(AnimGraph, 10000, 0);
+	UAnimGraphNode_ComponentToLocalSpace* ToLocal = Builder.Add<UAnimGraphNode_ComponentToLocalSpace>(AnimGraph, 11000, 0);
 	Builder.Connect(Previous, OutputPin, ToLocal, TEXT("ComponentPose"));
 	TArray<UAnimGraphNode_Root*> Roots;
 	AnimGraph->GetNodesOfClass(Roots);
 	Require(Roots.Num() == 1, TEXT("AnimGraph requires exactly one output root"), Errors);
 	if (Roots.Num() == 1)
 	{
-		Roots[0]->NodePosX = 10400;
+		Roots[0]->NodePosX = 11400;
 		Builder.Connect(ToLocal, TEXT("Pose"), Roots[0], TEXT("Result"));
 	}
 	if (!Errors.IsEmpty()) { return FinishReport(Report, Errors); }
-	FBlueprintEditorUtils::MarkBlueprintAsStructurallyModified(Blueprint);
-	FCompilerResultsLog CompilerLog;
-	FKismetEditorUtilities::CompileBlueprint(Blueprint, EBlueprintCompileOptions::None, &CompilerLog);
-	Report->SetNumberField(TEXT("compile_errors"), CompilerLog.NumErrors);
-	Report->SetNumberField(TEXT("compile_warnings"), CompilerLog.NumWarnings);
-	TArray<FString> Messages;
-	for (const TSharedRef<FTokenizedMessage>& Message : CompilerLog.Messages) { Messages.Add(Message->ToText().ToString()); }
-	SetStrings(Report, TEXT("compile_messages"), Messages);
-	Require(CompilerLog.NumErrors == 0, TEXT("AnimBlueprint compilation failed; asset not saved"), Errors);
-	Inspect(Blueprint, Report, Errors);
-	if (Errors.IsEmpty())
-	{
-		const bool bSaved = GEditor->GetEditorSubsystem<UEditorAssetSubsystem>()->SaveLoadedAsset(Blueprint, false);
-		Report->SetBoolField(TEXT("saved"), bSaved);
-		Require(bSaved, TEXT("Saving the new AnimBlueprint failed"), Errors);
-	}
+	CompileAndSave(Blueprint, Report, Errors);
 	return FinishReport(Report, Errors);
 }
 
@@ -552,5 +693,165 @@ FString UMVAnimBlueprintBuilder::InspectMannyAnimBlueprint()
 	TSharedRef<FJsonObject> Report = MakeShared<FJsonObject>();
 	TArray<FString> Errors;
 	Inspect(LoadObject<UAnimBlueprint>(nullptr, *BlueprintObject), Report, Errors);
+	return FinishReport(Report, Errors);
+}
+
+FString UMVAnimBlueprintBuilder::PrepareMannyAttackSequence(FString SourcePath)
+{
+	TSharedRef<FJsonObject> Report = MakeShared<FJsonObject>();
+	TArray<FString> Errors;
+	Report->SetBoolField(TEXT("saved"), false);
+	Require(GEditor && !GEditor->PlayWorld, TEXT("Preparing an attack requires Editor outside PIE"), Errors);
+	const FString SourcePackage = FPackageName::ObjectPathToPackageName(SourcePath);
+	bool bAllowed = false;
+	for (const TCHAR* Name : AttackNames)
+	{
+		const FString Package = OriginalAttackRoot + Name;
+		bAllowed |= SourcePackage == Package && (SourcePath == Package || SourcePath == Package + TEXT(".") + Name);
+	}
+	Require(bAllowed, TEXT("Source must be one of the four original official Manny attack paths"), Errors);
+	const FString Name = FPackageName::GetShortName(SourcePackage);
+	const FString TargetPackage = MannyRoot + TEXT("/Anims/Combat/") + Name;
+	const FString TargetObject = TargetPackage + TEXT(".") + Name;
+	Require(!FPackageName::DoesPackageExist(TargetPackage) && !FindObject<UObject>(nullptr, *TargetObject),
+		TEXT("Attack target already exists; refusing to overwrite"), Errors);
+	if (!Errors.IsEmpty()) { return FinishReport(Report, Errors); }
+	UAnimSequence* Source = LoadObject<UAnimSequence>(nullptr, *(SourcePackage + TEXT(".") + Name));
+	USkeleton* Skeleton = LoadObject<USkeleton>(nullptr, *(MannyRoot + TEXT("/Meshes/SK_Mannequin")));
+	USkeletalMesh* Preview = LoadObject<USkeletalMesh>(nullptr, *(MannyRoot + TEXT("/Meshes/SKM_Manny_Simple")));
+	Require(Source && Skeleton && Preview && Preview->GetSkeleton() == Skeleton, TEXT("Source attack or local Manny dependencies are missing"), Errors);
+	if (!Errors.IsEmpty()) { return FinishReport(Report, Errors); }
+	TArray<UAnimationAsset*> ReferredAnimations;
+	Source->GetAllAnimationSequencesReferred(ReferredAnimations, false);
+	Require(ReferredAnimations.IsEmpty(), TEXT("Source attack refers to other sequences; refusing skeleton replacement that could mutate them"), Errors);
+	if (!Errors.IsEmpty()) { return FinishReport(Report, Errors); }
+	IAssetTools& AssetTools = FModuleManager::LoadModuleChecked<FAssetToolsModule>(TEXT("AssetTools")).Get();
+	UAnimSequence* Copy = Cast<UAnimSequence>(AssetTools.DuplicateAsset(Name, MannyRoot + TEXT("/Anims/Combat"), Source));
+	Require(Copy != nullptr, TEXT("Native attack duplication failed"), Errors);
+	if (!Copy) { return FinishReport(Report, Errors); }
+	Report->SetStringField(TEXT("source"), Source->GetPathName());
+	Report->SetStringField(TEXT("asset"), Copy->GetPathName());
+	const bool bReplaced = Copy->ReplaceSkeleton(Skeleton, false);
+	Require(bReplaced && Copy->GetSkeleton() == Skeleton, TEXT("Rebinding the copied attack to the local skeleton failed"), Errors);
+	Copy->SetPreviewMesh(Preview);
+	const FSoftObjectPath RetargetSource = Copy->GetRetargetSourceAsset().ToSoftObjectPath();
+	const bool bClearRetarget = !RetargetSource.IsNull() && !FPackageName::DoesPackageExist(RetargetSource.GetLongPackageName());
+	if (bClearRetarget) { Copy->ClearRetargetSourceAsset(); }
+	Report->SetBoolField(TEXT("cleared_missing_retarget_source"), bClearRetarget);
+
+	TArray<UObject*> HardReferences;
+	TArray<FSoftObjectPath> SoftReferences;
+	CollectSequenceReferences(Copy, HardReferences, SoftReferences);
+	TMap<FSoftObjectPath, FSoftObjectPath> SoftRemap;
+	TArray<FString> ClearedEditorSources;
+	for (const FSoftObjectPath& Path : SoftReferences)
+	{
+		const FString Package = Path.GetLongPackageName();
+		if (Package.StartsWith(TEXT("/Game/Characters/Mannequins/Animations/EditableAnimations/LS_"))
+			&& !FPackageName::DoesPackageExist(Package))
+		{
+			SoftRemap.Add(Path, FSoftObjectPath());
+			ClearedEditorSources.Add(Path.ToString());
+		}
+		else if (Package.StartsWith(TEXT("/Game/Characters/Mannequins/")))
+		{
+			const FString LocalPath = Path.ToString().Replace(TEXT("/Game/Characters/Mannequins"), *MannyRoot);
+			if (FPackageName::DoesPackageExist(FSoftObjectPath(LocalPath).GetLongPackageName()))
+			{
+				SoftRemap.Add(Path, FSoftObjectPath(LocalPath));
+			}
+		}
+	}
+	if (!SoftRemap.IsEmpty()) { AssetTools.RenameReferencingSoftObjectPaths({ Copy->GetOutermost() }, SoftRemap); }
+	SetStrings(Report, TEXT("cleared_missing_editor_sources"), ClearedEditorSources);
+	HardReferences.Reset();
+	SoftReferences.Reset();
+	CollectSequenceReferences(Copy, HardReferences, SoftReferences);
+	TArray<FString> HardPackages, SoftPaths;
+	for (UObject* Reference : HardReferences)
+	{
+		if (!Reference) { continue; }
+		const FString Package = Reference->GetOutermost()->GetName();
+		HardPackages.AddUnique(Package);
+		Require(!Package.StartsWith(TEXT("/Script/TP_ThirdPerson")), TEXT("Copied sequence references template Gameplay: ") + Package, Errors);
+		if (Package.StartsWith(TEXT("/Game/")) && Package != TargetPackage)
+		{
+			Require(Package.StartsWith(MannyRoot + TEXT("/")) && FPackageName::DoesPackageExist(Package),
+				TEXT("Copied sequence has a nonlocal or missing hard Game dependency: ") + Package, Errors);
+		}
+	}
+	for (const FSoftObjectPath& Path : SoftReferences)
+	{
+		const FString Package = Path.GetLongPackageName();
+		SoftPaths.AddUnique(Path.ToString());
+		Require(!Package.StartsWith(TEXT("/Script/TP_ThirdPerson")), TEXT("Copied sequence has a template Gameplay soft reference"), Errors);
+		if (Package.StartsWith(TEXT("/Game/")) && Package != TargetPackage)
+		{
+			Require(Package.StartsWith(MannyRoot + TEXT("/")) && FPackageName::DoesPackageExist(Package),
+				TEXT("Copied sequence has a nonlocal or missing soft Game dependency: ") + Path.ToString(), Errors);
+		}
+	}
+	HardPackages.Sort();
+	SoftPaths.Sort();
+	SetStrings(Report, TEXT("serialized_hard_packages"), HardPackages);
+	SetStrings(Report, TEXT("serialized_soft_paths"), SoftPaths);
+	Report->SetStringField(TEXT("skeleton"), GetPathNameSafe(Copy->GetSkeleton()));
+	Report->SetStringField(TEXT("preview_mesh"), GetPathNameSafe(Copy->GetPreviewMesh(false)));
+	Report->SetNumberField(TEXT("length_seconds"), Copy->GetPlayLength());
+	Require(Copy->GetPlayLength() > 0.0f && Copy->GetPreviewMesh(false) == Preview, TEXT("Copied sequence has invalid duration or preview"), Errors);
+	if (Errors.IsEmpty())
+	{
+		const bool bSaved = GEditor->GetEditorSubsystem<UEditorAssetSubsystem>()->SaveLoadedAsset(Copy, false);
+		Report->SetBoolField(TEXT("saved"), bSaved);
+		Require(bSaved, TEXT("Saving the new attack sequence failed"), Errors);
+	}
+	return FinishReport(Report, Errors);
+}
+
+FString UMVAnimBlueprintBuilder::UpgradeMannyAttackGraph(FString AttackSequencePath)
+{
+	TSharedRef<FJsonObject> Report = MakeShared<FJsonObject>();
+	TArray<FString> Errors;
+	Report->SetBoolField(TEXT("saved"), false);
+	Require(GEditor && !GEditor->PlayWorld, TEXT("Upgrading the pose graph requires Editor outside PIE"), Errors);
+	if (!Errors.IsEmpty()) { return FinishReport(Report, Errors); }
+	UAnimBlueprint* Blueprint = LoadObject<UAnimBlueprint>(nullptr, *BlueprintObject);
+	if (!Blueprint) { Errors.Add(TEXT("Existing Manny AnimBlueprint is missing")); return FinishReport(Report, Errors); }
+	Require(!Blueprint->GetOutermost()->IsDirty(), TEXT("AnimBlueprint has unsaved edits; refusing upgrade"), Errors);
+	TSharedRef<FJsonObject> Before = MakeShared<FJsonObject>();
+	Inspect(Blueprint, Before, Errors);
+	Report->SetObjectField(TEXT("before"), Before);
+	Require(!Before->GetBoolField(TEXT("has_attack_graph")), TEXT("Attack graph already exists; refusing repeat upgrade"), Errors);
+	UAnimSequence* Attack = LoadObject<UAnimSequence>(nullptr, *AttackSequencePath);
+	Require(IsLocalAttack(Attack) && Attack->GetSkeleton() == Blueprint->TargetSkeleton, TEXT("Attack must be a prepared local sequence using the Manny skeleton"), Errors);
+	UEdGraph* AnimGraph = FindAnimGraph(Blueprint);
+	TArray<UAnimGraphNode_LocalToComponentSpace*> ToComponents;
+	if (AnimGraph) { AnimGraph->GetNodesOfClass(ToComponents); }
+	UAnimGraphNode_TwoWayBlend* DashBlend = ToComponents.Num() == 1
+		? Cast<UAnimGraphNode_TwoWayBlend>(LinkedNode(ToComponents[0], TEXT("LocalPose"))) : nullptr;
+	Require(DashBlend && LinkedMember(DashBlend, TEXT("Alpha")) == TEXT("DashBlendAlpha"), TEXT("Original Dash -> LocalToComponent edge is not the expected shape"), Errors);
+	if (!Errors.IsEmpty()) { return FinishReport(Report, Errors); }
+	Blueprint->Modify();
+	const int32 OriginalComponentX = ToComponents[0]->NodePosX;
+	for (UEdGraphNode* Node : AnimGraph->Nodes)
+	{
+		if (Node->NodePosX >= OriginalComponentX) { Node->Modify(); Node->NodePosX += 1200; }
+	}
+	ToComponents[0]->Modify();
+	ToComponents[0]->FindPinChecked(TEXT("LocalPose"))->BreakAllPinLinks();
+	FGraphBuilder Builder{ Errors };
+	UAnimGraphNode_LayeredBoneBlend* Layer = Builder.AttackPose(AnimGraph, DashBlend, Attack);
+	Builder.Connect(Layer, TEXT("Pose"), ToComponents[0], TEXT("LocalPose"));
+	TArray<UAnimGraphNode_ModifyBone*> BoneNodes;
+	AnimGraph->GetNodesOfClass(BoneNodes);
+	for (UAnimGraphNode_ModifyBone* Bone : BoneNodes)
+	{
+		if (Bone->Node.BoneToModify.BoneName != TEXT("root") && LinkedMember(Bone, TEXT("Alpha")) != TEXT("SwordPoseAlpha"))
+		{
+			Builder.Bind(Bone, TEXT("Alpha"), TEXT("SwordPoseAlpha"), 2);
+		}
+	}
+	CastChecked<UMVAnimInstance>(Blueprint->GeneratedClass->GetDefaultObject())->AttackAnimation = Attack;
+	CompileAndSave(Blueprint, Report, Errors);
 	return FinishReport(Report, Errors);
 }

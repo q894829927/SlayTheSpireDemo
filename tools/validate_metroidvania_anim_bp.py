@@ -11,13 +11,14 @@ import unreal as u
 
 
 PACKAGE = "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/ABP_MVCharacter"
-REPORT = Path(u.Paths.project_saved_dir()) / "StateBAnimBlueprintReload.json"
+REPORT = Path(u.Paths.project_saved_dir()) / "MetroidvaniaAnimBlueprintValidation.json"
 report = {"passed": False, "assets_saved": False, "map_modified": False}
 
 try:
     graph = json.loads(u.MVAnimBlueprintBuilder.inspect_manny_anim_blueprint())
     report["graph"] = graph
     assert graph["success"], str(graph.get("errors"))
+    assert graph["has_attack_graph"] and graph["attack_evaluator_count"] == 2, "缺少全身／上身攻击混合链。"
     registry = u.AssetRegistryHelpers.get_asset_registry()
     registry.scan_paths_synchronous([PACKAGE.rsplit("/", 1)[0]], force_rescan=True)
     options = u.AssetRegistryDependencyOptions(include_hard_package_references=True,

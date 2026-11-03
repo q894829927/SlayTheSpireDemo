@@ -45,6 +45,16 @@ public:
 	TObjectPtr<UAnimSequence> LandAnimation;
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Metroidvania|Animation")
 	TObjectPtr<UAnimSequence> DashAnimation;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Metroidvania|Attack")
+	TObjectPtr<UAnimSequence> AttackAnimation;
+
+	/** Source-clip positions sampled by the Gameplay windup, active and recovery phases. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Metroidvania|Attack", meta = (ClampMin = "0", ClampMax = "1"))
+	float AttackWindupEndRatio = 0.40f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Metroidvania|Attack", meta = (ClampMin = "0", ClampMax = "1"))
+	float AttackActiveEndRatio = 0.60f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Metroidvania|Attack", meta = (ClampMin = "0", ClampMax = "1"))
+	float AttackFinishRatio = 1.0f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Metroidvania|Animation", meta = (ClampMin = "1"))
 	float RunReferenceSpeed = 600.0f;
@@ -71,6 +81,12 @@ public:
 	EMVMeleePhase AttackPhase = EMVMeleePhase::Idle;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Transient, Category = "Metroidvania|Animation")
 	float AttackProgress = 0.0f;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Transient, Category = "Metroidvania|Attack")
+	float AttackAnimationTime = 0.0f;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Transient, Category = "Metroidvania|Attack")
+	float AttackAlpha = 0.0f;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Transient, Category = "Metroidvania|Attack")
+	float AttackFullBodyAlpha = 0.0f;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Transient, Category = "Metroidvania|Animation")
 	float VerticalSpeed = 0.0f;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Transient, Category = "Metroidvania|Animation")
@@ -133,6 +149,7 @@ public:
 private:
 	void ResetSnapshot();
 	void CacheReferencePose();
+	void UpdateAttackAnimation(float DeltaSeconds);
 	void UpdateSwordPose(const UMVCharacterVisualComponent* Visual);
 	FQuat ReferenceArmRotation[3] = {FQuat::Identity, FQuat::Identity, FQuat::Identity};
 	FVector ReferenceArmDirection[2] = {FVector::ForwardVector, FVector::ForwardVector};
@@ -142,4 +159,5 @@ private:
 	int32 PreviousJumpSerial = 0;
 	int32 PreviousDashSerial = 0;
 	float LandingRemaining = 0.0f;
+	float StationaryAttackWeight = 0.0f;
 };

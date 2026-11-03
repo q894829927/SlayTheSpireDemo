@@ -2,7 +2,7 @@
 
 日期：2026-11-03。方案基线：`eab3bb3`；代码基线：`fe1cdb7`。
 用户已授权：先整理行为入口，再迁移 AnimBP，保留跑跳与近战手感，优先 UE MCP，必要编辑器操作交由用户。
-专用合同为 [状态机方案](MetroidvaniaStateMachinePlan.md)。当前状态：**A COMPLETE／VALIDATED；B 已实施，自动门禁通过；人工 USER_REPORTED_FAIL，攻击身体协同待修正。**
+专用合同为 [状态机方案](MetroidvaniaStateMachinePlan.md)。当前状态：**A／B 迁移已实施；跑跳、近战规则及状态图调试 USER_REPORTED_PASS。C 身体协同修正版已交付；攻击观感仍未通过，用户要求先保留现状、下一步再调（USER_DEFERRED）。**
 
 ## A：统一行为请求与取消
 
@@ -120,3 +120,37 @@ MCP 可取得状态图，但其通用节点枚举仅返回 K2 节点；转场制
 
 反馈请说明是否通过、具体操作及异常。静态截图、图结构检查或 C++ Automation 不能替代连续动画与人工手感回执。
 B 的自动结果如上；人工未通过，后续修正仍需用户反馈，不扩大为完整 P2 或 packaged-game／Shipping 验收。
+
+## C：攻击身体协同修正与本轮收口
+
+B 实现提交为 `b7d0144`，在记录人工表现失败后独立提交，随后根据用户反馈补充本批。
+采用已安装 UE 5.8.1 的 Epic Manny 徒手攻击片段 `MM_Attack_01` 提供全身动势，不迁移模板 Combat Montage、Notify 伤害或角色逻辑。
+四个候选经原生 21 点姿态采样比较；选择的 1.0 s 片段具备明显的躯干、骨盆和双臂动作，右手约在 0.4 s 到达前方接触位置。
+[来源与实际采样](references/metroidvania/state-machine/c-attack-source.json) 保留源哈希、版权归属及候选信息；这是徒手动作的持剑改编，尚未达到专用剑术动画的观感要求。
+
+新增唯一正式动作资产为 `Manny/Anims/Combat/MM_Attack_01`。原生 Duplicate／ReplaceSkeleton 将它绑定到项目副本骨架，
+设置本地 Manny 预览并清理缺失的 LS 编辑源软引用；四个临时候选已移回 `Saved`，原始 29 包保持。
+保存及真实重载依赖中只引用本地骨架／网格与既有引擎资源，没有旧角色路径、缺失编辑源或 `TP_ThirdPerson` Gameplay 模块。
+
+姿势链在 Dash 后加入两个同时间的 Attack Evaluator：先按 `AttackFullBodyAlpha` 混合静止地面全身姿势，
+再从 `spine_01` 分层混入躯干及双臂。跑动／空中时，全身权重约以 0.05 s 衰减，腿部继续原移动图。
+攻击时淡出原右臂及手指硬修饰，收招恢复原 Ready 持剑。RootLock 仍在动作混合后，骨骼不控制胶囊。
+
+采样时间直接来自 `Visual.GetAttackPose` 的冻结阶段／进度：前摇映射源 0～0.4 s、生效段 0.4～0.6 s、后摇 0.6～1.0 s。
+权重在前摇升起、后摇回落；没有新增攻击权威计时器或动画结算回调。站立全身姿势可随命中短停顿冻结，跑跳腿部及 Gameplay 继续。
+R 清理攻击时间和两种权重。原 0.08／0.10／0.16 s 攻击时序、输入缓冲、移动参数、准入与伤害规则未改。
+
+| 本批门禁 | 实际结果 |
+|---|---|
+| 规定生成／Editor 构建 | PASS，8.14 s／78.01 s；`AttackBodyProjectFiles.log`／`AttackBodyBuild.log`。构建有 1 条 Editor 作者工具 `GetObjectsWithOuter` 旧重载的 C4996 提示，不记为零警告 |
+| 动作副本及攻击图编译保存 | PASS，真实新副本、7 个片段、2 个攻击 Evaluator、1 个分层混合、最终骨骼链；[c-authoring.json](references/metroidvania/state-machine/c-authoring.json) |
+| 真实重载与受控 PIE 实例 | PASS，使用目标 AnimBP 生成类；[c-reload.json](references/metroidvania/state-machine/c-reload.json)、[c-pie.json](references/metroidvania/state-machine/c-pie.json) |
+| UE MCP 聚焦套件 | 13／13 PASS、0 errors、3.7474827766 s；100 条缺网格故障注入警告；[c-automation.json](references/metroidvania/state-machine/c-automation.json) |
+| 原资源保护 | 64 文件原 SHA 保持（含 B 角色 BP）；仅现有 AnimBP 与新增动作包为授权资产变化；[c-preservation.json](references/metroidvania/state-machine/c-preservation.json) |
+| 跑跳／冲刺／复位／状态图人工调试 | 用户明确回复“其余操作和图调试都正常”，记为 `USER_REPORTED_PASS` |
+| 攻击观感 | 用户回复“仍有问题，先暂时这样吧，下一步再调整”，记为 `USER_DEFERRED`；当前攻击观感未通过，不记为已封板 |
+
+新增 `Manny.FullBodyAttackIntegration` 复用现有世界夹具及同相位无攻击对照，检查真实脊柱／左臂运动，
+跑动与空中的双脚输出保留、Root 稳定及 R 后实际 Ready 恢复；没有用快照数值代替骨骼输出。
+临时预览钩子已退役，正常镜头的新 PIE 交由用户验收；未完成的一次近景采样不作为视觉通过证据。
+用户要求暂停本轮攻击调参，因此本轮停止继续优化；后续再处理专用持剑动作、挥击方向与身体协同观感，不自动展开新连招或受击系统。

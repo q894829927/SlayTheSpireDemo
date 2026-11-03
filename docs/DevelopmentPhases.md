@@ -1,15 +1,23 @@
 # Development Phases
 
-2026-11-03 **状态机迁移 B：自动门禁通过，人工 USER_REPORTED_FAIL／攻击表现修正中**：
+2026-11-03 **C：真实攻击片段与全身协同已实施，攻击 USER_DEFERRED／其余人工通过**：
+已接入本地 `Combat/MM_Attack_01`，站立攻击使用全身协同，跑动／空中攻击保留腿部底层并叠加上身片段；原 Gameplay 规则和时间窗口保持。
+规定生成／Editor 构建通过，8.14 s／78.01 s；构建保留 1 条 `GetObjectsWithOuter` 废弃 API 的 C4996 警告。
+最终聚焦 **13／13 PASS、0 错误、100 条缺网格故障注入警告，3.7474827766 s**；真实 AnimBP 制作、重载及原图受控 Pawn 核验通过。
+用户确认“其余操作和图调试都正常”，记为 `USER_REPORTED_PASS`；攻击反馈为“仍有问题，先暂时这样吧，下一步再调整”，记为 **`USER_DEFERRED`，攻击未通过**。
+本轮按用户决定收口，停止追加视觉调参；攻击优化留待后续安排，不将其记为当前继续修正中或全面验收通过。
+实际证据和范围见 [状态机实施记录](MetroidvaniaStateMachineImplementation.md)。
+
+2026-11-03 **状态机迁移 B 历史：自动门禁通过，人工 USER_REPORTED_FAIL**：
 真实 `ABP_MVCharacter` 已创建、编译保存并重载，原生类只提供快照／时钟／持剑数学；图中五态、20 转场、外层 Dash 与 19 个骨骼修饰已核对。
 最终聚焦自动化 **12／12 PASS、0 错误、101 条缺网格 `hand_r` 警告，3.7493181 s**；精确 AnimBP 的原图受控 Pawn 核验通过，无输入注入，观察回调已退役。
-用户随后反馈“攻击动作只有手动，其他部位没动，很僵硬”，B 人工结果为 **`USER_REPORTED_FAIL`**，当前进行全身攻击协同表现修正，玩法规则保持。
-**USER ACTION REQUIRED**：修正后复验攻击的身体协同、跑跳衔接与原手感；尚无 B 人工通过回执。
+用户当时反馈“攻击动作只有手动，其他部位没动，很僵硬”，B 人工结果为 **`USER_REPORTED_FAIL`**；随后实施 C 的全身攻击协同，历史失败保留。
+当前用户回执和收口决定见上方 C 条目。
 实际证据和中文清单见 [状态机实施记录](MetroidvaniaStateMachineImplementation.md)。以下保留此前各批当时的结果。
 
 2026-11-03 **状态机迁移 A 准入整理 COMPLETE／VALIDATED**：
 用户已批准先整理入口，再迁移 AnimBP。角色统一请求与取消，组件兼容入口也检查相同跨动作准入；移动和近战保留各自权威状态与计时。
-规定生成／构建及该批聚焦 11／11 自动化通过；原资源、地图和用户改动 SHA 保持。A 没有新增视觉门禁；后续 B 的当前人工结果见上文。
+规定生成／构建及该批聚焦 11／11 自动化通过；原资源、地图和用户改动 SHA 保持。A 没有新增视觉门禁；后续 B／C 证据与当前用户回执见上文。
 方案与分批证据见 [状态机方案](MetroidvaniaStateMachinePlan.md)、[实施记录](MetroidvaniaStateMachineImplementation.md)。
 
 2026-11-03 **可编辑角色 BP 入口 COMPLETE／VALIDATED**：

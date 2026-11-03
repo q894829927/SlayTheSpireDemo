@@ -28,6 +28,8 @@ UMVAnimInstance::UMVAnimInstance()
 	FallAnimation = LoadObject<UAnimSequence>(nullptr, TEXT("/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/Unarmed/Jump/MM_Fall_Loop"));
 	LandAnimation = LoadObject<UAnimSequence>(nullptr, TEXT("/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/Unarmed/Jump/MM_Land"));
 	DashAnimation = LoadObject<UAnimSequence>(nullptr, TEXT("/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/Unarmed/Jump/MM_Dash"));
+	AttackAnimation = LoadObject<UAnimSequence>(nullptr,
+		TEXT("/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/Combat/MM_Attack_01"), nullptr, LOAD_NoWarn | LOAD_Quiet);
 	WindupPose.UpperArmDirection = FVector(-0.2f, 0.12f, 0.98f);
 	WindupPose.ForearmDirection = FVector(-0.7f, 0.0f, 0.75f);
 	WindupPose.BladeDirection = FVector(-0.35f, 0.0f, 0.95f);
@@ -47,6 +49,7 @@ void UMVAnimInstance::NativeInitializeAnimation()
 void UMVAnimInstance::ResetSnapshot()
 {
 	GroundSpeed = VerticalSpeed = AttackProgress = 0.0f;
+	AttackAnimationTime = AttackAlpha = AttackFullBodyAlpha = StationaryAttackWeight = 0.0f;
 	bIsGrounded = bPlayGrounded = true;
 	bIsDashing = bPlayJump = bPlayDoubleJump = bPlayFall = bPlayLand = false;
 	JumpCount = 0;
@@ -106,6 +109,42 @@ void UMVAnimInstance::CacheReferencePose()
 	bReferenceArmValid = true;
 }
 
+void UMVAnimInstance::UpdateAttackAnimation(float DeltaSeconds)
+{
+	const float StationaryTarget = bIsGrounded ? 1.0f - FMath::Clamp(GroundSpeed / 150.0f, 0.0f, 1.0f) : 0.0f;
+	const float Blend = 1.0f - FMath::Exp(-FMath::Max(0.0f, DeltaSeconds) / 0.05f);
+	StationaryAttackWeight = FMath::Lerp(StationaryAttackWeight, StationaryTarget, Blend);
+	AttackAnimationTime = AttackAlpha = AttackFullBodyAlpha = 0.0f;
+	const float Length = AttackAnimation ? AttackAnimation->GetPlayLength() : 0.0f;
+	if (Length <= 0.0f || AttackPhase == EMVMeleePhase::Idle) { return; }
+
+	// Sample the frozen phase snapshot, rather than advancing a second attack clock.
+	const float Progress = FMath::Clamp(AttackProgress, 0.0f, 1.0f);
+	const float Envelope = FMath::SmoothStep(0.0f, 1.0f, Progress);
+	const float Finish = FMath::Clamp(AttackFinishRatio, 0.0f, 1.0f);
+	const float WindupEnd = FMath::Clamp(AttackWindupEndRatio, 0.0f, Finish);
+	const float ActiveEnd = FMath::Clamp(AttackActiveEndRatio, WindupEnd, Finish);
+	float SourceRatio = 0.0f;
+	switch (AttackPhase)
+	{
+	case EMVMeleePhase::Windup:
+		SourceRatio = FMath::Lerp(0.0f, WindupEnd, Progress);
+		AttackAlpha = Envelope;
+		break;
+	case EMVMeleePhase::Active:
+		SourceRatio = FMath::Lerp(WindupEnd, ActiveEnd, Progress);
+		AttackAlpha = 1.0f;
+		break;
+	case EMVMeleePhase::Recovery:
+		SourceRatio = FMath::Lerp(ActiveEnd, Finish, Progress);
+		AttackAlpha = 1.0f - Envelope;
+		break;
+	default: break;
+	}
+	AttackAnimationTime = SourceRatio * Length;
+	AttackFullBodyAlpha = AttackAlpha * StationaryAttackWeight;
+}
+
 void UMVAnimInstance::UpdateSwordPose(const UMVCharacterVisualComponent* Visual)
 {
 	FMVSwordArmPose Pose = ReadyPose;
@@ -122,7 +161,7 @@ void UMVAnimInstance::UpdateSwordPose(const UMVCharacterVisualComponent* Visual)
 	const FVector Desired[] = {Pose.UpperArmDirection, Pose.ForearmDirection, Pose.BladeDirection};
 	const FVector HandAxis = Visual ? Visual->SwordGripRotation.RotateVector(FVector::UpVector) : FVector::UpVector;
 	FRotator* Rotations[] = {&UpperArmRotation, &ForearmRotation, &HandRotation};
-	SwordPoseAlpha = bReferenceArmValid ? 1.0f : 0.0f;
+	SwordPoseAlpha = bReferenceArmValid ? 1.0f - AttackAlpha : 0.0f;
 	for (int32 Index = 0; Index < 3; ++Index)
 	{
 		const FVector Reference = Index < 2 ? ReferenceArmDirection[Index] : ReferenceArmRotation[2].RotateVector(HandAxis);
@@ -206,6 +245,7 @@ void UMVAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 	AttackProgress = 0.0f;
 	const UMVCharacterVisualComponent* Visual = Owner->FindComponentByClass<UMVCharacterVisualComponent>();
 	if (Visual) { Visual->GetAttackPose(AttackPhase, AttackProgress); }
+	UpdateAttackAnimation(Step);
 	UpdateSwordPose(Visual);
 	PreviousJumpSerial = JumpSerial;
 	PreviousDashSerial = DashSerial;
