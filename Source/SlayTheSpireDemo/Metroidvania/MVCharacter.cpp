@@ -38,11 +38,20 @@ AMVCharacter::AMVCharacter(const FObjectInitializer& ObjectInitializer)
 
 void AMVCharacter::BeginPlay()
 {
+	bEndingPlay = false;
 	Super::BeginPlay();
 	StartLocation = GetActorLocation();
 	StartLocation.Y = 0.0f;
 	JumpMaxCount = bLabDoubleJumpEnabled ? 2 : 1;
 	Melee->OnHit.AddDynamic(this, &AMVCharacter::HandleMeleeHit);
+}
+
+void AMVCharacter::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+	bEndingPlay = true;
+	CancelActions();
+	if (IsValid(Melee)) { Melee->OnHit.RemoveDynamic(this, &AMVCharacter::HandleMeleeHit); }
+	Super::EndPlay(EndPlayReason);
 }
 
 double AMVCharacter::MovementTime() const
@@ -57,7 +66,7 @@ UMVCharacterMovementComponent* AMVCharacter::GetMVMovement() const
 
 void AMVCharacter::MoveHorizontal(float Value)
 {
-	if (!FMath::IsFinite(Value))
+	if (!CanAcceptActionInput() || !FMath::IsFinite(Value))
 	{
 		return;
 	}
@@ -73,7 +82,7 @@ void AMVCharacter::MoveHorizontal(float Value)
 void AMVCharacter::PressJump()
 {
 	// Repeated held input must not create another pending press.
-	if (bJumpInputHeld)
+	if (!CanAcceptActionInput() || bJumpInputHeld)
 	{
 		return;
 	}
@@ -113,7 +122,7 @@ void AMVCharacter::CheckJumpInput(float DeltaTime)
 		bJumpRequestPending = false;
 		return;
 	}
-	if (IsDashing() || !CanJump())
+	if (!CanExecuteBufferedJump())
 	{
 		return;
 	}
@@ -169,7 +178,35 @@ void AMVCharacter::OnMovementModeChanged(EMovementMode PrevMovementMode, uint8 P
 
 bool AMVCharacter::RequestDash()
 {
-	return bLabDashEnabled && !Melee->IsAttacking() && GetMVMovement()->RequestDash(FacingSign);
+	return CanRequestDash() && GetMVMovement()->RequestDash(FacingSign);
+}
+
+bool AMVCharacter::RequestAttack()
+{
+	return CanRequestAttack() && Melee->RequestAttack();
+}
+
+bool AMVCharacter::CanAcceptActionInput() const
+{
+	return !bEndingPlay && !bCancellingActions && !IsActorBeingDestroyed();
+}
+
+bool AMVCharacter::CanRequestAttack() const
+{
+	// An in-flight attack may accept one buffered intent; it does not block this request gate.
+	return CanAcceptActionInput() && IsValid(Melee) && IsValid(GetMVMovement()) && !IsDashing();
+}
+
+bool AMVCharacter::CanRequestDash() const
+{
+	return CanAcceptActionInput() && bLabDashEnabled && IsValid(Melee) && !Melee->IsAttacking()
+		&& IsValid(GetMVMovement()) && !IsDashing();
+}
+
+bool AMVCharacter::CanExecuteBufferedJump() const
+{
+	return CanAcceptActionInput() && bJumpRequestPending && MovementTime() <= JumpBufferExpiresAt
+		&& !IsDashing() && CanJump();
 }
 
 bool AMVCharacter::IsDashing() const
@@ -197,9 +234,10 @@ void AMVCharacter::SetLabDoubleJumpEnabled(bool bEnabled)
 	JumpMaxCount = bEnabled ? 2 : 1;
 }
 
-void AMVCharacter::ResetToStart()
+void AMVCharacter::CancelActions()
 {
-	Melee->CancelAttack();
+	TGuardValue<bool> CancelGuard(bCancellingActions, true);
+	if (IsValid(Melee)) { Melee->CancelAttack(); }
 	LastMeleeHitAt = -1.0;
 	bJumpRequestPending = false;
 	bJumpInputHeld = false;
@@ -208,6 +246,19 @@ void AMVCharacter::ResetToStart()
 	CoyoteExpiresAt = -1.0;
 	ConsumeMovementInputVector();
 	Super::StopJumping();
+	if (UMVCharacterMovementComponent* Movement = GetMVMovement())
+	{
+		Movement->CancelDash();
+		Movement->StopMovementImmediately();
+		Movement->ClearAccumulatedForces();
+	}
+	if (IsValid(Visual)) { Visual->ResetVisuals(); }
+}
+
+void AMVCharacter::ResetToStart()
+{
+	if (!CanAcceptActionInput()) { return; }
+	CancelActions();
 	GetMVMovement()->ResetLabMovement();
 	JumpCurrentCount = 0;
 	JumpCurrentCountPreJump = 0;
@@ -215,11 +266,11 @@ void AMVCharacter::ResetToStart()
 	FacingSign = 1.0f;
 	SetActorRotation(FRotator::ZeroRotator);
 	bCameraInitialized = false;
-	Visual->ResetVisuals();
 }
 
 void AMVCharacter::HandleMovementUpdated()
 {
+	if (!CanAcceptActionInput()) { return; }
 	if (GetActorLocation().Z < RecoveryHeight)
 	{
 		ResetToStart();

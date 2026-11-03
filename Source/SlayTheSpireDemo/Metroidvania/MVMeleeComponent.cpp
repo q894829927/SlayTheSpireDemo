@@ -31,7 +31,7 @@ double UMVMeleeComponent::Time() const
 bool UMVMeleeComponent::RequestAttack()
 {
 	const AMVCharacter* MVCharacter = Cast<AMVCharacter>(GetOwner());
-	if (!MVCharacter || MVCharacter->IsDashing() || !FMath::IsFinite(WindupTime)
+	if (!MVCharacter || !MVCharacter->CanRequestAttack() || !FMath::IsFinite(WindupTime)
 		|| !FMath::IsFinite(ActiveTime) || !FMath::IsFinite(RecoveryTime)
 		|| !FMath::IsFinite(InputBufferTime) || !FMath::IsFinite(ForwardOffset) || HitHalfExtent.ContainsNaN())
 	{
@@ -104,6 +104,7 @@ void UMVMeleeComponent::TickComponent(float DeltaTime, ELevelTick TickType, FAct
 	const FVector Location = GetOwner()->GetActorLocation();
 	if (IsAttacking())
 	{
+		const double AttackStartedAt = StartedAt;
 		const float Elapsed = static_cast<float>(Time() - StartedAt);
 		const float Begin = FMath::Max(PreviousElapsed, CurrentWindup);
 		const float End = FMath::Min(Elapsed, CurrentWindup + CurrentActive);
@@ -114,6 +115,8 @@ void UMVMeleeComponent::TickComponent(float DeltaTime, ELevelTick TickType, FAct
 			const float Span = FMath::Max(0.000001f, Elapsed - PreviousElapsed);
 			ResolveHits(FMath::Lerp(PreviousLocation, Location, (Begin - PreviousElapsed) / Span),
 				FMath::Lerp(PreviousLocation, Location, (End - PreviousElapsed) / Span));
+			// Damage callbacks may synchronously reset/end this attack or start a fresh one.
+			if (!IsAttacking() || StartedAt != AttackStartedAt) { return; }
 		}
 		PreviousElapsed = Elapsed;
 		if (IsAttacking() && Elapsed >= CurrentDuration)
@@ -121,7 +124,8 @@ void UMVMeleeComponent::TickComponent(float DeltaTime, ELevelTick TickType, FAct
 			const bool bBuffered = BufferedUntil >= Time();
 			StartedAt = -1.0;
 			BufferedUntil = -1.0;
-			if (bBuffered) { StartAttack(); }
+			// A buffered intent must pass the current Character and component admission again.
+			if (bBuffered) { RequestAttack(); }
 		}
 	}
 	PreviousLocation = Location;
@@ -129,6 +133,7 @@ void UMVMeleeComponent::TickComponent(float DeltaTime, ELevelTick TickType, FAct
 
 void UMVMeleeComponent::ResolveHits(const FVector& From, const FVector& To)
 {
+	const double AttackStartedAt = StartedAt;
 	FCollisionObjectQueryParams Objects;
 	Objects.AddObjectTypesToQuery(ECC_Pawn);
 	Objects.AddObjectTypesToQuery(ECC_WorldDynamic);
@@ -153,6 +158,7 @@ void UMVMeleeComponent::ResolveHits(const FVector& From, const FVector& To)
 	Targets.Sort([](const UMVHealthComponent& A, const UMVHealthComponent& B) { return A.SpawnId < B.SpawnId; });
 	for (int32 Index = 0; Index < Targets.Num(); ++Index)
 	{
+		if (!IsAttacking() || StartedAt != AttackStartedAt) { return; }
 		UMVHealthComponent* Health = Targets[Index];
 		const bool bDuplicateId = (Index > 0 && Targets[Index - 1]->SpawnId == Health->SpawnId)
 			|| (Index + 1 < Targets.Num() && Targets[Index + 1]->SpawnId == Health->SpawnId);
@@ -164,6 +170,7 @@ void UMVMeleeComponent::ResolveHits(const FVector& From, const FVector& To)
 		const FVector ImpactPoint = TargetLocation - FVector(AttackFacing * 25.0f, 0.0f, 0.0f);
 		if (Health->ReceiveHit(FMath::Max(1, Damage), ImpactPoint))
 		{
+			if (!IsAttacking() || StartedAt != AttackStartedAt) { return; }
 			HitTargets.Add(Health);
 			LastHitSpawnIds.Add(Health->SpawnId);
 			OnHit.Broadcast(Health, ImpactPoint);

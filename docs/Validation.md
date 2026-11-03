@@ -1,5 +1,18 @@
 # Validation
 
+## 2026-11-03 状态机迁移 A：行为准入（COMPLETE／VALIDATED）
+
+规定工程生成 PASS 8.97 s、Editor 构建 PASS 110.71 s，日志为 `Saved/Logs/StateAProjectFiles.log`、`StateABuild.log`。
+UE MCP 显式执行 `SlayTheSpireDemo.Metroidvania` 的 11 项，**11／11 PASS、0 errors、3.2518747 s**；
+新增断言覆盖 Character／组件入口互斥、实验开关绕过拒绝、冲刺期间早／晚跳跃缓冲、复位和有效对象 EndPlay 后入口关闭。
+实际有 101 条缺少 mesh 时的 `hand_r` 警告，其中缺失表现故障注入 100 条、`Melee.BufferAndReset` 1 条。
+开始回调同步复位有实际运行覆盖，命中回调取消的旧链保护没有另行独立用例，不扩大证据。
+
+源／副本资源、角色 BP、两张原地图、材质、用户 HUD 与预存 Editor 配置 SHA 核对通过；未写入旧资产。
+初次 dirty 查询处于 PIE，UE 资产接口返回不可用；MCP 停止 PIE 后确认 BP 和地图均未修改，再正常关闭并构建。
+A 没有动画或布局变化，不新增人工视觉验收；B 的新 AnimBP 尚未获得任何本批通过结论。
+完整范围及 [自动化](references/metroidvania/state-machine/a-automation.json)、[保护证据](references/metroidvania/state-machine/a-preservation.json) 见 [实施记录](MetroidvaniaStateMachineImplementation.md)。
+
 ## 2026-11-03 可编辑角色 BP 入口（COMPLETE／VALIDATED）
 
 UE MCP 实际创建 `Metroidvania/Characters/Manny/BP_MVCharacter`，父类为原生 `MVCharacter`；

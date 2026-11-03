@@ -190,6 +190,21 @@ bool FMVBufferedJumpAndCutTest::RunTest(const FString& Parameters)
 		TestEqual(bExpired ? TEXT("An expired buffered press does not jump") : TEXT("A released but valid buffered press jumps once"), bRebounded, !bExpired);
 	}
 
+	for (const bool bLatePress : {false, true})
+	{
+		FMovementWorld Lab;
+		TestTrue(TEXT("跳跃缓冲场景开始冲刺"), Lab.Character->RequestDash());
+		if (bLatePress) { Lab.Advance(0.09f); }
+		Lab.Character->PressJump();
+		Lab.Character->ReleaseJump();
+		TestFalse(TEXT("冲刺期间只保存意图，不执行跳跃"), Lab.Character->CanExecuteBufferedJump());
+		Lab.Advance(0.04f);
+		TestEqual(TEXT("冲刺未结束时跳跃次数不变"), Lab.Character->JumpCurrentCount, 0);
+		Lab.Advance(0.14f);
+		TestEqual(bLatePress ? TEXT("末段按下的有效缓冲在冲刺结束后只跳一次") : TEXT("早按且过期的缓冲不会在冲刺结束后补跳"),
+			Lab.Character->JumpCurrentCount, bLatePress ? 1 : 0);
+	}
+
 	float PeakHeight[2] = {0, 0};
 	for (int32 Held = 0; Held < 2; ++Held)
 	{
@@ -264,13 +279,16 @@ bool FMVAirDashCooldownAndResetTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("Character lands normally after the dash"), Lab.WaitForLanding());
 	Lab.Advance(0.51f);
 	TestTrue(TEXT("Landing restores dash availability after cooldown"), Lab.Character->RequestDash());
+	Lab.Character->PressJump();
 	Lab.Character->ResetToStart();
 	Lab.Advance(0.05f);
 	TestFalse(TEXT("Lab reset clears an active dash"), Lab.Character->IsDashing());
 	TestEqual(TEXT("Lab reset clears jump budget"), Lab.Character->JumpCurrentCount, 0);
+	TestFalse(TEXT("复位同时清除冲刺期间暂存的跳跃"), Lab.Character->CanExecuteBufferedJump());
 	TestTrue(TEXT("Lab reset clears cooldown"), FMath::IsNearlyZero(Lab.Character->GetDashCooldownRemaining()));
 	Lab.Character->SetLabDashEnabled(false);
 	TestFalse(TEXT("Disabled lab dash cannot be requested"), Lab.Character->RequestDash());
+	TestFalse(TEXT("直接调用移动组件也不能绕过实验冲刺开关"), Lab.Character->GetMVMovement()->RequestDash(1.0f));
 	{
 		FMovementWorld LowJump;
 		LowJump.TapJump();

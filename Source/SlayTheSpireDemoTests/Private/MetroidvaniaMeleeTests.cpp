@@ -214,8 +214,9 @@ bool FMVMeleeDashAirAndFacingTest::RunTest(const FString& Parameters)
 		FMeleeWorld Lab;
 		Lab.Begin();
 		UMVMeleeComponent* Melee = Lab.Character->GetMelee();
-		TestTrue(TEXT("The facing-lock attack starts"), Melee->RequestAttack());
+		TestTrue(TEXT("角色统一入口开始攻击并锁定朝向"), Lab.Character->RequestAttack());
 		TestFalse(TEXT("An active attack refuses dash"), Lab.Character->RequestDash());
+		TestFalse(TEXT("直接调用移动组件也不能绕过攻击与冲刺互斥"), Lab.Character->GetMVMovement()->RequestDash(1.0f));
 		Lab.Advance(0.04f, -1.0f);
 		TestTrue(TEXT("The character keeps its facing while attacking"), Lab.Character->GetFacingSign() > 0.0f);
 		TestTrue(TEXT("The in-flight attack retains its captured direction"), Melee->GetAttackFacing() > 0.0f);
@@ -224,6 +225,7 @@ bool FMVMeleeDashAirAndFacingTest::RunTest(const FString& Parameters)
 		Lab.Tick(Lab.StepSeconds, -1.0f);
 		TestTrue(TEXT("Ordinary movement may turn the character after recovery"), Lab.Character->GetFacingSign() < 0.0f);
 		TestTrue(TEXT("A dash is accepted after attack recovery"), Lab.Character->RequestDash());
+		TestFalse(TEXT("冲刺期间角色攻击入口拒绝请求"), Lab.Character->RequestAttack());
 		TestFalse(TEXT("An active dash refuses a new attack"), Melee->RequestAttack());
 		TestFalse(TEXT("A rejected dash-time attack does not start an attack"), Melee->IsAttacking());
 		Lab.Advance(0.60f);
@@ -306,6 +308,42 @@ bool FMVMeleeBufferAndResetTest::RunTest(const FString& Parameters)
 		TestTrue(TEXT("Another reset clears active attack ownership"), Melee->RequestAttack());
 		Lab.Advance(0.22f);
 		TestEqual(TEXT("Reset clears old per-attack hit deduplication"), Target->GetHealth(), 8);
+	}
+	{
+		FMeleeWorld Lab;
+		UMVHealthComponent* Target = Lab.AddTarget(101, FVector(100, 0, 90));
+		Lab.Begin();
+		UMVMeleeComponent* Melee = Lab.Character->GetMelee();
+		Melee->OnAttackStarted.AddDynamic(Lab.Character, &AMVCharacter::ResetToStart);
+		TestTrue(TEXT("攻击开始监听者可以同步复位"), Lab.Character->RequestAttack());
+		Lab.Advance(0.60f);
+		TestEqual(TEXT("开始回调内复位不会留下幽灵命中"), Target->GetHealth(), 3);
+		Melee->OnAttackStarted.RemoveDynamic(Lab.Character, &AMVCharacter::ResetToStart);
+		TestTrue(TEXT("同步取消后新请求无需等待旧攻击"), Lab.Character->RequestAttack());
+		Lab.Advance(0.12f);
+		TestEqual(TEXT("同步取消后的新攻击正常提交"), Target->GetHealth(), 2);
+	}
+	{
+		FMeleeWorld Lab;
+		UMVHealthComponent* Target = Lab.AddTarget(101, FVector(100, 0, 90));
+		Lab.Begin();
+		UMVMeleeComponent* Melee = Lab.Character->GetMelee();
+		TestTrue(TEXT("EndPlay 场景先接受攻击"), Lab.Character->RequestAttack());
+		Melee->RequestAttack();
+		Lab.Character->PressJump();
+		Lab.Character->MoveHorizontal(1.0f);
+		Lab.Character->EndPlay(EEndPlayReason::RemovedFromWorld);
+		TestTrue(TEXT("EndPlay 测试角色仍是有效对象，未依赖 Destroy 拦截"), IsValid(Lab.Character));
+		TestTrue(TEXT("EndPlay 清理攻击、跳跃意图和移动输入"), !Melee->IsAttacking()
+			&& !Lab.Character->CanExecuteBufferedJump() && Lab.Character->GetPendingMovementInputVector().IsNearlyZero());
+		TestFalse(TEXT("EndPlay 后角色攻击入口保持关闭"), Lab.Character->RequestAttack());
+		TestFalse(TEXT("EndPlay 后组件攻击入口也保持关闭"), Melee->RequestAttack());
+		TestFalse(TEXT("EndPlay 后组件冲刺入口也保持关闭"), Lab.Character->GetMVMovement()->RequestDash(1.0f));
+		Lab.Character->ResetToStart();
+		Lab.Character->PressJump();
+		Lab.Advance(0.60f);
+		TestEqual(TEXT("EndPlay 后复位或新输入不能重开旧命中"), Target->GetHealth(), 3);
+		TestFalse(TEXT("EndPlay 后复位不会重新开放角色冲刺准入"), Lab.Character->CanRequestDash());
 	}
 	{
 		FMeleeWorld Lab;

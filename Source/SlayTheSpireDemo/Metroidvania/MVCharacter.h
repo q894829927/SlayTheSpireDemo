@@ -18,6 +18,7 @@ class SLAYTHESPIREDEMO_API AMVCharacter : public ACharacter
 public:
 	AMVCharacter(const FObjectInitializer& ObjectInitializer);
 	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 	virtual void CalcCamera(float DeltaTime, FMinimalViewInfo& OutResult) override;
 	virtual void CheckJumpInput(float DeltaTime) override;
 	virtual bool CanJumpWhileFalling() const override;
@@ -33,6 +34,15 @@ public:
 	void ReleaseJump();
 	UFUNCTION(BlueprintCallable, Category = "Metroidvania|Movement")
 	bool RequestDash();
+	UFUNCTION(BlueprintCallable, Category = "Metroidvania|Melee")
+	bool RequestAttack();
+	/** Character admission; components still validate their numeric and movement resources. */
+	UFUNCTION(BlueprintPure, Category = "Metroidvania|Melee")
+	bool CanRequestAttack() const;
+	UFUNCTION(BlueprintPure, Category = "Metroidvania|Movement")
+	bool CanRequestDash() const;
+	UFUNCTION(BlueprintPure, Category = "Metroidvania|Jump")
+	bool CanExecuteBufferedJump() const;
 	UFUNCTION(BlueprintCallable, Category = "Metroidvania|Lab")
 	void ResetToStart();
 	UFUNCTION(BlueprintCallable, Category = "Metroidvania|Lab")
@@ -78,6 +88,8 @@ public:
 
 private:
 	friend class UMVCharacterMovementComponent;
+	bool CanAcceptActionInput() const;
+	void CancelActions();
 	void HandleMovementUpdated();
 	void ApplyReleasedJumpCut();
 	UFUNCTION()
@@ -95,6 +107,8 @@ private:
 	bool bJumpRequestPending = false;
 	bool bJumpCutAvailable = false;
 	bool bCameraInitialized = false;
+	bool bEndingPlay = false;
+	bool bCancellingActions = false;
 	float FacingSign = 1.0f;
 	double JumpBufferExpiresAt = -1.0;
 	double CoyoteExpiresAt = -1.0;

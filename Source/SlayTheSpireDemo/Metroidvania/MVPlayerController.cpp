@@ -1,7 +1,6 @@
 #include "MVPlayerController.h"
 
 #include "MVCharacter.h"
-#include "MVMeleeComponent.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "Engine/LocalPlayer.h"
@@ -150,5 +149,5 @@ void AMVPlayerController::ToggleDoubleJump()
 
 void AMVPlayerController::AttackPressed()
 {
-	if (AMVCharacter* MVCharacter = GetMVCharacter()) { MVCharacter->GetMelee()->RequestAttack(); }
+	if (AMVCharacter* MVCharacter = GetMVCharacter()) { MVCharacter->RequestAttack(); }
 }

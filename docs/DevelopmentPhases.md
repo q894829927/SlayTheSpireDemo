@@ -1,5 +1,10 @@
 # Development Phases
 
+2026-11-03 **状态机迁移 A 准入整理 COMPLETE／VALIDATED，B AnimBP 待实施**：
+用户已批准先整理入口，再迁移 AnimBP。角色统一请求与取消，组件兼容入口也检查相同跨动作准入；移动和近战保留各自权威状态与计时。
+规定生成／构建及本次聚焦 11／11 自动化通过；原资源、地图和用户改动 SHA 保持。A 没有新增视觉门禁，B 动画迁移完成后需要用户 PIE 验收。
+方案与分批证据见 [状态机方案](MetroidvaniaStateMachinePlan.md)、[实施记录](MetroidvaniaStateMachineImplementation.md)。
+
 2026-11-03 **可编辑角色 BP 入口 COMPLETE／VALIDATED**：
 补齐 `/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/BP_MVCharacter`，直接继承原生 `MVCharacter`。
 现有平台 GameMode 默认生成此 BP，原生跑跳、近战与动画逻辑继续继承；该资产提供模型及参数的蓝图编辑入口。
