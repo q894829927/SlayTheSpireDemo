@@ -140,3 +140,42 @@ Action PIE 使用当前 Controller 的 Enhanced Input Action 注入，覆盖按�
 最初 `StartsWith` 精确叶过滤器返回 `No tests matched`，没有执行测试；随后改用显式名称单次运行成功。
 没有重跑另外两项 Manny 行为测试、历史 11 项套件或旧 Action PIE，未把第 5 节报告写成本次副本重跑；
 依验证政策沿用未受影响的行为及人工通过证据，无新增人工待验。目录副本以独立本地提交交付，不 push。
+
+## 7. 角色蓝图补齐
+
+状态：**COMPLETE／VALIDATED**。角色 BP 创建／编译保存、生成／构建、真实重载、扩展装配测试及原图 PIE 受控 Pawn 核验均通过。
+
+用户在 Metroidvania 目录中未找到角色 BP；上一批仅交付模型、骨架、动作和材质副本。
+本次通过实际 UE MCP `BlueprintTools.create` 创建
+`/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/BP_MVCharacter`，父类为 `/Script/SlayTheSpireDemo.MVCharacter`。
+内容浏览器中可打开 [BP_MVCharacter.uasset](../Content/SlayTheSpireDemo/Metroidvania/Characters/Manny/BP_MVCharacter.uasset)。
+
+该资产是可在编辑器中查看和放置的 **Character Blueprint**。动画仍使用原生 `UMVAnimInstance` 自建图，
+本批没有新增 AnimBP、动画状态机或 Blueprint Gameplay 行为。
+UE MCP 实际 `read_graph_dsl` 确认 ConstructionScript 为空函数，EventGraph 仅有默认 BeginPlay／Overlap／Tick 入口且没有执行链，
+移动、攻击及表现继续继承原生实现。
+
+原生 `MVGameMode` 现在优先加载 `BP_MVCharacter.BP_MVCharacter_C` 作为 `DefaultPawnClass`；
+加载失败时回退 `AMVCharacter`，保证角色蓝图缺失时仍可启动。
+既有 `Manny.NativeAssembly` 增加生成类／直接父类、GameMode CDO 默认 Pawn 检查，并在原 Lab.World 的独立位置生成 BP 实例，
+Tick 后验证实际 Manny 副本网格与 `UMVAnimInstance`；原生角色 fixture 保持。
+
+| 检查 | 实际状态／证据 |
+|---|---|
+| 创建／编译／保存 | UE MCP 创建成功；`compile_blueprint` 使用 `warnings_as_errors=true` 通过；`save_assets` 只保存此 BP，返回 true；[bp-creation.json](references/metroidvania/manny/bp-creation.json) |
+| Blueprint 图检查 | MCP 实际 DSL 检查通过，未新增执行链 |
+| 规定项目生成 | PASS，5.97 s；`Saved/Logs/MannyBPProjectFiles.log` |
+| Editor 构建 | PASS，28.42 s；`Saved/Logs/MannyBPBuild.log` |
+| 真实项目 BP／CDO 重载 | PASS，`BS_UP_TO_DATE`、直接父类为 `MVCharacter`，GameMode 默认 Pawn 为 `BP_MVCharacter_C`；默认网格／动画类正确，网格变换与原生 CDO 完全相同；[bp-pie.json](references/metroidvania/manny/bp-pie.json) |
+| 扩展 NativeAssembly | MCP 显式 `RunTests`：1／1 Success、0 错误、0 警告，0.61097753 s；[bp-assembly.json](references/metroidvania/manny/bp-assembly.json)，与第 6 节旧单项报告分开记录 |
+| 原图真实 PIE | `L_MV_3CLab` 中实际玩家类为 `BP_MVCharacter_C`，由 `MVPlayerController` 控制；使用 Manny 副本网格并初始化 `UMVAnimInstance`；`input_injected=false`、`assets_saved=false`、`map_modified=false`、`callback_retired=true`；[bp-pie.json](references/metroidvania/manny/bp-pie.json) |
+| 资源只读复核 | PASS，原 29 个副本 SHA 保持，新增资源仅 `BP_MVCharacter`；[bp-resource-reload.json](references/metroidvania/manny/bp-resource-reload.json) |
+
+两次只读 Python 检查曾因 API 名称与 UE 5.8 实际 getter 不符而停止，改用实际 getter 后通过；没有为此修改 BP 或 C++。
+PIE 核验完成后已通过 MCP 停止运行，选择并打开角色 BP，实际界面见 [bp-editor.png](references/metroidvania/manny/bp-editor.png)。
+该截图显示数据蓝图的默认值页面；如需查看组件及空图，可点击顶部 `Open Full Blueprint Editor`。
+这仍是角色 BP，动画继续使用原生 `UMVAnimInstance`；本批没有将动画图或状态机迁入 AnimBP。
+
+只读核验脚本为 [validate_metroidvania_character_bp.py](../tools/validate_metroidvania_character_bp.py)，
+启动检查不保存地图、不注入输入，一次性 PIE 装配检查结束后已退役回调；该证据不扩大为重复的物理操作或手感验收。
+本次补齐编辑器角色资产与 GameMode 默认生成类，原 Manny Gameplay 及人工通过范围保持，无新增人工待验，不扩大完整 P2。

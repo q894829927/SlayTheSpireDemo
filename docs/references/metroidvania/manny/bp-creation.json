@@ -1,0 +1,13 @@
+{
+  "blueprint": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/BP_MVCharacter",
+  "created": {
+    "refPath": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/BP_MVCharacter.BP_MVCharacter"
+  },
+  "compile_warnings_as_errors": true,
+  "compile_succeeded": true,
+  "saved": true,
+  "graphs": {
+    "UserConstructionScript": "(fn ConstructionScript ())\n",
+    "EventGraph": "(event EventBeginPlay)\n\n(event Collision|EventActorBeginOverlap (OtherActor))\n\n(event EventTick (DeltaSeconds))\n"
+  }
+}

@@ -1,5 +1,26 @@
 # Validation
 
+## 2026-11-03 可编辑角色 BP 入口（COMPLETE／VALIDATED）
+
+UE MCP 实际创建 `Metroidvania/Characters/Manny/BP_MVCharacter`，父类为原生 `MVCharacter`；
+`compile_blueprint(warnings_as_errors=true)` 通过，仅定向保存该 BP。MCP 实际读取两张图：ConstructionScript 无新增逻辑，
+EventGraph 仅有模板事件入口且无执行链；Gameplay 继承原生实现。[bp-creation.json](references/metroidvania/manny/bp-creation.json)
+
+规定工程生成 PASS 5.97 s、Editor 构建 PASS 28.42 s，日志为 `Saved/Logs/MannyBPProjectFiles.log` 与 `MannyBPBuild.log`。
+扩展的 `Manny.NativeAssembly` 通过 MCP 显式执行 **1／1 PASS、0 errors／warnings、0.61097753 s**，覆盖 BP 直接父类、
+GameMode 默认 Pawn 及额外生成的真实 BP 实例、网格和动画初始化。[bp-assembly.json](references/metroidvania/manny/bp-assembly.json)
+
+真实 `L_MV_3CLab` PIE 核对通过：Controller 控制 `BP_MVCharacter_C`，模型使用 Manny 副本，动画实际初始化为 `MVAnimInstance`；
+BP 默认网格变换与原生默认值一致，状态为 `BS_UP_TO_DATE`。只读观察器结束后退役，无输入注入或地图保存。
+[bp-pie.json](references/metroidvania/manny/bp-pie.json)
+29 个原副本重载与 SHA 保持，目录唯一新增资产为角色 BP；原模板、旧地图、材质、用户 HUD 与预存 Editor 配置改动保持。
+[bp-resource-reload.json](references/metroidvania/manny/bp-resource-reload.json)
+
+只读检查脚本曾因父类字段未公开及 Controller 的 Python 接口名称不匹配失败，分别改用 UE 公开的
+`get_blueprint_parent_class`、`get_controlled_pawn` 后取得上述实际通过结果；没有为此改动 BP 或 C++ 行为，也未重跑已通过的编译／装配测试。
+PIE 已停止，角色 BP 已通过 MCP 打开；数据蓝图页面可点击 `Open Full Blueprint Editor` 进入完整编辑器。
+原 Gameplay／手感验收保持，本次没有动画状态图迁移或新的人工通过声明，详见 [实施记录](MetroidvaniaMannyImplementation.md)。
+
 ## 2026-11-03 Manny 的 Metroidvania 目录副本（COMPLETE／VALIDATED）
 
 29 包通过 UE 原生 `AdvancedCopy` 与软路径重映射生成，目标为

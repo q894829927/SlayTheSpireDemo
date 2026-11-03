@@ -89,7 +89,9 @@ try:
 
     registry.scan_paths_synchronous([TARGET], force_rescan=True)
     actual = {str(a.package_name) for a in registry.get_assets_by_path(TARGET, recursive=True)}
-    assert actual == set(targets.values()), "实际副本路径与预定映射不一致。"
+    expected = set(targets.values())
+    assert expected <= actual if VERIFY else actual == expected, "实际副本路径与预定映射不一致。"
+    report["additional_assets"] = sorted(actual - expected)
     options = u.AssetRegistryDependencyOptions(include_hard_package_references=True, include_soft_package_references=True)
     skeleton = u.load_asset(TARGET + "/Meshes/SK_Mannequin")
     assert skeleton, "副本骨架无法载入。"

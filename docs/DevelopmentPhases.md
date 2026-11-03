@@ -1,5 +1,11 @@
 # Development Phases
 
+2026-11-03 **可编辑角色 BP 入口 COMPLETE／VALIDATED**：
+补齐 `/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/BP_MVCharacter`，直接继承原生 `MVCharacter`。
+现有平台 GameMode 默认生成此 BP，原生跑跳、近战与动画逻辑继续继承；该资产提供模型及参数的蓝图编辑入口。
+UE MCP 创建／编译／定向保存、规定工程生成／Editor 构建、扩展 `Manny.NativeAssembly` 和真实 `L_MV_3CLab` 受控 Pawn 检查通过。
+动画仍使用原生 `MVAnimInstance`，本批没有迁移 AnimBP 或开发新动作状态机；用法与证据见 [Manny 实施记录第 7 节](MetroidvaniaMannyImplementation.md#7-角色蓝图补齐)。
+
 2026-11-03 **Manny 的 Metroidvania 目录副本 COMPLETE／VALIDATED**：
 按用户要求将模型、骨架、动作、材质及所需依赖共 29 包独立复制到
 `/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny`，通过 UE 原生复制及副本引用重映射完成。

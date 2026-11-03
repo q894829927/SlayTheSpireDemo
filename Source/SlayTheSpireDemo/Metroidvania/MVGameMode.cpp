@@ -6,7 +6,10 @@
 
 AMVGameMode::AMVGameMode()
 {
-	DefaultPawnClass = AMVCharacter::StaticClass();
+	UClass* CharacterBlueprint = LoadClass<AMVCharacter>(nullptr,
+		TEXT("/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/BP_MVCharacter.BP_MVCharacter_C"),
+		nullptr, LOAD_NoWarn | LOAD_Quiet);
+	DefaultPawnClass = CharacterBlueprint ? CharacterBlueprint : AMVCharacter::StaticClass();
 	PlayerControllerClass = AMVPlayerController::StaticClass();
 	HUDClass = AMVHUD::StaticClass();
 }

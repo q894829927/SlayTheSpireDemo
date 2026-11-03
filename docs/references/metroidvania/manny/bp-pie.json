@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "blueprint": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/BP_MVCharacter",
+  "assets_saved": false,
+  "map_modified": false,
+  "input_injected": false,
+  "parent_class": "/Script/SlayTheSpireDemo.MVCharacter",
+  "blueprint_status": "<BlueprintStatus.BS_UP_TO_DATE: 3>",
+  "default_pawn_class": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/BP_MVCharacter.BP_MVCharacter_C",
+  "default_mesh": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+  "mesh_transform": [
+    0.0,
+    0.0,
+    -88.0,
+    -0.0,
+    0.0,
+    -0.7071067811865475,
+    0.7071067811865476,
+    0.949999988079071,
+    0.949999988079071,
+    0.949999988079071
+  ],
+  "assembly_passed": true,
+  "map": "L_MV_3CLab",
+  "pawn_class": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/BP_MVCharacter.BP_MVCharacter_C",
+  "player_controller": "/Script/SlayTheSpireDemo.MVPlayerController",
+  "actual_mesh": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Meshes/SKM_Manny_Simple.SKM_Manny_Simple",
+  "actual_animation": "/Script/SlayTheSpireDemo.MVAnimInstance",
+  "callback_retired": true
+}

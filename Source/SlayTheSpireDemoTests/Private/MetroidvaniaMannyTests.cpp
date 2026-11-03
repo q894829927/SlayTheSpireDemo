@@ -6,6 +6,7 @@
 #include "Metroidvania/MVCharacter.h"
 #include "Metroidvania/MVCharacterMovementComponent.h"
 #include "Metroidvania/MVCharacterVisualComponent.h"
+#include "Metroidvania/MVGameMode.h"
 #include "Metroidvania/MVHealthComponent.h"
 #include "Metroidvania/MVMeleeComponent.h"
 #include "Animation/AnimSequence.h"
@@ -143,6 +144,11 @@ bool FMVMannyAssemblyTest::RunTest(const FString& Parameters)
 				Sequence->GetSkeleton() == ExpectedSkeleton && Sequence->GetPlayLength() > 0.0f);
 		}
 	}
+	UClass* CharacterBlueprint = LoadClass<AMVCharacter>(nullptr,
+		TEXT("/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/BP_MVCharacter.BP_MVCharacter_C"));
+	if (!TestNotNull(TEXT("Manny 目录的角色蓝图生成类可载入"), CharacterBlueprint)) { return false; }
+	TestTrue(TEXT("角色蓝图直接继承原生 MVCharacter"), CharacterBlueprint->GetSuperClass() == AMVCharacter::StaticClass());
+	TestTrue(TEXT("原生 GameMode 默认生成角色蓝图"), GetDefault<AMVGameMode>()->DefaultPawnClass.Get() == CharacterBlueprint);
 	FMannyWorld Lab;
 	Lab.Begin();
 	USkeletalMeshComponent* Mesh = Lab.Character->GetMesh();
@@ -184,6 +190,18 @@ bool FMVMannyAssemblyTest::RunTest(const FString& Parameters)
 	Lab.Advance(0.2f, 1.0f);
 	TestTrue(TEXT("原生动画实际消费移动快照并进入跑动状态"),
 		Animation->GroundSpeed > 10.0f && Animation->LocomotionState == TEXT("Run"));
+	FActorSpawnParameters Spawn;
+	Spawn.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+	AMVCharacter* BlueprintCharacter = Lab.World->SpawnActor<AMVCharacter>(CharacterBlueprint,
+		FVector(1000, 0, 100), FRotator::ZeroRotator, Spawn);
+	if (TestNotNull(TEXT("独立位置可实际生成角色蓝图实例"), BlueprintCharacter))
+	{
+		BlueprintCharacter->GetMVMovement()->bRunPhysicsWithNoController = true;
+		Lab.Advance(0.15f);
+		TestTrue(TEXT("蓝图实例 Tick 后使用 Manny 副本网格"), BlueprintCharacter->GetMesh()->GetSkeletalMeshAsset() == ExpectedMesh);
+		TestNotNull(TEXT("蓝图实例 Tick 后实际初始化原生 MV 动画"),
+			Cast<UMVAnimInstance>(BlueprintCharacter->GetMesh()->GetAnimInstance()));
+	}
 	return true;
 }
 

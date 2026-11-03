@@ -1,0 +1,394 @@
+{
+  "passed": true,
+  "source_root": "/Game/Characters/Mannequins",
+  "target_root": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny",
+  "verify_only": true,
+  "maps_saved": false,
+  "assets": [
+    {
+      "source": "/Game/Characters/Mannequins/Anims/Unarmed/Jog/MF_Unarmed_Jog_Fwd",
+      "target": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/Unarmed/Jog/MF_Unarmed_Jog_Fwd",
+      "class": "AnimSequence",
+      "source_sha256": "0ccbe851f85a6d4cd7c6438c219cb6af8e281784107b5be8e9b052e4df3069cb",
+      "target_sha256": "8d97e099b504f1515b27cab1a405e534df92fe51542f3d8ceb7acec062b97525",
+      "dependencies": [
+        "/Script/MovieScene",
+        "/Script/AnimationModifiers",
+        "/Engine/Animation/DefaultAnimBoneCompressionSettings",
+        "/Engine/Animation/DefaultAnimCurveCompressionSettings",
+        "/Engine/Animation/DefaultVariableFrameStrippingSettings",
+        "/Script/ControlRig",
+        "/Script/AnimationData",
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Meshes/SK_Mannequin",
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Meshes/SKM_Quinn_Simple"
+      ]
+    },
+    {
+      "source": "/Game/Characters/Mannequins/Anims/Unarmed/Jump/MM_Dash",
+      "target": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/Unarmed/Jump/MM_Dash",
+      "class": "AnimSequence",
+      "source_sha256": "8a1c964403b7b1d9d9f5e0dd8c20c1ae809606c5e8021b2983edfc65ac0a66f0",
+      "target_sha256": "ea7eb1c9562064fa16cfde4e6f0b3543a1e8fdcc53e3b7f47d15f859423f1362",
+      "dependencies": [
+        "/Script/InterchangeEngine",
+        "/Script/MovieScene",
+        "/Script/AnimationModifiers",
+        "/ACLPlugin/ACLAnimBoneCompressionSettings",
+        "/ACLPlugin/ACLAnimCurveCompressionSettings",
+        "/Engine/Animation/DefaultVariableFrameStrippingSettings",
+        "/Script/ControlRig",
+        "/Script/AnimationData",
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Meshes/SK_Mannequin"
+      ]
+    },
+    {
+      "source": "/Game/Characters/Mannequins/Anims/Unarmed/Jump/MM_Fall_Loop",
+      "target": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/Unarmed/Jump/MM_Fall_Loop",
+      "class": "AnimSequence",
+      "source_sha256": "408be742c63adffe8c6c1d22442e99ea34a7618cd33c6e78e0eed3d7db877433",
+      "target_sha256": "8d038f51c8ed7c14943f41e7fb76eb12132af79fd48b01cf4d677fa511b3d996",
+      "dependencies": [
+        "/Script/MovieScene",
+        "/Script/AnimationModifiers",
+        "/Engine/Animation/DefaultAnimBoneCompressionSettings",
+        "/Engine/Animation/DefaultAnimCurveCompressionSettings",
+        "/Engine/Animation/DefaultVariableFrameStrippingSettings",
+        "/Script/ControlRig",
+        "/Script/AnimationData",
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Meshes/SK_Mannequin"
+      ]
+    },
+    {
+      "source": "/Game/Characters/Mannequins/Anims/Unarmed/Jump/MM_Jump",
+      "target": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/Unarmed/Jump/MM_Jump",
+      "class": "AnimSequence",
+      "source_sha256": "252cbf69b07b797d3c3c6177d3ae9df17e9873f4872c4fa040c0d441dc3b3cef",
+      "target_sha256": "e7a315d20f161366b0adf92d2edbd787344af0c3b270f7007fe3c71d12a348bb",
+      "dependencies": [
+        "/Script/MovieScene",
+        "/Script/AnimationModifiers",
+        "/Engine/Animation/DefaultAnimBoneCompressionSettings",
+        "/Engine/Animation/DefaultAnimCurveCompressionSettings",
+        "/Engine/Animation/DefaultVariableFrameStrippingSettings",
+        "/Script/ControlRig",
+        "/Script/AnimationData",
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Meshes/SK_Mannequin"
+      ]
+    },
+    {
+      "source": "/Game/Characters/Mannequins/Anims/Unarmed/Jump/MM_Land",
+      "target": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/Unarmed/Jump/MM_Land",
+      "class": "AnimSequence",
+      "source_sha256": "a00de25a6beca56ff6d8077081531e5cef238c92825b6c184351d0aa99ef3fcb",
+      "target_sha256": "38ccb9cfa69a2b276519ab8765275eeb73877b7cb40186ea1798e1a45c1ef7ca",
+      "dependencies": [
+        "/Script/MovieScene",
+        "/Script/AnimationModifiers",
+        "/Engine/Animation/DefaultAnimBoneCompressionSettings",
+        "/Engine/Animation/DefaultAnimCurveCompressionSettings",
+        "/Engine/Animation/DefaultVariableFrameStrippingSettings",
+        "/Script/ControlRig",
+        "/Script/AnimationData",
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Meshes/SK_Mannequin"
+      ]
+    },
+    {
+      "source": "/Game/Characters/Mannequins/Anims/Unarmed/MM_Idle",
+      "target": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/Unarmed/MM_Idle",
+      "class": "AnimSequence",
+      "source_sha256": "11ee7fdeb84db89c1a66785b43b9bfc1415782122b8ac229517f4c5125d9cb0d",
+      "target_sha256": "6b30bec6b7b8ed1a5b7a1e6c3398eba824c7360b956afdfb902afc369a055620",
+      "dependencies": [
+        "/Script/MovieScene",
+        "/Script/AnimationModifiers",
+        "/Engine/Animation/DefaultAnimBoneCompressionSettings",
+        "/Engine/Animation/DefaultAnimCurveCompressionSettings",
+        "/Engine/Animation/DefaultVariableFrameStrippingSettings",
+        "/Script/ControlRig",
+        "/Script/AnimationData",
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Meshes/SK_Mannequin"
+      ]
+    },
+    {
+      "source": "/Game/Characters/Mannequins/Materials/M_Mannequin",
+      "target": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Materials/M_Mannequin",
+      "class": "Material",
+      "source_sha256": "d7ffe412d906380bd5bd4462f464b2a1fe48fdb79b9077f29bd0f958a782035c",
+      "target_sha256": "0df59da7c4864a186fcfac6939f2937d3a69722d633706a6a2d0025252f20874",
+      "dependencies": [
+        "/Engine/Functions/Engine_MaterialFunctions02/Utility/BreakOutFloat2Components",
+        "/Engine/Functions/Engine_MaterialFunctions01/Opacity/CameraDepthFade",
+        "/Engine/Functions/Engine_MaterialFunctions01/Texturing/ScaleUVsByCenter",
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Textures/Shared/T_UE_Logo_M",
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Textures/Manny/T_Manny_01_BN",
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Textures/Manny/T_Manny_01_D",
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Textures/Manny/T_Manny_01_MRA"
+      ]
+    },
+    {
+      "source": "/Game/Characters/Mannequins/Materials/Manny/MI_Manny_01_New",
+      "target": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Materials/Manny/MI_Manny_01_New",
+      "class": "MaterialInstanceConstant",
+      "source_sha256": "9f1e4ed382304d020b750c81505140fc1de4d339b0909430adb5380a6bb89b65",
+      "target_sha256": "899ffcf4e4969c42a1d827e226e5e32d2cfc05eeb5b1e67b626f6f1ec15af28b",
+      "dependencies": [
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Materials/M_Mannequin",
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Textures/Manny/T_Manny_01_BN",
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Textures/Manny/T_Manny_01_D",
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Textures/Manny/T_Manny_01_MRA"
+      ]
+    },
+    {
+      "source": "/Game/Characters/Mannequins/Materials/Manny/MI_Manny_02_New",
+      "target": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Materials/Manny/MI_Manny_02_New",
+      "class": "MaterialInstanceConstant",
+      "source_sha256": "26389db06f0b7928b487494bef3320d6b0e6bccd58193bccedd67c2c89132a46",
+      "target_sha256": "bffcc1911a9ab3eeef9e26ca6015fecd2b8515f2f98b9226343e8d794c27aef2",
+      "dependencies": [
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Textures/Shared/T_UE_Logo_M",
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Materials/Manny/MI_Manny_01_New",
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Textures/Manny/T_Manny_02_BN",
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Textures/Manny/T_Manny_02_D",
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Textures/Manny/T_Manny_02_MRA"
+      ]
+    },
+    {
+      "source": "/Game/Characters/Mannequins/Materials/Quinn/MI_Quinn_01",
+      "target": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Materials/Quinn/MI_Quinn_01",
+      "class": "MaterialInstanceConstant",
+      "source_sha256": "62a3050ef24b823f9fe84ac5d9c477099494982d35dafcc3d8078f32b0d4a865",
+      "target_sha256": "76527cd67390b838f3c18ccd9dee902584b390b02fa965f203c33fb62d9462b2",
+      "dependencies": [
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Materials/M_Mannequin",
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Textures/Quinn/T_Quinn_01_D",
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Textures/Quinn/T_Quinn_01_MRA",
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Textures/Quinn/T_Quinn_01_N"
+      ]
+    },
+    {
+      "source": "/Game/Characters/Mannequins/Materials/Quinn/MI_Quinn_02",
+      "target": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Materials/Quinn/MI_Quinn_02",
+      "class": "MaterialInstanceConstant",
+      "source_sha256": "6aec77489fdfab0e1ea299de60fbd4f332face4495bbbd20b97fb0308bb9c5b4",
+      "target_sha256": "01b9b915fe91a0ca6308b8374a7766247f44671f858f50d72a379f9e5f36e585",
+      "dependencies": [
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Materials/Quinn/MI_Quinn_01",
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Textures/Quinn/T_Quinn_02_D",
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Textures/Quinn/T_Quinn_02_MRA",
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Textures/Quinn/T_Quinn_02_N"
+      ]
+    },
+    {
+      "source": "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple",
+      "target": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Meshes/SKM_Manny_Simple",
+      "class": "SkeletalMesh",
+      "source_sha256": "be9f011191ee1887b97cd13bce09886a6066c2fd62c619991070ec142184e1bf",
+      "target_sha256": "d1f16fed91eec61cb33a71a57410492d4faf62f770da38dec4e5a6f9300bfb24",
+      "dependencies": [
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Rigs/PA_Mannequin",
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Materials/Manny/MI_Manny_01_New",
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Materials/Manny/MI_Manny_02_New",
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Meshes/SK_Mannequin",
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Rigs/CR_Mannequin_Body"
+      ]
+    },
+    {
+      "source": "/Game/Characters/Mannequins/Meshes/SKM_Quinn_Simple",
+      "target": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Meshes/SKM_Quinn_Simple",
+      "class": "SkeletalMesh",
+      "source_sha256": "1ef45d92507a76d74a5e06737f94cad40eb7d5f5769dfbb63f7f74e784a178c6",
+      "target_sha256": "92ef64c3a5abfe57208945a7addf5b46a3567ab1e560794bf427c73c36632d4a",
+      "dependencies": [
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Rigs/PA_Mannequin",
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Meshes/SK_Mannequin",
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Rigs/CR_Mannequin_Body",
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Materials/Quinn/MI_Quinn_01",
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Materials/Quinn/MI_Quinn_02"
+      ]
+    },
+    {
+      "source": "/Game/Characters/Mannequins/Meshes/SK_Mannequin",
+      "target": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Meshes/SK_Mannequin",
+      "class": "Skeleton",
+      "source_sha256": "22029d47455f24471195b26a0e04a1e1389f27d6a924e88c9f46a0f600c9a530",
+      "target_sha256": "1c836590254558dfe8acdb9f4590ecdf1d839707005df144fe95b1fbb3e1e6ee",
+      "dependencies": [
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Meshes/SKM_Manny_Simple",
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Meshes/SKM_Quinn_Simple"
+      ]
+    },
+    {
+      "source": "/Game/Characters/Mannequins/Rigs/CR_Mannequin_Body",
+      "target": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Rigs/CR_Mannequin_Body",
+      "class": "ControlRigBlueprint",
+      "source_sha256": "57f84458a160c35b77f0442d2af41054e41e021ebbb496c2c76dea76d1d89580",
+      "target_sha256": "da3a3a064e3dda2b7b52f01e2cf4588e081c9a63b37ca25ab2e7e061a5842c38",
+      "dependencies": [
+        "/Script/CoreUObject",
+        "/Script/AnimationCore",
+        "/Script/ControlRig",
+        "/Script/ControlRigDeveloper",
+        "/Script/RigVMDeveloper",
+        "/Script/RigVM",
+        "/ControlRig/Controls/DefaultGizmoLibraryNormalized",
+        "/Script/ControlRigSpline",
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Meshes/SKM_Manny_Simple"
+      ]
+    },
+    {
+      "source": "/Game/Characters/Mannequins/Rigs/PA_Mannequin",
+      "target": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Rigs/PA_Mannequin",
+      "class": "PhysicsAsset",
+      "source_sha256": "c0ceaf003947088ff076555b81a46e5ccb11149c94025eb2a9e74263fbaa0d67",
+      "target_sha256": "0b56aafb9cbc3d25f610ee701cc4cf61ee0455d0351ac1c19a7f5d12bfbb857c",
+      "dependencies": [
+        "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Meshes/SKM_Manny_Simple"
+      ]
+    },
+    {
+      "source": "/Game/Characters/Mannequins/Textures/Manny/T_Manny_01_BN",
+      "target": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Textures/Manny/T_Manny_01_BN",
+      "class": "Texture2D",
+      "source_sha256": "2f623209571ecbd8185b5b463786be033c3284190b4fc7b249e8d1d2ed995fd8",
+      "target_sha256": "38d30b044b73e0a361ec28bf556112a9286c6982a4e3bfb45ab57d2cdcfa3ec8",
+      "dependencies": []
+    },
+    {
+      "source": "/Game/Characters/Mannequins/Textures/Manny/T_Manny_01_D",
+      "target": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Textures/Manny/T_Manny_01_D",
+      "class": "Texture2D",
+      "source_sha256": "6ae0f4f9908c30ecc9aedf1ebb442e4983e526a7832ec791542064c7853f9999",
+      "target_sha256": "499621e43a9b01a0700ef3acc4084bd5bb463ff9b15f197d9d8f849f01cefa77",
+      "dependencies": []
+    },
+    {
+      "source": "/Game/Characters/Mannequins/Textures/Manny/T_Manny_01_MRA",
+      "target": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Textures/Manny/T_Manny_01_MRA",
+      "class": "Texture2D",
+      "source_sha256": "3e42e888aed8aefff68da7d7dda4f177c5647b19473e4e913f61375c1319abd8",
+      "target_sha256": "3a9bed9e8dd14ab9ca5b268975a34d099068269ae8b2b6e16ab9322888b45433",
+      "dependencies": []
+    },
+    {
+      "source": "/Game/Characters/Mannequins/Textures/Manny/T_Manny_02_BN",
+      "target": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Textures/Manny/T_Manny_02_BN",
+      "class": "Texture2D",
+      "source_sha256": "c9575d21c9e2872b3358c0efb9e202535ce2efce94c338b9d3bd04cb9831e353",
+      "target_sha256": "3fb4daee1995becfaf861389b7ef50e7e3507e534e8e03d643f455acb7e33814",
+      "dependencies": []
+    },
+    {
+      "source": "/Game/Characters/Mannequins/Textures/Manny/T_Manny_02_D",
+      "target": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Textures/Manny/T_Manny_02_D",
+      "class": "Texture2D",
+      "source_sha256": "474728713232c6833f55c041548f555bc62c5c49e74082a5d16e68a5ce488cfe",
+      "target_sha256": "e2b8facd8637af73fd9f1dc1a593bc8c09165e7757ba3ae09c4d42fd923a6a4f",
+      "dependencies": []
+    },
+    {
+      "source": "/Game/Characters/Mannequins/Textures/Manny/T_Manny_02_MRA",
+      "target": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Textures/Manny/T_Manny_02_MRA",
+      "class": "Texture2D",
+      "source_sha256": "6697972eaf2dfe201923dba6a302f024b0ef4c4e46b4ecf578178717098e8277",
+      "target_sha256": "dcf80264681757a87231e7d8097dbac208ff6f60436615023051c4beab61621f",
+      "dependencies": []
+    },
+    {
+      "source": "/Game/Characters/Mannequins/Textures/Quinn/T_Quinn_01_D",
+      "target": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Textures/Quinn/T_Quinn_01_D",
+      "class": "Texture2D",
+      "source_sha256": "04e5ed207b7df0d2ad1bbc668916bcf170545fc2a72875e49ec99c6e2667002f",
+      "target_sha256": "8d20096b3931db82deaac80ed0c7a9f074e515472ad2793ecfeccfa94fced61f",
+      "dependencies": []
+    },
+    {
+      "source": "/Game/Characters/Mannequins/Textures/Quinn/T_Quinn_01_MRA",
+      "target": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Textures/Quinn/T_Quinn_01_MRA",
+      "class": "Texture2D",
+      "source_sha256": "0988d4d9f25597224910e1043591cb2a089a8607a4fe4a63cbc68f3eb2ab473e",
+      "target_sha256": "c07ee49a06c4f8fc4a9304b2d4a5c83d3479632fcfe894cc60067928a399b1fb",
+      "dependencies": []
+    },
+    {
+      "source": "/Game/Characters/Mannequins/Textures/Quinn/T_Quinn_01_N",
+      "target": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Textures/Quinn/T_Quinn_01_N",
+      "class": "Texture2D",
+      "source_sha256": "10fbe9ac3e18e0a890d19756d3470ca372a1aeaffefbe9a22d6b0e6182293551",
+      "target_sha256": "86bcdb364d9a4d8e348c9fde400bc30298614059f9db86db9c14101632c30597",
+      "dependencies": []
+    },
+    {
+      "source": "/Game/Characters/Mannequins/Textures/Quinn/T_Quinn_02_D",
+      "target": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Textures/Quinn/T_Quinn_02_D",
+      "class": "Texture2D",
+      "source_sha256": "f0ccb2f465894c6f9ff4dd142351ed33186c5f861283a75f3e08d1531a253c49",
+      "target_sha256": "37c2415a75c032591408b9cd680996f08b8dad819c3c05c0991318e1e4399aa7",
+      "dependencies": []
+    },
+    {
+      "source": "/Game/Characters/Mannequins/Textures/Quinn/T_Quinn_02_MRA",
+      "target": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Textures/Quinn/T_Quinn_02_MRA",
+      "class": "Texture2D",
+      "source_sha256": "9f7e495cbe0430aed7084b5508f87186f98346eb04f003734c9b378891da7887",
+      "target_sha256": "784fc4373a488beb427db88aa3da64d6862f1c050177951efb31a88faa59f178",
+      "dependencies": []
+    },
+    {
+      "source": "/Game/Characters/Mannequins/Textures/Quinn/T_Quinn_02_N",
+      "target": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Textures/Quinn/T_Quinn_02_N",
+      "class": "Texture2D",
+      "source_sha256": "0bc26466e9fdc954cc276bb6ac1350e22c3dabbe1b54b6bf78ed5ae2e339d9fc",
+      "target_sha256": "e505e0282e9890eae1baeba34056b854b58aeb45bf08b0fd6700cb40d4810eda",
+      "dependencies": []
+    },
+    {
+      "source": "/Game/Characters/Mannequins/Textures/Shared/T_UE_Logo_M",
+      "target": "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Textures/Shared/T_UE_Logo_M",
+      "class": "Texture2D",
+      "source_sha256": "34e6fa3414c04a86b7a5287e5569ea9d6e53c319d6e7dbfc8b09dab5b70611a6",
+      "target_sha256": "725211728e452bff47dfd814fbf779b1270e33f687fd6e9520f84b0b9382980b",
+      "dependencies": []
+    }
+  ],
+  "preserved_files": {
+    "Content/Characters/Mannequins/Anims/Unarmed/Jog/MF_Unarmed_Jog_Fwd.uasset": "0ccbe851f85a6d4cd7c6438c219cb6af8e281784107b5be8e9b052e4df3069cb",
+    "Content/Characters/Mannequins/Anims/Unarmed/Jump/MM_Dash.uasset": "8a1c964403b7b1d9d9f5e0dd8c20c1ae809606c5e8021b2983edfc65ac0a66f0",
+    "Content/Characters/Mannequins/Anims/Unarmed/Jump/MM_Fall_Loop.uasset": "408be742c63adffe8c6c1d22442e99ea34a7618cd33c6e78e0eed3d7db877433",
+    "Content/Characters/Mannequins/Anims/Unarmed/Jump/MM_Jump.uasset": "252cbf69b07b797d3c3c6177d3ae9df17e9873f4872c4fa040c0d441dc3b3cef",
+    "Content/Characters/Mannequins/Anims/Unarmed/Jump/MM_Land.uasset": "a00de25a6beca56ff6d8077081531e5cef238c92825b6c184351d0aa99ef3fcb",
+    "Content/Characters/Mannequins/Anims/Unarmed/MM_Idle.uasset": "11ee7fdeb84db89c1a66785b43b9bfc1415782122b8ac229517f4c5125d9cb0d",
+    "Content/Characters/Mannequins/Materials/M_Mannequin.uasset": "d7ffe412d906380bd5bd4462f464b2a1fe48fdb79b9077f29bd0f958a782035c",
+    "Content/Characters/Mannequins/Materials/Manny/MI_Manny_01_New.uasset": "9f1e4ed382304d020b750c81505140fc1de4d339b0909430adb5380a6bb89b65",
+    "Content/Characters/Mannequins/Materials/Manny/MI_Manny_02_New.uasset": "26389db06f0b7928b487494bef3320d6b0e6bccd58193bccedd67c2c89132a46",
+    "Content/Characters/Mannequins/Materials/Quinn/MI_Quinn_01.uasset": "62a3050ef24b823f9fe84ac5d9c477099494982d35dafcc3d8078f32b0d4a865",
+    "Content/Characters/Mannequins/Materials/Quinn/MI_Quinn_02.uasset": "6aec77489fdfab0e1ea299de60fbd4f332face4495bbbd20b97fb0308bb9c5b4",
+    "Content/Characters/Mannequins/Meshes/SKM_Manny_Simple.uasset": "be9f011191ee1887b97cd13bce09886a6066c2fd62c619991070ec142184e1bf",
+    "Content/Characters/Mannequins/Meshes/SKM_Quinn_Simple.uasset": "1ef45d92507a76d74a5e06737f94cad40eb7d5f5769dfbb63f7f74e784a178c6",
+    "Content/Characters/Mannequins/Meshes/SK_Mannequin.uasset": "22029d47455f24471195b26a0e04a1e1389f27d6a924e88c9f46a0f600c9a530",
+    "Content/Characters/Mannequins/Rigs/CR_Mannequin_Body.uasset": "57f84458a160c35b77f0442d2af41054e41e021ebbb496c2c76dea76d1d89580",
+    "Content/Characters/Mannequins/Rigs/PA_Mannequin.uasset": "c0ceaf003947088ff076555b81a46e5ccb11149c94025eb2a9e74263fbaa0d67",
+    "Content/Characters/Mannequins/Textures/Manny/T_Manny_01_BN.uasset": "2f623209571ecbd8185b5b463786be033c3284190b4fc7b249e8d1d2ed995fd8",
+    "Content/Characters/Mannequins/Textures/Manny/T_Manny_01_D.uasset": "6ae0f4f9908c30ecc9aedf1ebb442e4983e526a7832ec791542064c7853f9999",
+    "Content/Characters/Mannequins/Textures/Manny/T_Manny_01_MRA.uasset": "3e42e888aed8aefff68da7d7dda4f177c5647b19473e4e913f61375c1319abd8",
+    "Content/Characters/Mannequins/Textures/Manny/T_Manny_02_BN.uasset": "c9575d21c9e2872b3358c0efb9e202535ce2efce94c338b9d3bd04cb9831e353",
+    "Content/Characters/Mannequins/Textures/Manny/T_Manny_02_D.uasset": "474728713232c6833f55c041548f555bc62c5c49e74082a5d16e68a5ce488cfe",
+    "Content/Characters/Mannequins/Textures/Manny/T_Manny_02_MRA.uasset": "6697972eaf2dfe201923dba6a302f024b0ef4c4e46b4ecf578178717098e8277",
+    "Content/Characters/Mannequins/Textures/Quinn/T_Quinn_01_D.uasset": "04e5ed207b7df0d2ad1bbc668916bcf170545fc2a72875e49ec99c6e2667002f",
+    "Content/Characters/Mannequins/Textures/Quinn/T_Quinn_01_MRA.uasset": "0988d4d9f25597224910e1043591cb2a089a8607a4fe4a63cbc68f3eb2ab473e",
+    "Content/Characters/Mannequins/Textures/Quinn/T_Quinn_01_N.uasset": "10fbe9ac3e18e0a890d19756d3470ca372a1aeaffefbe9a22d6b0e6182293551",
+    "Content/Characters/Mannequins/Textures/Quinn/T_Quinn_02_D.uasset": "f0ccb2f465894c6f9ff4dd142351ed33186c5f861283a75f3e08d1531a253c49",
+    "Content/Characters/Mannequins/Textures/Quinn/T_Quinn_02_MRA.uasset": "9f7e495cbe0430aed7084b5508f87186f98346eb04f003734c9b378891da7887",
+    "Content/Characters/Mannequins/Textures/Quinn/T_Quinn_02_N.uasset": "0bc26466e9fdc954cc276bb6ac1350e22c3dabbe1b54b6bf78ed5ae2e339d9fc",
+    "Content/Characters/Mannequins/Textures/Shared/T_UE_Logo_M.uasset": "34e6fa3414c04a86b7a5287e5569ea9d6e53c319d6e7dbfc8b09dab5b70611a6",
+    "Content/SlayTheSpireDemo/Metroidvania/Maps/L_MV_3CLab.umap": "6648f39de7ab9f23d2ea616af49f7ff480289dfb73ea4a4c2a17e330729bdd82",
+    "Content/SlayTheSpireDemo/Metroidvania/Maps/L_MV_MovementLab.umap": "3b139d02128be4c34fbee2436f275b4c14f84e4f9c8c83c6be2a48a505c5231c",
+    "Content/SlayTheSpireDemo/Metroidvania/Materials/M_MV3CSurface.uasset": "d4ca1ab8c76732b95444c87ba711118ff627a6018ed7068f0a78044d4d472dac",
+    "Content/SlayTheSpireDemo/UI/Widgets/WBP_BattleHUD_Native.uasset": "f896f7b59a91d4ec86ad73973451e19012b7523ee7d1d1ecee2b570894e20f81"
+  },
+  "additional_assets": [
+    "/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/BP_MVCharacter"
+  ],
+  "native_defaults_use_local_copy": true,
+  "asset_count": 29,
+  "source_and_existing_assets_preserved": true
+}
