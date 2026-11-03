@@ -122,19 +122,19 @@ bool FMVMannyAssemblyTest::RunTest(const FString& Parameters)
 {
 	using namespace MetroidvaniaMannyTests;
 	USkeletalMesh* ExpectedMesh = LoadObject<USkeletalMesh>(nullptr,
-		TEXT("/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple"));
+		TEXT("/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Meshes/SKM_Manny_Simple.SKM_Manny_Simple"));
 	USkeleton* ExpectedSkeleton = LoadObject<USkeleton>(nullptr,
-		TEXT("/Game/Characters/Mannequins/Meshes/SK_Mannequin.SK_Mannequin"));
+		TEXT("/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Meshes/SK_Mannequin.SK_Mannequin"));
 	if (!TestNotNull(TEXT("真实 Manny 模板网格可载入"), ExpectedMesh)
 		|| !TestNotNull(TEXT("真实模板骨架可载入"), ExpectedSkeleton)) { return false; }
 	TestTrue(TEXT("Manny 使用迁入的共同骨架"), ExpectedMesh->GetSkeleton() == ExpectedSkeleton);
 	for (const TCHAR* Path : {
-		TEXT("/Game/Characters/Mannequins/Anims/Unarmed/MM_Idle.MM_Idle"),
-		TEXT("/Game/Characters/Mannequins/Anims/Unarmed/Jog/MF_Unarmed_Jog_Fwd.MF_Unarmed_Jog_Fwd"),
-		TEXT("/Game/Characters/Mannequins/Anims/Unarmed/Jump/MM_Jump.MM_Jump"),
-		TEXT("/Game/Characters/Mannequins/Anims/Unarmed/Jump/MM_Fall_Loop.MM_Fall_Loop"),
-		TEXT("/Game/Characters/Mannequins/Anims/Unarmed/Jump/MM_Land.MM_Land"),
-		TEXT("/Game/Characters/Mannequins/Anims/Unarmed/Jump/MM_Dash.MM_Dash")})
+		TEXT("/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/Unarmed/MM_Idle.MM_Idle"),
+		TEXT("/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/Unarmed/Jog/MF_Unarmed_Jog_Fwd.MF_Unarmed_Jog_Fwd"),
+		TEXT("/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/Unarmed/Jump/MM_Jump.MM_Jump"),
+		TEXT("/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/Unarmed/Jump/MM_Fall_Loop.MM_Fall_Loop"),
+		TEXT("/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/Unarmed/Jump/MM_Land.MM_Land"),
+		TEXT("/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/Unarmed/Jump/MM_Dash.MM_Dash")})
 	{
 		UAnimSequence* Sequence = LoadObject<UAnimSequence>(nullptr, Path);
 		if (TestNotNull(FString::Printf(TEXT("实际动画可载入：%s"), Path), Sequence))

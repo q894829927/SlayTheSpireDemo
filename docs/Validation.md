@@ -1,5 +1,25 @@
 # Validation
 
+## 2026-11-03 Manny 的 Metroidvania 目录副本（COMPLETE／VALIDATED）
+
+29 包通过 UE 原生 `AdvancedCopy` 与软路径重映射生成，目标为
+`/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny`。原工程启动时源资产的 RootSet 保护曾阻止完整引用替换；
+改用无项目 Runtime 模块、同源字节及同包路径的隔离临时 UE 工程完成复制，再按原生保存的目标包路径转入项目。
+最初回调计数检查曾误将内部子对象数视为包数，已改为按实际包集合验证；失败尝试未改写原模板或旧地图。
+
+实际通过证据位于 `docs/references/metroidvania/manny/`：
+
+- `local-copy-staging.json`：29 包可载入，网格及六个动作使用副本骨架，hard／soft 包依赖无旧模板引用或缺失项目依赖。
+- `local-copy-transfer.json`：转入真实项目的 29 个副本与隔离工程产物 SHA 一致。
+- `local-copy-reload.json`：真实项目干净重载通过，29 个副本 SHA 与隔离产物逐项相等；角色及动画 CDO 已使用新根。
+- `local-copy-assembly.json`：MCP 显式执行 `SlayTheSpireDemo.Metroidvania.Manny.NativeAssembly`，1／1 PASS、0 errors／warnings、0.0903087 s。
+
+规定工程生成 PASS 5.96 s、Editor 构建 PASS 13.76 s，日志为 `Saved/Logs/MannyLocalProjectFiles.log` 与 `MannyLocalBuild.log`。
+精确叶节点的前缀过滤请求曾返回未匹配测试，没有执行用例；随后显式指定完整名称取得上述单项结果。
+源 29 包、两张原地图、3C 材质与预存 Native HUD 用户修改保持原 SHA；未重建 Actor 或保存旧地图。
+本次 C++／测试只改 15 处资源路径，原有近战、移动和人工手感证据继续有效，未重复运行旧 11 项、Action PIE 或人工验收。
+完整实现边界与证据链接见 [Manny 实施记录第 6 节](MetroidvaniaMannyImplementation.md#6-metroidvania-目录独立副本)。
+
 ## 2026-11-03 Manny 原生角色接入（COMPLETE／VALIDATED）
 
 规定 UE 5.8 工程生成 PASS（9.64 s）；首次构建因局部变量遮蔽 C4458 失败，修正命名后 Editor 增量构建 PASS（7.78 s）。

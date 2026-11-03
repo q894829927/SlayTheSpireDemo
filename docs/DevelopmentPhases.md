@@ -1,5 +1,12 @@
 # Development Phases
 
+2026-11-03 **Manny 的 Metroidvania 目录副本 COMPLETE／VALIDATED**：
+按用户要求将模型、骨架、动作、材质及所需依赖共 29 包独立复制到
+`/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny`，通过 UE 原生复制及副本引用重映射完成。
+角色与动画 CDO 已改用副本；原模板 29 包、既有地图及用户 HUD 修改保持原字节。
+规定项目生成／Editor 构建、真实项目干净重载及 `Manny.NativeAssembly` 单项测试通过。
+本批只改变资源归属与引用路径，既有 Gameplay 与用户手感验收保持；详见 [Manny 实施记录第 6 节](MetroidvaniaMannyImplementation.md#6-metroidvania-目录独立副本)。
+
 2026-11-03 **平台角色 Manny：原生模型与动画接入 COMPLETE／VALIDATED**：
 用户选择 UE 自带 Manny 替换关节粗模，接入待机、跑步、起跳、下落、落地及冲刺表现；
 现有剑挂接右手，局部右臂／手指姿态跟随原生近战阶段。移动、胶囊、镜头、伤害和攻击时序保持原合同，动画不驱动 Gameplay。

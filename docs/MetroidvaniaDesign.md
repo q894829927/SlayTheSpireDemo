@@ -1,6 +1,7 @@
 # 平台跳跃／类银河恶魔城设计方案
 
-日期：2026-11-02。状态：**P1 COMPLETE／VALIDATED；3C-A 实现与自动状态门禁通过、人工手感待验；P2 其余内容及 P3～P4 尚未开始**。
+日期：2026-11-02。当前状态更新于 2026-11-03：**P1 COMPLETE／VALIDATED；3C-A 基础近战与 Manny 接入已验收；P2 其余内容及 P3～P4 尚未开始**。
+当前角色资源使用 `/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny` 独立副本；实现及验收范围见 [Manny 实施记录](MetroidvaniaMannyImplementation.md)。
 
 本方案基于本地 `main` 的 `2fd6422939554b6928d686d18b503c2f315eb911`。
 用户已采纳推荐顺序，明确先实施移动灰盒，并将攻击改为鼠标左键。

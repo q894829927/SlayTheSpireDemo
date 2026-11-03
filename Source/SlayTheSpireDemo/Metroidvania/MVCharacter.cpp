@@ -15,7 +15,7 @@ AMVCharacter::AMVCharacter(const FObjectInitializer& ObjectInitializer)
 {
 	GetCapsuleComponent()->InitCapsuleSize(34.0f, 88.0f);
 	GetMesh()->SetSkeletalMeshAsset(LoadObject<USkeletalMesh>(nullptr,
-		TEXT("/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple")));
+		TEXT("/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Meshes/SKM_Manny_Simple")));
 	GetMesh()->SetHiddenInGame(false);
 	GetMesh()->SetRelativeLocation(FVector(0.0f, 0.0f, -88.0f));
 	GetMesh()->SetRelativeRotation(FRotator(0.0f, -90.0f, 0.0f));

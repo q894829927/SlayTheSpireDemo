@@ -222,12 +222,12 @@ struct FMVAnimInstanceProxy final : FAnimInstanceProxy
 UMVAnimInstance::UMVAnimInstance()
 {
 	RootMotionMode = ERootMotionMode::IgnoreRootMotion;
-	IdleAnimation = LoadObject<UAnimSequence>(nullptr, TEXT("/Game/Characters/Mannequins/Anims/Unarmed/MM_Idle"));
-	RunAnimation = LoadObject<UAnimSequence>(nullptr, TEXT("/Game/Characters/Mannequins/Anims/Unarmed/Jog/MF_Unarmed_Jog_Fwd"));
-	JumpAnimation = LoadObject<UAnimSequence>(nullptr, TEXT("/Game/Characters/Mannequins/Anims/Unarmed/Jump/MM_Jump"));
-	FallAnimation = LoadObject<UAnimSequence>(nullptr, TEXT("/Game/Characters/Mannequins/Anims/Unarmed/Jump/MM_Fall_Loop"));
-	LandAnimation = LoadObject<UAnimSequence>(nullptr, TEXT("/Game/Characters/Mannequins/Anims/Unarmed/Jump/MM_Land"));
-	DashAnimation = LoadObject<UAnimSequence>(nullptr, TEXT("/Game/Characters/Mannequins/Anims/Unarmed/Jump/MM_Dash"));
+	IdleAnimation = LoadObject<UAnimSequence>(nullptr, TEXT("/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/Unarmed/MM_Idle"));
+	RunAnimation = LoadObject<UAnimSequence>(nullptr, TEXT("/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/Unarmed/Jog/MF_Unarmed_Jog_Fwd"));
+	JumpAnimation = LoadObject<UAnimSequence>(nullptr, TEXT("/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/Unarmed/Jump/MM_Jump"));
+	FallAnimation = LoadObject<UAnimSequence>(nullptr, TEXT("/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/Unarmed/Jump/MM_Fall_Loop"));
+	LandAnimation = LoadObject<UAnimSequence>(nullptr, TEXT("/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/Unarmed/Jump/MM_Land"));
+	DashAnimation = LoadObject<UAnimSequence>(nullptr, TEXT("/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny/Anims/Unarmed/Jump/MM_Dash"));
 	WindupPose.UpperArmDirection = FVector(-0.2f, 0.12f, 0.98f);
 	WindupPose.ForearmDirection = FVector(-0.7f, 0.0f, 0.75f);
 	WindupPose.BladeDirection = FVector(-0.35f, 0.0f, 0.95f);

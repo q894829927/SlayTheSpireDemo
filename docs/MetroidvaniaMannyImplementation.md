@@ -1,6 +1,9 @@
 # 平台角色 Manny：原生动画接入
 
-日期：2026-11-03。状态：**本批 COMPLETE／VALIDATED；实现提交 `f45cb96`。生成／构建、资源载入、11／11 聚焦自动化及 4／4 Action PIE 通过，用户确认完整 Manny 清单“全部正常，通过”，人工验收记为 `USER_REPORTED_PASS`。**
+日期：2026-11-03。原 Manny 接入状态：**COMPLETE／VALIDATED；实现提交 `f45cb96`。生成／构建、资源载入、11／11 聚焦自动化及 4／4 Action PIE 通过，用户确认完整 Manny 清单“全部正常，通过”，人工验收记为 `USER_REPORTED_PASS`。**
+
+随后用户追加的 Metroidvania 目录副本批次已完成：29 包复制／重映射、路径切换、构建、真实项目重载与 NativeAssembly 单项通过，见第 6 节。
+第 3～5 节保留原实现的有效历史证据；未受影响的行为及用户手感验收沿用，本次没有新增人工待验项目。
 
 ## 1. 目标与边界
 
@@ -16,10 +19,12 @@ Manny 是本批可试玩人物，不代表已制作猫外形、两套服装、�
 
 ## 2. 资源与实现合同
 
-模板根为 `/Game/Characters/Mannequins`，原生包路径保持，来源清单见
+当前 Runtime 资源根为 `/Game/SlayTheSpireDemo/Metroidvania/Characters/Manny`，下表路径均相对此根。
+模板来源保留在原 `/Game/Characters/Mannequins`，最初 29 个包按原字节从本机 UE 5.8 模板复制，来源清单见
 [template-assets.json](references/metroidvania/manny/template-assets.json)。
-资源按原字节从本机 UE 5.8 模板复制，保留 Epic Games 原版权及适用引擎条款；不将它们标为 CC0 或重新许可。
-29 个原字节模板包已通过 UE 原生载入及依赖检查，实际结果见第 5 节。
+原模板目录保留，当前副本经 UE 原生复制与包引用重映射，副本字节变化有各自哈希记录；
+两处均保留 Epic Games 原版权及适用引擎条款，不将它们标为 CC0 或重新许可。
+原模板资源载入证据见第 5 节，本次独立副本的检查另记于第 6 节。
 
 | 用途 | 资源／接口 |
 |---|---|
@@ -107,4 +112,31 @@ Action PIE 使用当前 Controller 的 Enhanced Input Action 注入，覆盖按�
 [下落快照](references/metroidvania/manny/pose-fall.json) 中的 `root` 均为 component 平移 `(0,0,0)`、单位旋转。
 这些证据只覆盖已观察的静态姿态和采样状态，不能证明连续过渡、物理按键、音效或用户手感。
 本批人工门禁已由第 4 节用户回执关闭，Manny 接入为 COMPLETE／VALIDATED，不扩大为完整 P2 完成。
-本次仅更新验收文档，沿用未受影响的生成／构建、资源、Automation 与 Action PIE 证据，未重新运行 UE 检查。
+原人工验收收口仅更新文档，当时沿用未受影响的生成／构建、资源、Automation 与 Action PIE 证据，未重新运行 UE 检查。
+
+## 6. Metroidvania 目录独立副本
+
+状态：**COMPLETE／VALIDATED**，当前原生角色使用第 2 节的独立副本目录。
+
+用户随后要求将角色复制到 Metroidvania 目录，保留原模板源包。
+本次通过 UE 原生 `AdvancedCopy` 复制 29 个包，再重映射副本内部的序列化软路径；没有移动、重命名或合并原源资产。
+为避开实际项目 Runtime CDO 强持有源资源所造成的 RootSet 引用替换限制，复制在无 Runtime 模块的隔离临时 UE 工程中执行，
+临时工程使用相同源包字节与包路径；完成原生保存后，再将副本按相同目标路径转回真实项目并核对哈希。
+实现脚本见 [copy_metroidvania_manny_assets.py](../tools/copy_metroidvania_manny_assets.py)。
+
+| 项目 | 实际状态／证据 |
+|---|---|
+| 原生复制及副本依赖 | 29 包成功，网格／动画使用副本骨架；AssetRegistry 的 hard／soft 包依赖不再引用旧模板目录，无缺失 `/Game` 依赖；[local-copy-staging.json](references/metroidvania/manny/local-copy-staging.json) |
+| 转入真实项目 | 29 个目标文件保持隔离工程的目标路径与哈希；[local-copy-transfer.json](references/metroidvania/manny/local-copy-transfer.json) |
+| 源与地图保护 | 原 29 包、两张原地图、3C 材质与 Native HUD 用户资产 SHA 均保持；未保存地图或重建 Actor |
+| 原生路径切换 | `MVCharacter.cpp` 1 处、`MVAnimInstance.cpp` 6 处、`MetroidvaniaMannyTests.cpp` 8 处，共 15 处字面路径替换；行为逻辑未改 |
+| 规定项目生成 | PASS，5.96 s |
+| 副本切换后 Editor 构建 | PASS，13.76 s；`Saved/Logs/MannyLocalBuild.log` |
+| 真实项目只读重载 | PASS，29 包，`native_defaults_use_local_copy=true`、`error=null`；29 个目标 SHA 与隔离工程报告逐项相等；[local-copy-reload.json](references/metroidvania/manny/local-copy-reload.json) |
+| Manny 聚焦装配测试 | MCP 显式 `RunTests` 执行 `SlayTheSpireDemo.Metroidvania.Manny.NativeAssembly`，1／1 Success、0 错误、0 警告，0.0903087 s；[local-copy-assembly.json](references/metroidvania/manny/local-copy-assembly.json) |
+
+本次只变更资源归属路径与原生资源引用；原实现的 Gameplay 和用户手感验收保持，
+真实项目重载确认角色／动画 CDO 使用独立副本，单项装配测试覆盖实际网格、骨架、六个序列和原生实例。
+最初 `StartsWith` 精确叶过滤器返回 `No tests matched`，没有执行测试；随后改用显式名称单次运行成功。
+没有重跑另外两项 Manny 行为测试、历史 11 项套件或旧 Action PIE，未把第 5 节报告写成本次副本重跑；
+依验证政策沿用未受影响的行为及人工通过证据，无新增人工待验。目录副本以独立本地提交交付，不 push。
