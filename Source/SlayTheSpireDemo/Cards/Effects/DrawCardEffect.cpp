@@ -2,10 +2,54 @@
 
 #include "../CardInstance.h"
 #include "../CardPlayContext.h"
+#include "../CardEffectReactionContext.h"
 #include "../../Actions/DrawCardsAction.h"
+#include "../../Combat/Combatant.h"
 #include "../../Deck/DeckRuntime.h"
 #include "../../Events/BattleEventDispatcher.h"
 #include "../../Battle/BattleTextTypes.h"
+
+namespace
+{
+	bool BuildResolvedDrawActions(
+		UObject* ActionOuter,
+		UDeckRuntime* Deck,
+		int32 Count,
+		UBattleEventDispatcher* Dispatcher,
+		const TArray<ACombatant*>& Combatants,
+		ACombatant* Source,
+		const FPresentationRecordWriter& Writer,
+		TArray<UBattleAction*>& OutActions)
+	{
+		if (!IsValid(ActionOuter) || !IsValid(Deck) || Count < 0)
+		{
+			UE_LOG(LogTemp, Warning, TEXT("[CardEffect] Draw build skipped: invalid ActionOuter, Deck or count."));
+			return false;
+		}
+		if (Count == 0)
+		{
+			return true;
+		}
+
+		UDrawCardsAction* Action = NewObject<UDrawCardsAction>(ActionOuter);
+		if (!IsValid(Action))
+		{
+			UE_LOG(LogTemp, Warning, TEXT("[CardEffect] Draw build skipped: could not create Action."));
+			return false;
+		}
+		if (IsValid(Dispatcher) && Combatants.Num() > 0)
+		{
+			Action->Initialize(Deck, Count, Dispatcher, Combatants, Source);
+		}
+		else
+		{
+			Action->Initialize(Deck, Count, Source);
+		}
+		Action->SetPresentationRecordWriter(Writer);
+		OutActions.Add(Action);
+		return true;
+	}
+}
 
 int32 UDrawCardEffect::GetEffectiveDrawCount(bool bIsUpgraded) const
 {
@@ -17,36 +61,41 @@ void UDrawCardEffect::BuildActions(
 	TArray<UBattleAction*>& OutActions
 ) const
 {
-	if (!IsValid(Context.ActionOuter) || !IsValid(Context.Deck))
-	{
-		UE_LOG(LogTemp, Warning, TEXT("[CardEffect] Draw build skipped: invalid ActionOuter or Deck."));
-		return;
-	}
-
 	const bool bIsUpgraded = IsValid(Context.Card) && Context.Card->IsUpgraded();
-	const int32 EffectiveDrawCount = GetEffectiveDrawCount(bIsUpgraded);
-	if (EffectiveDrawCount <= 0)
+	BuildResolvedDrawActions(
+		Context.ActionOuter, Context.Deck, GetEffectiveDrawCount(bIsUpgraded),
+		Context.EventDispatcher, Context.EventCombatants, Context.Source,
+		Context.PresentationRecordWriter, OutActions);
+}
+
+bool UDrawCardEffect::BuildReactionActions(
+	const FCardEffectReactionContext& Context,
+	TArray<UBattleAction*>& OutActions
+) const
+{
+	if (ReactionDrawCountPerStack < 0 || Context.FrozenStatusAmount <= 0
+		|| !IsValid(Context.Source) || !IsValid(Context.EventDispatcher)
+		|| Context.EventCombatants.IsEmpty()
+		|| Context.EventCombatants.ContainsByPredicate([](const ACombatant* Combatant) { return !IsValid(Combatant); }))
 	{
-		return;
+		UE_LOG(LogTemp, Warning, TEXT("[CardEffect] Draw reaction build rejected invalid amount or event context."));
+		return false;
 	}
 
-	const bool bHasEventContext = IsValid(Context.EventDispatcher) && Context.EventCombatants.Num() > 0;
-	UDrawCardsAction* Action = NewObject<UDrawCardsAction>(Context.ActionOuter);
-	if (bHasEventContext)
+	const int32 Count = static_cast<int32>(FMath::Min<int64>(
+		static_cast<int64>(ReactionDrawCountPerStack) * Context.FrozenStatusAmount, MAX_int32));
+	return BuildResolvedDrawActions(
+		Context.ActionOuter, Context.Deck, Count,
+		Context.EventDispatcher, Context.EventCombatants, Context.Source,
+		Context.PresentationRecordWriter, OutActions);
+}
+
+void UDrawCardEffect::ValidateReactionConfiguration(TArray<FText>& OutErrors) const
+{
+	if (ReactionDrawCountPerStack < 0)
 	{
-		Action->Initialize(
-			Context.Deck,
-			EffectiveDrawCount,
-			Context.EventDispatcher,
-			Context.EventCombatants,
-			Context.Source
-		);
+		OutErrors.Add(NSLOCTEXT("CardEffect", "NegativeReactionDrawCount", "反应的每层抽牌数量不能为负数。"));
 	}
-	else
-	{
-		Action->Initialize(Context.Deck, EffectiveDrawCount, Context.Source);
-	}
-	OutActions.Add(Action);
 }
 
 void UDrawCardEffect::GetPreviewArgumentNames(TArray<FName>& OutNames) const

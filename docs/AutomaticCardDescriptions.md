@@ -52,7 +52,7 @@ Selection execution refactor: SelectExhaust (Player and Random) and SelectHandCa
 | Effect / 条件 | 固定文本 | 变量来源 |
 | --- | --- | --- |
 | Damage，单次 | `造成 {Value} 点伤害。` | 当前只读伤害预览 |
-| Damage，多次 | `造成 {Value} 点伤害，共 {Hits} 次。` | 每次伤害预览、有效 HitCount |
+| Damage，多次 | `造成 {Value} 点伤害 {Hits} 次。` | 每次伤害预览、有效 HitCount |
 | GainBlock | `获得 {Value} 点格挡。` | 当前只读格挡预览 |
 | Draw | `抽 {Value} 张牌。` | 有效 DrawCount |
 | GainEnergy | `获得 {Value} 点能量。` | 有效能量增量 |
@@ -62,6 +62,17 @@ Selection execution refactor: SelectExhaust (Player and Random) and SelectHandCa
 | SelectExhaust，玩家选择 | `选择 {Count} 张手牌消耗。` | 有效 SelectionMode / SelectionCount |
 | SelectHandCardToDrawPileTop | `将手牌中的 {Count} 张牌放到你的抽牌堆顶部。` | 有效 BaseSelectionCount / UpgradedSelectionCount |
 | 本牌消耗，由卡牌 resolver 追加 | `消耗。` | 卡牌 ResolveDestination 为 Exhaust |
+
+2026-11-12 Wave 1D 第 2 步：Draw／GainBlock 增加独立反应入口和
+`ReactionDrawCountPerStack / ReactionBlockPerStack`。上表普通卡牌的句式、
+基础／升级参数、只读预览及富文本规则保持不变；这两个反应字段不参与普通牌卡面。
+反应基础值为显式系数乘触发时冻结的 Status Amount，不读取任何卡牌升级位。
+Status 的反应说明和真实能力卡内容留在 Wave 1D 第 4 步；本批不新增显示资产。
+对应自动检查为 `SlayTheSpireDemo.CardExpansion.Wave1D.Effects.CardAndReactionParity`，
+同时复用已有升级、自动描述和 Block 预览覆盖；实际执行结果见 [Validation](Validation.md)。
+
+本批回归同时将多次 Damage 的表格与 `CompositionAndPreview` 四处断言同步为
+既有提交 `f85b53e` 已采用的简短句式；Damage 运行时代码和当前卡面文案不变。
 
 实现新效果时沿用上述中文术语、单位和句号风格；新的行为需要新的固定句式时扩充本表。模式、目标或升级会改变含义时，提供相应本地化句式，不能只换数字而保留错误措辞。状态等名称来自可本地化的定义文本，不能在 Effect 中按 ID 翻译名称。
 

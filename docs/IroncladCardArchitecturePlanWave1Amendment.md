@@ -4,7 +4,8 @@
 
 2026-11-12 调度更新：用户已明确打开 Wave 1D 六步范围；
 [Wave 1D 专门契约](CardExpansionWave1DReactiveExhaustPowers.md) 为该 initiative 的接口与验收 authority。
-本批完成第 1 步文档，运行时未实施，后续批次尚未开始；此前 C0／C1 的封板不受影响。
+第 1 步文档与第 2 步 Draw／Block Effect 复用已完成，相关自动门槛通过；第 3–6 步未开始。
+Wave 1D 未整体验收或封板；此前 C0／C1 的封板不受影响。
 
 状态：
 
@@ -397,7 +398,7 @@ No True-Grit-specific Gameplay primitive is required. Production True Grit conte
 
 Exhume remains deferred because it additionally requires ExhaustPile selection + non-Hand zone movement (CAP-05), which broadens the slice.
 
-### Wave 1D — Reactive Exhaust Powers — 第 1 步契约已锁定／运行时未实施
+### Wave 1D — Reactive Exhaust Powers — 第 2 步 COMPLETE／VALIDATED
 
 典型卡：
 
@@ -420,7 +421,8 @@ CardExhausted committed event (explicit Deck)
 
 本轮仅指当前玩家所属战斗／Deck 的真实消耗。完整的双入口 Effect、层数冻结、升级、来源失效、
 Status 队首／Relic 队尾及六步验收契约见 [Wave 1D](CardExpansionWave1DReactiveExhaustPowers.md)。
-第 1 步只修改文档；第 2 步为已有 Draw／Block Effect 复用，不自动扩展其他独立卡牌机制。
+第 1 步只修改文档；第 2 步已完成已有 Draw／Block Effect 双入口、共用构建和配置验证接口。
+下一批第 3 步补齐事件 Deck、Effects Trigger、反应开始前身份复核及递归验证；不扩展其他独立卡牌机制。
 
 ### Independent foundation — Card Trigger Source Expansion — FUTURE
 
@@ -585,7 +587,8 @@ Former Wave 1C-C1 — True Grit plan
 
 Wave 1D — Reactive Exhaust Powers
 → AUTHORIZED BY USER 2026-11-12 / STEP 1 DESIGN LOCKED
-→ IMPLEMENTATION NOT STARTED / NOT VALIDATED / NOT SEALED
+→ STEP 2 EFFECT REUSE COMPLETE / VALIDATED
+→ STEPS 3–6 NOT STARTED / WAVE NOT SEALED
 
 Card Trigger Source Expansion
 → FUTURE INDEPENDENT FOUNDATION

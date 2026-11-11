@@ -1,6 +1,15 @@
 # Development Phases
 
-2026-11-12 **Wave 1D 第 1 步：契约已锁定，运行时未实施**：
+2026-11-12 **Wave 1D 第 2 步：Effect 复用 COMPLETE／VALIDATED**：
+Draw／GainBlock 保留原类名、资产字段及出牌入口，新增显式反应入口；两条入口分别取值，共用 Action 构建逻辑。
+反应冻结系数乘层数的基础值，Block 修饰仍在执行时解析；Draw(0) 合法空输出，Block(0) 保留管线，失败不追加输出。
+规定工程生成／Development Editor Win64 构建通过；六项新测试与两项升级回归 8／8 通过。
+四项补充回归中三项通过；历史伤害文案的四处过期断言同步后，唯一失败项重跑 1／1 通过。
+遗物顺序用例有两条夹具空初始牌组警告；其他未受影响的通过证据保留。
+本批无新增 PIE 门槛；未实施 Trigger 或制作能力资产，第 3–6 步尚未开始，Wave 1D 未整体验收、未封板。
+契约与证据见 [Wave 1D](CardExpansionWave1DReactiveExhaustPowers.md) 和 [Validation](Validation.md)。本批独立本地提交，不 push。
+
+2026-11-12 **Wave 1D 第 1 步历史：契约已锁定，当时运行时未实施**：
 用户明确打开消耗后能力的六步范围，继续当前 `main`；本批只建立
 [Wave 1D 专门契约](CardExpansionWave1DReactiveExhaustPowers.md) 并同步文档。
 锁定持续 Status → 消耗后 Trigger → 既有 Effects[] → ActionQueue，保留普通牌基础／升级和中文描述入口。
@@ -610,7 +619,7 @@ Phase 8 may be resumed later as an integration gate after card architecture has 
 
 ## Card Expansion / Upgrade Foundation
 
-Status: **UPGRADE REFACTOR COMPLETE / VALIDATED / SEALED; WAVE 1A/1B/1C-A/1C-B/C0/C1 COMPLETE / VALIDATED / SEALED; WAVE 1D STEP 1 DESIGN LOCKED / IMPLEMENTATION NOT STARTED**
+Status: **UPGRADE REFACTOR COMPLETE / VALIDATED / SEALED; WAVE 1A/1B/1C-A/1C-B/C0/C1 COMPLETE / VALIDATED / SEALED; WAVE 1D STEP 2 COMPLETE / VALIDATED; STEPS 3–6 NOT STARTED / WAVE NOT SEALED**
 
 Upgrade authority: `docs/CardUpgradeSTSStyleRefactor.md`. `docs/CardUpgradeFoundationDesign.md` and the former `FCardUpgradeConfig` implementation are historical context, not current implementation instructions.
 
@@ -624,13 +633,13 @@ Card-expansion authority chain:
 - `docs/CardExpansionWave1CC0Execution.md` — Wave 1C-C0 final seal record
 - `docs/CardExpansionWave1CC1WarcryHandToDrawPileTopPlan.md` + amendments — historical C1 design authority; implementation merged by PR #18
 - `docs/CardExpansionWave1CC1Closure.md` — current independent C1 validation and final receipt status
-- `docs/CardExpansionWave1DReactiveExhaustPowers.md` — 2026-11-12 用户授权的 Wave 1D 六步契约；第 1 步文档完成，后续实施及验收未开始
+- `docs/CardExpansionWave1DReactiveExhaustPowers.md` — 2026-11-12 用户授权的 Wave 1D 六步契约；第 1 步契约及第 2 步 Effect 复用完成，第 3–6 步未开始
 
 The sealed ordinary-card model is one immutable `UCardData`, one `Effects[]` composition, typed Base/Upgraded values and the sole runtime `bUpgraded` bit. Upgrade names/colors remain presentation formatting of frozen state. Do not reopen this model for Card Expansion or restore the former upgrade configuration fields. Repeatable upgrade remains outside this sealed ordinary-card scope.
 
 Phase 8 is not a prerequisite for Card Expansion. Production Card Expansion has sealed Wave 1A, Wave 1B, Wave 1C-A, Wave 1C-B, Wave 1C-C0 and Wave 1C-C1. C1 moved the exact Hand→DrawPileTop / post-Draw current-Hand selection capability forward and was merged to `main` by PR #18 (`ffbc164905a875bea5c9ab3dfe0a07df5068b8cc`). The original True Grit C1 plan is superseded; True Grit remains a thin future content consumer of already-generalized primitives. The independent 2026-10-10 C1 Build, focused Automation, Native PIE and final user receipt establish COMPLETE / VALIDATED / SEALED.
 
-2026-11-12 用户已单独授权 Wave 1D：持续 Status 的消耗后反应和无惧疼痛／黑暗之拥，按专门文档分六步本地提交。本批完成第 1 步契约，运行时与资产尚未改变；Card Trigger Source Expansion、Sentinel、其他独立卡牌机制、多敌与 Phase 8 不在本轮范围。
+2026-11-12 用户已单独授权 Wave 1D：持续 Status 的消耗后反应和无惧疼痛／黑暗之拥，按专门文档分六步本地提交。第 2 步已完成 Draw／Block 复用及相关自动门槛，Trigger、真实能力资产与组合验收待后续批次；Card Trigger Source Expansion、Sentinel、其他独立卡牌机制、多敌与 Phase 8 不在本轮范围。
 
 ## Card Face Visual Style
 

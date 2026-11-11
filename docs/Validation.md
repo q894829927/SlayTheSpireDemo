@@ -1,5 +1,47 @@
 # Validation
 
+## 2026-11-12 Wave 1D 第 2 步（Effect 复用通过）
+
+实施基线：`b3449ff8b5454f3f18dd15df5b242c3f7ba75d5b`，分支 `main`。
+本批结果提交与本条记录同批，可由 `git log -1 -- Source/SlayTheSpireDemoTests/Private/CardExpansionWave1DEffectReuseTests.cpp` 精确定位。
+范围为 [Wave 1D 契约](CardExpansionWave1DReactiveExhaustPowers.md) 第 2 步：显式反应上下文、Draw／Block 双入口、共用 Action 构建、独立反应配置、零值和失败语义。
+没有增加消耗 Trigger、事件字段或真实能力资产。
+
+### 生成与构建
+
+- 用户保存并关闭原 UE／Live Coding 后，按根 AGENTS 的 UE 5.8 bundled .NET 10 命令先生成工程，再构建 `SlayTheSpireDemoEditor Win64 Development -architecture=x64`；均成功。
+- 首轮生成 **6.99 s**、构建 **141.51 s**；日志为 `Saved/Logs/Wave1DStep2ProjectFiles.log`、`Saved/Logs/Wave1DStep2Build.log`。
+- 修正下述历史测试断言后，再次规定生成 **4.65 s**、构建 **6.00 s**；仅测试模块重编译。日志为 `Saved/Logs/Wave1DStep2RegressionProjectFiles.log`、`Saved/Logs/Wave1DStep2RegressionBuild.log`。
+- 没有 C++ 编译警告或错误；工具仍提示 VS2022 不纳入 .NET 10 C# 工程，以及用户本地 `bAllowUBALocalExecutor` 设置已废弃。本批没有更改工具链、插件或构建配置。
+
+### 聚焦 Automation
+
+使用 UE MCP 在专用 `/Engine/Maps/Entry` 编辑器会话执行，参数为 `-unattended -nullrhi -nosplash -nosound`。
+该会话只用于自动化，没有启动 PIE 或保存生产资产。
+
+| 批次 | 精确范围 | 实际结果 | 本地报告 |
+| --- | --- | --- | --- |
+| 新行为及升级 | `SlayTheSpireDemo.CardExpansion.Wave1D.Effects` 六项；`SlayTheSpireDemo.CardUpgrade` 两项 | **8／8 通过，0 错误、0 警告，0.1637567 s** | `Saved/AutomationReports/Wave1DStep2/effects-upgrades.json` |
+| 补充回归首次 | `SlayTheSpireDemo.Cards.AutomaticDescription.CompositionAndPreview`、`ExistingAssets`；`SlayTheSpireDemo.UIA3.ImmediatePreview.BlockUsesSelfPipelineAndIgnoresHoveredEnemy`；`SlayTheSpireDemo.Phase7E.Tail.CardDrawAndStatusOrder` | **3 项通过、1 项失败，4 条断言错误、2 条警告，0.1706710 s** | `Saved/AutomationReports/Wave1DStep2/regressions-initial.json` |
+| 失败项修复后 | 仅 `SlayTheSpireDemo.Cards.AutomaticDescription.CompositionAndPreview` | **1／1 通过，0 错误、0 警告，0.0316379 s** | `Saved/AutomationReports/Wave1DStep2DescriptionRepair/index.json` |
+
+首次组合过滤实际只匹配到新行为及升级八项；检查返回列表后，四个回归叶节点改用精确测试名执行，未把过滤表达式当作已执行证据。
+`CompositionAndPreview` 的四处失败均因预期仍含“，共”，而既有用户提交 `f85b53e` 已将多段伤害改为“造成 {Value} 点伤害 {Hits} 次。”。
+本批仅同步这四处断言与固定文本表，没有改变 Damage 运行时代码或当前卡面句式。
+两个警告均来自 `CardDrawAndStatusOrder` 的空 `DebugStartingDeck` 测试夹具；该项的 Gameplay 顺序断言通过。
+已通过的新行为、升级及其余三项回归没有受断言修正影响，按政策保留证据，不重跑、不汇总成一次新的套件运行。
+执行日志：`Saved/Logs/Wave1DStep2Automation.log`、`Saved/Logs/Wave1DStep2DescriptionRepair.log`。
+
+新增六项通过条件见专门文档第 9 节。实际证明包括：两入口基础／升级同参数等价、中文与预览正确、跨来源共享不污染、已建基础值冻结而 Block 修饰延后解析、Draw 跨洗牌的 Deck／事件范围／Source／writer 传递、Block 目标与显示身份、零值和失败不追加输出、乘法饱和以及无 writer 完成 Gameplay。
+旧 `ExistingAssets` 检查加载八张生产卡牌的基础／升级描述与配置，没有重存资产。
+
+### 文档与交付边界
+
+专门契约、自动中文描述、阶段状态、调度导航与检查点同步；检查本批差异、相对链接和暂存格式。
+原有 HUD、编辑器配置和 Cat-B 的七个文件保持原 SHA-256，排除本批提交；生成／本地文件不入库，不 push。
+第 2 步 **COMPLETE／VALIDATED**。本批没有新增人工门槛，未执行 PIE、打包或 Shipping；第 4／5 步的生产地图内容及视觉验收仍待执行。
+第 3–6 步尚未开始，Wave 1D 未整体验收、未封板。
+
 ## 2026-11-12 Wave 1D 第 1 步（契约文档检查）
 
 核对基线为 `75dee0eb30b037d9024e59163c170454b9b98c5e`，分支 `main`。

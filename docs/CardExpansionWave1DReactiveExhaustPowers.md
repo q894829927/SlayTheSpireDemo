@@ -2,11 +2,11 @@
 
 日期：**2026-11-12**。分支：`main`。契约核对基线：`75dee0eb30b037d9024e59163c170454b9b98c5e`。
 
-状态：**第 1 步契约已锁定；第 2–6 步未开始；运行时未实施；Wave 1D 未验收、未封板。**
+状态：**第 1 步契约已锁定；第 2 步 Effect 复用 COMPLETE／VALIDATED；第 3–6 步未开始；Wave 1D 未整体验收、未封板。**
 
 本文件依据用户本轮六步计划，定义 Wave 1D 的接口、行为、迁移顺序及验收门槛。
 它取代 [Wave 1 调度修订](IroncladCardArchitecturePlanWave1Amendment.md) 中 Wave 1D 尚未授权的旧状态，
-不重开 C1、G6、G9 的有效封板证据。当前批次只修改文档，下一实施批次为第 2 步。
+不重开 C1、G6、G9 的有效封板证据。第 1 步文档提交为 `b3449ff`；当前批次仅实现第 2 步。
 
 ## 1. 目标与范围
 
@@ -25,7 +25,7 @@
 持久 Trigger Registry 或通用 modifier context。遗物保留自身定义和队尾规则。
 Native 是唯一生产 UI；不修改保留 Legacy 资产及其引用策略。
 
-## 2. 已核实的基线与必要增量
+## 2. 第 1 步核实的基线与必要增量
 
 | 当前代码事实 | 本轮所需增量 |
 | --- | --- |
@@ -106,6 +106,11 @@ Block 的两条入口都传递 Source、Target 及对应 PresentationId；反应
 第 3 步由 Dispatcher 将已有的事件 Dispatcher／Combatants 显式加入同步 `FTriggerContext`，供 Trigger 构建上述 context。
 不从 UObject Outer 链、Actor 搜索或被消耗牌反查这些依赖。
 Writer 缺失是合法 no-history 模式；显示身份或记录写入失败按现有 Presentation 降级处理，不能因此取消 Gameplay 或请求 `ResolutionFault`。
+
+第 2 步入口要求：Draw 反应必须显式提供有效 Source、Dispatcher 和非空且成员有效的 Combatants，
+并由共用 helper 检查 ActionOuter／Deck；Block 反应检查 Source／Target，由共用 helper 检查 ActionOuter。
+零数值也须满足这些构建前提。存活、手牌空间和牌堆内容不在构建期预判；显示身份／writer 不作为 Gameplay 准入条件。
+普通出牌保持原有上下文兼容路径，反应调用不使用从 Queue Outer 补找事件依赖的回退。
 
 ## 4. 消耗事件、Trigger 与反应生命周期
 
@@ -222,8 +227,8 @@ G9 排队、结束回合、Skip、替换和恢复沿用既有身份、历史及�
 | 5 | 新能力的组合与受影响集成缺口 | 下表数值、精确身份、请求次数、执行顺序及恢复状态自动化；仅改 C++ 时重新生成／构建 | 同一生产地图检查移动、显示及操作恢复；复用未失效的前批与 G6／G9 证据 |
 | 6 | 汇总设计、阶段、Validation 和检查点 | 记录实际实现／验收 HEAD、构建配置、套件范围、证据路径；审核未关闭项和用户反馈 | 所有必要门槛通过才写 Wave 1D COMPLETE／VALIDATED／SEALED 并作封板 commit |
 
-第 2–5 步自动化优先采用独立 `SlayTheSpireDemo.CardExpansion.Wave1D` 聚焦范围；
-这是拟用前缀，不表示当前已存在测试。直接受影响的旧升级／描述、Wave 1A／1B／C1、Relic／Group／G9 测试按改动覆盖，
+第 2 步已新增 `SlayTheSpireDemo.CardExpansion.Wave1D.Effects`，后续继续采用 Wave1D 聚焦范围。
+直接受影响的旧升级／描述、Wave 1A／1B／C1、Relic／Group／G9 测试按改动覆盖，
 不为汇总而重复完整历史套件，不把重叠前缀次数相加。
 
 ### 第 5 步组合验收清单（待执行）
@@ -255,5 +260,32 @@ G9 排队、结束回合、Skip、替换和恢复沿用既有身份、历史及�
 不以 `reset --hard` 丢弃其他工作，不通过 Legacy 或 Presentation 回调补偿 Gameplay。
 资料和证据遵循 [验证执行规则](ValidationExecutionPolicy.md)，第 6 步可保留人工待办而不封板。
 
-本批实际检查：基线代码／文档对应关系、六步边界、链接、差异格式及无关文件保护。
-详细检查结果记录在 [Validation](Validation.md)；本批未执行 UE 工程生成、构建、Automation 或 PIE。
+第 1 步实际检查：基线代码／文档对应关系、六步边界、链接、差异格式及无关文件保护。
+该文档批未执行 UE 工程生成、构建、Automation 或 PIE；后续实施证据独立记录于 [Validation](Validation.md)。
+
+## 9. 第 2 步实施与验收
+
+实施基线：`b3449ff`，分支 `main`。本批增加 `FCardEffectReactionContext` 和只读的
+`SupportsReaction / BuildReactionActions / ValidateReactionConfiguration`，未支持的 Effect 明确拒绝调用。
+Draw／Block 各自的两条入口只负责取值，共用一个文件内 Action 构建 helper；
+不修改共享定义、不改已有类名和字段、不保存资产、不实施第 3 步 Trigger 或事件扩展。
+普通卡面文本和预览契约见 [自动卡牌描述](AutomaticCardDescriptions.md)。
+
+新增聚焦测试（六项全部通过，实际批次和回归结果见 [Validation](Validation.md#2026-11-12-wave-1d-第-2-步effect-复用通过)）：
+
+| 用例后缀（前缀均为 `SlayTheSpireDemo.CardExpansion.Wave1D.Effects`） | 通过条件 |
+| --- | --- |
+| `CardAndReactionParity` | 基础／升级出牌入口与同参数反应入口实际抽牌／格挡一致；构建无收益和入队副作用；中文卡面、Block 预览保持正确；无 writer 仍完成 |
+| `SharedDefinitionSnapshot` | 同一 Effect 在两个来源／战斗交错构建后无污染；层数输入改变不影响已建 Actions；后续提交的 modifier 在 Block 执行时生效 |
+| `DrawContextAndContinuation` | 无 Battle Outer 回退可用时仍跨洗牌完成；正确 Deck／显式 Combatants 接收事件；Source 与 writer 传递到 Draw／Shuffle／Remaining，冻结卡面和记录顺序正确 |
+| `BlockParticipants` | 两种入口正确传递不同的 Source／Target 和显示身份，目标的执行时修饰与记录收益一致 |
+| `ZeroAndBuildFailures` | Draw(0) 合法空输出；Block(0) 保留管线；非法依赖／负数／不支持的 Effect 明确失败且不破坏既有输出 |
+| `SaturatedReactionValues` | 大系数与层数的乘积饱和而不溢出；抽牌仍按实时手牌容量结束 |
+
+规定 UE 5.8 工程生成与 `Development Editor | Win64` 构建通过。
+六项新测试与两项升级回归同批 8／8 通过；四项补充回归中三项通过，
+`CompositionAndPreview` 因既有多段伤害文案的过期断言失败。对照 `f85b53e` 修正四处预期，
+重新生成／构建并仅重跑该项后 1／1 通过；其他未受影响的通过证据保留。
+`CardDrawAndStatusOrder` 有两条夹具空初始牌组警告，其余通过项无警告。
+本批无新的人工 PIE 门槛，未执行 PIE；第 4／5 步的真实资产和视觉清单保持待执行。
+下一批为第 3 步的事件 Deck、消耗后 Effects Trigger、精确 Status 身份复核和资产递归验证。

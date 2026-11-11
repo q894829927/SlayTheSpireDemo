@@ -7,6 +7,7 @@
 
 class UBattleAction;
 struct FCardPlayContext;
+struct FCardEffectReactionContext;
 struct FCardEffectPreviewContext;
 class FPreviewTextArgumentBuilder;
 
@@ -20,6 +21,23 @@ public:
 		const FCardPlayContext& Context,
 		TArray<UBattleAction*>& OutActions
 	) const PURE_VIRTUAL(UCardEffect::BuildActions, );
+
+	virtual bool SupportsReaction() const { return false; }
+
+	// Success may append no Actions (for example Draw(0)). Failure must leave
+	// OutActions unchanged, so callers can reject a whole authored reaction.
+	virtual bool BuildReactionActions(
+		const FCardEffectReactionContext& Context,
+		TArray<UBattleAction*>& OutActions
+	) const
+	{
+		return false;
+	}
+
+	virtual void ValidateReactionConfiguration(TArray<FText>& OutErrors) const
+	{
+		OutErrors.Add(NSLOCTEXT("CardEffect", "UnsupportedReaction", "此效果不支持反应调用。"));
+	}
 
 	// Read-only player-facing facts. Every concrete Effect must explicitly expose
 	// its deterministic numeric values so future Effects cannot silently fall back

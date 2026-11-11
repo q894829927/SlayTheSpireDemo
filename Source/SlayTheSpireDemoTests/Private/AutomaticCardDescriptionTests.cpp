@@ -43,7 +43,7 @@ bool FAutomaticCardDescriptionTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("Duplicate effect argument names are local"), FBattleTextResolver::ValidateCardDefinition(Definition, Errors));
 	TestEqual(TEXT("Array order, hit count, stale text ignored, exhaust appended"),
 		FBattleTextResolver::ResolveCardDescription(Card, Source).ToString(),
-		FString(TEXT("造成 6 点伤害。\n抽 1 张牌。\n造成 3 点伤害，共 2 次。\n消耗。")));
+		FString(TEXT("造成 6 点伤害。\n抽 1 张牌。\n造成 3 点伤害 2 次。\n消耗。")));
 	TArray<FImmediatePreviewOperation> Operations;
 	FImmediatePreviewOperation& Operation = Operations.AddDefaulted_GetRef();
 	Operation.EffectIndex = 2;
@@ -52,17 +52,17 @@ bool FAutomaticCardDescriptionTest::RunTest(const FString& Parameters)
 	Operation.ResolvedAmount = 4;
 	TestEqual(TEXT("Target override only affects its effect index"),
 		FBattleTextResolver::ResolveCardRichDescriptionForImmediatePreview(Card, Source, Operations).ToString(),
-		FString(TEXT("造成 6 点伤害。\n抽 1 张牌。\n造成 <PreviewIncrease>4</> 点伤害，共 2 次。\n<Exhaust>消耗。</>")));
+		FString(TEXT("造成 6 点伤害。\n抽 1 张牌。\n造成 <PreviewIncrease>4</> 点伤害 2 次。\n<Exhaust>消耗。</>")));
 	TestEqual(TEXT("Plain target preview stays markup free"),
 		FBattleTextResolver::ResolveCardDescriptionForImmediatePreview(Card, Source, Operations).ToString(),
-		FString(TEXT("造成 6 点伤害。\n抽 1 张牌。\n造成 4 点伤害，共 2 次。\n消耗。")));
+		FString(TEXT("造成 6 点伤害。\n抽 1 张牌。\n造成 4 点伤害 2 次。\n消耗。")));
 	Definition->Effects.Swap(0, 1);
 	Draw->DrawCount = 2;
 	TestTrue(TEXT("Property edits and reorder are reflected without cached text"),
 		FBattleTextResolver::ResolveCardDescription(Card, Source).ToString().StartsWith(TEXT("抽 2 张牌。\n造成 6 点伤害。")));
 	UCardInstance* Upgraded = NewObject<UCardInstance>(World);
 	Upgraded->Initialize(Definition, 2, true);
-	TestTrue(TEXT("Upgraded amount and hit count"), FBattleTextResolver::ResolveCardDescription(Upgraded, Source).ToString().Contains(TEXT("造成 7 点伤害，共 3 次。")));
+	TestTrue(TEXT("Upgraded amount and hit count"), FBattleTextResolver::ResolveCardDescription(Upgraded, Source).ToString().Contains(TEXT("造成 7 点伤害 3 次。")));
 	Definition->Effects.Reset();
 	TestEqual(TEXT("Exhaust-only card"), FBattleTextResolver::ResolveCardDescription(Card, Source).ToString(), FString(TEXT("消耗。")));
 	TestEqual(TEXT("Exhaust keyword uses its own rich style"), FBattleTextResolver::ResolveCardRichDescription(Card, Source).ToString(), FString(TEXT("<Exhaust>消耗。</>")));

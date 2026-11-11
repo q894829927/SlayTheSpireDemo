@@ -2,11 +2,45 @@
 
 #include "../CardInstance.h"
 #include "../CardPlayContext.h"
+#include "../CardEffectReactionContext.h"
 #include "../../Actions/GainBlockAction.h"
 #include "../../Combat/Combatant.h"
 #include "../../Modifiers/Block/BlockModifierPipeline.h"
 #include "../../Modifiers/Block/BlockSpec.h"
 #include "../../Battle/BattleTextTypes.h"
+
+namespace
+{
+	bool BuildResolvedBlockActions(
+		UObject* ActionOuter,
+		ACombatant* Source,
+		ACombatant* Target,
+		int32 Amount,
+		FName SourcePresentationId,
+		FName TargetPresentationId,
+		const FPresentationRecordWriter& Writer,
+		TArray<UBattleAction*>& OutActions)
+	{
+		if (!IsValid(ActionOuter) || Amount < 0)
+		{
+			UE_LOG(LogTemp, Warning, TEXT("[CardEffect] Block build skipped: invalid ActionOuter or Amount=%d."), Amount);
+			return false;
+		}
+
+		UGainBlockAction* Action = NewObject<UGainBlockAction>(ActionOuter);
+		if (!IsValid(Action))
+		{
+			UE_LOG(LogTemp, Warning, TEXT("[CardEffect] Block build skipped: could not create Action."));
+			return false;
+		}
+		// Zero base still enters the existing Execute-time modifier pipeline.
+		Action->Initialize(Source, Target, Amount);
+		Action->SetPresentationParticipantIds(SourcePresentationId, TargetPresentationId);
+		Action->SetPresentationRecordWriter(Writer);
+		OutActions.Add(Action);
+		return true;
+	}
+}
 
 int32 UGainBlockCardEffect::GetEffectiveAmount(bool bIsUpgraded) const
 {
@@ -18,27 +52,39 @@ void UGainBlockCardEffect::BuildActions(
 	TArray<UBattleAction*>& OutActions
 ) const
 {
-	if (!IsValid(Context.ActionOuter))
-	{
-		UE_LOG(LogTemp, Warning, TEXT("[CardEffect] Block build skipped: invalid ActionOuter."));
-		return;
-	}
-
 	const bool bIsUpgraded = IsValid(Context.Card) && Context.Card->IsUpgraded();
-	const int32 EffectiveAmount = GetEffectiveAmount(bIsUpgraded);
-	if (EffectiveAmount < 0)
+	BuildResolvedBlockActions(
+		Context.ActionOuter, Context.Source, Context.Target, GetEffectiveAmount(bIsUpgraded),
+		Context.SourcePresentationId, Context.TargetPresentationId,
+		Context.PresentationRecordWriter, OutActions);
+}
+
+bool UGainBlockCardEffect::BuildReactionActions(
+	const FCardEffectReactionContext& Context,
+	TArray<UBattleAction*>& OutActions
+) const
+{
+	if (ReactionBlockPerStack < 0 || Context.FrozenStatusAmount <= 0
+		|| !IsValid(Context.Source) || !IsValid(Context.Target))
 	{
-		UE_LOG(LogTemp, Warning, TEXT("[CardEffect] Block build skipped: invalid effective Amount=%d."), EffectiveAmount);
-		return;
+		UE_LOG(LogTemp, Warning, TEXT("[CardEffect] Block reaction build rejected invalid amount or participants."));
+		return false;
 	}
 
-	UGainBlockAction* Action = NewObject<UGainBlockAction>(Context.ActionOuter);
-	Action->Initialize(Context.Source, Context.Target, EffectiveAmount);
-	Action->SetPresentationParticipantIds(
-		Context.SourcePresentationId,
-		Context.TargetPresentationId
-	);
-	OutActions.Add(Action);
+	const int32 Amount = static_cast<int32>(FMath::Min<int64>(
+		static_cast<int64>(ReactionBlockPerStack) * Context.FrozenStatusAmount, MAX_int32));
+	return BuildResolvedBlockActions(
+		Context.ActionOuter, Context.Source, Context.Target, Amount,
+		Context.SourcePresentationId, Context.TargetPresentationId,
+		Context.PresentationRecordWriter, OutActions);
+}
+
+void UGainBlockCardEffect::ValidateReactionConfiguration(TArray<FText>& OutErrors) const
+{
+	if (ReactionBlockPerStack < 0)
+	{
+		OutErrors.Add(NSLOCTEXT("CardEffect", "NegativeReactionBlock", "反应的每层基础格挡不能为负数。"));
+	}
 }
 
 void UGainBlockCardEffect::GetPreviewArgumentNames(TArray<FName>& OutNames) const

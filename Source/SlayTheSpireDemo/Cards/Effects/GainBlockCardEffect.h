@@ -21,12 +21,22 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Card|Effect|Upgrade", meta = (ClampMin = "0"))
 	int32 UpgradedAmount = 5;
 
+	// Reaction-only coefficient; ordinary card play/preview never reads it.
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Card|Effect|Reaction", meta = (ClampMin = "0"))
+	int32 ReactionBlockPerStack = 1;
+
 	int32 GetEffectiveAmount(bool bIsUpgraded) const;
 
 	virtual void BuildActions(
 		const FCardPlayContext& Context,
 		TArray<UBattleAction*>& OutActions
 	) const override;
+	virtual bool SupportsReaction() const override { return true; }
+	virtual bool BuildReactionActions(
+		const FCardEffectReactionContext& Context,
+		TArray<UBattleAction*>& OutActions
+	) const override;
+	virtual void ValidateReactionConfiguration(TArray<FText>& OutErrors) const override;
 	virtual void GetPreviewArgumentNames(TArray<FName>& OutNames) const override;
 	virtual void BuildPreviewArguments(
 		const FCardEffectPreviewContext& Context,
