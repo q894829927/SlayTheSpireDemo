@@ -1,5 +1,35 @@
 # Validation
 
+## 2026-11-12 项目 PIE 验收改为 MCP 优先（文档批）
+
+基线 HEAD：`288cc36a907994f23c74648b6bec9aec405f6253`，分支 `main`。
+用户要求后续全项目优先通过现有 MCP 进行 PIE 检查，不能完成的项目提供具体步骤供用户验证。
+已更新根 `AGENTS.md`、卡牌目录规则、[验证执行规则](ValidationExecutionPolicy.md)、Wave 1D 清单、阶段导航和检查点。
+规则调整执行责任，保留原通过条件、必要用户反馈及历史结果；新增中文移交模板，要求版本、路径、配置、编号操作、逐步预期、通过条件及必要证据。
+
+本批七份文档的差异格式、131 个本地链接、新增规则锚点、代码围栏及执行责任／状态一致性检查通过；原有 HUD、编辑器配置和 Cat-B 七个文件 SHA-256 保持，排除提交。
+未重新生成工程、构建、运行 Automation 或 PIE；复用下方已实际取得的 MCP 能力证据。
+本批独立本地提交，不 push；Wave 1D 第 3–6 步未开始，不据此封板。
+
+## 2026-11-12 生产地图 MCP 能力核验（第 2 步提交后）
+
+用户要求查看现有 MCP 是否可承担 PIE 验收。核验 HEAD 为 `288cc36a907994f23c74648b6bec9aec405f6253`，
+沿用工作区已有 HUD／配置修改，没有保存或改写生产资产。
+地图：`/Game/SlayTheSpireDemo/Maps/L_Battle_RuinedCitadel`；标准 `PlayMode_InViewPort`，`bSimulate=false`。
+任务自有编辑器启用实际渲染，参数含 `-unattended -nosplash -nosound`，未使用 `-nullrhi`；不提供音频证据。
+
+| 检查项 | 实际操作与结果 |
+| --- | --- |
+| PIE 控制 | `get_current_level` 核对生产地图；`StartPIE` 后 `IsPIERunning=true`；结束时 `StopPIE` 后返回 `false` |
+| Native 界面取证 | Slate `Observe / Snapshot / Screenshot` 取得真实战斗画面、手牌、血量、能量、牌堆及结束回合控件 |
+| 输入结果核对 | `Hover / Click` 返回成功且按钮获得焦点，但当时没有结束回合；随后 `PressKey(Enter)` 才触发实际结束回合，不能把初次 Click 当作鼠标路径已通过 |
+| 游戏与显示结果 | 日志记录手牌清理、敌方回合和下一玩家回合；UI 快照血量 `80/80 → 65/80`，抽牌堆 `6 → 1`、弃牌堆 `0 → 5`；新回合手牌 5、能量 `5/5`，Ready revision `4 → 9` |
+| 清理与保护 | 停止 PIE、注销 observer 并关闭任务自有编辑器；原有七个文件 SHA-256 保持，工作区未新增项目修改 |
+
+工具调用、截图和控件快照由当次会话实际返回；本地执行日志为 `Saved/Logs/Wave1DMcpCapabilityCheck.log`，没有另存截图文件。
+这次只证明上述工具与一次键盘输入路径可用；没有验证卡牌拖拽、多选、完整连续动画或第 4／5 步的新能力内容。
+Drag 等工具的存在不等于对应生产场景已通过；后续仍按具体门槛执行并核对实际结果。
+
 ## 2026-11-12 Wave 1D 第 2 步（Effect 复用通过）
 
 实施基线：`b3449ff8b5454f3f18dd15df5b242c3f7ba75d5b`，分支 `main`。

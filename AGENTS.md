@@ -129,9 +129,13 @@ Saved/
 
 ## Validation
 
-Follow `docs/ValidationExecutionPolicy.md` for change-proportional validation, reruns and manual PIE ownership. Documentation-only edits do not require UE builds or Automation. Passing evidence remains valid until affected changes, failures or an explicit rerun requirement invalidate it.
+Follow `docs/ValidationExecutionPolicy.md` for change-proportional validation, reruns, MCP-driven PIE and user handoff. Documentation-only edits do not require UE builds or Automation. Passing evidence remains valid until affected changes, failures or an explicit rerun requirement invalidate it.
 
-Report only validation actually performed. C++ Automation alone does not prove Blueprint graphs, visual behavior, PIE or packaged-game acceptance. When required manual UE work cannot be performed, label it `USER ACTION REQUIRED` and give the minimal asset/map, actions, expected observations and evidence needed.
+后续全项目需要 PIE 检查时，由 agent 优先通过现有 UE MCP 执行，包括实际地图运行、可覆盖的输入操作、画面观察和状态／日志核对。先核实工具能力并完成可执行部分，不因清单写着“人工 PIE”就直接交给用户；具体通过条件与明确要求的用户主观反馈保持有效。
+
+仅将工具无法覆盖、会话受阻或确需用户判断的剩余项目标为 `USER ACTION REQUIRED`。每项须用中文写明未完成原因、已尝试的工具、验证版本、地图／资产与配置、编号操作步骤、逐步预期及通过条件、需要返回的结果／截图／录像；模板见验证执行规则。不能只写“请手动测试”。
+
+Report only validation actually performed. C++ Automation alone does not prove Blueprint graphs, visual behavior, PIE or packaged-game acceptance. MCP call success alone does not prove a Gameplay response or a visual pass; verify the actual outcome. Unverified required gates remain pending and cannot support sealing.
 
 ### UE 5.8 PowerShell Project and Build Commands
 

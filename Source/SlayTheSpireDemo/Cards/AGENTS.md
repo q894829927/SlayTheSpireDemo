@@ -19,4 +19,4 @@ Before adding or changing a CardEffect, read `docs/AutomaticCardDescriptions.md`
 
 For a new or changed description contract, update the fixed-text catalog in `docs/AutomaticCardDescriptions.md` and add or update the smallest focused Automation coverage. Cover relevant Base/Upgraded values and mode/target variants; when adding an argument path, verify repeated Effect instances and preview isolation where applicable.
 
-Follow `docs/ValidationExecutionPolicy.md`: build for C++ changes and run the affected focused tests. Request manual PIE only for an actual visual gate such as text clipping or wrapping. Do not rerun sealed suites for documentation-only changes.
+遵循 `docs/ValidationExecutionPolicy.md`：C++ 变更完成构建及受影响的聚焦测试；需要检查文字裁切、换行等 PIE 门槛时，优先通过 UE MCP 操作并观察生产 Native UI。仅将未覆盖项按该规则的中文模板提供具体步骤与预期结果交给用户。纯文档变更不重跑已封板套件。

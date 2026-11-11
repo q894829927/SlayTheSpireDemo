@@ -1,5 +1,12 @@
 # Development Phases
 
+2026-11-12 **项目验收执行方式：全项目 PIE 检查优先使用 UE MCP**：
+按用户要求更新根规则、卡牌目录规则及 [验证执行规则](ValidationExecutionPolicy.md)，同步 Wave 1D 的第 4／5 步。
+agent 先完成可执行的实际地图、输入、画面与状态核对；只有未覆盖或确需用户判断的项目才按中文模板提供具体步骤。
+此前生产地图 MCP 能力核验的实际结果已记入 [Validation](Validation.md)，不扩大为新能力、拖拽或连续动画通过。
+本批只更新文档，检查差异、引用和规则一致性；不重跑构建、Automation 或 PIE。
+Wave 1D 仍为第 2 步完成、第 3–6 步未开始；历史门槛、用户回执和封板状态保持。
+
 2026-11-12 **Wave 1D 第 2 步：Effect 复用 COMPLETE／VALIDATED**：
 Draw／GainBlock 保留原类名、资产字段及出牌入口，新增显式反应入口；两条入口分别取值，共用 Action 构建逻辑。
 反应冻结系数乘层数的基础值，Block 修饰仍在执行时解析；Draw(0) 合法空输出，Block(0) 保留管线，失败不追加输出。
