@@ -2,11 +2,11 @@
 
 日期：**2026-11-12**。分支：`main`。契约核对基线：`75dee0eb30b037d9024e59163c170454b9b98c5e`。
 
-状态：**第 1 步契约已锁定；第 2 步 Effect 复用 COMPLETE／VALIDATED；第 3–6 步未开始；Wave 1D 未整体验收、未封板。**
+状态：**第 1 步契约已锁定；第 2 步 Effect 复用及第 3 步消耗后 Effects 列表 COMPLETE／VALIDATED；第 4–6 步未开始；Wave 1D 未整体验收、未封板。**
 
 本文件依据用户本轮六步计划，定义 Wave 1D 的接口、行为、迁移顺序及验收门槛。
 它取代 [Wave 1 调度修订](IroncladCardArchitecturePlanWave1Amendment.md) 中 Wave 1D 尚未授权的旧状态，
-不重开 C1、G6、G9 的有效封板证据。第 1 步文档提交为 `b3449ff`；当前批次仅实现第 2 步。
+不重开 C1、G6、G9 的有效封板证据。第 1 步文档提交为 `b3449ff`，第 2 步实现为 `288cc36`；当前批次仅实现第 3 步。
 
 ## 1. 目标与范围
 
@@ -294,4 +294,42 @@ Draw／Block 各自的两条入口只负责取值，共用一个文件内 Action
 本批无新的人工 PIE 门槛，未执行 PIE；第 4／5 步的真实资产和视觉清单保持待执行。
 第 2 步提交后另做过生产地图的 MCP 能力核验，证据见 [Validation](Validation.md)；
 它证明 PIE 控制、画面／控件读取及一次键盘激活结束回合可用，不代表第 4／5 步尚未实现的能力内容通过。
-下一批为第 3 步的事件 Deck、消耗后 Effects Trigger、精确 Status 身份复核和资产递归验证。
+第 2 步之后的事件 Deck、消耗后 Effects Trigger、精确 Status 身份复核和资产递归验证见下一节。
+
+## 10. 第 3 步实施与验收
+
+实施基线：`da20d72c91af835fd99898c96ba365deebd242e8`，分支 `main`。
+`FCardExhaustedEvent` 增加必传 Deck；`UFinishCardPlayAction` 和 `UExhaustCardAction` 只在各自成功 commit 后传入真实 Deck。
+`FTriggerContext` 显式传递当前 Dispatcher／Combatants；原有入口默认参数保持兼容，不从 Outer 推断事件上下文。
+
+`UCardExhaustedEffectsTrigger` 显示名为“消耗后”，拥有可实例化的 `Effects[]`。
+它校验战斗、Deck、Queue、事件上下文和精确 Status 来源，通过现有反应入口构建完整列表。
+任一配置或 Action 不合法则丢弃整个来源批次；Draw(0) 的空输出合法，不影响其他 Effect 或其他 Trigger。
+`UStatusData::IsDataValid` 递归验证 Trigger／Effects，错误包含 Status 路径及 Trigger／Effect 索引。
+
+`UExecuteStatusReactionAction` 持有预构建列表并在开始时复核来源；来源失效正常跳过，依赖批次插入失败按现有 Queue 契约进入 `ResolutionFault`。
+Dispatcher 同步构建期间保持上下文、候选及前序批次的 GC 引用；等待期间由 Queue 和反应 Action 的 `UPROPERTY` 持有子 Action。
+反应子项使用开始时最新 writer，清除原选中牌的 Group；复用已有队首 continuation，不修改 Queue 调度算法。
+
+新增 11 项聚焦检查，前缀为 `SlayTheSpireDemo.CardExpansion.Wave1D.Reactions`：
+
+| 用例后缀 | 通过条件 |
+| --- | --- |
+| `CompositionOrder` | 单格挡、单抽牌、格挡后抽牌、抽牌后格挡按配置执行；冻结层数正确，原消耗保留 Group 而反应不继承 |
+| `DrawContinuation` | 抽牌跨洗牌的剩余 continuation 全部完成后，再执行列表中的格挡 |
+| `RealProducersAndNonEvents` | 自身消耗和指定手牌消耗各一次；弃牌、Removed 和重复失败尝试无事件或额外收益；无 Presentation 正常完成 |
+| `AtomicConstruction` | 中途失败、空指针、重复 Action、错误 Outer、已完成 Action 均不留下半批；其他合法来源继续执行 |
+| `SourceQualification` | 错误 Deck、牌区、事件类型、Owner、来源类型／序号／ID、Queue 或事件上下文被拒绝；Combatants 输入顺序不影响资格 |
+| `SourceInvalidation` | 移除、同名重建、战斗重开、Owner 改变／死亡、错误执行 Queue 和移除后 GC 均不能执行旧反应 |
+| `FrozenValuesAndLiveConditions` | 构建后层数增加不改变已冻结量；后加入的格挡修饰生效；手牌在执行前变满时不额外抽牌 |
+| `ConstructionAndPendingGC` | 后续 Effect／Trigger 内 GC 与入队后 GC 均不丢失合法批次、Deck 或事件上下文 |
+| `WriterRebind` | 实际 Queue 在当前 Action 边界重绑待执行 writer 后，反应子项全部写入新分段，旧分段没有迟到记录 |
+| `AssetValidationAndZeroOutput` | 未支持／空／负数配置明确报错；Draw(0) 合法空输出，Block(0) 仍走实时修饰管线并可产生正收益记录；五个既有生产 Status 验证保持 |
+| `DependencyInsertionFailure` | 必需子项入队发生冲突时原子拒绝、无部分收益，按现有规则收口到 Queue fault |
+
+规定工程生成／Development Editor Win64 构建通过。首轮 28 项中 25 项通过；三项新增测试的夹具／预期修正后，连同收紧故障日志匹配的一项重跑 **4／4 通过，0 错误、0 警告**。
+未修改运行时代码或其他测试，保留其有效通过证据；不将两次运行累加为一次套件结果。
+首轮 11 条警告的来源、测试修正原因和实际报告路径记录于 [Validation](Validation.md#2026-11-12-wave-1d-第-3-步消耗后-effects-列表通过)。
+第 3 步 **COMPLETE／VALIDATED**，独立本地提交，不 push。
+本批没有制作真实能力资产，也没有新增 PIE 门槛；未将 Automation 当作生产地图或视觉通过。
+下一批为第 4 步两张真实能力与持续 Status 的数据配置、保存后重载和 MCP 优先的单卡 PIE。

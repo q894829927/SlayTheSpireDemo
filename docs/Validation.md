@@ -1,5 +1,56 @@
 # Validation
 
+## 2026-11-12 Wave 1D 第 3 步（消耗后 Effects 列表通过）
+
+实施／验收基线 HEAD：`da20d72c91af835fd99898c96ba365deebd242e8`，分支 `main`，加本批工作区变更。
+本批结果与此记录同次提交；提交后版本可由 `git log -1 -- Source/SlayTheSpireDemoTests/Private/CardExpansionWave1DReactionTests.cpp` 精确定位。
+实现范围为 [专门契约](CardExpansionWave1DReactiveExhaustPowers.md) 第 3 步：显式 Deck 消耗事件、现有两处生产者、Status 所属的可配置 Effects Trigger、精确来源校验 Action、递归资产验证及必要的 GC／writer／continuation 边界。
+
+### 生成与构建
+
+- 按根 AGENTS 的 UE 5.8 bundled .NET 10 工作流，先生成工程，再构建 `SlayTheSpireDemoEditor Win64 Development -architecture=x64`。
+- 首轮生成 **9.05 s**、构建 **198.78 s**，均成功；日志：`Saved/Logs/Wave1DStep3ProjectFiles.log`、`Saved/Logs/Wave1DStep3Build.log`。
+- 下述测试设定修正后，再次规定生成 **8.81 s**、构建 **7.21 s**，仅测试模块重编译，均成功；日志：`Saved/Logs/Wave1DStep3TestRepairProjectFiles.log`、`Saved/Logs/Wave1DStep3TestRepairBuild.log`。
+- 没有 C++ 编译警告或错误；工具仍提示 VS2022 不纳入 .NET 10 C# 工程及本地 `bAllowUBALocalExecutor` 废弃设置。本批没有修改工具链、插件或构建配置。
+
+### UE MCP 聚焦 Automation
+
+通过 UE MCP 的 `DiscoverTests / ListTests / RunTests` 执行，首轮确认全部 28 个精确测试名存在后运行。
+任务自有会话为 `/Engine/Maps/Entry -unattended -nullrhi -nosplash -nosound`，仅用于自动化；两次执行后均关闭任务自有编辑器。
+
+| 批次 | 精确范围 | 实际结果 | 本地报告 |
+| --- | --- | --- | --- |
+| 首轮 | 下述 28 项 | **25 项通过、3 项失败；8 条错误、11 条警告；1.3026764 s** | `Saved/AutomationReports/Wave1DStep3/index.json`、`initial-mcp.json` |
+| 修正后 | `Wave1D.Reactions.AssetValidationAndZeroOutput`、`AtomicConstruction`、`CompositionOrder`、`DependencyInsertionFailure`，均带 `SlayTheSpireDemo.CardExpansion.` 前缀 | **4／4 通过；0 错误、0 警告；0.1423282 s** | `Saved/AutomationReports/Wave1DStep3TestRepair/index.json`、`repair-mcp.json` |
+
+首轮精确范围：
+
+- `SlayTheSpireDemo.CardExpansion.Wave1D.Reactions`：本批 11 项，中文通过条件见专门文档第 10 节。
+- `SlayTheSpireDemo.CardExpansion.Wave1D.Effects`：既有 6 项，复核 Dispatcher 上下文扩展后的双入口、冻结、共享定义、零值和上下文传递。
+- `SlayTheSpireDemo.CardExpansion.Wave1A.ExhaustFact`：`CommittedEvent`、`NonExhaustDestinations`、`WiringFailureBeforeCommit`。
+- `SlayTheSpireDemo.CardExpansion.Wave1B.TargetedExhaust`：`CommitAndEvent`、`WiringFailureBeforeCommit`。
+- `SlayTheSpireDemo.Phase7.TriggerSources`：`ContextCompatibility`、`RelicReactionParticipation`、`CombinedOrderingAndTrace`。
+- `SlayTheSpireDemo.Phase7E.Tail`：`CardDrawAndStatusOrder`、`MultipleEvents`、`AtomicQueueEnds`。
+
+三项首次失败均来自本批新增测试设定，修正时没有修改运行时代码：
+
+1. 零值测试错误要求无修饰的 Block(0) 提交记录；既有管线在最终值仍为 0 时正常结束。改为加入实时 `BlockFlatAddModifier`，证明基础 0 确实进入管线、得到 4 点格挡及其记录；Draw(0) 仍不入队。
+2. 顺序测试只给 Action 填了 Group 标签，未向 Recorder 分配／声明 Group，既有 Recorder 按契约丢弃该标签。补齐声明后，四种效果组合、原消耗 Group 保留及反应不继承均通过。
+3. 故障注入测试的预期日志包含未转义方括号，正则匹配未捕获三条预期故障日志。改为匹配精确故障原因和次数；同时收紧 `AtomicConstruction` 的日志匹配，故该已通过项也重跑。没有放宽收益、原子性或故障状态断言。
+
+首轮 11 条警告逐类归因：7 条为既有 Phase7／Phase7E 夹具空初始牌组；2 条为 `AtomicQueueEnds` 故意注入非法／重复 Action；1 条为 Wave1B 故意重复消耗已离手卡；1 条为本批替换 Owner 的失效场景造成 Presentation 快照不可用，该场景的旧反应无收益且 Gameplay 没有 fault。
+修正未影响其余测试或运行时代码，保留其通过证据；不将重叠运行相加为一次套件结果。
+执行日志：`Saved/Logs/Wave1DStep3Automation.log`、`Saved/Logs/Wave1DStep3TestRepair.log`。
+
+### 交付边界
+
+第 3 步 **COMPLETE／VALIDATED**。本批新建反应与旧回归的必要门槛均有有效通过证据。
+更新专门设计、双语架构、阶段、调度、Validation 和检查点；七份文档的 151 个本地链接、代码围栏及本批差异格式检查通过，暂存范围包含新增文件并再次检查。
+无惧疼痛／黑暗之拥的真实卡牌与 Status 资产尚未制作；本批未启动 PIE、保存生产资产、打包或执行 Shipping。
+第 3 步按专门文档没有新增 PIE 门槛；第 4／5 步仍须优先用 MCP 完成生产地图内容与视觉验收，不能用本批 Automation 或此前 MCP 能力冒烟替代。
+本批没有新增 `USER ACTION REQUIRED`；原有 HUD、编辑器配置和 Cat-B 七个文件保持 SHA-256 并排除提交，生成／本地文件不入库。
+继续 `main`，独立本地 commit，不 push；第 4–6 步未开始，Wave 1D 未整体验收、未封板。
+
 ## 2026-11-12 项目 PIE 验收改为 MCP 优先（文档批）
 
 基线 HEAD：`288cc36a907994f23c74648b6bec9aec405f6253`，分支 `main`。

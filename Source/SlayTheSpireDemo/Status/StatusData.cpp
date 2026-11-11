@@ -8,7 +8,25 @@ EDataValidationResult UStatusData::IsDataValid(FDataValidationContext& Context) 
 {
 	const EDataValidationResult ParentResult = Super::IsDataValid(Context);
 	TArray<FText> Errors;
-	if (!FBattleTextResolver::ValidateStatusDefinition(this, Errors))
+	FBattleTextResolver::ValidateStatusDefinition(this, Errors);
+	for (int32 Index = 0; Index < Triggers.Num(); ++Index)
+	{
+		TArray<FText> TriggerErrors;
+		if (IsValid(Triggers[Index]))
+		{
+			Triggers[Index]->ValidateConfiguration(TriggerErrors);
+		}
+		else
+		{
+			TriggerErrors.Add(NSLOCTEXT("Status", "NullTrigger", "Trigger 不能为空。"));
+		}
+		for (const FText& Error : TriggerErrors)
+		{
+			Errors.Add(FText::Format(NSLOCTEXT("Status", "TriggerConfigurationError", "Status {0}，Trigger[{1}]：{2}"),
+				FText::FromString(GetPathName()), FText::AsNumber(Index), Error));
+		}
+	}
+	if (!Errors.IsEmpty())
 	{
 		for (const FText& Error : Errors)
 		{

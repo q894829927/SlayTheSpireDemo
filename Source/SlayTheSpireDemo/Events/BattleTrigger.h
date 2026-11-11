@@ -8,6 +8,7 @@
 class ABattleManager;
 class ACombatant;
 class UBattleAction;
+class UBattleEventDispatcher;
 class URelicInstance;
 class UStatusInstance;
 struct FBattleEvent;
@@ -50,7 +51,9 @@ public:
 		const FTriggerRuntimeSource& InRuntimeSource,
 		UObject* InActionOuter,
 		ABattleManager* InBattle,
-		const FPresentationRecordWriter& InPresentationRecordWriter = FPresentationRecordWriter{}
+		const FPresentationRecordWriter& InPresentationRecordWriter = FPresentationRecordWriter{},
+		UBattleEventDispatcher* InEventDispatcher = nullptr,
+		const TArray<ACombatant*>& InEventCombatants = TArray<ACombatant*>{}
 	);
 
 	UObject* GetRuntimeSourceObject() const;
@@ -62,12 +65,17 @@ public:
 	ACombatant* GetOwner() const;
 	UObject* GetActionOuter() const;
 	ABattleManager* GetBattle() const;
+	UBattleEventDispatcher* GetEventDispatcher() const { return EventDispatcher; }
+	const TArray<ACombatant*>& GetEventCombatants() const { return EventCombatants; }
 	const FPresentationRecordWriter& GetPresentationRecordWriter() const;
 
 private:
 	FTriggerRuntimeSource RuntimeSource;
 	UObject* ActionOuter = nullptr;
 	ABattleManager* Battle = nullptr;
+	// Synchronous construction inputs, never retained by a reaction.
+	UBattleEventDispatcher* EventDispatcher = nullptr;
+	TArray<ACombatant*> EventCombatants;
 	FPresentationRecordWriter PresentationRecordWriter;
 };
 
@@ -81,6 +89,7 @@ public:
 	int32 Priority = 0;
 
 	virtual bool CanReact(const FBattleEvent& Event, const FTriggerContext& Context) const;
+	virtual void ValidateConfiguration(TArray<FText>& OutErrors) const {}
 	virtual void BuildReactions(
 		const FBattleEvent& Event,
 		const FTriggerContext& Context,

@@ -13,6 +13,9 @@
 #include "../Status/StatusContainer.h"
 #include "../Status/StatusData.h"
 #include "../Status/StatusInstance.h"
+#include "../Cards/CardInstance.h"
+#include "../Deck/DeckRuntime.h"
+#include "UObject/StrongObjectPtr.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 FOnBattleEventDispatchedForTesting UBattleEventDispatcher::OnEventDispatchedForTesting;
@@ -121,6 +124,19 @@ bool UBattleEventDispatcher::Dispatch(
 	OnEventDispatchedForTesting.Broadcast(Event);
 #endif
 
+	// Virtual Trigger/Effect construction can cross GC. Retain the synchronous
+	// snapshot and built batches until the Queue takes ownership of both ends.
+	TArray<TStrongObjectPtr<UObject>> LifetimePins;
+	LifetimePins.Emplace(const_cast<UBattleEventDispatcher*>(this));
+	LifetimePins.Emplace(Queue);
+	LifetimePins.Emplace(BattleContext.Get());
+	for (ACombatant* Combatant : Combatants) LifetimePins.Emplace(Combatant);
+	if (const FCardExhaustedEvent* Exhaust = Event.TryGet<FCardExhaustedEvent>())
+	{
+		LifetimePins.Emplace(Exhaust->Card);
+		LifetimePins.Emplace(Exhaust->Deck);
+	}
+
 	const FPresentationRecordWriter ResolvedPresentationWriter = PresentationRecordWriter
 		? *PresentationRecordWriter
 		: FPresentationRecordWriter{};
@@ -176,7 +192,8 @@ bool UBattleEventDispatcher::Dispatch(
 					Source,
 					Queue,
 					BattleContext.Get(),
-					ResolvedPresentationWriter
+					ResolvedPresentationWriter,
+					const_cast<UBattleEventDispatcher*>(this), Combatants
 				);
 				if (Trigger->CanReact(Event, Context))
 				{
@@ -185,6 +202,8 @@ bool UBattleEventDispatcher::Dispatch(
 					Candidate.TriggerDefinition = Trigger;
 					Candidate.LocalTriggerIndex = LocalIndex;
 					Candidates.Add(Candidate);
+					LifetimePins.Emplace(Instance);
+					LifetimePins.Emplace(const_cast<UBattleTrigger*>(Trigger));
 				}
 			}
 		}
@@ -230,7 +249,8 @@ bool UBattleEventDispatcher::Dispatch(
 						Source,
 						Queue,
 						BattleContext.Get(),
-						ResolvedPresentationWriter
+						ResolvedPresentationWriter,
+						const_cast<UBattleEventDispatcher*>(this), Combatants
 					);
 					if (Trigger->CanReact(Event, Context))
 					{
@@ -239,6 +259,8 @@ bool UBattleEventDispatcher::Dispatch(
 						Candidate.TriggerDefinition = Trigger;
 						Candidate.LocalTriggerIndex = LocalIndex;
 						Candidates.Add(Candidate);
+						LifetimePins.Emplace(Instance);
+						LifetimePins.Emplace(const_cast<UBattleTrigger*>(Trigger));
 					}
 				}
 			}
@@ -285,7 +307,8 @@ bool UBattleEventDispatcher::Dispatch(
 			Candidate.RuntimeSource,
 			Queue,
 			BattleContext.Get(),
-			ResolvedPresentationWriter
+			ResolvedPresentationWriter,
+			const_cast<UBattleEventDispatcher*>(this), Combatants
 		);
 		TArray<UBattleAction*> LocalBatch;
 		Candidate.TriggerDefinition->BuildReactions(Event, Context, LocalBatch);
@@ -314,6 +337,8 @@ bool UBattleEventDispatcher::Dispatch(
 			);
 			continue;
 		}
+
+		for (UBattleAction* Action : LocalBatch) LifetimePins.Emplace(Action);
 
 		// Event eligibility/build remain synchronous. Relic effects run after
 		// the current command's already-authored work, never inside RetryDraw.

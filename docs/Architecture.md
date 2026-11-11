@@ -272,6 +272,8 @@ Trigger sources are collected on demand. Eligibility uses snapshot semantics; bu
 
 Triggers are read-only builders. They never mutate Gameplay or drive the queue. Event emission follows a successful commit, and reaction batches are atomically inserted before the source action finishes.
 
+`FCardExhaustedEvent` carries its exact Deck and the committed card/zone facts from self-exhaust or targeted Hand exhaust. Status-owned `UCardExhaustedEffectsTrigger` validates the current battle context and builds existing `Effects[]` in authored order using frozen base values. One `UExecuteStatusReactionAction` owns the complete batch and rechecks the exact Status membership, definition, sequence, living Owner and current Battle/Deck/Queue before admitting it. Removal, same-id replacement or battle restart invalidates the whole pending reaction. Children use the admission Action's current writer; each Effect's continuations finish before the next Effect. Draw capacity and Block modifiers remain execution-time decisions. See [Wave 1D](CardExpansionWave1DReactiveExhaustPowers.md).
+
 `FDeckShuffledEvent` occurs only after a committed gameplay `UShuffleDeckAction` and before the remaining bulk-draw continuation. A committed shuffle normally moves DiscardPile cards to an empty DrawPile, but `MovedCardCount` may be `0` when that ShuffleAction was already planned by an earlier bulk-draw step before the available DrawPile cards were consumed. A fresh draw request against `DrawPile=0 / DiscardPile=0` does not schedule a ShuffleAction. Initial battle setup randomization is normalization, not a Gameplay event.
 
 ## 6. Card and Deck Resolution

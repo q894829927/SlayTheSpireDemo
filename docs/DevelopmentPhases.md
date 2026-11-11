@@ -1,13 +1,21 @@
 # Development Phases
 
-2026-11-12 **项目验收执行方式：全项目 PIE 检查优先使用 UE MCP**：
+2026-11-12 **Wave 1D 第 3 步：消耗后 Effects 列表 COMPLETE／VALIDATED**：
+真实消耗事件显式传递 Deck；新增可配置“消耗后” Trigger，将既有 Effects 按序完整构建后交给一个精确来源校验 Action。
+反应开始前复核 Status／Owner／Battle／Deck／Queue；已冻结基础值不随层数变化，Block 修饰和抽牌空间继续在执行时解析。
+补齐递归资产验证、同步构建及等待期间 GC 保持、writer 重绑和 Group 隔离；复用现有 continuation、Status 队首及遗物队尾规则。
+规定生成／构建通过；MCP 首轮 28 项中 25 项通过，三项新测试设定修正后连同一项收紧日志匹配重跑 4／4 通过。其余有效证据保留，详细失败与警告归因见 [Validation](Validation.md)。
+本批没有新增 PIE 门槛或能力资产。下一批为第 4 步无惧疼痛／黑暗之拥配置、保存重载和 MCP 优先的生产单卡 PIE；第 4–6 步未开始，Wave 1D 未整体验收、未封板。
+契约见 [Wave 1D](CardExpansionWave1DReactiveExhaustPowers.md)。本批独立本地提交，不 push。
+
+2026-11-12 **项目验收执行方式（文档批历史）：全项目 PIE 检查优先使用 UE MCP**：
 按用户要求更新根规则、卡牌目录规则及 [验证执行规则](ValidationExecutionPolicy.md)，同步 Wave 1D 的第 4／5 步。
 agent 先完成可执行的实际地图、输入、画面与状态核对；只有未覆盖或确需用户判断的项目才按中文模板提供具体步骤。
 此前生产地图 MCP 能力核验的实际结果已记入 [Validation](Validation.md)，不扩大为新能力、拖拽或连续动画通过。
 本批只更新文档，检查差异、引用和规则一致性；不重跑构建、Automation 或 PIE。
-Wave 1D 仍为第 2 步完成、第 3–6 步未开始；历史门槛、用户回执和封板状态保持。
+该文档批当时为 Wave 1D 第 2 步完成、第 3–6 步未开始；历史门槛、用户回执和封板状态保持。
 
-2026-11-12 **Wave 1D 第 2 步：Effect 复用 COMPLETE／VALIDATED**：
+2026-11-12 **Wave 1D 第 2 步历史：Effect 复用 COMPLETE／VALIDATED**：
 Draw／GainBlock 保留原类名、资产字段及出牌入口，新增显式反应入口；两条入口分别取值，共用 Action 构建逻辑。
 反应冻结系数乘层数的基础值，Block 修饰仍在执行时解析；Draw(0) 合法空输出，Block(0) 保留管线，失败不追加输出。
 规定工程生成／Development Editor Win64 构建通过；六项新测试与两项升级回归 8／8 通过。
@@ -640,13 +648,13 @@ Card-expansion authority chain:
 - `docs/CardExpansionWave1CC0Execution.md` — Wave 1C-C0 final seal record
 - `docs/CardExpansionWave1CC1WarcryHandToDrawPileTopPlan.md` + amendments — historical C1 design authority; implementation merged by PR #18
 - `docs/CardExpansionWave1CC1Closure.md` — current independent C1 validation and final receipt status
-- `docs/CardExpansionWave1DReactiveExhaustPowers.md` — 2026-11-12 用户授权的 Wave 1D 六步契约；第 1 步契约及第 2 步 Effect 复用完成，第 3–6 步未开始
+- `docs/CardExpansionWave1DReactiveExhaustPowers.md` — 2026-11-12 用户授权的 Wave 1D 六步契约；第 1–3 步完成，第 4–6 步未开始
 
 The sealed ordinary-card model is one immutable `UCardData`, one `Effects[]` composition, typed Base/Upgraded values and the sole runtime `bUpgraded` bit. Upgrade names/colors remain presentation formatting of frozen state. Do not reopen this model for Card Expansion or restore the former upgrade configuration fields. Repeatable upgrade remains outside this sealed ordinary-card scope.
 
 Phase 8 is not a prerequisite for Card Expansion. Production Card Expansion has sealed Wave 1A, Wave 1B, Wave 1C-A, Wave 1C-B, Wave 1C-C0 and Wave 1C-C1. C1 moved the exact Hand→DrawPileTop / post-Draw current-Hand selection capability forward and was merged to `main` by PR #18 (`ffbc164905a875bea5c9ab3dfe0a07df5068b8cc`). The original True Grit C1 plan is superseded; True Grit remains a thin future content consumer of already-generalized primitives. The independent 2026-10-10 C1 Build, focused Automation, Native PIE and final user receipt establish COMPLETE / VALIDATED / SEALED.
 
-2026-11-12 用户已单独授权 Wave 1D：持续 Status 的消耗后反应和无惧疼痛／黑暗之拥，按专门文档分六步本地提交。第 2 步已完成 Draw／Block 复用及相关自动门槛，Trigger、真实能力资产与组合验收待后续批次；Card Trigger Source Expansion、Sentinel、其他独立卡牌机制、多敌与 Phase 8 不在本轮范围。
+2026-11-12 用户已单独授权 Wave 1D：持续 Status 的消耗后反应和无惧疼痛／黑暗之拥，按专门文档分六步本地提交。第 1–3 步完成契约、Draw／Block 复用、消耗后 Effects Trigger、来源校验及相关自动门槛，真实能力资产与组合验收待第 4–6 步；Card Trigger Source Expansion、Sentinel、其他独立卡牌机制、多敌与 Phase 8 不在本轮范围。
 
 ## Card Face Visual Style
 

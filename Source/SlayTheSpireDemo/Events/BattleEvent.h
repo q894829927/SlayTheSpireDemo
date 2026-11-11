@@ -27,6 +27,7 @@ struct FDeckShuffledEvent
 
 struct FCardExhaustedEvent
 {
+	UDeckRuntime* Deck = nullptr;
 	// Exact runtime subject. Consumers may use this identity/reference, but
 	// committed scalar facts below remain the event-time authority.
 	UCardInstance* Card = nullptr;
@@ -55,12 +56,14 @@ struct FBattleEvent
 	}
 
 	static FBattleEvent MakeCardExhausted(
+		UDeckRuntime* Deck,
 		UCardInstance* Card,
 		const FCardZoneMutationResult& CommitResult
 	)
 	{
 		FBattleEvent Event;
 		Event.Type = EBattleEventType::CardExhausted;
+		Event.CardExhaustedPayload.Deck = Deck;
 		Event.CardExhaustedPayload.Card = Card;
 		Event.CardExhaustedPayload.CardRuntimeId = CommitResult.CardRuntimeId;
 		Event.CardExhaustedPayload.CardId = CommitResult.CardId;

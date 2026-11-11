@@ -159,7 +159,7 @@ void UFinishCardPlayAction::Execute(UBattleActionQueue* Queue)
 			return;
 		}
 
-		const FBattleEvent Event = FBattleEvent::MakeCardExhausted(Card.Get(), CommitResult);
+		const FBattleEvent Event = FBattleEvent::MakeCardExhausted(Deck.Get(), Card.Get(), CommitResult);
 		if (!EventDispatcher->Dispatch(
 			Event,
 			Queue,

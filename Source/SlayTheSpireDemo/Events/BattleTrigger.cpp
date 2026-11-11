@@ -63,11 +63,15 @@ FTriggerContext::FTriggerContext(
 	const FTriggerRuntimeSource& InRuntimeSource,
 	UObject* InActionOuter,
 	ABattleManager* InBattle,
-	const FPresentationRecordWriter& InPresentationRecordWriter
+	const FPresentationRecordWriter& InPresentationRecordWriter,
+	UBattleEventDispatcher* InEventDispatcher,
+	const TArray<ACombatant*>& InEventCombatants
 )
 	: RuntimeSource(InRuntimeSource)
 	, ActionOuter(InActionOuter)
 	, Battle(InBattle)
+	, EventDispatcher(InEventDispatcher)
+	, EventCombatants(InEventCombatants)
 	, PresentationRecordWriter(InPresentationRecordWriter)
 {
 }
