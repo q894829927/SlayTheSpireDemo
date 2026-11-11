@@ -1,5 +1,19 @@
 # Validation
 
+## 2026-11-12 Wave 1D 第 1 步（契约文档检查）
+
+核对基线为 `75dee0eb30b037d9024e59163c170454b9b98c5e`，分支 `main`。
+本批只新增 [Wave 1D 专门契约](CardExpansionWave1DReactiveExhaustPowers.md)，同步阶段、调度和检查点。
+
+- 已对照现有 Effect、消耗事件两处生产者、Dispatcher、Draw continuation、Block 管线、Status 容器和 G6／G9 契约，核对职责及执行顺序。
+- 明确 Draw(0) 的合法空输出与 Block(0) 保留管线的区别；组合失败不得发布半批；层数冻结与来源开始前复核分别负责数值和资格。
+- 文档 diff 与状态一致性检查通过；专门契约／检查点中的 13 个本地链接全部可解析，代码围栏配对完整；`git diff --check` 和包含新文档的 `git diff --cached --check` 均通过。
+- 原有 HUD、编辑器配置和 Cat-B 的 7 个文件 SHA-256 与本批开始时一致；暂存范围仅本批 5 个 Markdown 文件，生成文件及无关修改均排除。不 push。
+- 本批提交可由 `git log -1 -- docs/CardExpansionWave1DReactiveExhaustPowers.md` 定位。
+
+本批没有执行 UE 工程生成、Development Editor 构建、Automation 或 PIE，不能作为 Wave 1D 运行证据。
+第 1 步文档已完成；第 2–6 步待实施／验收。专门文档中的自动与人工清单均为后续门槛，Wave 1D 未验收、未封板。
+
 ## 2026-11-03 C：真实攻击片段与全身协同（自动门禁通过／攻击 USER_DEFERRED）
 
 已接入本地 `Combat/MM_Attack_01`，站立攻击采用全身片段，跑动／空中攻击保留底层腿部并叠加上身；

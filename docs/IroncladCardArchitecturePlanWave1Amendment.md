@@ -2,6 +2,10 @@
 
 日期：**2026-09-08**
 
+2026-11-12 调度更新：用户已明确打开 Wave 1D 六步范围；
+[Wave 1D 专门契约](CardExpansionWave1DReactiveExhaustPowers.md) 为该 initiative 的接口与验收 authority。
+本批完成第 1 步文档，运行时未实施，后续批次尚未开始；此前 C0／C1 的封板不受影响。
+
 状态：
 
 ```text
@@ -393,7 +397,7 @@ No True-Grit-specific Gameplay primitive is required. Production True Grit conte
 
 Exhume remains deferred because it additionally requires ExhaustPile selection + non-Hand zone movement (CAP-05), which broadens the slice.
 
-### Wave 1D — Reactive Exhaust Powers — FUTURE
+### Wave 1D — Reactive Exhaust Powers — 第 1 步契约已锁定／运行时未实施
 
 典型卡：
 
@@ -405,12 +409,18 @@ Dark Embrace
 正确方向：
 
 ```text
-CardExhausted committed event
-→ ongoing Power runtime trigger source
-→ reaction BattleAction
+Power card → ApplyStatus → persistent StatusInstance
+CardExhausted committed event (explicit Deck)
+→ Status-owned exhaust Trigger
+→ existing CardEffect Effects[] in authored order
+→ exact-source admission Action → existing BattleActions
 ```
 
 它们对“任意真实 CardExhausted”作出反应，不应被错误绑定到 CardInstance trigger-source provider。
+
+本轮仅指当前玩家所属战斗／Deck 的真实消耗。完整的双入口 Effect、层数冻结、升级、来源失效、
+Status 队首／Relic 队尾及六步验收契约见 [Wave 1D](CardExpansionWave1DReactiveExhaustPowers.md)。
+第 1 步只修改文档；第 2 步为已有 Draw／Block Effect 复用，不自动扩展其他独立卡牌机制。
 
 ### Independent foundation — Card Trigger Source Expansion — FUTURE
 
@@ -574,7 +584,8 @@ Former Wave 1C-C1 — True Grit plan
 → future thin content consumer only
 
 Wave 1D — Reactive Exhaust Powers
-→ FUTURE / NOT AUTHORIZED BY C0/C1 STATUS
+→ AUTHORIZED BY USER 2026-11-12 / STEP 1 DESIGN LOCKED
+→ IMPLEMENTATION NOT STARTED / NOT VALIDATED / NOT SEALED
 
 Card Trigger Source Expansion
 → FUTURE INDEPENDENT FOUNDATION
@@ -654,11 +665,14 @@ True Grit C1 plan
 → SUPERSEDED / NOT ACTIVE
 ```
 
-本状态同步 **不自动授权新的 Card Expansion slice**。进入 Wave 1D、True Grit production content、Card Trigger Source Expansion、multi-enemy、Exhume 等工作前，应由对应 dedicated authority / user authorization 明确打开范围。
+2026-11-12 用户已通过独立请求打开 Wave 1D，专门契约和下一批见上文。
+此授权来自当前请求，不来自 C0／C1 的封板状态。
+True Grit production content、Card Trigger Source Expansion、multi-enemy、Exhume 等 future slice
+仍需各自的 dedicated authority／用户授权，不因本次状态同步而展开。
 
 独立 Selection Presentation 已完成 G0–G9 并封板，G9 交付见
 `docs/SelectionPresentationG9FSeal.md`；共享 Group 仍由
 `docs/SelectionPresentationGroupImplementationPlan.md` 定义。它们不与本
 Wave 1 Card Expansion ordering amendment 混为一个授权边界。
 
-Wave 1D、Card Trigger Source Expansion、multi-enemy、Exhume zone-move surface 与 Phase 8 均不因 C0/C1 已落地而自动展开。
+Card Trigger Source Expansion、multi-enemy、Exhume zone-move surface 与 Phase 8 均不因 C0/C1 已落地或本轮 Wave 1D 授权而自动展开。

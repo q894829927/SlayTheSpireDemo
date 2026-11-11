@@ -1,0 +1,259 @@
+# Wave 1D — 消耗后能力与可复用效果列表
+
+日期：**2026-11-12**。分支：`main`。契约核对基线：`75dee0eb30b037d9024e59163c170454b9b98c5e`。
+
+状态：**第 1 步契约已锁定；第 2–6 步未开始；运行时未实施；Wave 1D 未验收、未封板。**
+
+本文件依据用户本轮六步计划，定义 Wave 1D 的接口、行为、迁移顺序及验收门槛。
+它取代 [Wave 1 调度修订](IroncladCardArchitecturePlanWave1Amendment.md) 中 Wave 1D 尚未授权的旧状态，
+不重开 C1、G6、G9 的有效封板证据。当前批次只修改文档，下一实施批次为第 2 步。
+
+## 1. 目标与范围
+
+```text
+能力牌 → ApplyStatusCardEffect → ApplyStatusAction → 持续 StatusInstance
+真实消耗 commit → CardExhausted(显式 Deck) → 消耗后 Trigger
+→ Effects[] 按配置顺序完整构建 → 精确来源校验 Action
+→ 既有 BattleAction → BattleActionQueue
+```
+
+本轮交付无惧疼痛、黑暗之拥，以及它们共同需要的消耗后效果列表。
+能力牌离开 PlayArea 后，由所属战斗的 StatusContainer 持有能力；触发源不是那张卡。
+复用 `UDrawCardEffect`、`UGainBlockCardEffect` 和现有抽牌、格挡 Actions，不增加对应的另一套 StatusEffect 类。
+
+本轮不扩展 Sentinel、Card Trigger Source、其他独立卡牌机制、多敌模型、通用数值表达式、
+持久 Trigger Registry 或通用 modifier context。遗物保留自身定义和队尾规则。
+Native 是唯一生产 UI；不修改保留 Legacy 资产及其引用策略。
+
+## 2. 已核实的基线与必要增量
+
+| 当前代码事实 | 本轮所需增量 |
+| --- | --- |
+| `UCardEffect::BuildActions` 返回 `void`；Draw / Block 已有基础、升级、预览和中文描述入口 | 保留出牌 API，新增有成功／失败结果的反应入口；共用已解析数值的 Action 构建逻辑 |
+| `FCardExhaustedEvent` 已有精确卡牌和 committed zone facts，但没有 Deck | 事件增加显式 Deck；`UFinishCardPlayAction`、`UExhaustCardAction` 两处生产者一并传入 |
+| Dispatcher 已按 `Priority → RuntimeSequence → LocalTriggerIndex` 排序，Status 队首、Relic 队尾原子插入 | 复用该协议，不新增调度层；新 Trigger 返回一项持有完整预构建批次的来源校验 Action |
+| `UDrawCardsAction` 会在 `Finish()` 前将 Draw / Shuffle / Remaining continuation 保序插入队首 | 复用其深度优先依赖顺序，使后续 Effect 等本次抽牌链结束 |
+| Status 重复施加累加 Amount、保留 RuntimeSequence；删除后重建是新实例 | 触发时冻结层数；反应开始前核对精确实例、Owner、所属战斗及容器成员身份 |
+| `UStatusData::IsDataValid` 当前验证文本／modifier 配置，不递归验证 Trigger 配置 | 第 3 步补齐 Status → Trigger → Effect 的验证入口，不能只给嵌套 Effect 实现验证却不调用 |
+
+实现定位：
+[Effects](../Source/SlayTheSpireDemo/Cards/Effects/CardEffect.h)、
+[事件](../Source/SlayTheSpireDemo/Events/BattleEvent.h)、
+[Dispatcher](../Source/SlayTheSpireDemo/Events/BattleEventDispatcher.cpp)、
+[抽牌 continuation](../Source/SlayTheSpireDemo/Actions/DrawCardsAction.cpp)、
+[StatusContainer](../Source/SlayTheSpireDemo/Status/StatusContainer.cpp)。
+
+## 3. Effect 的两种调用入口
+
+### 3.1 接口和配置
+
+保留现有 UCLASS 名及所有序列化字段：Draw 的 `DrawCount / UpgradedDrawCount`，
+Block 的 `BaseAmount / UpgradedAmount`，以及各自的 `DescriptionArgumentName`。
+不改普通牌的升级、预览、自动描述或已有资产默认行为。
+
+在 `UCardEffect` 上增加以下窄接口；未支持的具体 Effect 默认拒绝反应调用：
+
+```cpp
+virtual bool SupportsReaction() const;  // 默认 false
+virtual bool BuildReactionActions(
+    const FCardEffectReactionContext& Context,
+    TArray<UBattleAction*>& OutActions) const;  // 默认 false，不改变输出
+virtual void ValidateReactionConfiguration(TArray<FText>& OutErrors) const;
+```
+
+`FCardEffectReactionContext` 只携带构建本轮两种反应所需的显式输入：
+`ActionOuter`、`Source / Target`、`Deck`、`EventDispatcher / EventCombatants`、
+`PresentationRecordWriter`、来源／目标显示身份，以及 `FrozenStatusAmount`。
+它不持有事件引用、被消耗牌、能力牌或升级位，也不提供任意服务查询。
+该 context 仅供同步构建；Action 持有必要的冻结值和 GC 安全的运行时引用。
+
+两个 Effect 分别新增非负配置 `ReactionDrawCountPerStack`、`ReactionBlockPerStack`，默认均为 `1`。
+这些字段只用于反应。出牌仍读取原基础／升级字段；反应不将 `Card=nullptr` 当作“基础牌”调用出牌入口。
+分开配置使同一个只读 Effect 定义可被两种入口使用，而不临时覆盖字段或伪造 CardInstance。
+
+| 入口 | 数值解析 | 共用构建结果 |
+| --- | --- | --- |
+| 普通出牌 `BuildActions(FCardPlayContext, ...)` | 既有 `GetEffectiveDrawCount / GetEffectiveAmount(Card->IsUpgraded())` | `UDrawCardsAction` 或 `UGainBlockAction` |
+| 反应 `BuildReactionActions(...)` | 对应 `Reaction*PerStack × FrozenStatusAmount` | 同一份构建逻辑生成相同类型、参数及上下文的 Action |
+
+每个具体 Effect 内抽取一份“已解析数值 → Action”的私有构建 helper 即可，不新增通用执行框架。
+乘法用 `int64` 中间值并钳制到 `MAX_int32`；负系数／非正来源层数属于无效反应输入。
+反应冻结的是基础意图值，不提前执行 Block pipeline，也不冻结当前手牌空位或牌堆数量。
+
+### 3.2 合法零值与失败
+
+反应入口的 `true` 表示完整、合法地构建成功，允许合法空输出；`false` 表示构建失败。
+一次调用失败不得向 `OutActions` 留下新增条目；组合 Trigger 使用局部数组，所有 Effect 成功后才发布整批。
+不以“输出为空”推断失败，也不以“输出非空”推断整个组合成功。
+
+| 情况 | 约定 |
+| --- | --- |
+| Draw 已解析数量为 `0` | 成功、无 Action；后续 Effect 正常保留 |
+| Block 已解析基础值为 `0` | 成功，仍构建 `UGainBlockAction(0)`；沿用现有 pipeline，可能被敏捷等修饰为正值 |
+| 缺失必要 Gameplay 依赖、负配置、对象创建失败、不支持反应的 Effect | 失败；丢弃该 Trigger 的整个预构建列表，记录可定位到配置索引的诊断 |
+| 构建时手满或牌库暂空 | 正数抽牌请求仍合法构建；在 Execute 时按真实状态结束或抽取 |
+| Action 执行时目标死亡、手满、无牌可抽 | 沿用对应 Action 的正常跳过／结束语义，不倒回已经完成的其他效果 |
+
+普通 `void BuildActions` 保留为兼容入口，使用 helper 并保留既有失败诊断。
+本轮不迁移所有普通牌 Effect 的返回协议，也不把合法的 Block(0) 改成提前跳过。
+
+### 3.3 上下文与显示
+
+Draw 的两条入口都传递 Deck、显式 Dispatcher／Combatants、牌面冻结所需 Source 和当前 RecordWriter；
+嵌套 Draw / Shuffle / Remaining 继续传递这些信息。反应的 Source 是 Status Owner。
+Block 的两条入口都传递 Source、Target 及对应 PresentationId；反应中 Source 和 Target 均为 Owner。
+
+第 3 步由 Dispatcher 将已有的事件 Dispatcher／Combatants 显式加入同步 `FTriggerContext`，供 Trigger 构建上述 context。
+不从 UObject Outer 链、Actor 搜索或被消耗牌反查这些依赖。
+Writer 缺失是合法 no-history 模式；显示身份或记录写入失败按现有 Presentation 降级处理，不能因此取消 Gameplay 或请求 `ResolutionFault`。
+
+## 4. 消耗事件、Trigger 与反应生命周期
+
+### 4.1 消耗事实与资格
+
+`FCardExhaustedEvent` 增加 `UDeckRuntime* Deck`，`MakeCardExhausted` 要求生产者显式提供该参数；
+不保留会让生产路径继续省略 Deck 的默认参数。卡牌 ID、RuntimeId 和 From／To 仍来自成功的 CommitResult。
+两个生产者的工厂调用及受影响 fixture 同批更新，不改变“先 commit，后 dispatch”。
+
+新增可配置 `UCardExhaustedEffectsTrigger`，以 `Instanced Effects[]` 持有 `UCardEffect` 定义。
+它负责事件匹配、所属战斗及来源资格，Effect 只负责数值解析和 Action 构建。
+当前只有玩家 Deck：要求事件 Deck 为 `Battle->IsAuthoritativeDeckRuntime` 认可的精确对象，Owner 为该 Battle 的 Player。
+这是一条所属关系检查，不新增多 Deck／敌人 Deck 映射体系。
+
+Trigger 只接受真实 `CardExhausted`、有效的 Status runtime source、正 Amount、精确容器成员，以及匹配的 Battle／Queue／事件上下文。
+新增只读 `ABattleManager::IsAuthoritativeActionQueue` 与现有 Deck 查询配对检查当前 Queue；不依赖 allocation Outer 推断 Battle。
+事件 `ToZone` 必须为 ExhaustPile；不依赖某个 CardId、牌型、出牌入口或被消耗牌的升级状态。
+普通弃牌、能力牌进入 Removed、未成功消耗、重复尝试消耗均不制造事件。
+每个成功的精确消耗 commit 产生一次事件；同一张牌若未来再次真实进入消耗堆，仍是新的事实，不做跨事件 RuntimeId 去重。
+
+### 4.2 整批构建和开始前校验
+
+1. 同步 Trigger 收集使用现有资格快照和排序；构建时冻结精确 Status 实例、Definition、RuntimeSequence、Owner、Battle、Deck、Queue 和 Amount。
+2. 按 `Effects[]` 顺序调用反应入口，先在本地完整构建。列表至少一项；空条目、不支持的类型、构建失败或非法 Action 使该 Trigger 整批丢弃，其他合格 Trigger 仍可反应。
+3. 校验所有预构建 Action 有效、未完成、唯一且使用目标 Queue 作 Outer。合法全空列表成功但无需入队。
+4. 非空列表由一个 `UExecuteStatusReactionAction` 持有；Dispatcher 按既有协议将它放到 Status 队首批次。此时不直接提交任何收益。
+5. 该 Action 的 Execute 先复核当前 Battle 的精确 Deck／Queue、原 Owner 及其存活状态、精确 Status 成员、Definition、RuntimeSequence 和正 Amount。失效则整项跳过并 `Finish()`。
+6. 复核通过后，把预构建列表保序、原子地插入队首，再 `Finish()`。不得调用 `StartProcessing / PumpQueue`；子 Action 的 writer 取该起始 Action 执行时的 writer，支持既有交互分段重绑定。
+
+同名删除重建即使层数相同也不能通过精确成员校验；重复施加同一实例保持身份，已经冻结的反应量不随其后层数变化。
+同一 BattleManager 重开战斗会替换 Deck、Queue 和 StatusContainer；旧反应必须被当前精确对象检查拒绝，不能仅比较 Actor 地址或重置后的 RuntimeSequence。
+反应开始通过后，已接纳的列表按现有 Action 语义完成；不逐条重新读取层数或回滚先前收益。
+各 Action 继续在自身 Execute 检查可变条件，构建期成功不保证实际收益非零。
+
+待执行 Action 和列表通过 `UPROPERTY/TObjectPtr` 保持；来源身份可用弱引用，并始终核对当前容器成员。
+同步构建阶段也须按实际回调／GC 边界保持对象生命期，不能把 Outer 当作 GC 根。
+不缓存 `FBattleEvent / FTriggerContext` 引用。GC 后既不能悬空访问，也不能因强引用尚存就把已移除来源当作有效。
+
+原子性覆盖**完整构建和队列插入**，不是把多个 Gameplay commit 改成可回滚事务。
+来源失效和单个 Trigger 构建失败是 fail-soft；Dispatcher 最终双端插入或起始 Action 的依赖批次插入失败，遵循现有 Gameplay 框架 `ResolutionFault` 契约。
+Presentation 故障始终不属于该故障条件。
+
+### 4.3 资产验证
+
+`UStatusData::IsDataValid` 递归调用 Trigger 的验证，新 Trigger 再验证每个 Effect 的 `SupportsReaction` 与反应配置。
+错误须包含 Status／Trigger／Effect 索引；`DamageCardEffect`、选择效果等未实现反应入口时，明确报告不支持，不能静默调用普通出牌路径。
+正常卡牌继续使用原预览／描述验证；Status 反应配置不读取升级字段。
+运行时仍保留同样的拒绝边界，不能把编辑器验证当作唯一保护。
+
+## 5. 数值、叠加和升级
+
+第 4 步采用以下项目内容配置；此表是制作约定，当前尚无新资产或运行证据：
+
+| 内容 | 普通牌费用（基础／升级） | ApplyStatus Amount（基础／升级） | Status 的消耗后 Effects |
+| --- | --- | --- | --- |
+| 无惧疼痛 | `1 / 1` | `3 / 4` | 一个现有 Block Effect，`ReactionBlockPerStack=1` |
+| 黑暗之拥 | `2 / 1` | `1 / 1` | 一个现有 Draw Effect，`ReactionDrawCountPerStack=1` |
+
+两张牌均为 Power／Self，正常清理进入 Removed；Status 不配置回合衰减，持续到移除或战斗重开。
+基础和升级使用同一 StatusDefinition：无惧疼痛以每次消耗的基础格挡量表示 Amount；黑暗之拥以抽牌数量表示 Amount。
+施加 Status 的 Action 由能力牌当次基础／升级配置解析 Amount；黑暗之拥的费用升级由普通卡费用模型解析。
+能力生效后不再读取能力牌，更不读取被消耗牌的升级位。
+
+重复施加沿用容器加法和现有饱和规则，不创建重复监听源，不使用同 StatusId 的不同定义表达升级。
+例如无惧疼痛基础 `3` 与升级 `4` 先后施加，合并为同一实例 Amount=`7`；下一次消耗只构建一次 Block(7)。
+黑暗之拥重复两次为 Amount=`2`，一次消耗构建 Draw(2)，不是复制两个 Trigger。
+两种不同 Status 各反应一次；排序由 Priority、实际 RuntimeSequence 和 LocalTriggerIndex 决定，不硬编码卡牌顺序。
+
+Block 使用现有 `FBlockSpec / FBlockModifierPipeline / UGainBlockAction`：基础值冻结为 `7` 不等于保证最终获得 `7`。
+敏捷、脆弱等仍在执行时按现有规则参与；每个 Block Effect 只解析一次管线，不按层数复制多次格挡。
+
+卡面沿用 [自动中文描述](AutomaticCardDescriptions.md) 和现有 ApplyStatus 描述入口；
+Status 说明使用冻结的 `{Amount}` 显示每次消耗的基础格挡量／抽牌数，格挡说明明确受当前格挡修饰影响。
+第 4 步同步中文名称、基础／升级卡面、状态说明及必要图标；不硬编码 UI 数值或引入整套描述生成框架。
+
+## 6. 队列时序与现有系统
+
+现有 [遗物时序修订](QueuedCardPlayAndRelicTimingAmendment.md) 继续生效：
+Status 反应在队首，Relic 事件反应在队尾，两端同时通过校验才插入。
+每个来源内按 Effects 索引顺序；一个 Effect 的依赖 continuation 完成后才执行后续 Effect。
+抽牌产生洗牌事件时，遗物收益仍延后；这是明确的队尾规则，不属于必须先完成的抽牌 continuation。
+
+```text
+Effects=[Block, Draw]：来源复核 → Block → Draw 的完整 Draw/Shuffle/Remaining 链 → 原队列尾部
+Effects=[Draw, Block]：来源复核 → Draw 的完整 Draw/Shuffle/Remaining 链 → Block → 原队列尾部
+
+Burning Pact：确认选择 → 精确消耗 → 本次 Status 反应链 → 卡牌自身抽牌 → 卡牌清理 → 遗物 → 下一张牌
+Warcry：自身抽牌 → 当前手牌选择／确认 → 精确置顶 → 自身消耗 → Status 反应链 → 遗物 → 下一张牌
+多选消耗：确认的 A/B 身份已固定 → 消耗 A → A 的反应链 → 消耗 B → B 的反应链 → 后续效果
+```
+
+这些示例的 Status 反应链均先按稳定键排序；新发生的 Status 事件继续遵守已有队首深度优先规则。
+多选期间抽入 C 不改变已确认的 A/B，也不重开选择、重新枚举手牌或追加消耗对象。
+ActionQueue 外的 G9 FIFO 仍等当前牌、遗物和所需 Blocking 历史完成后才提交下一张牌；Gameplay 自身不等待动画。
+
+反应记录进入当前 Gameplay Resolution／交互 continuation 的 writer，不开启伪造的出牌或 Selection 生命周期。
+它们不得继承原多选消耗的 PresentationGroup 成员标签。
+G6 保持显式、完整、无干扰成员的并行播放；穿插记录不自动禁用 Group，实际触碰尚未到 reducer 游标的成员则按既有规则回退。
+不完整元数据、不可用显示资源等既有回退条件同样保留。
+G9 排队、结束回合、Skip、替换和恢复沿用既有身份、历史及清理边界，不用延时补偿 Gameplay 顺序。
+
+## 7. 六步实施、检查和提交
+
+每个完整批次完成相关检查、记录实际证据并创建独立本地 commit，再进入下一批。
+继续当前 `main`，不自动 push；保留无关工作区修改，提交仅显式列出的本批文件。
+规定生成／构建命令以根 `AGENTS.md` 的 UE 5.8 bundled .NET 10 工作流为准。
+
+| 步骤 | 批次内容 | 自动或文档门槛 | 人工门槛／状态 |
+| --- | --- | --- | --- |
+| 1 | 本契约、阶段导航和执行状态 | 对照代码核对单／多效果、叠加、升级、失效来源及时序；检查 diff 和链接 | 本批无 PIE 门槛；仅文档，不生成工程、不构建、不跑 Automation |
+| 2 | 两个已有 Effect 的双入口及共同 helper | 规定生成／Development Editor Win64 构建；基础／升级结果、预览、中文描述不变；同参数结果一致；跨来源共享不污染；Draw 的 Deck／事件上下文／writer，Block 的目标／显示身份，零值和失败语义 | 无新视觉行为，不另设 PIE；完成文档和独立 commit |
+| 3 | Deck 事件字段、可配置 Trigger、起始校验 Action、递归资产验证 | 规定生成／构建；单效果、多效果及调序；中途构建失败无半批；两种消耗各一次；弃牌／Removed／失败消耗不触发；层数冻结、移除重建、跨战斗、GC、无 Presentation；抽牌 continuation 完成后才轮到后续 Effect | 协议数值以自动化证明；不冒充内容或视觉通过 |
+| 4 | 两张真实能力牌、两个持续 Status、中文和必要显示资源 | 资产验证、保存后重载；真实卡牌施加、混合基础／升级叠加、跨回合持续及重开清理；若改 C++，执行规定生成／构建和受影响自动化 | 生产 Native 地图单卡 PIE；未执行或未通过时不得写验收完成 |
+| 5 | 新能力的组合与受影响集成缺口 | 下表数值、精确身份、请求次数、执行顺序及恢复状态自动化；仅改 C++ 时重新生成／构建 | 同一生产地图检查移动、显示及操作恢复；复用未失效的前批与 G6／G9 证据 |
+| 6 | 汇总设计、阶段、Validation 和检查点 | 记录实际实现／验收 HEAD、构建配置、套件范围、证据路径；审核未关闭项和用户反馈 | 所有必要门槛通过才写 Wave 1D COMPLETE／VALIDATED／SEALED 并作封板 commit |
+
+第 2–5 步自动化优先采用独立 `SlayTheSpireDemo.CardExpansion.Wave1D` 聚焦范围；
+这是拟用前缀，不表示当前已存在测试。直接受影响的旧升级／描述、Wave 1A／1B／C1、Relic／Group／G9 测试按改动覆盖，
+不为汇总而重复完整历史套件，不把重叠前缀次数相加。
+
+### 第 5 步组合验收清单（待执行）
+
+| 场景 | 自动通过条件 | 人工观察重点 |
+| --- | --- | --- |
+| 两种能力并存 | 每个真实消耗各响应一次；交换施加顺序时遵循稳定排序 | 两种状态、格挡、抽牌显示一致，无重复收益 |
+| Burning Pact 后续抽牌 | 消耗反应完成后才执行卡牌自身抽牌；清理后才执行队尾遗物 | 选中牌移动连续，反应与自身抽牌后恢复输入 |
+| Warcry 自身消耗 | 当前手牌选择、置顶、清理消耗、反应各一次 | 不重开选择，不重复移动或消耗 |
+| 多选消耗中抽入新牌 | 确认身份固定；新抽牌不加入消耗；每次精确 commit 各一次事件 | 原选中对象继续移动，新牌正常入手 |
+| 跨洗牌／手满／牌库空 | 正确 continuation、限制数量、正常结束；无卡死或额外抽取 | 手牌和堆数正常更新，后续操作可用 |
+| 日晷／算盘同时参与 | 遗物按发生顺序在当前牌完整效果／目的地之后、下一张牌之前兑现 | 收益顺序和下一张牌操作恢复正常 |
+| G6 Group 与穿插记录 | 无干扰仍接受并行；实际成员干扰按现有规则回退；历史 reducer 严格按序 | 保留应有并行，无重复牌、闪回或错位 |
+| G9 FIFO／结束回合／Skip／恢复 | 请求、收益、结束回合均不重复；旧身份／回调不复活；恢复不重放 Gameplay | 无残留视觉，清理后可继续操作；无动画驱动的 Gameplay fault |
+
+人工统一使用 `/Game/SlayTheSpireDemo/Maps/L_Battle_RuinedCitadel` 的生产 Native 配置。
+第 4 步分别打出基础／升级能力并制造真实消耗，查看卡面和状态提示，结束回合后再次消耗，再重开战斗检查清空。
+第 5 步只补上表组合缺口。记录实际 HEAD、卡组／Status／Relic 配置、必要操作、观察结果和用户回执；
+需要解释瞬态移动时提供短录像或明确操作回执，截图不单独证明动画顺序。
+若人工 UE 操作无法完成，记录 `USER ACTION REQUIRED` 及上述最小地图、配置、操作和预期，不以 Automation 代替。
+
+## 8. 迁移、回退与当前交付
+
+第 2 步仅增加反应能力，现有卡牌资产无需重存；第 3 步先补齐生产者和通用运行路径，第 4 步再接入真实内容。
+使用 UE 支持的资产编辑、验证和保存／重载流程；不改插件、引擎关联或构建配置。
+无关 HUD、编辑器配置、Cat-B 修改原样保留，不纳入本轮提交。
+
+失败时修复并重跑受影响门槛；需要撤回时按批次移除新内容引用或 revert 本轮明确提交，保留旧 Effect 出牌入口。
+不以 `reset --hard` 丢弃其他工作，不通过 Legacy 或 Presentation 回调补偿 Gameplay。
+资料和证据遵循 [验证执行规则](ValidationExecutionPolicy.md)，第 6 步可保留人工待办而不封板。
+
+本批实际检查：基线代码／文档对应关系、六步边界、链接、差异格式及无关文件保护。
+详细检查结果记录在 [Validation](Validation.md)；本批未执行 UE 工程生成、构建、Automation 或 PIE。

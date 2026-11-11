@@ -1,33 +1,37 @@
-# Checkpoint — 状态机迁移完成，攻击观感按用户要求后续调整
+# Checkpoint — Wave 1D 第 1 步契约完成
 
-日期：2026-11-03。B基线HEAD：b7d0144，分支main；C实现与本文件同批提交，使用 `git log -1 -- docs/CODEX_GOAL_CHECKPOINT.md` 定位收口提交。
-用户要求优先UE MCP，必要UI由用户操作；无桌面自动控制。
+日期：2026-11-12。分支：`main`。
+本批开始 HEAD：`75dee0eb30b037d9024e59163c170454b9b98c5e`。
+本文件与第 1 步文档同批提交；提交后 HEAD 用 `git log -1 -- docs/CardExpansionWave1DReactiveExhaustPowers.md` 精确定位，恢复时再与 `git rev-parse HEAD` 核对。
 
-## 已完成
-- A入口准入/取消整理提交5f9984c；B真实AnimBP迁移提交b7d0144。
-- B五态20转场、外层Dash、19骨骼链、6Evaluator时钟、原生仅snapshot/math；12/12通过。
-- B用户反馈只有手臂动很僵，已如实记录FAIL后独立提交。
-- C新增本地Epic MM_Attack_01完整身体动势，静止全身、跑/空上身，旧手臂/手指控制随AttackAlpha淡出；Gameplay时序/输入规则不变。
-- 新增真实骨骼对照测试，C最终MCP聚焦13/13、0errors、100故障注入warning、3.7474827766s；证据docs/references/metroidvania/state-machine/c-*.json。
-- C规定生成8.14s/Build78.01s PASS；1条Editor helper旧GetObjectsWithOuter重载C4996（未处理，不影响当前构建）。
-- 新clip原生复制/骨架重绑/编辑软引用清理、图编译保存/重载、精确PIE生成类与依赖检查PASS。
-- 64保护文件SHA保持，含原模板、本地原29副本、B角色BP、地图/材质/用户HUD与Editor配置。只有新clip+AnimBP资产变化。
-- 4临时原始攻击候选已从Content移回Saved/AttackCandidatePackages，正式Content仅新增选中片段。
+## 本轮目标与 authority
 
-## 用户最终回执与边界
-- “其余操作和图调试都正常”：跑跳、冲刺、复位与AnimBP调试USER_REPORTED_PASS。
-- 攻击：“仍有问题，先暂时这样吧，下一步再调整”：USER_DEFERRED，攻击观感仍未通过，禁止写全3C/攻击封板。
-- 用户明确要求先保留当前，不继续本轮视觉调参。本文件随收尾文档和独立本地C提交保存，不push。
-- 后续由用户启动下一步时再调整专用持剑动画/武器方向/身体协同，不自动展开新玩法。
+用户要求分六步实现持续 Status 的消耗后反应，复用现有 Draw／Block Effects，制作无惧疼痛和黑暗之拥。
+每个完整批次完成相关检查、文档和独立本地 commit；继续 `main`，不自动 push。
+专门契约为 [CardExpansionWave1DReactiveExhaustPowers.md](CardExpansionWave1DReactiveExhaustPowers.md)；
+本检查点只记录执行状态，不定义架构规则或替代验收证据。
 
-## 编辑器与脚本
-- Editor PID57548，PIE已停止，已通过MCP打开ABP_MVCharacter。
-- 预览回调已retire204；资产/角色只读one-shot回调已退役，无自动输入。
-- Saved/AttackBodyInteractive.py、AttackBodyPreviewBridge.py已改为无操作，保留executed副本供记录。
-- Saved/AuthorMannyAttackBody.py有SHA/重复升级拒绝保护；收尾退役，不要重放资源制作脚本。
-- 实施真相见docs/MetroidvaniaStateMachineImplementation.md；checkpoint只记录执行状态。
+## 已完成与实际验证
 
-## 必须保留与排除
-Config/DefaultEditor.ini、WBP_BattleHUD_Native.uasset为原用户修改。
-取消的Cat-B V2：tools/build_cat_b_blockout.py、tools/cat_b_head.py、CatB_M1_Blockout_v2.blend、m1-revision2目录保留排除。
-Saved/Binaries/Intermediate/解决方案文件不提交；不push。
+- 第 1 步契约：双入口 Effect、明确反应配置、冻结层数、能力升级在施加时解析、精确来源校验、完整构建、continuation 以及 Status 队首／Relic 队尾。
+- 核对当前代码，确认 Deck 事件字段、可报告失败的反应入口和 Status 嵌套配置验证为后续必要增量。
+- 专门文档、阶段状态、调度导航和 Validation 已同步；本批只改文档。
+- 检查范围为 diff、引用／状态一致性、无关文件保护和 `git diff --check`；实际结果见 [Validation.md](Validation.md)。
+- 未运行 UE 工程生成、构建、Automation 或 PIE；未创建新代码或资产，未 push。
+
+## 下一步
+
+第 2 步：保留 `UDrawCardEffect`、`UGainBlockCardEffect` 类名及已有字段，增加明确反应入口，抽取同一份 Action 构建逻辑。
+覆盖基础／升级、预览／中文描述、相同参数等价、共享定义隔离、上下文传递、Draw(0)／Block(0) 和构建失败。
+完成规定 UE 5.8 生成、Development Editor Win64 构建、聚焦 Automation、文档和独立本地 commit 后，再进入第 3 步。
+后续两张卡的内容与组合人工清单见专门文档；未执行的人工门槛不得标为通过或封板。
+
+## 状态和边界
+
+- 无第 1 步未解决的接口／时序冲突；第 2–6 步尚未开始，Wave 1D 未验收、未封板。
+- Sentinel、Card Trigger Source、其他独立卡牌机制不在本轮范围；不重开 C1／G6／G9 的有效封板证据。
+- 保留并排除：`Config/DefaultEditor.ini`、`Content/SlayTheSpireDemo/UI/Widgets/WBP_BattleHUD_Native.uasset`、`tools/build_cat_b_blockout.py`、`tools/cat_b_head.py`、`Content/SlayTheSpireDemo/Metroidvania/Characters/CatB/Source/CatB_M1_Blockout_v2.blend`、`docs/references/metroidvania/cat-b/m1-revision2/`。
+- 不提交 `Saved/`、`Binaries/`、`Intermediate/`、解决方案或其他生成／本地文件。
+
+上一轮 Metroidvania 状态机的收口已记录于 [MetroidvaniaStateMachineImplementation.md](MetroidvaniaStateMachineImplementation.md)，
+旧检查点保存在上述基线 HEAD 的 Git 历史中。攻击观感仍是 `USER_DEFERRED`，其他人工回执保持；本轮不继续该领域或改写其结论。
