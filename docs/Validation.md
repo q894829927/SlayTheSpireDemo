@@ -1,5 +1,11 @@
 # Validation
 
+## 2026-11-13 卡牌现状文档校正
+
+基线 `main@b79a60f`。复用本轮 UE MCP 的 12 张 CardData／Effect 实读结果，以及 G9 D1 的坚毅生产 PIE、C1 战吼和 Wave 1D 封板记录，修正当前进度与卡牌规划中的过期状态。
+坚毅配置为基础 7 格挡＋随机消耗 1 张、升级 9 格挡＋指定消耗 1 张；现有卡牌数值按用户要求保持。剑柄打击的历史升级示例与当前资产配置已区分。
+本批仅改文档，检查差异、引用和状态一致性；不运行 UE 构建、Automation 或 PIE。资产读回保存在本地 `Saved/CardInventoryReview/cards.json`，独立本地提交，不 push。
+
 ## 2026-11-13 Wave 1D 第 6 步封板
 
 **COMPLETE／VALIDATED／SEALED**。实现与本次生产 PIE HEAD：`edbb11eab71f2bd0494b82d9a670bd127b4fcdca`，分支 `main`。

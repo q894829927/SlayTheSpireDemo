@@ -270,7 +270,7 @@ No further Upgrade-focused regression run is required unless a future change dir
 
 ## 9. Reference acceptance case
 
-Pommel Strike sealed behavior：
+Pommel Strike 的历史升级验收配置如下。2026-11-13 MCP 实读的生产资产基础／升级抽牌均为 2；用户要求保持现有数值。下例用于说明升级机制，不要求将当前生产资产改回历史配置。
 
 ```text
 same UCardInstance

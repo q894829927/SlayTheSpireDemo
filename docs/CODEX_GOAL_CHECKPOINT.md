@@ -2,7 +2,7 @@
 
 日期：2026-11-13。分支：`main`。
 实现及最终 PIE HEAD：`edbb11eab71f2bd0494b82d9a670bd127b4fcdca`。
-本记录与封板同批提交；封板提交用 `git log -1 --format=%H -- docs/references/wave1d/step6/README.md` 定位。
+Wave 1D 封板提交：`b79a60f281a90709227e0c1d5f62acc7fe06335e`。
 
 ## 已完成
 
@@ -14,7 +14,8 @@
 
 ## 下一步
 
-Wave 1D 无剩余门槛。后续卡牌扩展由用户选择独立批次；Sentinel、Card Trigger Source、完整整牌批次验证及其他机制均未在本批展开。
+Wave 1D 无剩余门槛。用户已授权先修正文档过期状态，再新增岿然不动，复用格挡 Effect 和自身消耗流程；现有卡牌数值保持不变。文档校正完成并独立提交后进入内容批，相关测试、文档和 MCP 优先的生产 PIE 完成后再独立本地提交，不 push。
+Sentinel、Card Trigger Source、完整整牌批次验证及其他机制均未在本批展开。
 Metroidvania 攻击保持 `USER_DEFERRED`。
 
 ## 工作区保护

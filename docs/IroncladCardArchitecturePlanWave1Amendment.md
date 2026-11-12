@@ -91,7 +91,17 @@ repeatable upgrade / Searing Blow special runtime semantics
 
 ## 2. Current production card baseline
 
-当前 `main` 已包含旧基线卡牌以及后续 Card Expansion 内容。
+2026-11-13 在 `main@b79a60f` 通过 UE MCP 读取实际资产，当前共有 12 张 CardData：
+
+| 类型 | 已有内容 |
+| --- | --- |
+| 攻击 | 打击、剑柄打击、双重打击、上勾拳 |
+| 技能 | 防御、盛怒、燃烧契约、坚毅、战吼 |
+| 能力 | 燃烧、无惧疼痛、黑暗之拥 |
+
+用户确认这些现有卡牌的数值暂时保持。剑柄打击当前基础／升级均抽 2 张；上勾拳当前基础为 2 费、13 伤害，升级为 1 费、6 伤害。历史示例不作为自动改写这些资产的依据。
+
+以下记录各能力进入项目的历史：
 
 旧基线为：
 
@@ -390,19 +400,21 @@ The fixed-exact-one and in-place-fade statements in the original plan were super
 实际证据见 [C1 收口](CardExpansionWave1CC1Closure.md)。C1 为 COMPLETE／
 VALIDATED／SEALED；封板不自动展开后续 slice。
 
-### True Grit — future thin content consumer, not the active C1 architecture slice
+### True Grit — 已有生产卡牌
 
-True Grit Gameplay remains expressible from existing generalized capabilities：
+`/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_TrueGrit` 已使用以下组合：
 
 ```text
 GainBlockCardEffect
+  Base     = 7
+  Upgraded = 9
 +
 USelectExhaustHandCardEffect
   Base     = Random / 1
   Upgraded = Player / 1
 ```
 
-No True-Grit-specific Gameplay primitive is required. Production True Grit content remains a future explicit content-authoring slice unless separately authorized.
+基础／升级均为 1 费，卡牌自身进入 Discard。2026-10-09 的 [G9 D1 生产 PIE](SelectionPresentationG9D1Execution.md#解锁后的生产-native-pie--2026-10-09) 已记录坚毅出牌、消耗手牌并恢复 Idle。坚毅不再列为待新增内容；原 C1 计划失效状态保持。
 
 Exhume remains deferred because it additionally requires ExhaustPile selection + non-Hand zone movement (CAP-05), which broadens the slice.
 
@@ -595,7 +607,7 @@ Wave 1C-C1 — Hand→DrawPileTop / Warcry capability
 
 Former Wave 1C-C1 — True Grit plan
 → SUPERSEDED / NOT ACTIVE
-→ future thin content consumer only
+→ True Grit production asset already exists; G9 D1 production PIE recorded
 
 Wave 1D — Reactive Exhaust Powers
 → STEPS 1–6 COMPLETE / VALIDATED / SEALED
@@ -684,10 +696,8 @@ True Grit C1 plan
 → SUPERSEDED / NOT ACTIVE
 ```
 
-2026-11-12 用户已通过独立请求打开 Wave 1D，专门契约和下一批见上文。
-此授权来自当前请求，不来自 C0／C1 的封板状态。
-True Grit production content、Card Trigger Source Expansion、multi-enemy、Exhume 等 future slice
-仍需各自的 dedicated authority／用户授权，不因本次状态同步而展开。
+2026-11-13 Wave 1D 已封板，坚毅为已有内容。用户已授权下一独立内容批新增岿然不动，复用格挡 Effect 和自身消耗流程，现有卡牌数值保持。
+Card Trigger Source Expansion、multi-enemy、Exhume 等后续机制仍需各自的专门契约与用户授权。
 
 独立 Selection Presentation 已完成 G0–G9 并封板，G9 交付见
 `docs/SelectionPresentationG9FSeal.md`；共享 Group 仍由
