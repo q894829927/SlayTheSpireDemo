@@ -2,10 +2,10 @@
 
 日期：**2026-09-08**
 
-2026-11-12 调度更新：用户已明确打开 Wave 1D 六步范围；
+2026-11-13 调度更新：用户已明确打开的 Wave 1D 六步范围全部完成；
 [Wave 1D 专门契约](CardExpansionWave1DReactiveExhaustPowers.md) 为该 initiative 的接口与验收 authority。
-第 1–4 步实现已完成；第 5 步组合自动化及 MCP 可覆盖的生产 PIE 检查通过，鼠标按钮与连续动画观感为 `USER ACTION REQUIRED`；第 6 步未开始。
-Wave 1D 未整体验收或封板；此前 C0／C1 的封板不受影响。
+第 6 步以 MCP 鼠标输入和连续录像补齐原待验项目，**Wave 1D COMPLETE／VALIDATED／SEALED**，见[封板记录](references/wave1d/step6/README.md)。
+实现及最终 PIE HEAD 为 `edbb11e`；此前 C0／C1 的封板不受影响。
 
 2026-11-12 后续设计评审见 [Effect 与持续反应组合修订](CardEffectCompositionReview.md)。
 该批仅修订文档，补充三态构建、整牌前置验证、Status 组合、数值策略、批次原子性及验收。
@@ -21,6 +21,7 @@ CURRENT ORDERING AMENDMENT
 WAVE 1C-C0 COMPLETE / VALIDATED / SEALED
 WAVE 1C-C1 HAND→DRAWPILETOP CAPABILITY IMPLEMENTED / MERGED TO main VIA PR #18
 WAVE 1C-C1 INDEPENDENT CLOSURE COMPLETE / VALIDATED / SEALED
+WAVE 1D COMPLETE / VALIDATED / SEALED
 FORMER TRUE GRIT C1 PLAN SUPERSEDED / NOT ACTIVE
 SUPERSEDES STALE FOUNDATION-0 / WAVE-1 SCHEDULING ONLY
 ```
@@ -405,7 +406,7 @@ No True-Grit-specific Gameplay primitive is required. Production True Grit conte
 
 Exhume remains deferred because it additionally requires ExhaustPile selection + non-Hand zone movement (CAP-05), which broadens the slice.
 
-### Wave 1D — Reactive Exhaust Powers — 第 4 步已实施，连续动画待验
+### Wave 1D — Reactive Exhaust Powers — COMPLETE／VALIDATED／SEALED
 
 典型卡：
 
@@ -431,9 +432,9 @@ Status 队首／Relic 队尾及六步验收契约见 [Wave 1D](CardExpansionWave
 第 1 步只修改文档；第 2 步已完成已有 Draw／Block Effect 双入口、共用构建和配置验证接口。
 第 3 步已补齐事件 Deck、Effects Trigger、反应开始前身份复核、递归验证及 GC／continuation／writer 边界，相关生成、构建和聚焦自动化通过。
 第 4 步已配置两张能力与持续 Status，保存重载及聚焦 20／20 自动化通过。按用户修订，无惧疼痛采用累计层数决定的固定格挡。
-生产 Native 地图的 MCP 出牌、显示、收益、跨回合及重开检查通过；连续动画观感待用户回执，详见专门契约第 11 节。
-第 5 步组合自动化及 MCP 可覆盖检查已通过，鼠标按钮与连续动画观感待回执，详见专门契约第 13 节。
-第 6 步未开始；本轮仅修订后续设计，不扩展其他独立卡牌机制。
+生产 Native 地图的 MCP 出牌、显示、收益、跨回合及重开检查通过；第 6 步已补齐鼠标按钮和连续动画检查，详见专门契约第 14 节。
+第 5 步组合自动化与生产地图检查通过，证据由第 6 步补验衔接；六步均已完成并封板。
+其他独立卡牌机制仍按各自后续任务实施。
 
 ### Independent foundation — Card Trigger Source Expansion — FUTURE
 
@@ -597,12 +598,12 @@ Former Wave 1C-C1 — True Grit plan
 → future thin content consumer only
 
 Wave 1D — Reactive Exhaust Powers
-→ STEPS 1–4 IMPLEMENTED
-→ STEP 5 AUTOMATED / MCP-COVERED GATES PASS
-→ REMAINING USER ACCEPTANCE PENDING / STEP 6 NOT STARTED / WAVE NOT SEALED
+→ STEPS 1–6 COMPLETE / VALIDATED / SEALED
+→ IMPLEMENTATION / FINAL PIE HEAD edbb11e; closure evidence: references/wave1d/step6/README.md
 
 Effect composition review
-→ DESIGN REVISION ONLY / IMPLEMENTATION AWAITS CONFIRMATION
+→ ORDINARY BUILD-FAILURE PROPAGATION AND ABILITY DESCRIPTIONS COMPLETE / VALIDATED
+→ FURTHER EXTENSIONS AWAIT CONFIRMATION
 
 Card Trigger Source Expansion
 → FUTURE INDEPENDENT FOUNDATION
@@ -671,7 +672,7 @@ main
 → contains Wave 1A / 1B / 1C-A / 1C-B sealed implementation
 → contains sealed Wave 1C-C0 generalized Select-Exhaust capability
 → contains Wave 1C-C1 Hand→DrawPileTop implementation merged by PR #18
-→ contains Wave 1D reactive exhaust powers; remaining user acceptance pending
+→ contains sealed Wave 1D reactive exhaust powers
 
 Wave 1C-C0
 → COMPLETE / VALIDATED / SEALED

@@ -45,6 +45,8 @@ Do not repeat passing PIE, screenshots, log reads, synthetic fixtures, historica
 
 当前可用入口可从 `list_toolsets / describe_toolset` 查证：`EditorAppToolset` 的 PIE 控制／截图、`SlateInspectorToolset` 的控件快照／交互／截图、`LogsToolset` 的日志和 `AutomationTestToolset` 的测试执行。能力是否足够必须在目标场景核验；某次操作通过不意味着所有卡牌、拖拽、多选或连续录屏均已支持。
 
+2026-11-13 [Wave 1D 补验](references/wave1d/step6/README.md)已验证可用路径：先 `Windows(select)` 选择 PIE 窗口，再 `Hover → Click(left)` 激活确认／结束按钮并读回结果。连续画面可配合本机已有 FFmpeg `gfxcapture=window_title=SlayTheSpireDemo Preview` 录制。若录制受编辑器后台节流影响，可临时关闭 `EditorPerformanceSettings.bThrottleCPUWhenNotForeground`，结束后恢复原值；不保存为项目配置。
+
 ### 无法覆盖项目的用户验证清单
 
 仅对已确认的工具／会话限制、无法取得的必要观察证据或明确需要用户判断的项目使用以下格式。填写真实路径、数值和动作，不把占位符或泛泛的“玩一下”交给用户；已完成的检查不要求重复。实际失败仍记录为失败，用户步骤不能将其改成通过。

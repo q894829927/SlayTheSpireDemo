@@ -1,5 +1,18 @@
 # Validation
 
+## 2026-11-13 Wave 1D 第 6 步封板
+
+**COMPLETE／VALIDATED／SEALED**。实现与本次生产 PIE HEAD：`edbb11eab71f2bd0494b82d9a670bd127b4fcdca`，分支 `main`。
+完整范围、前序版本和新证据见[封板记录](references/wave1d/step6/README.md)；本条与封板 commit 同批。
+
+- 复用最新 UE 5.8 `Development Editor | Win64` 构建，以及第 2–5 步、固定收益、普通构建失败和组合描述的有效自动化／资产／PIE 结果。后续改动对应的更新证据按各批记录衔接；本批没有运行构建或 Automation。
+- MCP 在 `/Game/SlayTheSpireDemo/Maps/L_Battle_RuinedCitadel`、生产 Native HUD、G9 开启下完成鼠标确认／结束回合。Burning Pact 与 Warcry 各一次结算；结束回合只有一次下一玩家回合提交，最终 `Idle`、输入解锁。
+- 用本机 FFmpeg `gfxcapture` 保存六段约 8 秒连续录像，覆盖能力离场、消耗与抽牌、Warcry 置顶抽回、跨洗牌、多选及回合恢复。核对连续帧与状态；多选原防御 #9／#6 并行离场，新抽入四张牌保留，最终手牌 5、消耗 2，无残留视觉。
+- 临时关闭后台 CPU 节流以取得正常渲染；验后恢复原值。地图六项配置及燃烧契约临时选择数逐项恢复，PIE／observer／任务编辑器退出。用户已有地图／HUD 等修改保持，未保存生产资产。
+
+第 4／5 步原鼠标与连续动画待办已由本次补验关闭，无剩余 `USER ACTION REQUIRED`。用户关于固定收益、累计 n、组合描述和 Status 队首／Relic 队尾的反馈已落实；本轮未新增用户观感回执。
+独立本地封板提交，不 push。以下历史批次保留当时执行结果。
+
 ## 2026-11-12 能力牌 Trigger＋Effects 自动描述
 
 基线 HEAD：`fed8aa3`，`main`，加本批代码、测试和四个能力资产的描述配置；本记录与实现同批提交。

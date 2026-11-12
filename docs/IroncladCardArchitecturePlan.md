@@ -31,8 +31,8 @@ Ordinary Card Upgrade
 → COMPLETE / VALIDATED / SEALED
 
 Wave 1D
-→ implementation and available automated/MCP gates completed
-→ remaining user acceptance pending / NOT SEALED
+→ COMPLETE / VALIDATED / SEALED (2026-11-13)
+→ final implementation / PIE HEAD edbb11e; evidence: references/wave1d/step6/README.md
 
 Effect composition review
 → ordinary build-failure propagation and ability descriptions COMPLETE / VALIDATED

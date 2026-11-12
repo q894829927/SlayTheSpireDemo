@@ -1,10 +1,10 @@
 # Wave 1D 第 5 步组合验收
 
 日期：2026-11-12。分支 `main`，基线 HEAD `354fadb6c1b693e057091117573c12c9d467c0e3`，加本批测试改动。
-本记录与测试同批提交；验证版本用 `git log -1 --format=%H -- docs/references/wave1d/step5/README.md` 定位。
+本记录与测试同批提交，验证版本为 `ab987bf9eac0922fffd55f21ef4e11f3e9371b1c`。
 运行时代码和能力资产与 `b4dd547` 一致。用户已有 Native HUD、编辑器配置和 Cat-B 修改保持原样，未纳入提交。
 
-**自动门槛通过，MCP 已完成下列生产地图操作；鼠标按钮与连续动画观感保留 USER ACTION REQUIRED。Wave 1D 未封板。**
+**本批自动门槛通过。2026-11-13，第 6 步已补齐鼠标按钮与连续动画检查，Wave 1D COMPLETE／VALIDATED／SEALED。** 见[封板记录](../step6/README.md)；下文保留当时执行结果及原操作清单。
 
 ## 构建与自动化
 
@@ -62,6 +62,8 @@ PIE、observer 和任务编辑器已退出。地图六项临时配置逐字段�
 完整本地输出在 `Saved/Wave1DStep5/`、`Saved/Logs/Wave1DStep5Editor-final.log`。日志中的 Epic 遥测网络警告及一次 MCP 文本框聚焦警告与 Gameplay 无关；本轮 PIE 未出现 Gameplay ResolutionFault。
 
 ## USER ACTION REQUIRED — 鼠标按钮与连续动画
+
+此历史待办已在[第 6 步](../step6/README.md)通过 MCP 鼠标输入和连续录像关闭，无需重复执行下列清单。
 
 原因：本会话 MCP 单击／双击确认和结束回合按钮只取得焦点，Enter 才提交请求。MCP 已完成拖拽、选择、状态和画面采样；现有工具无连续录屏接口，仍需观看完整移动过程。本清单同时覆盖第 4 步保留的能力离场观感。
 

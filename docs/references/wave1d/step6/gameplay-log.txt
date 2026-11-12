@@ -1,0 +1,623 @@
+[2026.11.12-16.00.25:025][553]LogTemp: [Deck] Created runtime card Defend#1 from definition DA_Card_Defend.
+[2026.11.12-16.00.25:025][553]LogTemp: [Deck] Created runtime card Defend#2 from definition DA_Card_Defend.
+[2026.11.12-16.00.25:025][553]LogTemp: [Deck] Created runtime card Defend#3 from definition DA_Card_Defend.
+[2026.11.12-16.00.25:025][553]LogTemp: [Deck] Created runtime card FeelNoPain#4 from definition DA_Card_FeelNoPain.
+[2026.11.12-16.00.25:025][553]LogTemp: [Deck] Created runtime card SeeingRed#5 from definition DA_Card_SeeingRed.
+[2026.11.12-16.00.25:026][553]LogTemp: [Deck] Created runtime card Defend#6 from definition DA_Card_Defend.
+[2026.11.12-16.00.25:026][553]LogTemp: [Deck] Created runtime card DarkEmbrace#7 from definition DA_Card_DarkEmbrace.
+[2026.11.12-16.00.25:026][553]LogTemp: [Deck] Created runtime card Defend#8 from definition DA_Card_Defend.
+[2026.11.12-16.00.25:026][553]LogTemp: [Deck] Created runtime card Warcry#9 from definition DA_Card_Warcry.
+[2026.11.12-16.00.25:026][553]LogTemp: [Deck] Created runtime card BurningPact#10 from definition DA_Card_BurningPact.
+[2026.11.12-16.00.25:026][553]LogTemp: [Deck] Runtime deck initialized and initially shuffled. Seed=1337 Cards=10 DrawPile top is the array end.
+[2026.11.12-16.00.25:026][553]LogTemp: [Deck] Initial: Draw=10 [Defend#3, Defend#2, Defend#8, Defend#1, Defend#6, SeeingRed#5, Warcry#9, BurningPact#10, DarkEmbrace#7, FeelNoPain#4] Hand=0 [] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-16.00.25:026][553]LogTemp: [Battle] Enemy Intent committed. Type=1 BaseAmount=15 Revision=2
+[2026.11.12-16.00.25:026][553]LogTemp: [Battle] Battle started. BattleId=1 ActionQueue, EventDispatcher, DeckRuntime, RelicContainer and StatusContainers initialized.
+[2026.11.12-16.00.25:026][553]LogTemp: [ActionQueue] AddBatchToBack: Count=1 Pending=1
+[2026.11.12-16.00.25:026][553]LogTemp: [Battle] Opening Hand resolution started. DrawCount=6
+[2026.11.12-16.00.25:026][553]LogTemp: [ActionQueue] Execute: DrawCardsAction_0 Remaining=0 ResolutionCount=1/10000
+[2026.11.12-16.00.25:026][553]LogTemp: [ActionQueue] AddBatchToFront: Count=6 Pending=6
+[2026.11.12-16.00.25:026][553]LogTemp: [ActionQueue] Finished: DrawCardsAction_0
+[2026.11.12-16.00.25:026][553]LogTemp: [ActionQueue] Execute: DrawCardAction_0 Remaining=5 ResolutionCount=2/10000
+[2026.11.12-16.00.25:026][553]LogTemp: [Deck] Drew FeelNoPain#4 from DrawPile to Hand.
+[2026.11.12-16.00.25:026][553]LogTemp: [Deck] AfterDraw: Draw=9 [Defend#3, Defend#2, Defend#8, Defend#1, Defend#6, SeeingRed#5, Warcry#9, BurningPact#10, DarkEmbrace#7] Hand=1 [FeelNoPain#4] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-16.00.25:026][553]LogTemp: [ActionQueue] Finished: DrawCardAction_0
+[2026.11.12-16.00.25:026][553]LogTemp: [ActionQueue] Execute: DrawCardAction_1 Remaining=4 ResolutionCount=3/10000
+[2026.11.12-16.00.25:026][553]LogTemp: [Deck] Drew DarkEmbrace#7 from DrawPile to Hand.
+[2026.11.12-16.00.25:026][553]LogTemp: [Deck] AfterDraw: Draw=8 [Defend#3, Defend#2, Defend#8, Defend#1, Defend#6, SeeingRed#5, Warcry#9, BurningPact#10] Hand=2 [FeelNoPain#4, DarkEmbrace#7] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-16.00.25:026][553]LogTemp: [ActionQueue] Finished: DrawCardAction_1
+[2026.11.12-16.00.25:026][553]LogTemp: [ActionQueue] Execute: DrawCardAction_2 Remaining=3 ResolutionCount=4/10000
+[2026.11.12-16.00.25:026][553]LogTemp: [Deck] Drew BurningPact#10 from DrawPile to Hand.
+[2026.11.12-16.00.25:026][553]LogTemp: [Deck] AfterDraw: Draw=7 [Defend#3, Defend#2, Defend#8, Defend#1, Defend#6, SeeingRed#5, Warcry#9] Hand=3 [FeelNoPain#4, DarkEmbrace#7, BurningPact#10] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-16.00.25:026][553]LogTemp: [ActionQueue] Finished: DrawCardAction_2
+[2026.11.12-16.00.25:026][553]LogTemp: [ActionQueue] Execute: DrawCardAction_3 Remaining=2 ResolutionCount=5/10000
+[2026.11.12-16.00.25:026][553]LogTemp: [Deck] Drew Warcry#9 from DrawPile to Hand.
+[2026.11.12-16.00.25:026][553]LogTemp: [Deck] AfterDraw: Draw=6 [Defend#3, Defend#2, Defend#8, Defend#1, Defend#6, SeeingRed#5] Hand=4 [FeelNoPain#4, DarkEmbrace#7, BurningPact#10, Warcry#9] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-16.00.25:026][553]LogTemp: [ActionQueue] Finished: DrawCardAction_3
+[2026.11.12-16.00.25:026][553]LogTemp: [ActionQueue] Execute: DrawCardAction_4 Remaining=1 ResolutionCount=6/10000
+[2026.11.12-16.00.25:026][553]LogTemp: [Deck] Drew SeeingRed#5 from DrawPile to Hand.
+[2026.11.12-16.00.25:026][553]LogTemp: [Deck] AfterDraw: Draw=5 [Defend#3, Defend#2, Defend#8, Defend#1, Defend#6] Hand=5 [FeelNoPain#4, DarkEmbrace#7, BurningPact#10, Warcry#9, SeeingRed#5] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-16.00.25:026][553]LogTemp: [ActionQueue] Finished: DrawCardAction_4
+[2026.11.12-16.00.25:026][553]LogTemp: [ActionQueue] Execute: DrawCardAction_5 Remaining=0 ResolutionCount=7/10000
+[2026.11.12-16.00.25:026][553]LogTemp: [Deck] Drew Defend#6 from DrawPile to Hand.
+[2026.11.12-16.00.25:026][553]LogTemp: [Deck] AfterDraw: Draw=4 [Defend#3, Defend#2, Defend#8, Defend#1] Hand=6 [FeelNoPain#4, DarkEmbrace#7, BurningPact#10, Warcry#9, SeeingRed#5, Defend#6] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-16.00.25:026][553]LogTemp: [ActionQueue] Finished: DrawCardAction_5
+[2026.11.12-16.00.25:026][553]LogTemp: [ActionQueue] Empty. Resolution actions executed=7.
+[2026.11.12-16.00.25:026][553]LogTemp: [Battle] ActionQueue empty. Resolving post-queue battle flow. State=0
+[2026.11.12-16.00.25:026][553]LogTemp: [Battle] Player turn is gameplay request-eligible. Energy=10/10 Hand=6 Revision=4
+[2026.11.12-16.00.25:286][553]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=4 State=2 PresentationAvailable=true
+[2026.11.12-16.01.17:689][710]LogTemp: [ActionQueue] AddBatchToBack: Count=1 Pending=1
+[2026.11.12-16.01.17:689][710]LogTemp: [Battle] RequestPlayCard accepted for resolution: FeelNoPain#4.
+[2026.11.12-16.01.17:689][710]LogTemp: [ActionQueue] Execute: PlayCardAction_0 Remaining=0 ResolutionCount=1/10000
+[2026.11.12-16.01.17:689][710]LogTemp: [Deck] Moved FeelNoPain#4 from Hand to PlayArea.
+[2026.11.12-16.01.17:689][710]LogTemp: [Deck] AfterBeginPlay: Draw=4 [Defend#3, Defend#2, Defend#8, Defend#1] Hand=5 [DarkEmbrace#7, BurningPact#10, Warcry#9, SeeingRed#5, Defend#6] Discard=0 [] Exhaust=0 [] Play=1 [FeelNoPain#4] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-16.01.17:689][710]LogTemp: [Battle] Energy spent: Amount=1 Energy=9/10
+[2026.11.12-16.01.17:689][710]LogTemp: [ActionQueue] AddBatchToBack: Count=2 Pending=2
+[2026.11.12-16.01.17:689][710]LogTemp: [ActionQueue] Finished: PlayCardAction_0
+[2026.11.12-16.01.17:689][710]LogTemp: [ActionQueue] Execute: ApplyStatusAction_0 Remaining=1 ResolutionCount=2/10000
+[2026.11.12-16.01.17:689][710]LogTemp: [Status] Created FeelNoPain#3 on BP_PlayerCombatant_C_1 Amount=3.
+[2026.11.12-16.01.17:689][710]LogTemp: [Status] BP_PlayerCombatant_C_1 AfterCreate Statuses=[FeelNoPain#3 Amount=3]
+[2026.11.12-16.01.17:689][710]LogTemp: [ActionQueue] Finished: ApplyStatusAction_0
+[2026.11.12-16.01.17:689][710]LogTemp: [ActionQueue] Execute: FinishCardPlayAction_0 Remaining=0 ResolutionCount=3/10000
+[2026.11.12-16.01.17:689][710]LogTemp: [Deck] Finished FeelNoPain#4: PlayArea -> RemovedPile.
+[2026.11.12-16.01.17:689][710]LogTemp: [Deck] AfterFinishPlay: Draw=4 [Defend#3, Defend#2, Defend#8, Defend#1] Hand=5 [DarkEmbrace#7, BurningPact#10, Warcry#9, SeeingRed#5, Defend#6] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=1 [FeelNoPain#4] | DrawPile order is bottom -> top.
+[2026.11.12-16.01.17:689][710]LogTemp: [ActionQueue] Finished: FinishCardPlayAction_0
+[2026.11.12-16.01.17:689][710]LogTemp: [ActionQueue] Empty. Resolution actions executed=3.
+[2026.11.12-16.01.17:690][710]LogTemp: [Battle] ActionQueue empty. Resolving post-queue battle flow. State=2
+[2026.11.12-16.01.17:692][711]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=5 State=2 PresentationAvailable=true
+[2026.11.12-16.01.19:802][719]LogTemp: [ActionQueue] AddBatchToBack: Count=1 Pending=1
+[2026.11.12-16.01.19:802][719]LogTemp: [Battle] RequestPlayCard accepted for resolution: DarkEmbrace#7.
+[2026.11.12-16.01.19:802][719]LogTemp: [ActionQueue] Execute: PlayCardAction_1 Remaining=0 ResolutionCount=1/10000
+[2026.11.12-16.01.19:802][719]LogTemp: [Deck] Moved DarkEmbrace#7 from Hand to PlayArea.
+[2026.11.12-16.01.19:802][719]LogTemp: [Deck] AfterBeginPlay: Draw=4 [Defend#3, Defend#2, Defend#8, Defend#1] Hand=4 [BurningPact#10, Warcry#9, SeeingRed#5, Defend#6] Discard=0 [] Exhaust=0 [] Play=1 [DarkEmbrace#7] Removed=1 [FeelNoPain#4] | DrawPile order is bottom -> top.
+[2026.11.12-16.01.19:802][719]LogTemp: [Battle] Energy spent: Amount=2 Energy=7/10
+[2026.11.12-16.01.19:802][719]LogTemp: [ActionQueue] AddBatchToBack: Count=2 Pending=2
+[2026.11.12-16.01.19:802][719]LogTemp: [ActionQueue] Finished: PlayCardAction_1
+[2026.11.12-16.01.19:802][719]LogTemp: [ActionQueue] Execute: ApplyStatusAction_1 Remaining=1 ResolutionCount=2/10000
+[2026.11.12-16.01.19:802][719]LogTemp: [Status] Created DarkEmbrace#4 on BP_PlayerCombatant_C_1 Amount=1.
+[2026.11.12-16.01.19:802][719]LogTemp: [Status] BP_PlayerCombatant_C_1 AfterCreate Statuses=[FeelNoPain#3 Amount=3, DarkEmbrace#4 Amount=1]
+[2026.11.12-16.01.19:803][719]LogTemp: [ActionQueue] Finished: ApplyStatusAction_1
+[2026.11.12-16.01.19:803][719]LogTemp: [ActionQueue] Execute: FinishCardPlayAction_1 Remaining=0 ResolutionCount=3/10000
+[2026.11.12-16.01.19:803][719]LogTemp: [Deck] Finished DarkEmbrace#7: PlayArea -> RemovedPile.
+[2026.11.12-16.01.19:803][719]LogTemp: [Deck] AfterFinishPlay: Draw=4 [Defend#3, Defend#2, Defend#8, Defend#1] Hand=4 [BurningPact#10, Warcry#9, SeeingRed#5, Defend#6] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.01.19:803][719]LogTemp: [ActionQueue] Finished: FinishCardPlayAction_1
+[2026.11.12-16.01.19:803][719]LogTemp: [ActionQueue] Empty. Resolution actions executed=3.
+[2026.11.12-16.01.19:803][719]LogTemp: [Battle] ActionQueue empty. Resolving post-queue battle flow. State=2
+[2026.11.12-16.01.19:808][719]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=6 State=2 PresentationAvailable=true
+[2026.11.12-16.01.21:832][725]LogTemp: [ActionQueue] AddBatchToBack: Count=1 Pending=1
+[2026.11.12-16.01.21:832][725]LogTemp: [Battle] RequestPlayCard accepted for resolution: BurningPact#10.
+[2026.11.12-16.01.21:832][725]LogTemp: [ActionQueue] Execute: PlayCardAction_2 Remaining=0 ResolutionCount=1/10000
+[2026.11.12-16.01.21:833][725]LogTemp: [Deck] Moved BurningPact#10 from Hand to PlayArea.
+[2026.11.12-16.01.21:833][725]LogTemp: [Deck] AfterBeginPlay: Draw=4 [Defend#3, Defend#2, Defend#8, Defend#1] Hand=3 [Warcry#9, SeeingRed#5, Defend#6] Discard=0 [] Exhaust=0 [] Play=1 [BurningPact#10] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.01.21:833][725]LogTemp: [Battle] Energy spent: Amount=1 Energy=6/10
+[2026.11.12-16.01.21:833][725]LogTemp: [ActionQueue] AddBatchToBack: Count=3 Pending=3
+[2026.11.12-16.01.21:833][725]LogTemp: [ActionQueue] Finished: PlayCardAction_2
+[2026.11.12-16.01.21:833][725]LogTemp: [ActionQueue] Execute: DeferredSelectionAction_0 Remaining=2 ResolutionCount=2/10000
+[2026.11.12-16.01.21:833][725]LogTemp: [ActionQueue] AddBatchToFront: Count=1 Pending=3
+[2026.11.12-16.01.21:833][725]LogTemp: [ActionQueue] Finished: DeferredSelectionAction_0
+[2026.11.12-16.01.21:833][725]LogTemp: [ActionQueue] Execute: SelectionRequestAction_0 Remaining=2 ResolutionCount=3/10000
+[2026.11.12-16.01.21:835][725]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=7 State=2 PresentationAvailable=true
+[2026.11.12-16.01.57:855][831]LogTemp: [ActionQueue] AddBatchToFront: Count=1 Pending=3
+[2026.11.12-16.01.57:855][831]LogTemp: [ActionQueue] Finished: SelectionRequestAction_0
+[2026.11.12-16.01.57:855][831]LogTemp: [ActionQueue] Execute: ExhaustCardAction_0 Remaining=2 ResolutionCount=4/10000
+[2026.11.12-16.01.57:855][831]LogTemp: [Deck] Exhausted exact target Defend#6 from Hand to ExhaustPile.
+[2026.11.12-16.01.57:855][831]LogTemp: [Deck] AfterTargetedExhaust: Draw=4 [Defend#3, Defend#2, Defend#8, Defend#1] Hand=2 [Warcry#9, SeeingRed#5] Discard=0 [] Exhaust=1 [Defend#6] Play=1 [BurningPact#10] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.01.57:856][831]LogTemp: [ActionQueue] Finished: ExhaustCardAction_0
+[2026.11.12-16.01.57:856][831]LogTemp: [ActionQueue] Execute: ExecuteStatusReactionAction_0 Remaining=3 ResolutionCount=5/10000
+[2026.11.12-16.01.57:856][831]LogTemp: [ActionQueue] AddBatchToFront: Count=1 Pending=4
+[2026.11.12-16.01.57:856][831]LogTemp: [ActionQueue] Finished: ExecuteStatusReactionAction_0
+[2026.11.12-16.01.57:856][831]LogTemp: [ActionQueue] Execute: GainBlockAction_0 Remaining=3 ResolutionCount=6/10000
+[2026.11.12-16.01.57:856][831]LogTemp: [ActionQueue] Finished: GainBlockAction_0
+[2026.11.12-16.01.57:856][831]LogTemp: [ActionQueue] Execute: ExecuteStatusReactionAction_1 Remaining=2 ResolutionCount=7/10000
+[2026.11.12-16.01.57:856][831]LogTemp: [ActionQueue] AddBatchToFront: Count=1 Pending=3
+[2026.11.12-16.01.57:856][831]LogTemp: [ActionQueue] Finished: ExecuteStatusReactionAction_1
+[2026.11.12-16.01.57:856][831]LogTemp: [ActionQueue] Execute: DrawCardsAction_2 Remaining=2 ResolutionCount=8/10000
+[2026.11.12-16.01.57:856][831]LogTemp: [ActionQueue] AddBatchToFront: Count=1 Pending=3
+[2026.11.12-16.01.57:856][831]LogTemp: [ActionQueue] Finished: DrawCardsAction_2
+[2026.11.12-16.01.57:856][831]LogTemp: [ActionQueue] Execute: DrawCardAction_6 Remaining=2 ResolutionCount=9/10000
+[2026.11.12-16.01.57:856][831]LogTemp: [Deck] Drew Defend#1 from DrawPile to Hand.
+[2026.11.12-16.01.57:856][831]LogTemp: [Deck] AfterDraw: Draw=3 [Defend#3, Defend#2, Defend#8] Hand=3 [Warcry#9, SeeingRed#5, Defend#1] Discard=0 [] Exhaust=1 [Defend#6] Play=1 [BurningPact#10] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.01.57:856][831]LogTemp: [ActionQueue] Finished: DrawCardAction_6
+[2026.11.12-16.01.57:856][831]LogTemp: [ActionQueue] Execute: DrawCardsAction_1 Remaining=1 ResolutionCount=10/10000
+[2026.11.12-16.01.57:856][831]LogTemp: [ActionQueue] AddBatchToFront: Count=2 Pending=3
+[2026.11.12-16.01.57:856][831]LogTemp: [ActionQueue] Finished: DrawCardsAction_1
+[2026.11.12-16.01.57:856][831]LogTemp: [ActionQueue] Execute: DrawCardAction_7 Remaining=2 ResolutionCount=11/10000
+[2026.11.12-16.01.57:856][831]LogTemp: [Deck] Drew Defend#8 from DrawPile to Hand.
+[2026.11.12-16.01.57:856][831]LogTemp: [Deck] AfterDraw: Draw=2 [Defend#3, Defend#2] Hand=4 [Warcry#9, SeeingRed#5, Defend#1, Defend#8] Discard=0 [] Exhaust=1 [Defend#6] Play=1 [BurningPact#10] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.01.57:856][831]LogTemp: [ActionQueue] Finished: DrawCardAction_7
+[2026.11.12-16.01.57:856][831]LogTemp: [ActionQueue] Execute: DrawCardAction_8 Remaining=1 ResolutionCount=12/10000
+[2026.11.12-16.01.57:856][831]LogTemp: [Deck] Drew Defend#2 from DrawPile to Hand.
+[2026.11.12-16.01.57:856][831]LogTemp: [Deck] AfterDraw: Draw=1 [Defend#3] Hand=5 [Warcry#9, SeeingRed#5, Defend#1, Defend#8, Defend#2] Discard=0 [] Exhaust=1 [Defend#6] Play=1 [BurningPact#10] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.01.57:856][831]LogTemp: [ActionQueue] Finished: DrawCardAction_8
+[2026.11.12-16.01.57:856][831]LogTemp: [ActionQueue] Execute: FinishCardPlayAction_2 Remaining=0 ResolutionCount=13/10000
+[2026.11.12-16.01.57:856][831]LogTemp: [Deck] Finished BurningPact#10: PlayArea -> DiscardPile.
+[2026.11.12-16.01.57:856][831]LogTemp: [Deck] AfterFinishPlay: Draw=1 [Defend#3] Hand=5 [Warcry#9, SeeingRed#5, Defend#1, Defend#8, Defend#2] Discard=1 [BurningPact#10] Exhaust=1 [Defend#6] Play=0 [] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.01.57:856][831]LogTemp: [ActionQueue] Finished: FinishCardPlayAction_2
+[2026.11.12-16.01.57:856][831]LogTemp: [ActionQueue] Empty. Resolution actions executed=13.
+[2026.11.12-16.01.57:856][831]LogTemp: [Battle] ActionQueue empty. Resolving post-queue battle flow. State=2
+[2026.11.12-16.01.57:859][832]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=8 State=2 PresentationAvailable=true
+[2026.11.12-16.02.23:033][905]LogTemp: [ActionQueue] AddBatchToBack: Count=1 Pending=1
+[2026.11.12-16.02.23:033][905]LogTemp: [Battle] RequestPlayCard accepted for resolution: Warcry#9.
+[2026.11.12-16.02.23:033][905]LogTemp: [ActionQueue] Execute: PlayCardAction_3 Remaining=0 ResolutionCount=1/10000
+[2026.11.12-16.02.23:033][905]LogTemp: [Deck] Moved Warcry#9 from Hand to PlayArea.
+[2026.11.12-16.02.23:034][905]LogTemp: [Deck] AfterBeginPlay: Draw=1 [Defend#3] Hand=4 [SeeingRed#5, Defend#1, Defend#8, Defend#2] Discard=1 [BurningPact#10] Exhaust=1 [Defend#6] Play=1 [Warcry#9] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.02.23:034][905]LogTemp: [Battle] Energy spent: Amount=0 Energy=6/10
+[2026.11.12-16.02.23:034][905]LogTemp: [ActionQueue] AddBatchToBack: Count=3 Pending=3
+[2026.11.12-16.02.23:034][905]LogTemp: [ActionQueue] Finished: PlayCardAction_3
+[2026.11.12-16.02.23:034][905]LogTemp: [ActionQueue] Execute: DrawCardsAction_3 Remaining=2 ResolutionCount=2/10000
+[2026.11.12-16.02.23:034][905]LogTemp: [ActionQueue] AddBatchToFront: Count=1 Pending=3
+[2026.11.12-16.02.23:034][905]LogTemp: [ActionQueue] Finished: DrawCardsAction_3
+[2026.11.12-16.02.23:034][905]LogTemp: [ActionQueue] Execute: DrawCardAction_9 Remaining=2 ResolutionCount=3/10000
+[2026.11.12-16.02.23:034][905]LogTemp: [Deck] Drew Defend#3 from DrawPile to Hand.
+[2026.11.12-16.02.23:034][905]LogTemp: [Deck] AfterDraw: Draw=0 [] Hand=5 [SeeingRed#5, Defend#1, Defend#8, Defend#2, Defend#3] Discard=1 [BurningPact#10] Exhaust=1 [Defend#6] Play=1 [Warcry#9] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.02.23:034][905]LogTemp: [ActionQueue] Finished: DrawCardAction_9
+[2026.11.12-16.02.23:034][905]LogTemp: [ActionQueue] Execute: DeferredSelectionAction_1 Remaining=1 ResolutionCount=4/10000
+[2026.11.12-16.02.23:035][905]LogTemp: [ActionQueue] AddBatchToFront: Count=1 Pending=2
+[2026.11.12-16.02.23:035][905]LogTemp: [ActionQueue] Finished: DeferredSelectionAction_1
+[2026.11.12-16.02.23:035][905]LogTemp: [ActionQueue] Execute: SelectionRequestAction_1 Remaining=1 ResolutionCount=5/10000
+[2026.11.12-16.02.23:035][905]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=9 State=2 PresentationAvailable=true
+[2026.11.12-16.03.28:039][  2]LogTemp: [ActionQueue] AddBatchToFront: Count=1 Pending=2
+[2026.11.12-16.03.28:039][  2]LogTemp: [ActionQueue] Finished: SelectionRequestAction_1
+[2026.11.12-16.03.28:039][  2]LogTemp: [ActionQueue] Execute: MoveHandCardToDrawPileTopAction_0 Remaining=1 ResolutionCount=6/10000
+[2026.11.12-16.03.28:039][  2]LogTemp: [Deck] Moved exact target Defend#3 from Hand to DrawPile top.
+[2026.11.12-16.03.28:039][  2]LogTemp: [Deck] AfterHandToDrawPileTop: Draw=1 [Defend#3] Hand=4 [SeeingRed#5, Defend#1, Defend#8, Defend#2] Discard=1 [BurningPact#10] Exhaust=1 [Defend#6] Play=1 [Warcry#9] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.03.28:039][  2]LogTemp: [ActionQueue] Finished: MoveHandCardToDrawPileTopAction_0
+[2026.11.12-16.03.28:039][  2]LogTemp: [ActionQueue] Execute: FinishCardPlayAction_3 Remaining=0 ResolutionCount=7/10000
+[2026.11.12-16.03.28:039][  2]LogTemp: [Deck] Finished Warcry#9: PlayArea -> ExhaustPile.
+[2026.11.12-16.03.28:039][  2]LogTemp: [Deck] AfterFinishPlay: Draw=1 [Defend#3] Hand=4 [SeeingRed#5, Defend#1, Defend#8, Defend#2] Discard=1 [BurningPact#10] Exhaust=2 [Defend#6, Warcry#9] Play=0 [] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.03.28:039][  2]LogTemp: [ActionQueue] Finished: FinishCardPlayAction_3
+[2026.11.12-16.03.28:039][  2]LogTemp: [ActionQueue] Execute: ExecuteStatusReactionAction_2 Remaining=1 ResolutionCount=8/10000
+[2026.11.12-16.03.28:040][  2]LogTemp: [ActionQueue] AddBatchToFront: Count=1 Pending=2
+[2026.11.12-16.03.28:040][  2]LogTemp: [ActionQueue] Finished: ExecuteStatusReactionAction_2
+[2026.11.12-16.03.28:040][  2]LogTemp: [ActionQueue] Execute: GainBlockAction_1 Remaining=1 ResolutionCount=9/10000
+[2026.11.12-16.03.28:040][  2]LogTemp: [ActionQueue] Finished: GainBlockAction_1
+[2026.11.12-16.03.28:040][  2]LogTemp: [ActionQueue] Execute: ExecuteStatusReactionAction_3 Remaining=0 ResolutionCount=10/10000
+[2026.11.12-16.03.28:040][  2]LogTemp: [ActionQueue] AddBatchToFront: Count=1 Pending=1
+[2026.11.12-16.03.28:040][  2]LogTemp: [ActionQueue] Finished: ExecuteStatusReactionAction_3
+[2026.11.12-16.03.28:040][  2]LogTemp: [ActionQueue] Execute: DrawCardsAction_4 Remaining=0 ResolutionCount=11/10000
+[2026.11.12-16.03.28:040][  2]LogTemp: [ActionQueue] AddBatchToFront: Count=1 Pending=1
+[2026.11.12-16.03.28:040][  2]LogTemp: [ActionQueue] Finished: DrawCardsAction_4
+[2026.11.12-16.03.28:040][  2]LogTemp: [ActionQueue] Execute: DrawCardAction_10 Remaining=0 ResolutionCount=12/10000
+[2026.11.12-16.03.28:040][  2]LogTemp: [Deck] Drew Defend#3 from DrawPile to Hand.
+[2026.11.12-16.03.28:040][  2]LogTemp: [Deck] AfterDraw: Draw=0 [] Hand=5 [SeeingRed#5, Defend#1, Defend#8, Defend#2, Defend#3] Discard=1 [BurningPact#10] Exhaust=2 [Defend#6, Warcry#9] Play=0 [] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.03.28:040][  2]LogTemp: [ActionQueue] Finished: DrawCardAction_10
+[2026.11.12-16.03.28:040][  2]LogTemp: [ActionQueue] Empty. Resolution actions executed=12.
+[2026.11.12-16.03.28:040][  2]LogTemp: [Battle] ActionQueue empty. Resolving post-queue battle flow. State=2
+[2026.11.12-16.03.28:043][  3]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=10 State=2 PresentationAvailable=true
+[2026.11.12-16.03.53:566][366]LogTemp: [ActionQueue] AddBatchToBack: Count=1 Pending=1
+[2026.11.12-16.03.53:566][366]LogTemp: [Battle] RequestPlayCard accepted for resolution: SeeingRed#5.
+[2026.11.12-16.03.53:566][366]LogTemp: [ActionQueue] Execute: PlayCardAction_4 Remaining=0 ResolutionCount=1/10000
+[2026.11.12-16.03.53:566][366]LogTemp: [Deck] Moved SeeingRed#5 from Hand to PlayArea.
+[2026.11.12-16.03.53:566][366]LogTemp: [Deck] AfterBeginPlay: Draw=0 [] Hand=4 [Defend#1, Defend#8, Defend#2, Defend#3] Discard=1 [BurningPact#10] Exhaust=2 [Defend#6, Warcry#9] Play=1 [SeeingRed#5] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.03.53:566][366]LogTemp: [Battle] Energy spent: Amount=1 Energy=5/10
+[2026.11.12-16.03.53:566][366]LogTemp: [ActionQueue] AddBatchToBack: Count=2 Pending=2
+[2026.11.12-16.03.53:566][366]LogTemp: [ActionQueue] Finished: PlayCardAction_4
+[2026.11.12-16.03.53:566][366]LogTemp: [ActionQueue] Execute: GainEnergyAction_0 Remaining=1 ResolutionCount=2/10000
+[2026.11.12-16.03.53:566][366]LogTemp: [Battle] Energy gained: Amount=2 Energy=7/10
+[2026.11.12-16.03.53:566][366]LogTemp: [ActionQueue] Finished: GainEnergyAction_0
+[2026.11.12-16.03.53:566][366]LogTemp: [ActionQueue] Execute: FinishCardPlayAction_4 Remaining=0 ResolutionCount=3/10000
+[2026.11.12-16.03.53:566][366]LogTemp: [Deck] Finished SeeingRed#5: PlayArea -> ExhaustPile.
+[2026.11.12-16.03.53:566][366]LogTemp: [Deck] AfterFinishPlay: Draw=0 [] Hand=4 [Defend#1, Defend#8, Defend#2, Defend#3] Discard=1 [BurningPact#10] Exhaust=3 [Defend#6, Warcry#9, SeeingRed#5] Play=0 [] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.03.53:566][366]LogTemp: [ActionQueue] Finished: FinishCardPlayAction_4
+[2026.11.12-16.03.53:566][366]LogTemp: [ActionQueue] Execute: ExecuteStatusReactionAction_4 Remaining=1 ResolutionCount=4/10000
+[2026.11.12-16.03.53:566][366]LogTemp: [ActionQueue] AddBatchToFront: Count=1 Pending=2
+[2026.11.12-16.03.53:566][366]LogTemp: [ActionQueue] Finished: ExecuteStatusReactionAction_4
+[2026.11.12-16.03.53:566][366]LogTemp: [ActionQueue] Execute: GainBlockAction_2 Remaining=1 ResolutionCount=5/10000
+[2026.11.12-16.03.53:566][366]LogTemp: [ActionQueue] Finished: GainBlockAction_2
+[2026.11.12-16.03.53:566][366]LogTemp: [ActionQueue] Execute: ExecuteStatusReactionAction_5 Remaining=0 ResolutionCount=6/10000
+[2026.11.12-16.03.53:566][366]LogTemp: [ActionQueue] AddBatchToFront: Count=1 Pending=1
+[2026.11.12-16.03.53:566][366]LogTemp: [ActionQueue] Finished: ExecuteStatusReactionAction_5
+[2026.11.12-16.03.53:566][366]LogTemp: [ActionQueue] Execute: DrawCardsAction_5 Remaining=0 ResolutionCount=7/10000
+[2026.11.12-16.03.53:566][366]LogTemp: [ActionQueue] AddBatchToFront: Count=2 Pending=2
+[2026.11.12-16.03.53:566][366]LogTemp: [ActionQueue] Finished: DrawCardsAction_5
+[2026.11.12-16.03.53:566][366]LogTemp: [ActionQueue] Execute: ShuffleDeckAction_0 Remaining=1 ResolutionCount=8/10000
+[2026.11.12-16.03.53:566][366]LogTemp: [Deck] Gameplay shuffle committed. MovedCards=1 Draw=1 Discard=0.
+[2026.11.12-16.03.53:566][366]LogTemp: [Deck] AfterShuffle: Draw=1 [BurningPact#10] Hand=4 [Defend#1, Defend#8, Defend#2, Defend#3] Discard=0 [] Exhaust=3 [Defend#6, Warcry#9, SeeingRed#5] Play=0 [] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.03.53:568][366]LogTemp: [ActionQueue] Finished: ShuffleDeckAction_0
+[2026.11.12-16.03.53:568][366]LogTemp: [ActionQueue] Execute: DrawCardsAction_6 Remaining=2 ResolutionCount=9/10000
+[2026.11.12-16.03.53:568][366]LogTemp: [ActionQueue] AddBatchToFront: Count=1 Pending=3
+[2026.11.12-16.03.53:568][366]LogTemp: [ActionQueue] Finished: DrawCardsAction_6
+[2026.11.12-16.03.53:568][366]LogTemp: [ActionQueue] Execute: DrawCardAction_11 Remaining=2 ResolutionCount=10/10000
+[2026.11.12-16.03.53:568][366]LogTemp: [Deck] Drew BurningPact#10 from DrawPile to Hand.
+[2026.11.12-16.03.53:568][366]LogTemp: [Deck] AfterDraw: Draw=0 [] Hand=5 [Defend#1, Defend#8, Defend#2, Defend#3, BurningPact#10] Discard=0 [] Exhaust=3 [Defend#6, Warcry#9, SeeingRed#5] Play=0 [] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.03.53:568][366]LogTemp: [ActionQueue] Finished: DrawCardAction_11
+[2026.11.12-16.03.53:568][366]LogTemp: [ActionQueue] Execute: AdvanceRelicCounterAction_0 Remaining=1 ResolutionCount=11/10000
+[2026.11.12-16.03.53:568][366]LogTemp: [ActionQueue] Finished: AdvanceRelicCounterAction_0
+[2026.11.12-16.03.53:568][366]LogTemp: [ActionQueue] Execute: AdvanceRelicCounterAction_1 Remaining=0 ResolutionCount=12/10000
+[2026.11.12-16.03.53:568][366]LogTemp: [ActionQueue] AddBatchToFront: Count=1 Pending=1
+[2026.11.12-16.03.53:568][366]LogTemp: [ActionQueue] Finished: AdvanceRelicCounterAction_1
+[2026.11.12-16.03.53:568][366]LogTemp: [ActionQueue] Execute: GainBlockAction_3 Remaining=0 ResolutionCount=13/10000
+[2026.11.12-16.03.53:568][366]LogTemp: [ActionQueue] Finished: GainBlockAction_3
+[2026.11.12-16.03.53:568][366]LogTemp: [ActionQueue] Empty. Resolution actions executed=13.
+[2026.11.12-16.03.53:568][366]LogTemp: [Battle] ActionQueue empty. Resolving post-queue battle flow. State=2
+[2026.11.12-16.03.53:570][367]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=11 State=2 PresentationAvailable=true
+[2026.11.12-16.04.01:357][786]LogTemp: [ActionQueue] AddBatchToBack: Count=1 Pending=1
+[2026.11.12-16.04.01:357][786]LogTemp: [Battle] RequestPlayCard accepted for resolution: BurningPact#10.
+[2026.11.12-16.04.01:357][786]LogTemp: [ActionQueue] Execute: PlayCardAction_5 Remaining=0 ResolutionCount=1/10000
+[2026.11.12-16.04.01:357][786]LogTemp: [Deck] Moved BurningPact#10 from Hand to PlayArea.
+[2026.11.12-16.04.01:357][786]LogTemp: [Deck] AfterBeginPlay: Draw=0 [] Hand=4 [Defend#1, Defend#8, Defend#2, Defend#3] Discard=0 [] Exhaust=3 [Defend#6, Warcry#9, SeeingRed#5] Play=1 [BurningPact#10] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.04.01:357][786]LogTemp: [Battle] Energy spent: Amount=1 Energy=6/10
+[2026.11.12-16.04.01:357][786]LogTemp: [ActionQueue] AddBatchToBack: Count=3 Pending=3
+[2026.11.12-16.04.01:357][786]LogTemp: [ActionQueue] Finished: PlayCardAction_5
+[2026.11.12-16.04.01:357][786]LogTemp: [ActionQueue] Execute: DeferredSelectionAction_2 Remaining=2 ResolutionCount=2/10000
+[2026.11.12-16.04.01:359][786]LogTemp: [ActionQueue] AddBatchToFront: Count=1 Pending=3
+[2026.11.12-16.04.01:359][786]LogTemp: [ActionQueue] Finished: DeferredSelectionAction_2
+[2026.11.12-16.04.01:359][786]LogTemp: [ActionQueue] Execute: SelectionRequestAction_2 Remaining=2 ResolutionCount=3/10000
+[2026.11.12-16.04.01:369][786]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=12 State=2 PresentationAvailable=true
+[2026.11.12-16.04.27:802][177]LogTemp: [ActionQueue] AddBatchToFront: Count=1 Pending=3
+[2026.11.12-16.04.27:802][177]LogTemp: [ActionQueue] Finished: SelectionRequestAction_2
+[2026.11.12-16.04.27:802][177]LogTemp: [ActionQueue] Execute: ExhaustCardAction_1 Remaining=2 ResolutionCount=4/10000
+[2026.11.12-16.04.27:802][177]LogTemp: [Deck] Exhausted exact target Defend#1 from Hand to ExhaustPile.
+[2026.11.12-16.04.27:802][177]LogTemp: [Deck] AfterTargetedExhaust: Draw=0 [] Hand=3 [Defend#8, Defend#2, Defend#3] Discard=0 [] Exhaust=4 [Defend#6, Warcry#9, SeeingRed#5, Defend#1] Play=1 [BurningPact#10] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.04.27:803][177]LogTemp: [ActionQueue] Finished: ExhaustCardAction_1
+[2026.11.12-16.04.27:803][177]LogTemp: [ActionQueue] Execute: ExecuteStatusReactionAction_6 Remaining=3 ResolutionCount=5/10000
+[2026.11.12-16.04.27:803][177]LogTemp: [ActionQueue] AddBatchToFront: Count=1 Pending=4
+[2026.11.12-16.04.27:803][177]LogTemp: [ActionQueue] Finished: ExecuteStatusReactionAction_6
+[2026.11.12-16.04.27:803][177]LogTemp: [ActionQueue] Execute: GainBlockAction_4 Remaining=3 ResolutionCount=6/10000
+[2026.11.12-16.04.27:803][177]LogTemp: [ActionQueue] Finished: GainBlockAction_4
+[2026.11.12-16.04.27:803][177]LogTemp: [ActionQueue] Execute: ExecuteStatusReactionAction_7 Remaining=2 ResolutionCount=7/10000
+[2026.11.12-16.04.27:803][177]LogTemp: [ActionQueue] AddBatchToFront: Count=1 Pending=3
+[2026.11.12-16.04.27:803][177]LogTemp: [ActionQueue] Finished: ExecuteStatusReactionAction_7
+[2026.11.12-16.04.27:803][177]LogTemp: [ActionQueue] Execute: DrawCardsAction_8 Remaining=2 ResolutionCount=8/10000
+[2026.11.12-16.04.27:803][177]LogTemp: [ActionQueue] Finished: DrawCardsAction_8
+[2026.11.12-16.04.27:804][177]LogTemp: [ActionQueue] Execute: DrawCardsAction_7 Remaining=1 ResolutionCount=9/10000
+[2026.11.12-16.04.27:804][177]LogTemp: [ActionQueue] Finished: DrawCardsAction_7
+[2026.11.12-16.04.27:804][177]LogTemp: [ActionQueue] Execute: FinishCardPlayAction_5 Remaining=0 ResolutionCount=10/10000
+[2026.11.12-16.04.27:804][177]LogTemp: [Deck] Finished BurningPact#10: PlayArea -> DiscardPile.
+[2026.11.12-16.04.27:804][177]LogTemp: [Deck] AfterFinishPlay: Draw=0 [] Hand=3 [Defend#8, Defend#2, Defend#3] Discard=1 [BurningPact#10] Exhaust=4 [Defend#6, Warcry#9, SeeingRed#5, Defend#1] Play=0 [] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.04.27:804][177]LogTemp: [ActionQueue] Finished: FinishCardPlayAction_5
+[2026.11.12-16.04.27:804][177]LogTemp: [ActionQueue] Empty. Resolution actions executed=10.
+[2026.11.12-16.04.27:804][177]LogTemp: [Battle] ActionQueue empty. Resolving post-queue battle flow. State=2
+[2026.11.12-16.04.27:807][178]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=13 State=2 PresentationAvailable=true
+[2026.11.12-16.04.30:746][335]LogTemp: [ActionQueue] AddBatchToBack: Count=4 Pending=4
+[2026.11.12-16.04.30:746][335]LogTemp: [Battle] Player turn ending committed. HandCleanup=3 TurnEndedAction queued atomically.
+[2026.11.12-16.04.30:746][335]LogTemp: [ActionQueue] Execute: DiscardCardAction_0 Remaining=3 ResolutionCount=1/10000
+[2026.11.12-16.04.30:746][335]LogTemp: [Deck] Discarded Defend#8 from Hand to DiscardPile.
+[2026.11.12-16.04.30:746][335]LogTemp: [Deck] AfterDiscard: Draw=0 [] Hand=2 [Defend#2, Defend#3] Discard=2 [BurningPact#10, Defend#8] Exhaust=4 [Defend#6, Warcry#9, SeeingRed#5, Defend#1] Play=0 [] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.04.30:748][335]LogTemp: [ActionQueue] Finished: DiscardCardAction_0
+[2026.11.12-16.04.30:748][335]LogTemp: [ActionQueue] Execute: DiscardCardAction_1 Remaining=2 ResolutionCount=2/10000
+[2026.11.12-16.04.30:748][335]LogTemp: [Deck] Discarded Defend#2 from Hand to DiscardPile.
+[2026.11.12-16.04.30:748][335]LogTemp: [Deck] AfterDiscard: Draw=0 [] Hand=1 [Defend#3] Discard=3 [BurningPact#10, Defend#8, Defend#2] Exhaust=4 [Defend#6, Warcry#9, SeeingRed#5, Defend#1] Play=0 [] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.04.30:748][335]LogTemp: [ActionQueue] Finished: DiscardCardAction_1
+[2026.11.12-16.04.30:748][335]LogTemp: [ActionQueue] Execute: DiscardCardAction_2 Remaining=1 ResolutionCount=3/10000
+[2026.11.12-16.04.30:748][335]LogTemp: [Deck] Discarded Defend#3 from Hand to DiscardPile.
+[2026.11.12-16.04.30:748][335]LogTemp: [Deck] AfterDiscard: Draw=0 [] Hand=0 [] Discard=4 [BurningPact#10, Defend#8, Defend#2, Defend#3] Exhaust=4 [Defend#6, Warcry#9, SeeingRed#5, Defend#1] Play=0 [] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.04.30:748][335]LogTemp: [ActionQueue] Finished: DiscardCardAction_2
+[2026.11.12-16.04.30:748][335]LogTemp: [ActionQueue] Execute: TurnEndedAction_0 Remaining=0 ResolutionCount=4/10000
+[2026.11.12-16.04.30:748][335]LogTemp: [Battle] TurnEnded event dispatched. TurnOwner=BP_PlayerCombatant_C_1 State=3
+[2026.11.12-16.04.30:748][335]LogTemp: [ActionQueue] Finished: TurnEndedAction_0
+[2026.11.12-16.04.30:748][335]LogTemp: [ActionQueue] Empty. Resolution actions executed=4.
+[2026.11.12-16.04.30:748][335]LogTemp: [Battle] ActionQueue empty. Resolving post-queue battle flow. State=3
+[2026.11.12-16.04.30:748][335]LogTemp: [ActionQueue] AddBatchToBack: Count=2 Pending=2
+[2026.11.12-16.04.30:748][335]LogTemp: [Battle] Enemy turn started from committed Intent: Type=1 BaseAmount=15.
+[2026.11.12-16.04.30:748][335]LogTemp: [ActionQueue] Execute: DamageAction_0 Remaining=1 ResolutionCount=1/10000
+[2026.11.12-16.04.30:748][335]LogTemp: [ActionQueue] Finished: DamageAction_0
+[2026.11.12-16.04.30:748][335]LogTemp: [ActionQueue] Execute: TurnEndedAction_1 Remaining=0 ResolutionCount=2/10000
+[2026.11.12-16.04.30:748][335]LogTemp: [Battle] TurnEnded event dispatched. TurnOwner=BP_TestEnemy_C_1 State=5
+[2026.11.12-16.04.30:748][335]LogTemp: [ActionQueue] Finished: TurnEndedAction_1
+[2026.11.12-16.04.30:748][335]LogTemp: [ActionQueue] Empty. Resolution actions executed=2.
+[2026.11.12-16.04.30:748][335]LogTemp: [Battle] ActionQueue empty. Resolving post-queue battle flow. State=5
+[2026.11.12-16.04.30:748][335]LogTemp: [Battle] Enemy Intent committed. Type=1 BaseAmount=15 Revision=16
+[2026.11.12-16.04.30:748][335]LogTemp: [ActionQueue] AddBatchToBack: Count=1 Pending=1
+[2026.11.12-16.04.30:749][335]LogTemp: [Battle] PlayerTurnStarting committed. Energy=10/10 DrawCount=2
+[2026.11.12-16.04.30:749][335]LogTemp: [ActionQueue] Execute: DrawCardsAction_9 Remaining=0 ResolutionCount=1/10000
+[2026.11.12-16.04.30:749][335]LogTemp: [ActionQueue] AddBatchToFront: Count=2 Pending=2
+[2026.11.12-16.04.30:749][335]LogTemp: [ActionQueue] Finished: DrawCardsAction_9
+[2026.11.12-16.04.30:749][335]LogTemp: [ActionQueue] Execute: ShuffleDeckAction_1 Remaining=1 ResolutionCount=2/10000
+[2026.11.12-16.04.30:749][335]LogTemp: [Deck] Gameplay shuffle committed. MovedCards=4 Draw=4 Discard=0.
+[2026.11.12-16.04.30:749][335]LogTemp: [Deck] AfterShuffle: Draw=4 [Defend#2, Defend#3, BurningPact#10, Defend#8] Hand=0 [] Discard=0 [] Exhaust=4 [Defend#6, Warcry#9, SeeingRed#5, Defend#1] Play=0 [] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.04.30:749][335]LogTemp: [ActionQueue] Finished: ShuffleDeckAction_1
+[2026.11.12-16.04.30:749][335]LogTemp: [ActionQueue] Execute: DrawCardsAction_10 Remaining=2 ResolutionCount=3/10000
+[2026.11.12-16.04.30:749][335]LogTemp: [ActionQueue] AddBatchToFront: Count=2 Pending=4
+[2026.11.12-16.04.30:749][335]LogTemp: [ActionQueue] Finished: DrawCardsAction_10
+[2026.11.12-16.04.30:749][335]LogTemp: [ActionQueue] Execute: DrawCardAction_12 Remaining=3 ResolutionCount=4/10000
+[2026.11.12-16.04.30:749][335]LogTemp: [Deck] Drew Defend#8 from DrawPile to Hand.
+[2026.11.12-16.04.30:749][335]LogTemp: [Deck] AfterDraw: Draw=3 [Defend#2, Defend#3, BurningPact#10] Hand=1 [Defend#8] Discard=0 [] Exhaust=4 [Defend#6, Warcry#9, SeeingRed#5, Defend#1] Play=0 [] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.04.30:749][335]LogTemp: [ActionQueue] Finished: DrawCardAction_12
+[2026.11.12-16.04.30:749][335]LogTemp: [ActionQueue] Execute: DrawCardAction_13 Remaining=2 ResolutionCount=5/10000
+[2026.11.12-16.04.30:750][335]LogTemp: [Deck] Drew BurningPact#10 from DrawPile to Hand.
+[2026.11.12-16.04.30:750][335]LogTemp: [Deck] AfterDraw: Draw=2 [Defend#2, Defend#3] Hand=2 [Defend#8, BurningPact#10] Discard=0 [] Exhaust=4 [Defend#6, Warcry#9, SeeingRed#5, Defend#1] Play=0 [] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.04.30:750][335]LogTemp: [ActionQueue] Finished: DrawCardAction_13
+[2026.11.12-16.04.30:750][335]LogTemp: [ActionQueue] Execute: AdvanceRelicCounterAction_2 Remaining=1 ResolutionCount=6/10000
+[2026.11.12-16.04.30:750][335]LogTemp: [ActionQueue] Finished: AdvanceRelicCounterAction_2
+[2026.11.12-16.04.30:750][335]LogTemp: [ActionQueue] Execute: AdvanceRelicCounterAction_3 Remaining=0 ResolutionCount=7/10000
+[2026.11.12-16.04.30:750][335]LogTemp: [ActionQueue] AddBatchToFront: Count=1 Pending=1
+[2026.11.12-16.04.30:750][335]LogTemp: [ActionQueue] Finished: AdvanceRelicCounterAction_3
+[2026.11.12-16.04.30:750][335]LogTemp: [ActionQueue] Execute: GainBlockAction_5 Remaining=0 ResolutionCount=8/10000
+[2026.11.12-16.04.30:750][335]LogTemp: [ActionQueue] Finished: GainBlockAction_5
+[2026.11.12-16.04.30:750][335]LogTemp: [ActionQueue] Empty. Resolution actions executed=8.
+[2026.11.12-16.04.30:750][335]LogTemp: [Battle] ActionQueue empty. Resolving post-queue battle flow. State=1
+[2026.11.12-16.04.30:750][335]LogTemp: [Battle] Player turn is gameplay request-eligible. Energy=10/10 Hand=2 Revision=18
+[2026.11.12-16.04.30:751][336]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=18 State=2 PresentationAvailable=true
+[2026.11.12-16.05.38:986][841]LogTemp: [Deck] Created runtime card Defend#1 from definition DA_Card_Defend.
+[2026.11.12-16.05.38:986][841]LogTemp: [Deck] Created runtime card Defend#2 from definition DA_Card_Defend.
+[2026.11.12-16.05.38:986][841]LogTemp: [Deck] Created runtime card Defend#3 from definition DA_Card_Defend.
+[2026.11.12-16.05.38:986][841]LogTemp: [Deck] Created runtime card FeelNoPain#4 from definition DA_Card_FeelNoPain.
+[2026.11.12-16.05.38:986][841]LogTemp: [Deck] Created runtime card SeeingRed#5 from definition DA_Card_SeeingRed.
+[2026.11.12-16.05.38:986][841]LogTemp: [Deck] Created runtime card Defend#6 from definition DA_Card_Defend.
+[2026.11.12-16.05.38:986][841]LogTemp: [Deck] Created runtime card DarkEmbrace#7 from definition DA_Card_DarkEmbrace.
+[2026.11.12-16.05.38:986][841]LogTemp: [Deck] Created runtime card Defend#8 from definition DA_Card_Defend.
+[2026.11.12-16.05.38:986][841]LogTemp: [Deck] Created runtime card Defend#9 from definition DA_Card_Defend.
+[2026.11.12-16.05.38:986][841]LogTemp: [Deck] Created runtime card BurningPact#10 from definition DA_Card_BurningPact.
+[2026.11.12-16.05.38:986][841]LogTemp: [Deck] Runtime deck initialized and initially shuffled. Seed=1337 Cards=10 DrawPile top is the array end.
+[2026.11.12-16.05.38:986][841]LogTemp: [Deck] Initial: Draw=10 [Defend#3, Defend#2, Defend#8, Defend#1, Defend#6, SeeingRed#5, Defend#9, BurningPact#10, DarkEmbrace#7, FeelNoPain#4] Hand=0 [] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-16.05.38:986][841]LogTemp: [Battle] Enemy Intent committed. Type=1 BaseAmount=15 Revision=2
+[2026.11.12-16.05.38:986][841]LogTemp: [Battle] Battle started. BattleId=1 ActionQueue, EventDispatcher, DeckRuntime, RelicContainer and StatusContainers initialized.
+[2026.11.12-16.05.38:986][841]LogTemp: [ActionQueue] AddBatchToBack: Count=1 Pending=1
+[2026.11.12-16.05.38:986][841]LogTemp: [Battle] Opening Hand resolution started. DrawCount=6
+[2026.11.12-16.05.38:986][841]LogTemp: [ActionQueue] Execute: DrawCardsAction_0 Remaining=0 ResolutionCount=1/10000
+[2026.11.12-16.05.38:986][841]LogTemp: [ActionQueue] AddBatchToFront: Count=6 Pending=6
+[2026.11.12-16.05.38:986][841]LogTemp: [ActionQueue] Finished: DrawCardsAction_0
+[2026.11.12-16.05.38:986][841]LogTemp: [ActionQueue] Execute: DrawCardAction_0 Remaining=5 ResolutionCount=2/10000
+[2026.11.12-16.05.38:987][841]LogTemp: [Deck] Drew FeelNoPain#4 from DrawPile to Hand.
+[2026.11.12-16.05.38:987][841]LogTemp: [Deck] AfterDraw: Draw=9 [Defend#3, Defend#2, Defend#8, Defend#1, Defend#6, SeeingRed#5, Defend#9, BurningPact#10, DarkEmbrace#7] Hand=1 [FeelNoPain#4] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-16.05.38:987][841]LogTemp: [ActionQueue] Finished: DrawCardAction_0
+[2026.11.12-16.05.38:987][841]LogTemp: [ActionQueue] Execute: DrawCardAction_1 Remaining=4 ResolutionCount=3/10000
+[2026.11.12-16.05.38:987][841]LogTemp: [Deck] Drew DarkEmbrace#7 from DrawPile to Hand.
+[2026.11.12-16.05.38:987][841]LogTemp: [Deck] AfterDraw: Draw=8 [Defend#3, Defend#2, Defend#8, Defend#1, Defend#6, SeeingRed#5, Defend#9, BurningPact#10] Hand=2 [FeelNoPain#4, DarkEmbrace#7] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-16.05.38:987][841]LogTemp: [ActionQueue] Finished: DrawCardAction_1
+[2026.11.12-16.05.38:987][841]LogTemp: [ActionQueue] Execute: DrawCardAction_2 Remaining=3 ResolutionCount=4/10000
+[2026.11.12-16.05.38:987][841]LogTemp: [Deck] Drew BurningPact#10 from DrawPile to Hand.
+[2026.11.12-16.05.38:987][841]LogTemp: [Deck] AfterDraw: Draw=7 [Defend#3, Defend#2, Defend#8, Defend#1, Defend#6, SeeingRed#5, Defend#9] Hand=3 [FeelNoPain#4, DarkEmbrace#7, BurningPact#10] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-16.05.38:987][841]LogTemp: [ActionQueue] Finished: DrawCardAction_2
+[2026.11.12-16.05.38:987][841]LogTemp: [ActionQueue] Execute: DrawCardAction_3 Remaining=2 ResolutionCount=5/10000
+[2026.11.12-16.05.38:987][841]LogTemp: [Deck] Drew Defend#9 from DrawPile to Hand.
+[2026.11.12-16.05.38:987][841]LogTemp: [Deck] AfterDraw: Draw=6 [Defend#3, Defend#2, Defend#8, Defend#1, Defend#6, SeeingRed#5] Hand=4 [FeelNoPain#4, DarkEmbrace#7, BurningPact#10, Defend#9] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-16.05.38:987][841]LogTemp: [ActionQueue] Finished: DrawCardAction_3
+[2026.11.12-16.05.38:987][841]LogTemp: [ActionQueue] Execute: DrawCardAction_4 Remaining=1 ResolutionCount=6/10000
+[2026.11.12-16.05.38:987][841]LogTemp: [Deck] Drew SeeingRed#5 from DrawPile to Hand.
+[2026.11.12-16.05.38:987][841]LogTemp: [Deck] AfterDraw: Draw=5 [Defend#3, Defend#2, Defend#8, Defend#1, Defend#6] Hand=5 [FeelNoPain#4, DarkEmbrace#7, BurningPact#10, Defend#9, SeeingRed#5] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-16.05.38:987][841]LogTemp: [ActionQueue] Finished: DrawCardAction_4
+[2026.11.12-16.05.38:987][841]LogTemp: [ActionQueue] Execute: DrawCardAction_5 Remaining=0 ResolutionCount=7/10000
+[2026.11.12-16.05.38:987][841]LogTemp: [Deck] Drew Defend#6 from DrawPile to Hand.
+[2026.11.12-16.05.38:987][841]LogTemp: [Deck] AfterDraw: Draw=4 [Defend#3, Defend#2, Defend#8, Defend#1] Hand=6 [FeelNoPain#4, DarkEmbrace#7, BurningPact#10, Defend#9, SeeingRed#5, Defend#6] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-16.05.38:987][841]LogTemp: [ActionQueue] Finished: DrawCardAction_5
+[2026.11.12-16.05.38:987][841]LogTemp: [ActionQueue] Empty. Resolution actions executed=7.
+[2026.11.12-16.05.38:987][841]LogTemp: [Battle] ActionQueue empty. Resolving post-queue battle flow. State=0
+[2026.11.12-16.05.38:987][841]LogTemp: [Battle] Player turn is gameplay request-eligible. Energy=10/10 Hand=6 Revision=4
+[2026.11.12-16.05.39:058][842]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=4 State=2 PresentationAvailable=true
+[2026.11.12-16.06.00:307][983]LogTemp: [ActionQueue] AddBatchToBack: Count=1 Pending=1
+[2026.11.12-16.06.00:307][983]LogTemp: [Battle] RequestPlayCard accepted for resolution: FeelNoPain#4.
+[2026.11.12-16.06.00:307][983]LogTemp: [ActionQueue] Execute: PlayCardAction_0 Remaining=0 ResolutionCount=1/10000
+[2026.11.12-16.06.00:307][983]LogTemp: [Deck] Moved FeelNoPain#4 from Hand to PlayArea.
+[2026.11.12-16.06.00:307][983]LogTemp: [Deck] AfterBeginPlay: Draw=4 [Defend#3, Defend#2, Defend#8, Defend#1] Hand=5 [DarkEmbrace#7, BurningPact#10, Defend#9, SeeingRed#5, Defend#6] Discard=0 [] Exhaust=0 [] Play=1 [FeelNoPain#4] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-16.06.00:307][983]LogTemp: [Battle] Energy spent: Amount=1 Energy=9/10
+[2026.11.12-16.06.00:307][983]LogTemp: [ActionQueue] AddBatchToBack: Count=2 Pending=2
+[2026.11.12-16.06.00:307][983]LogTemp: [ActionQueue] Finished: PlayCardAction_0
+[2026.11.12-16.06.00:307][983]LogTemp: [ActionQueue] Execute: ApplyStatusAction_0 Remaining=1 ResolutionCount=2/10000
+[2026.11.12-16.06.00:307][983]LogTemp: [Status] Created FeelNoPain#1 on BP_PlayerCombatant_C_1 Amount=3.
+[2026.11.12-16.06.00:307][983]LogTemp: [Status] BP_PlayerCombatant_C_1 AfterCreate Statuses=[FeelNoPain#1 Amount=3]
+[2026.11.12-16.06.00:307][983]LogTemp: [ActionQueue] Finished: ApplyStatusAction_0
+[2026.11.12-16.06.00:307][983]LogTemp: [ActionQueue] Execute: FinishCardPlayAction_0 Remaining=0 ResolutionCount=3/10000
+[2026.11.12-16.06.00:307][983]LogTemp: [Deck] Finished FeelNoPain#4: PlayArea -> RemovedPile.
+[2026.11.12-16.06.00:307][983]LogTemp: [Deck] AfterFinishPlay: Draw=4 [Defend#3, Defend#2, Defend#8, Defend#1] Hand=5 [DarkEmbrace#7, BurningPact#10, Defend#9, SeeingRed#5, Defend#6] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=1 [FeelNoPain#4] | DrawPile order is bottom -> top.
+[2026.11.12-16.06.00:307][983]LogTemp: [ActionQueue] Finished: FinishCardPlayAction_0
+[2026.11.12-16.06.00:307][983]LogTemp: [ActionQueue] Empty. Resolution actions executed=3.
+[2026.11.12-16.06.00:307][983]LogTemp: [Battle] ActionQueue empty. Resolving post-queue battle flow. State=2
+[2026.11.12-16.06.00:312][984]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=5 State=2 PresentationAvailable=true
+[2026.11.12-16.06.02:416][100]LogTemp: [ActionQueue] AddBatchToBack: Count=1 Pending=1
+[2026.11.12-16.06.02:416][100]LogTemp: [Battle] RequestPlayCard accepted for resolution: DarkEmbrace#7.
+[2026.11.12-16.06.02:416][100]LogTemp: [ActionQueue] Execute: PlayCardAction_1 Remaining=0 ResolutionCount=1/10000
+[2026.11.12-16.06.02:416][100]LogTemp: [Deck] Moved DarkEmbrace#7 from Hand to PlayArea.
+[2026.11.12-16.06.02:416][100]LogTemp: [Deck] AfterBeginPlay: Draw=4 [Defend#3, Defend#2, Defend#8, Defend#1] Hand=4 [BurningPact#10, Defend#9, SeeingRed#5, Defend#6] Discard=0 [] Exhaust=0 [] Play=1 [DarkEmbrace#7] Removed=1 [FeelNoPain#4] | DrawPile order is bottom -> top.
+[2026.11.12-16.06.02:416][100]LogTemp: [Battle] Energy spent: Amount=2 Energy=7/10
+[2026.11.12-16.06.02:416][100]LogTemp: [ActionQueue] AddBatchToBack: Count=2 Pending=2
+[2026.11.12-16.06.02:416][100]LogTemp: [ActionQueue] Finished: PlayCardAction_1
+[2026.11.12-16.06.02:416][100]LogTemp: [ActionQueue] Execute: ApplyStatusAction_1 Remaining=1 ResolutionCount=2/10000
+[2026.11.12-16.06.02:416][100]LogTemp: [Status] Created DarkEmbrace#2 on BP_PlayerCombatant_C_1 Amount=1.
+[2026.11.12-16.06.02:416][100]LogTemp: [Status] BP_PlayerCombatant_C_1 AfterCreate Statuses=[FeelNoPain#1 Amount=3, DarkEmbrace#2 Amount=1]
+[2026.11.12-16.06.02:416][100]LogTemp: [ActionQueue] Finished: ApplyStatusAction_1
+[2026.11.12-16.06.02:416][100]LogTemp: [ActionQueue] Execute: FinishCardPlayAction_1 Remaining=0 ResolutionCount=3/10000
+[2026.11.12-16.06.02:416][100]LogTemp: [Deck] Finished DarkEmbrace#7: PlayArea -> RemovedPile.
+[2026.11.12-16.06.02:416][100]LogTemp: [Deck] AfterFinishPlay: Draw=4 [Defend#3, Defend#2, Defend#8, Defend#1] Hand=4 [BurningPact#10, Defend#9, SeeingRed#5, Defend#6] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.06.02:416][100]LogTemp: [ActionQueue] Finished: FinishCardPlayAction_1
+[2026.11.12-16.06.02:416][100]LogTemp: [ActionQueue] Empty. Resolution actions executed=3.
+[2026.11.12-16.06.02:416][100]LogTemp: [Battle] ActionQueue empty. Resolving post-queue battle flow. State=2
+[2026.11.12-16.06.02:421][101]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=6 State=2 PresentationAvailable=true
+[2026.11.12-16.06.08:198][422]LogTemp: [ActionQueue] AddBatchToBack: Count=1 Pending=1
+[2026.11.12-16.06.08:198][422]LogTemp: [Battle] RequestPlayCard accepted for resolution: BurningPact#10.
+[2026.11.12-16.06.08:198][422]LogTemp: [ActionQueue] Execute: PlayCardAction_2 Remaining=0 ResolutionCount=1/10000
+[2026.11.12-16.06.08:198][422]LogTemp: [Deck] Moved BurningPact#10 from Hand to PlayArea.
+[2026.11.12-16.06.08:198][422]LogTemp: [Deck] AfterBeginPlay: Draw=4 [Defend#3, Defend#2, Defend#8, Defend#1] Hand=3 [Defend#9, SeeingRed#5, Defend#6] Discard=0 [] Exhaust=0 [] Play=1 [BurningPact#10] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.06.08:198][422]LogTemp: [Battle] Energy spent: Amount=1 Energy=6/10
+[2026.11.12-16.06.08:199][422]LogTemp: [ActionQueue] AddBatchToBack: Count=3 Pending=3
+[2026.11.12-16.06.08:199][422]LogTemp: [ActionQueue] Finished: PlayCardAction_2
+[2026.11.12-16.06.08:199][422]LogTemp: [ActionQueue] Execute: DeferredSelectionAction_0 Remaining=2 ResolutionCount=2/10000
+[2026.11.12-16.06.08:199][422]LogTemp: [ActionQueue] AddBatchToFront: Count=1 Pending=3
+[2026.11.12-16.06.08:199][422]LogTemp: [ActionQueue] Finished: DeferredSelectionAction_0
+[2026.11.12-16.06.08:199][422]LogTemp: [ActionQueue] Execute: SelectionRequestAction_0 Remaining=2 ResolutionCount=3/10000
+[2026.11.12-16.06.08:225][422]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=7 State=2 PresentationAvailable=true
+[2026.11.12-16.06.57:268][ 80]LogTemp: [ActionQueue] AddBatchToFront: Count=2 Pending=4
+[2026.11.12-16.06.57:268][ 80]LogTemp: [ActionQueue] Finished: SelectionRequestAction_0
+[2026.11.12-16.06.57:268][ 80]LogTemp: [ActionQueue] Execute: ExhaustCardAction_0 Remaining=3 ResolutionCount=4/10000
+[2026.11.12-16.06.57:268][ 80]LogTemp: [Deck] Exhausted exact target Defend#9 from Hand to ExhaustPile.
+[2026.11.12-16.06.57:268][ 80]LogTemp: [Deck] AfterTargetedExhaust: Draw=4 [Defend#3, Defend#2, Defend#8, Defend#1] Hand=2 [SeeingRed#5, Defend#6] Discard=0 [] Exhaust=1 [Defend#9] Play=1 [BurningPact#10] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.06.57:269][ 80]LogTemp: [ActionQueue] Finished: ExhaustCardAction_0
+[2026.11.12-16.06.57:269][ 80]LogTemp: [ActionQueue] Execute: ExecuteStatusReactionAction_0 Remaining=4 ResolutionCount=5/10000
+[2026.11.12-16.06.57:269][ 80]LogTemp: [ActionQueue] AddBatchToFront: Count=1 Pending=5
+[2026.11.12-16.06.57:269][ 80]LogTemp: [ActionQueue] Finished: ExecuteStatusReactionAction_0
+[2026.11.12-16.06.57:269][ 80]LogTemp: [ActionQueue] Execute: GainBlockAction_0 Remaining=4 ResolutionCount=6/10000
+[2026.11.12-16.06.57:269][ 80]LogTemp: [ActionQueue] Finished: GainBlockAction_0
+[2026.11.12-16.06.57:269][ 80]LogTemp: [ActionQueue] Execute: ExecuteStatusReactionAction_1 Remaining=3 ResolutionCount=7/10000
+[2026.11.12-16.06.57:269][ 80]LogTemp: [ActionQueue] AddBatchToFront: Count=1 Pending=4
+[2026.11.12-16.06.57:269][ 80]LogTemp: [ActionQueue] Finished: ExecuteStatusReactionAction_1
+[2026.11.12-16.06.57:269][ 80]LogTemp: [ActionQueue] Execute: DrawCardsAction_2 Remaining=3 ResolutionCount=8/10000
+[2026.11.12-16.06.57:269][ 80]LogTemp: [ActionQueue] AddBatchToFront: Count=1 Pending=4
+[2026.11.12-16.06.57:269][ 80]LogTemp: [ActionQueue] Finished: DrawCardsAction_2
+[2026.11.12-16.06.57:269][ 80]LogTemp: [ActionQueue] Execute: DrawCardAction_6 Remaining=3 ResolutionCount=9/10000
+[2026.11.12-16.06.57:269][ 80]LogTemp: [Deck] Drew Defend#1 from DrawPile to Hand.
+[2026.11.12-16.06.57:269][ 80]LogTemp: [Deck] AfterDraw: Draw=3 [Defend#3, Defend#2, Defend#8] Hand=3 [SeeingRed#5, Defend#6, Defend#1] Discard=0 [] Exhaust=1 [Defend#9] Play=1 [BurningPact#10] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.06.57:269][ 80]LogTemp: [ActionQueue] Finished: DrawCardAction_6
+[2026.11.12-16.06.57:269][ 80]LogTemp: [ActionQueue] Execute: ExhaustCardAction_1 Remaining=2 ResolutionCount=10/10000
+[2026.11.12-16.06.57:269][ 80]LogTemp: [Deck] Exhausted exact target Defend#6 from Hand to ExhaustPile.
+[2026.11.12-16.06.57:269][ 80]LogTemp: [Deck] AfterTargetedExhaust: Draw=3 [Defend#3, Defend#2, Defend#8] Hand=2 [SeeingRed#5, Defend#1] Discard=0 [] Exhaust=2 [Defend#9, Defend#6] Play=1 [BurningPact#10] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.06.57:269][ 80]LogTemp: [ActionQueue] Finished: ExhaustCardAction_1
+[2026.11.12-16.06.57:269][ 80]LogTemp: [ActionQueue] Execute: ExecuteStatusReactionAction_2 Remaining=3 ResolutionCount=11/10000
+[2026.11.12-16.06.57:269][ 80]LogTemp: [ActionQueue] AddBatchToFront: Count=1 Pending=4
+[2026.11.12-16.06.57:269][ 80]LogTemp: [ActionQueue] Finished: ExecuteStatusReactionAction_2
+[2026.11.12-16.06.57:269][ 80]LogTemp: [ActionQueue] Execute: GainBlockAction_1 Remaining=3 ResolutionCount=12/10000
+[2026.11.12-16.06.57:270][ 80]LogTemp: [ActionQueue] Finished: GainBlockAction_1
+[2026.11.12-16.06.57:270][ 80]LogTemp: [ActionQueue] Execute: ExecuteStatusReactionAction_3 Remaining=2 ResolutionCount=13/10000
+[2026.11.12-16.06.57:270][ 80]LogTemp: [ActionQueue] AddBatchToFront: Count=1 Pending=3
+[2026.11.12-16.06.57:270][ 80]LogTemp: [ActionQueue] Finished: ExecuteStatusReactionAction_3
+[2026.11.12-16.06.57:270][ 80]LogTemp: [ActionQueue] Execute: DrawCardsAction_3 Remaining=2 ResolutionCount=14/10000
+[2026.11.12-16.06.57:270][ 80]LogTemp: [ActionQueue] AddBatchToFront: Count=1 Pending=3
+[2026.11.12-16.06.57:270][ 80]LogTemp: [ActionQueue] Finished: DrawCardsAction_3
+[2026.11.12-16.06.57:270][ 80]LogTemp: [ActionQueue] Execute: DrawCardAction_7 Remaining=2 ResolutionCount=15/10000
+[2026.11.12-16.06.57:270][ 80]LogTemp: [Deck] Drew Defend#8 from DrawPile to Hand.
+[2026.11.12-16.06.57:270][ 80]LogTemp: [Deck] AfterDraw: Draw=2 [Defend#3, Defend#2] Hand=3 [SeeingRed#5, Defend#1, Defend#8] Discard=0 [] Exhaust=2 [Defend#9, Defend#6] Play=1 [BurningPact#10] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.06.57:270][ 80]LogTemp: [ActionQueue] Finished: DrawCardAction_7
+[2026.11.12-16.06.57:270][ 80]LogTemp: [ActionQueue] Execute: DrawCardsAction_1 Remaining=1 ResolutionCount=16/10000
+[2026.11.12-16.06.57:270][ 80]LogTemp: [ActionQueue] AddBatchToFront: Count=2 Pending=3
+[2026.11.12-16.06.57:270][ 80]LogTemp: [ActionQueue] Finished: DrawCardsAction_1
+[2026.11.12-16.06.57:270][ 80]LogTemp: [ActionQueue] Execute: DrawCardAction_8 Remaining=2 ResolutionCount=17/10000
+[2026.11.12-16.06.57:270][ 80]LogTemp: [Deck] Drew Defend#2 from DrawPile to Hand.
+[2026.11.12-16.06.57:270][ 80]LogTemp: [Deck] AfterDraw: Draw=1 [Defend#3] Hand=4 [SeeingRed#5, Defend#1, Defend#8, Defend#2] Discard=0 [] Exhaust=2 [Defend#9, Defend#6] Play=1 [BurningPact#10] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.06.57:270][ 80]LogTemp: [ActionQueue] Finished: DrawCardAction_8
+[2026.11.12-16.06.57:270][ 80]LogTemp: [ActionQueue] Execute: DrawCardAction_9 Remaining=1 ResolutionCount=18/10000
+[2026.11.12-16.06.57:270][ 80]LogTemp: [Deck] Drew Defend#3 from DrawPile to Hand.
+[2026.11.12-16.06.57:271][ 80]LogTemp: [Deck] AfterDraw: Draw=0 [] Hand=5 [SeeingRed#5, Defend#1, Defend#8, Defend#2, Defend#3] Discard=0 [] Exhaust=2 [Defend#9, Defend#6] Play=1 [BurningPact#10] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.06.57:271][ 80]LogTemp: [ActionQueue] Finished: DrawCardAction_9
+[2026.11.12-16.06.57:271][ 80]LogTemp: [ActionQueue] Execute: FinishCardPlayAction_2 Remaining=0 ResolutionCount=19/10000
+[2026.11.12-16.06.57:271][ 80]LogTemp: [Deck] Finished BurningPact#10: PlayArea -> DiscardPile.
+[2026.11.12-16.06.57:271][ 80]LogTemp: [Deck] AfterFinishPlay: Draw=0 [] Hand=5 [SeeingRed#5, Defend#1, Defend#8, Defend#2, Defend#3] Discard=1 [BurningPact#10] Exhaust=2 [Defend#9, Defend#6] Play=0 [] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.06.57:271][ 80]LogTemp: [ActionQueue] Finished: FinishCardPlayAction_2
+[2026.11.12-16.06.57:271][ 80]LogTemp: [ActionQueue] Empty. Resolution actions executed=19.
+[2026.11.12-16.06.57:271][ 80]LogTemp: [Battle] ActionQueue empty. Resolving post-queue battle flow. State=2
+[2026.11.12-16.06.57:273][ 81]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=8 State=2 PresentationAvailable=true
+[2026.11.12-16.07.25:570][590]LogTemp: [Deck] Created runtime card Defend#1 from definition DA_Card_Defend.
+[2026.11.12-16.07.25:571][590]LogTemp: [Deck] Created runtime card Defend#2 from definition DA_Card_Defend.
+[2026.11.12-16.07.25:571][590]LogTemp: [Deck] Created runtime card Defend#3 from definition DA_Card_Defend.
+[2026.11.12-16.07.25:571][590]LogTemp: [Deck] Created runtime card FeelNoPain#4 from definition DA_Card_FeelNoPain.
+[2026.11.12-16.07.25:571][590]LogTemp: [Deck] Created runtime card SeeingRed#5 from definition DA_Card_SeeingRed.
+[2026.11.12-16.07.25:571][590]LogTemp: [Deck] Created runtime card Defend#6 from definition DA_Card_Defend.
+[2026.11.12-16.07.25:571][590]LogTemp: [Deck] Created runtime card DarkEmbrace#7 from definition DA_Card_DarkEmbrace.
+[2026.11.12-16.07.25:571][590]LogTemp: [Deck] Created runtime card Defend#8 from definition DA_Card_Defend.
+[2026.11.12-16.07.25:571][590]LogTemp: [Deck] Created runtime card Warcry#9 from definition DA_Card_Warcry.
+[2026.11.12-16.07.25:571][590]LogTemp: [Deck] Created runtime card BurningPact#10 from definition DA_Card_BurningPact.
+[2026.11.12-16.07.25:571][590]LogTemp: [Deck] Runtime deck initialized and initially shuffled. Seed=1337 Cards=10 DrawPile top is the array end.
+[2026.11.12-16.07.25:571][590]LogTemp: [Deck] Initial: Draw=10 [Defend#3, Defend#2, Defend#8, Defend#1, Defend#6, SeeingRed#5, Warcry#9, BurningPact#10, DarkEmbrace#7, FeelNoPain#4] Hand=0 [] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-16.07.25:571][590]LogTemp: [Battle] Enemy Intent committed. Type=1 BaseAmount=15 Revision=2
+[2026.11.12-16.07.25:571][590]LogTemp: [Battle] Battle started. BattleId=1 ActionQueue, EventDispatcher, DeckRuntime, RelicContainer and StatusContainers initialized.
+[2026.11.12-16.07.25:571][590]LogTemp: [ActionQueue] AddBatchToBack: Count=1 Pending=1
+[2026.11.12-16.07.25:571][590]LogTemp: [Battle] Opening Hand resolution started. DrawCount=6
+[2026.11.12-16.07.25:571][590]LogTemp: [ActionQueue] Execute: DrawCardsAction_0 Remaining=0 ResolutionCount=1/10000
+[2026.11.12-16.07.25:571][590]LogTemp: [ActionQueue] AddBatchToFront: Count=6 Pending=6
+[2026.11.12-16.07.25:571][590]LogTemp: [ActionQueue] Finished: DrawCardsAction_0
+[2026.11.12-16.07.25:571][590]LogTemp: [ActionQueue] Execute: DrawCardAction_0 Remaining=5 ResolutionCount=2/10000
+[2026.11.12-16.07.25:571][590]LogTemp: [Deck] Drew FeelNoPain#4 from DrawPile to Hand.
+[2026.11.12-16.07.25:571][590]LogTemp: [Deck] AfterDraw: Draw=9 [Defend#3, Defend#2, Defend#8, Defend#1, Defend#6, SeeingRed#5, Warcry#9, BurningPact#10, DarkEmbrace#7] Hand=1 [FeelNoPain#4] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-16.07.25:571][590]LogTemp: [ActionQueue] Finished: DrawCardAction_0
+[2026.11.12-16.07.25:571][590]LogTemp: [ActionQueue] Execute: DrawCardAction_1 Remaining=4 ResolutionCount=3/10000
+[2026.11.12-16.07.25:571][590]LogTemp: [Deck] Drew DarkEmbrace#7 from DrawPile to Hand.
+[2026.11.12-16.07.25:571][590]LogTemp: [Deck] AfterDraw: Draw=8 [Defend#3, Defend#2, Defend#8, Defend#1, Defend#6, SeeingRed#5, Warcry#9, BurningPact#10] Hand=2 [FeelNoPain#4, DarkEmbrace#7] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-16.07.25:571][590]LogTemp: [ActionQueue] Finished: DrawCardAction_1
+[2026.11.12-16.07.25:571][590]LogTemp: [ActionQueue] Execute: DrawCardAction_2 Remaining=3 ResolutionCount=4/10000
+[2026.11.12-16.07.25:571][590]LogTemp: [Deck] Drew BurningPact#10 from DrawPile to Hand.
+[2026.11.12-16.07.25:571][590]LogTemp: [Deck] AfterDraw: Draw=7 [Defend#3, Defend#2, Defend#8, Defend#1, Defend#6, SeeingRed#5, Warcry#9] Hand=3 [FeelNoPain#4, DarkEmbrace#7, BurningPact#10] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-16.07.25:571][590]LogTemp: [ActionQueue] Finished: DrawCardAction_2
+[2026.11.12-16.07.25:571][590]LogTemp: [ActionQueue] Execute: DrawCardAction_3 Remaining=2 ResolutionCount=5/10000
+[2026.11.12-16.07.25:571][590]LogTemp: [Deck] Drew Warcry#9 from DrawPile to Hand.
+[2026.11.12-16.07.25:571][590]LogTemp: [Deck] AfterDraw: Draw=6 [Defend#3, Defend#2, Defend#8, Defend#1, Defend#6, SeeingRed#5] Hand=4 [FeelNoPain#4, DarkEmbrace#7, BurningPact#10, Warcry#9] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-16.07.25:571][590]LogTemp: [ActionQueue] Finished: DrawCardAction_3
+[2026.11.12-16.07.25:571][590]LogTemp: [ActionQueue] Execute: DrawCardAction_4 Remaining=1 ResolutionCount=6/10000
+[2026.11.12-16.07.25:571][590]LogTemp: [Deck] Drew SeeingRed#5 from DrawPile to Hand.
+[2026.11.12-16.07.25:571][590]LogTemp: [Deck] AfterDraw: Draw=5 [Defend#3, Defend#2, Defend#8, Defend#1, Defend#6] Hand=5 [FeelNoPain#4, DarkEmbrace#7, BurningPact#10, Warcry#9, SeeingRed#5] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-16.07.25:572][590]LogTemp: [ActionQueue] Finished: DrawCardAction_4
+[2026.11.12-16.07.25:572][590]LogTemp: [ActionQueue] Execute: DrawCardAction_5 Remaining=0 ResolutionCount=7/10000
+[2026.11.12-16.07.25:572][590]LogTemp: [Deck] Drew Defend#6 from DrawPile to Hand.
+[2026.11.12-16.07.25:572][590]LogTemp: [Deck] AfterDraw: Draw=4 [Defend#3, Defend#2, Defend#8, Defend#1] Hand=6 [FeelNoPain#4, DarkEmbrace#7, BurningPact#10, Warcry#9, SeeingRed#5, Defend#6] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-16.07.25:572][590]LogTemp: [ActionQueue] Finished: DrawCardAction_5
+[2026.11.12-16.07.25:572][590]LogTemp: [ActionQueue] Empty. Resolution actions executed=7.
+[2026.11.12-16.07.25:572][590]LogTemp: [Battle] ActionQueue empty. Resolving post-queue battle flow. State=0
+[2026.11.12-16.07.25:572][590]LogTemp: [Battle] Player turn is gameplay request-eligible. Energy=10/10 Hand=6 Revision=4
+[2026.11.12-16.07.25:645][590]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=4 State=2 PresentationAvailable=true
+[2026.11.12-16.07.42:589][528]LogTemp: [ActionQueue] AddBatchToBack: Count=1 Pending=1
+[2026.11.12-16.07.42:589][528]LogTemp: [Battle] RequestPlayCard accepted for resolution: FeelNoPain#4.
+[2026.11.12-16.07.42:589][528]LogTemp: [ActionQueue] Execute: PlayCardAction_0 Remaining=0 ResolutionCount=1/10000
+[2026.11.12-16.07.42:589][528]LogTemp: [Deck] Moved FeelNoPain#4 from Hand to PlayArea.
+[2026.11.12-16.07.42:589][528]LogTemp: [Deck] AfterBeginPlay: Draw=4 [Defend#3, Defend#2, Defend#8, Defend#1] Hand=5 [DarkEmbrace#7, BurningPact#10, Warcry#9, SeeingRed#5, Defend#6] Discard=0 [] Exhaust=0 [] Play=1 [FeelNoPain#4] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-16.07.42:589][528]LogTemp: [Battle] Energy spent: Amount=1 Energy=9/10
+[2026.11.12-16.07.42:589][528]LogTemp: [ActionQueue] AddBatchToBack: Count=2 Pending=2
+[2026.11.12-16.07.42:589][528]LogTemp: [ActionQueue] Finished: PlayCardAction_0
+[2026.11.12-16.07.42:589][528]LogTemp: [ActionQueue] Execute: ApplyStatusAction_0 Remaining=1 ResolutionCount=2/10000
+[2026.11.12-16.07.42:589][528]LogTemp: [Status] Created FeelNoPain#3 on BP_PlayerCombatant_C_1 Amount=3.
+[2026.11.12-16.07.42:589][528]LogTemp: [Status] BP_PlayerCombatant_C_1 AfterCreate Statuses=[FeelNoPain#3 Amount=3]
+[2026.11.12-16.07.42:589][528]LogTemp: [ActionQueue] Finished: ApplyStatusAction_0
+[2026.11.12-16.07.42:589][528]LogTemp: [ActionQueue] Execute: FinishCardPlayAction_0 Remaining=0 ResolutionCount=3/10000
+[2026.11.12-16.07.42:589][528]LogTemp: [Deck] Finished FeelNoPain#4: PlayArea -> RemovedPile.
+[2026.11.12-16.07.42:589][528]LogTemp: [Deck] AfterFinishPlay: Draw=4 [Defend#3, Defend#2, Defend#8, Defend#1] Hand=5 [DarkEmbrace#7, BurningPact#10, Warcry#9, SeeingRed#5, Defend#6] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=1 [FeelNoPain#4] | DrawPile order is bottom -> top.
+[2026.11.12-16.07.42:589][528]LogTemp: [ActionQueue] Finished: FinishCardPlayAction_0
+[2026.11.12-16.07.42:589][528]LogTemp: [ActionQueue] Empty. Resolution actions executed=3.
+[2026.11.12-16.07.42:589][528]LogTemp: [Battle] ActionQueue empty. Resolving post-queue battle flow. State=2
+[2026.11.12-16.07.42:593][529]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=5 State=2 PresentationAvailable=true
+[2026.11.12-16.07.43:674][592]LogTemp: [ActionQueue] AddBatchToBack: Count=1 Pending=1
+[2026.11.12-16.07.43:674][592]LogTemp: [Battle] RequestPlayCard accepted for resolution: DarkEmbrace#7.
+[2026.11.12-16.07.43:674][592]LogTemp: [ActionQueue] Execute: PlayCardAction_1 Remaining=0 ResolutionCount=1/10000
+[2026.11.12-16.07.43:674][592]LogTemp: [Deck] Moved DarkEmbrace#7 from Hand to PlayArea.
+[2026.11.12-16.07.43:674][592]LogTemp: [Deck] AfterBeginPlay: Draw=4 [Defend#3, Defend#2, Defend#8, Defend#1] Hand=4 [BurningPact#10, Warcry#9, SeeingRed#5, Defend#6] Discard=0 [] Exhaust=0 [] Play=1 [DarkEmbrace#7] Removed=1 [FeelNoPain#4] | DrawPile order is bottom -> top.
+[2026.11.12-16.07.43:674][592]LogTemp: [Battle] Energy spent: Amount=2 Energy=7/10
+[2026.11.12-16.07.43:674][592]LogTemp: [ActionQueue] AddBatchToBack: Count=2 Pending=2
+[2026.11.12-16.07.43:674][592]LogTemp: [ActionQueue] Finished: PlayCardAction_1
+[2026.11.12-16.07.43:674][592]LogTemp: [ActionQueue] Execute: ApplyStatusAction_1 Remaining=1 ResolutionCount=2/10000
+[2026.11.12-16.07.43:674][592]LogTemp: [Status] Created DarkEmbrace#4 on BP_PlayerCombatant_C_1 Amount=1.
+[2026.11.12-16.07.43:674][592]LogTemp: [Status] BP_PlayerCombatant_C_1 AfterCreate Statuses=[FeelNoPain#3 Amount=3, DarkEmbrace#4 Amount=1]
+[2026.11.12-16.07.43:674][592]LogTemp: [ActionQueue] Finished: ApplyStatusAction_1
+[2026.11.12-16.07.43:674][592]LogTemp: [ActionQueue] Execute: FinishCardPlayAction_1 Remaining=0 ResolutionCount=3/10000
+[2026.11.12-16.07.43:674][592]LogTemp: [Deck] Finished DarkEmbrace#7: PlayArea -> RemovedPile.
+[2026.11.12-16.07.43:674][592]LogTemp: [Deck] AfterFinishPlay: Draw=4 [Defend#3, Defend#2, Defend#8, Defend#1] Hand=4 [BurningPact#10, Warcry#9, SeeingRed#5, Defend#6] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.07.43:674][592]LogTemp: [ActionQueue] Finished: FinishCardPlayAction_1
+[2026.11.12-16.07.43:674][592]LogTemp: [ActionQueue] Empty. Resolution actions executed=3.
+[2026.11.12-16.07.43:674][592]LogTemp: [Battle] ActionQueue empty. Resolving post-queue battle flow. State=2
+[2026.11.12-16.07.43:677][592]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=6 State=2 PresentationAvailable=true
+[2026.11.12-16.07.44:730][653]LogTemp: [ActionQueue] AddBatchToBack: Count=1 Pending=1
+[2026.11.12-16.07.44:730][653]LogTemp: [Battle] RequestPlayCard accepted for resolution: BurningPact#10.
+[2026.11.12-16.07.44:730][653]LogTemp: [ActionQueue] Execute: PlayCardAction_2 Remaining=0 ResolutionCount=1/10000
+[2026.11.12-16.07.44:730][653]LogTemp: [Deck] Moved BurningPact#10 from Hand to PlayArea.
+[2026.11.12-16.07.44:730][653]LogTemp: [Deck] AfterBeginPlay: Draw=4 [Defend#3, Defend#2, Defend#8, Defend#1] Hand=3 [Warcry#9, SeeingRed#5, Defend#6] Discard=0 [] Exhaust=0 [] Play=1 [BurningPact#10] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.07.44:730][653]LogTemp: [Battle] Energy spent: Amount=1 Energy=6/10
+[2026.11.12-16.07.44:730][653]LogTemp: [ActionQueue] AddBatchToBack: Count=3 Pending=3
+[2026.11.12-16.07.44:730][653]LogTemp: [ActionQueue] Finished: PlayCardAction_2
+[2026.11.12-16.07.44:730][653]LogTemp: [ActionQueue] Execute: DeferredSelectionAction_0 Remaining=2 ResolutionCount=2/10000
+[2026.11.12-16.07.44:730][653]LogTemp: [ActionQueue] AddBatchToFront: Count=1 Pending=3
+[2026.11.12-16.07.44:730][653]LogTemp: [ActionQueue] Finished: DeferredSelectionAction_0
+[2026.11.12-16.07.44:730][653]LogTemp: [ActionQueue] Execute: SelectionRequestAction_0 Remaining=2 ResolutionCount=3/10000
+[2026.11.12-16.07.44:732][653]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=7 State=2 PresentationAvailable=true
+[2026.11.12-16.08.06:972][873]LogTemp: [ActionQueue] AddBatchToFront: Count=1 Pending=3
+[2026.11.12-16.08.06:972][873]LogTemp: [ActionQueue] Finished: SelectionRequestAction_0
+[2026.11.12-16.08.06:973][873]LogTemp: [ActionQueue] Execute: ExhaustCardAction_0 Remaining=2 ResolutionCount=4/10000
+[2026.11.12-16.08.06:973][873]LogTemp: [Deck] Exhausted exact target Defend#6 from Hand to ExhaustPile.
+[2026.11.12-16.08.06:973][873]LogTemp: [Deck] AfterTargetedExhaust: Draw=4 [Defend#3, Defend#2, Defend#8, Defend#1] Hand=2 [Warcry#9, SeeingRed#5] Discard=0 [] Exhaust=1 [Defend#6] Play=1 [BurningPact#10] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.08.06:973][873]LogTemp: [ActionQueue] Finished: ExhaustCardAction_0
+[2026.11.12-16.08.06:973][873]LogTemp: [ActionQueue] Execute: ExecuteStatusReactionAction_0 Remaining=3 ResolutionCount=5/10000
+[2026.11.12-16.08.06:973][873]LogTemp: [ActionQueue] AddBatchToFront: Count=1 Pending=4
+[2026.11.12-16.08.06:973][873]LogTemp: [ActionQueue] Finished: ExecuteStatusReactionAction_0
+[2026.11.12-16.08.06:974][873]LogTemp: [ActionQueue] Execute: GainBlockAction_0 Remaining=3 ResolutionCount=6/10000
+[2026.11.12-16.08.06:974][873]LogTemp: [ActionQueue] Finished: GainBlockAction_0
+[2026.11.12-16.08.06:974][873]LogTemp: [ActionQueue] Execute: ExecuteStatusReactionAction_1 Remaining=2 ResolutionCount=7/10000
+[2026.11.12-16.08.06:974][873]LogTemp: [ActionQueue] AddBatchToFront: Count=1 Pending=3
+[2026.11.12-16.08.06:974][873]LogTemp: [ActionQueue] Finished: ExecuteStatusReactionAction_1
+[2026.11.12-16.08.06:974][873]LogTemp: [ActionQueue] Execute: DrawCardsAction_2 Remaining=2 ResolutionCount=8/10000
+[2026.11.12-16.08.06:974][873]LogTemp: [ActionQueue] AddBatchToFront: Count=1 Pending=3
+[2026.11.12-16.08.06:974][873]LogTemp: [ActionQueue] Finished: DrawCardsAction_2
+[2026.11.12-16.08.06:974][873]LogTemp: [ActionQueue] Execute: DrawCardAction_6 Remaining=2 ResolutionCount=9/10000
+[2026.11.12-16.08.06:974][873]LogTemp: [Deck] Drew Defend#1 from DrawPile to Hand.
+[2026.11.12-16.08.06:974][873]LogTemp: [Deck] AfterDraw: Draw=3 [Defend#3, Defend#2, Defend#8] Hand=3 [Warcry#9, SeeingRed#5, Defend#1] Discard=0 [] Exhaust=1 [Defend#6] Play=1 [BurningPact#10] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.08.06:974][873]LogTemp: [ActionQueue] Finished: DrawCardAction_6
+[2026.11.12-16.08.06:974][873]LogTemp: [ActionQueue] Execute: DrawCardsAction_1 Remaining=1 ResolutionCount=10/10000
+[2026.11.12-16.08.06:974][873]LogTemp: [ActionQueue] AddBatchToFront: Count=2 Pending=3
+[2026.11.12-16.08.06:974][873]LogTemp: [ActionQueue] Finished: DrawCardsAction_1
+[2026.11.12-16.08.06:974][873]LogTemp: [ActionQueue] Execute: DrawCardAction_7 Remaining=2 ResolutionCount=11/10000
+[2026.11.12-16.08.06:974][873]LogTemp: [Deck] Drew Defend#8 from DrawPile to Hand.
+[2026.11.12-16.08.06:974][873]LogTemp: [Deck] AfterDraw: Draw=2 [Defend#3, Defend#2] Hand=4 [Warcry#9, SeeingRed#5, Defend#1, Defend#8] Discard=0 [] Exhaust=1 [Defend#6] Play=1 [BurningPact#10] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.08.06:974][873]LogTemp: [ActionQueue] Finished: DrawCardAction_7
+[2026.11.12-16.08.06:974][873]LogTemp: [ActionQueue] Execute: DrawCardAction_8 Remaining=1 ResolutionCount=12/10000
+[2026.11.12-16.08.06:974][873]LogTemp: [Deck] Drew Defend#2 from DrawPile to Hand.
+[2026.11.12-16.08.06:974][873]LogTemp: [Deck] AfterDraw: Draw=1 [Defend#3] Hand=5 [Warcry#9, SeeingRed#5, Defend#1, Defend#8, Defend#2] Discard=0 [] Exhaust=1 [Defend#6] Play=1 [BurningPact#10] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.08.06:974][873]LogTemp: [ActionQueue] Finished: DrawCardAction_8
+[2026.11.12-16.08.06:975][873]LogTemp: [ActionQueue] Execute: FinishCardPlayAction_2 Remaining=0 ResolutionCount=13/10000
+[2026.11.12-16.08.06:975][873]LogTemp: [Deck] Finished BurningPact#10: PlayArea -> DiscardPile.
+[2026.11.12-16.08.06:975][873]LogTemp: [Deck] AfterFinishPlay: Draw=1 [Defend#3] Hand=5 [Warcry#9, SeeingRed#5, Defend#1, Defend#8, Defend#2] Discard=1 [BurningPact#10] Exhaust=1 [Defend#6] Play=0 [] Removed=2 [FeelNoPain#4, DarkEmbrace#7] | DrawPile order is bottom -> top.
+[2026.11.12-16.08.06:975][873]LogTemp: [ActionQueue] Finished: FinishCardPlayAction_2
+[2026.11.12-16.08.06:975][873]LogTemp: [ActionQueue] Empty. Resolution actions executed=13.
+[2026.11.12-16.08.06:975][873]LogTemp: [Battle] ActionQueue empty. Resolving post-queue battle flow. State=2
+[2026.11.12-16.08.06:976][874]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=8 State=2 PresentationAvailable=true

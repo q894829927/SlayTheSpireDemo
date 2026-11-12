@@ -1,7 +1,9 @@
 # Wave 1D 第 4 步验收记录
 
+2026-11-13 更新：本页保留第 4 步当时证据；连续动画待办已在[第 6 步](../step6/README.md)通过 MCP 操作和录像补验关闭，Wave 1D 已封板。
+
 验证基线：`02acef2187b3800cf7b2362a42f767d80e92501b` + 本批提交。
-实现提交可用 `git log -1 --format=%H -- Source/SlayTheSpireDemoTests/Private/CardExpansionWave1DPowerContentTests.cpp` 查询。
+实现提交：`b4dd547f7cc8ad303ea0910f7f49e57117724574`。
 实际地图：`/Game/SlayTheSpireDemo/Maps/L_Battle_RuinedCitadel`，生产 Native HUD，普通 PIE；截图 1727×1087。
 原有用户 HUD 修改随验证会话载入，SHA-256 为 `F896F7B59A91D4EC86AD73973451E19012B7523EE7D1D1ECEE2B570894E20F81`，未改写或提交。
 

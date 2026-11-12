@@ -2,11 +2,11 @@
 
 日期：**2026-11-12**。分支：`main`。契约核对基线：`75dee0eb30b037d9024e59163c170454b9b98c5e`。
 
-状态：**第 1–4 步实现完成；第 5 步组合自动化及 MCP 可覆盖的生产地图检查通过；鼠标按钮与连续动画观感 USER ACTION REQUIRED；第 6 步未开始，Wave 1D 未封板。**
+状态：**2026-11-13 六步完成，Wave 1D COMPLETE／VALIDATED／SEALED。** 实现及最终 PIE HEAD：`edbb11eab71f2bd0494b82d9a670bd127b4fcdca`；封板证据见[第 6 步记录](references/wave1d/step6/README.md)。
 
 本文件依据用户本轮六步计划，定义 Wave 1D 的接口、行为、迁移顺序及验收门槛。
 它取代 [Wave 1 调度修订](IroncladCardArchitecturePlanWave1Amendment.md) 中 Wave 1D 尚未授权的旧状态，
-不重开 C1、G6、G9 的有效封板证据。第 1–4 步为 `b3449ff`、`288cc36`、`02acef2`、`b4dd547`；能力数值规则批为 `354fadb`，当前批次为第 5 步。
+不重开 C1、G6、G9 的有效封板证据。第 1–4 步为 `b3449ff`、`288cc36`、`02acef2`、`b4dd547`；能力数值规则批为 `354fadb`，第 5 步为 `ab987bf`。普通构建失败返回与能力组合描述分别完成于 `fed8aa3`、`edbb11e`。
 
 ## 1. 目标与范围
 
@@ -241,7 +241,7 @@ G9 排队、结束回合、Skip、替换和恢复沿用既有身份、历史及�
 
 ### 第 5 步组合验收清单
 
-自动通过条件已满足；MCP 实际执行结果与剩余用户步骤见[第 5 步验收记录](references/wave1d/step5/README.md)。
+自动通过条件已满足；MCP 组合结果见[第 5 步验收记录](references/wave1d/step5/README.md)，鼠标与连续动画补验见[第 6 步记录](references/wave1d/step6/README.md)。
 
 | 场景 | 自动通过条件 | PIE 观察重点（MCP 优先，缺口交用户） |
 | --- | --- | --- |
@@ -377,13 +377,13 @@ Dispatcher 同步构建期间保持上下文、候选及前序批次的 GC 引�
 | 连续动画观感 | 截图只能证明采样时刻；工具无连续录屏接口，本机窗口录屏得到黑屏，保留以下用户检查 |
 
 证据和精确卡组见 [第 4 步验收记录](references/wave1d/step4/README.md)。临时地图配置已恢复，任务 PIE／observer／编辑器均已退出。
-第 4 步当时独立本地提交，不 push；第 5 步结果现见第 13 节，第 6 步未开始。
+第 4 步当时独立本地提交，不 push；第 5 步结果见第 13 节，最终补验与封板见第 14 节。
 
-### USER ACTION REQUIRED — 连续动画观感
+### 原 USER ACTION REQUIRED — 连续动画观感（已关闭）
 
 仅需补看卡牌离场与反应抽牌的全过程是否出现闪回、重复牌或中断；数值、卡面和输入链无需重验。
 未覆盖原因、验证版本、完整资产路径、固定卡组、操作与通过条件见 [具体步骤](references/wave1d/step4/README.md#待用户检查连续动画观感)。
-此项未回执前，第 4 步不标记全面 VALIDATED，Wave 1D 不封板。
+当时未取得完整过程证据，保持待验；2026-11-13 已由 MCP 操作及连续录像补验通过，见第 14 节。
 
 ## 12. 能力数值总规则补充
 
@@ -391,7 +391,7 @@ Dispatcher 同步构建期间保持上下文、候选及前序批次的 GC 引�
 根 `AGENTS.md` 和 `Architecture.md` 已记录总规则。本批运行时代码及资产与 `b4dd547` 一致。
 补充 `FixedBlockIgnoresExternalModifiers`，真实卡牌基础／升级叠加在敏捷 5 与脆弱 1 并存时仍获得 6／7 格挡，普通防御为 7。
 规定工程生成、构建和 MCP 聚焦 3／3 通过，详见 [Validation](Validation.md#2026-11-12-能力牌数值规则与补充回归)。
-规则批完成后接续第 5 步，结果见下节；第 6 步未开始。
+规则批完成后接续第 5 步，结果见下节；第 6 步结果见第 14 节。
 
 ## 13. 第 5 步组合验收结果
 
@@ -401,6 +401,20 @@ Dispatcher 同步构建期间保持上下文、候选及前序批次的 GC 引�
 MCP 已在生产地图完成双能力与选择链、空牌库、跨洗牌、满手牌、日晷阈值／算盘、多选并行采样、G9 排队与结束回合，以及播放中 Skip 后恢复出牌。
 只新增测试及证据，运行时代码、生产资产未改。地图临时配置恢复，任务 PIE／observer／编辑器退出。
 
-**USER ACTION REQUIRED**：确认／结束按钮的真实鼠标点击、连续动画观感。MCP 本会话按钮单击未提交，Enter 路径已完成；连续采样尚需完整过程观察。
+**当时保留的 USER ACTION REQUIRED**：确认／结束按钮的真实鼠标点击、连续动画观感。MCP 当次会话按钮单击未提交，Enter 路径已完成；连续采样尚需完整过程观察。
 配置、证据与中文操作步骤统一在[第 5 步验收记录](references/wave1d/step5/README.md#user-action-required--鼠标按钮与连续动画)，并合并覆盖第 4 步保留的观感门槛。
-本批完成独立本地提交，不 push；未取得回执前不执行第 6 步封板。
+本批完成独立本地提交，不 push；上述待办已在第 6 步补验关闭。
+
+## 14. 第 6 步汇总与封板
+
+2026-11-13，`main`，实现及最终生产 PIE HEAD 为 `edbb11eab71f2bd0494b82d9a670bd127b4fcdca`。
+构建配置为 UE 5.8 `Development Editor | Win64`；最新规定生成／最终构建通过，已有有效自动化、资产保存重载及 PIE 证据按受影响范围复用。
+
+本次 MCP 补验鼠标确认、鼠标结束回合、两张能力离场、Burning Pact／Warcry、洗牌和多选穿插抽牌。
+通过现有 FFmpeg `gfxcapture` 取得覆盖操作前至恢复后的连续录像，并核对状态、身份、日志及移动过程；第 4／5 步原有工具缺口全部关闭。
+临时地图、选择数与后台节流配置恢复，任务 PIE／observer／编辑器退出；生产代码和资产未改。
+
+用户已确认的能力固定收益、累计描述、组合描述和 Status 队首／Relic 队尾均保留。本轮无新增用户观感回执，无剩余 `USER ACTION REQUIRED`。
+精确版本、测试范围、录像、状态和用户反馈汇总见[封板记录](references/wave1d/step6/README.md)。
+
+**Wave 1D COMPLETE／VALIDATED／SEALED。** 本批独立本地封板 commit，不 push；Sentinel、Card Trigger Source 及其他独立机制不随本次封板展开。

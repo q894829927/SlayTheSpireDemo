@@ -1,0 +1,768 @@
+{
+  "date": "2026-11-13",
+  "branch": "main",
+  "head": "edbb11eab71f2bd0494b82d9a670bd127b4fcdca",
+  "map": "/Game/SlayTheSpireDemo/Maps/L_Battle_RuinedCitadel",
+  "states": {
+    "pie-start": {
+      "inputLocked": false,
+      "interactionState": "Idle",
+      "energy": 10,
+      "draw": 4,
+      "discard": 0,
+      "exhaust": 0,
+      "hp": 80,
+      "block": 0,
+      "hand": [
+        {
+          "runtimeId": 4,
+          "cardId": "FeelNoPain"
+        },
+        {
+          "runtimeId": 7,
+          "cardId": "DarkEmbrace"
+        },
+        {
+          "runtimeId": 10,
+          "cardId": "BurningPact"
+        },
+        {
+          "runtimeId": 9,
+          "cardId": "Warcry"
+        },
+        {
+          "runtimeId": 5,
+          "cardId": "SeeingRed"
+        },
+        {
+          "runtimeId": 6,
+          "cardId": "Defend"
+        }
+      ],
+      "statuses": [],
+      "relics": [
+        {
+          "relicId": "Sundial",
+          "counter": 0
+        },
+        {
+          "relicId": "Abacus",
+          "counter": 0
+        }
+      ]
+    },
+    "pie-bp-mouse": {
+      "inputLocked": false,
+      "interactionState": "Idle",
+      "energy": 6,
+      "draw": 1,
+      "discard": 1,
+      "exhaust": 1,
+      "hp": 80,
+      "block": 3,
+      "hand": [
+        {
+          "runtimeId": 9,
+          "cardId": "Warcry"
+        },
+        {
+          "runtimeId": 5,
+          "cardId": "SeeingRed"
+        },
+        {
+          "runtimeId": 1,
+          "cardId": "Defend"
+        },
+        {
+          "runtimeId": 8,
+          "cardId": "Defend"
+        },
+        {
+          "runtimeId": 2,
+          "cardId": "Defend"
+        }
+      ],
+      "statuses": [
+        {
+          "statusId": "FeelNoPain",
+          "amount": 3,
+          "description": "每消耗一张牌，获得 3 格挡。"
+        },
+        {
+          "statusId": "DarkEmbrace",
+          "amount": 1,
+          "description": "每消耗一张牌，抽 1 张牌。"
+        }
+      ],
+      "relics": [
+        {
+          "relicId": "Sundial",
+          "counter": 0
+        },
+        {
+          "relicId": "Abacus",
+          "counter": 0
+        }
+      ]
+    },
+    "pie-warcry-choice": {
+      "inputLocked": true,
+      "interactionState": "Resolving",
+      "energy": 6,
+      "draw": 0,
+      "discard": 1,
+      "exhaust": 1,
+      "hp": 80,
+      "block": 3,
+      "hand": [
+        {
+          "runtimeId": 5,
+          "cardId": "SeeingRed"
+        },
+        {
+          "runtimeId": 1,
+          "cardId": "Defend"
+        },
+        {
+          "runtimeId": 8,
+          "cardId": "Defend"
+        },
+        {
+          "runtimeId": 2,
+          "cardId": "Defend"
+        },
+        {
+          "runtimeId": 3,
+          "cardId": "Defend"
+        }
+      ],
+      "statuses": [
+        {
+          "statusId": "FeelNoPain",
+          "amount": 3,
+          "description": "每消耗一张牌，获得 3 格挡。"
+        },
+        {
+          "statusId": "DarkEmbrace",
+          "amount": 1,
+          "description": "每消耗一张牌，抽 1 张牌。"
+        }
+      ],
+      "relics": [
+        {
+          "relicId": "Sundial",
+          "counter": 0
+        },
+        {
+          "relicId": "Abacus",
+          "counter": 0
+        }
+      ]
+    },
+    "pie-warcry-mouse": {
+      "inputLocked": false,
+      "interactionState": "Idle",
+      "energy": 6,
+      "draw": 0,
+      "discard": 1,
+      "exhaust": 2,
+      "hp": 80,
+      "block": 6,
+      "hand": [
+        {
+          "runtimeId": 5,
+          "cardId": "SeeingRed"
+        },
+        {
+          "runtimeId": 1,
+          "cardId": "Defend"
+        },
+        {
+          "runtimeId": 8,
+          "cardId": "Defend"
+        },
+        {
+          "runtimeId": 2,
+          "cardId": "Defend"
+        },
+        {
+          "runtimeId": 3,
+          "cardId": "Defend"
+        }
+      ],
+      "statuses": [
+        {
+          "statusId": "FeelNoPain",
+          "amount": 3,
+          "description": "每消耗一张牌，获得 3 格挡。"
+        },
+        {
+          "statusId": "DarkEmbrace",
+          "amount": 1,
+          "description": "每消耗一张牌，抽 1 张牌。"
+        }
+      ],
+      "relics": [
+        {
+          "relicId": "Sundial",
+          "counter": 0
+        },
+        {
+          "relicId": "Abacus",
+          "counter": 0
+        }
+      ]
+    },
+    "pie-shuffle": {
+      "inputLocked": false,
+      "interactionState": "Idle",
+      "energy": 7,
+      "draw": 0,
+      "discard": 0,
+      "exhaust": 3,
+      "hp": 80,
+      "block": 15,
+      "hand": [
+        {
+          "runtimeId": 1,
+          "cardId": "Defend"
+        },
+        {
+          "runtimeId": 8,
+          "cardId": "Defend"
+        },
+        {
+          "runtimeId": 2,
+          "cardId": "Defend"
+        },
+        {
+          "runtimeId": 3,
+          "cardId": "Defend"
+        },
+        {
+          "runtimeId": 10,
+          "cardId": "BurningPact"
+        }
+      ],
+      "statuses": [
+        {
+          "statusId": "FeelNoPain",
+          "amount": 3,
+          "description": "每消耗一张牌，获得 3 格挡。"
+        },
+        {
+          "statusId": "DarkEmbrace",
+          "amount": 1,
+          "description": "每消耗一张牌，抽 1 张牌。"
+        }
+      ],
+      "relics": [
+        {
+          "relicId": "Sundial",
+          "counter": 1
+        },
+        {
+          "relicId": "Abacus",
+          "counter": 0
+        }
+      ]
+    },
+    "pie-before-endturn": {
+      "inputLocked": false,
+      "interactionState": "Idle",
+      "energy": 6,
+      "draw": 0,
+      "discard": 1,
+      "exhaust": 4,
+      "hp": 80,
+      "block": 18,
+      "hand": [
+        {
+          "runtimeId": 8,
+          "cardId": "Defend"
+        },
+        {
+          "runtimeId": 2,
+          "cardId": "Defend"
+        },
+        {
+          "runtimeId": 3,
+          "cardId": "Defend"
+        }
+      ],
+      "statuses": [
+        {
+          "statusId": "FeelNoPain",
+          "amount": 3,
+          "description": "每消耗一张牌，获得 3 格挡。"
+        },
+        {
+          "statusId": "DarkEmbrace",
+          "amount": 1,
+          "description": "每消耗一张牌，抽 1 张牌。"
+        }
+      ],
+      "relics": [
+        {
+          "relicId": "Sundial",
+          "counter": 1
+        },
+        {
+          "relicId": "Abacus",
+          "counter": 0
+        }
+      ]
+    },
+    "pie-endturn-final": {
+      "inputLocked": false,
+      "interactionState": "Idle",
+      "energy": 10,
+      "draw": 2,
+      "discard": 0,
+      "exhaust": 4,
+      "hp": 80,
+      "block": 6,
+      "hand": [
+        {
+          "runtimeId": 8,
+          "cardId": "Defend"
+        },
+        {
+          "runtimeId": 10,
+          "cardId": "BurningPact"
+        }
+      ],
+      "statuses": [
+        {
+          "statusId": "FeelNoPain",
+          "amount": 3,
+          "description": "每消耗一张牌，获得 3 格挡。"
+        },
+        {
+          "statusId": "DarkEmbrace",
+          "amount": 1,
+          "description": "每消耗一张牌，抽 1 张牌。"
+        }
+      ],
+      "relics": [
+        {
+          "relicId": "Sundial",
+          "counter": 2
+        },
+        {
+          "relicId": "Abacus",
+          "counter": 0
+        }
+      ]
+    },
+    "pie-multi-before": {
+      "inputLocked": true,
+      "interactionState": "Resolving",
+      "energy": 6,
+      "draw": 4,
+      "discard": 0,
+      "exhaust": 0,
+      "hp": 80,
+      "block": 0,
+      "hand": [
+        {
+          "runtimeId": 9,
+          "cardId": "Defend"
+        },
+        {
+          "runtimeId": 5,
+          "cardId": "SeeingRed"
+        },
+        {
+          "runtimeId": 6,
+          "cardId": "Defend"
+        }
+      ],
+      "statuses": [
+        {
+          "statusId": "FeelNoPain",
+          "amount": 3,
+          "description": "每消耗一张牌，获得 3 格挡。"
+        },
+        {
+          "statusId": "DarkEmbrace",
+          "amount": 1,
+          "description": "每消耗一张牌，抽 1 张牌。"
+        }
+      ],
+      "relics": []
+    },
+    "pie-multi-final": {
+      "inputLocked": false,
+      "interactionState": "Idle",
+      "energy": 6,
+      "draw": 0,
+      "discard": 1,
+      "exhaust": 2,
+      "hp": 80,
+      "block": 6,
+      "hand": [
+        {
+          "runtimeId": 5,
+          "cardId": "SeeingRed"
+        },
+        {
+          "runtimeId": 1,
+          "cardId": "Defend"
+        },
+        {
+          "runtimeId": 8,
+          "cardId": "Defend"
+        },
+        {
+          "runtimeId": 2,
+          "cardId": "Defend"
+        },
+        {
+          "runtimeId": 3,
+          "cardId": "Defend"
+        }
+      ],
+      "statuses": [
+        {
+          "statusId": "FeelNoPain",
+          "amount": 3,
+          "description": "每消耗一张牌，获得 3 格挡。"
+        },
+        {
+          "statusId": "DarkEmbrace",
+          "amount": 1,
+          "description": "每消耗一张牌，抽 1 张牌。"
+        }
+      ],
+      "relics": []
+    },
+    "pie-bp-continuous-final": {
+      "inputLocked": false,
+      "interactionState": "Idle",
+      "energy": 6,
+      "draw": 1,
+      "discard": 1,
+      "exhaust": 1,
+      "hp": 80,
+      "block": 3,
+      "hand": [
+        {
+          "runtimeId": 9,
+          "cardId": "Warcry"
+        },
+        {
+          "runtimeId": 5,
+          "cardId": "SeeingRed"
+        },
+        {
+          "runtimeId": 1,
+          "cardId": "Defend"
+        },
+        {
+          "runtimeId": 8,
+          "cardId": "Defend"
+        },
+        {
+          "runtimeId": 2,
+          "cardId": "Defend"
+        }
+      ],
+      "statuses": [
+        {
+          "statusId": "FeelNoPain",
+          "amount": 3,
+          "description": "每消耗一张牌，获得 3 格挡。"
+        },
+        {
+          "statusId": "DarkEmbrace",
+          "amount": 1,
+          "description": "每消耗一张牌，抽 1 张牌。"
+        }
+      ],
+      "relics": [
+        {
+          "relicId": "Sundial",
+          "counter": 0
+        },
+        {
+          "relicId": "Abacus",
+          "counter": 0
+        }
+      ]
+    }
+  },
+  "configuration": {
+    "pie-fixture": {
+      "debugStartingRelics": [
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Relics/DA_Relic_Sundial.DA_Relic_Sundial"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Relics/DA_Relic_Abacus.DA_Relic_Abacus"
+        }
+      ],
+      "openingHandDrawCount": 6,
+      "deckDebugSeed": 1337,
+      "debugStartingDeck": [
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Defend.DA_Card_Defend"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Defend.DA_Card_Defend"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Defend.DA_Card_Defend"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/powers/DA_Card_FeelNoPain.DA_Card_FeelNoPain"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_SeeingRed.DA_Card_SeeingRed"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Defend.DA_Card_Defend"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/powers/DA_Card_DarkEmbrace.DA_Card_DarkEmbrace"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Defend.DA_Card_Defend"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Warcry.DA_Card_Warcry"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_BurningPact.DA_Card_BurningPact"
+        }
+      ],
+      "maxEnergy": 10,
+      "playerTurnDrawCount": 2
+    },
+    "pie-multi-fixture": {
+      "debugStartingRelics": [],
+      "openingHandDrawCount": 6,
+      "deckDebugSeed": 1337,
+      "debugStartingDeck": [
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Defend.DA_Card_Defend"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Defend.DA_Card_Defend"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Defend.DA_Card_Defend"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/powers/DA_Card_FeelNoPain.DA_Card_FeelNoPain"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_SeeingRed.DA_Card_SeeingRed"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Defend.DA_Card_Defend"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/powers/DA_Card_DarkEmbrace.DA_Card_DarkEmbrace"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Defend.DA_Card_Defend"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Defend.DA_Card_Defend"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_BurningPact.DA_Card_BurningPact"
+        }
+      ],
+      "maxEnergy": 10,
+      "playerTurnDrawCount": 2
+    },
+    "editor-original": {
+      "debugStartingDeck": [
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Defend.DA_Card_Defend"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Attacks/DA_Card_PommelStrike.DA_Card_PommelStrike"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Attacks/DA_Card_Uppercut.DA_Card_Uppercut"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Attacks/DA_Card_Strike.DA_Card_Strike"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/powers/DA_Card_Inflame.DA_Card_Inflame"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Attacks/DA_Card_PommelStrike.DA_Card_PommelStrike"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Attacks/DA_Card_TwinStrike.DA_Card_TwinStrike"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_SeeingRed.DA_Card_SeeingRed"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_BurningPact.DA_Card_BurningPact"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_TrueGrit.DA_Card_TrueGrit"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Warcry.DA_Card_Warcry"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/powers/DA_Card_FeelNoPain.DA_Card_FeelNoPain"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/powers/DA_Card_DarkEmbrace.DA_Card_DarkEmbrace"
+        }
+      ],
+      "debugStartingRelics": [
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Relics/DA_Relic_Sundial.DA_Relic_Sundial"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Relics/DA_Relic_Abacus.DA_Relic_Abacus"
+        }
+      ],
+      "deckDebugSeed": 133,
+      "openingHandDrawCount": 5,
+      "playerTurnDrawCount": 5,
+      "maxEnergy": 5
+    },
+    "editor-restored": {
+      "debugStartingDeck": [
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Defend.DA_Card_Defend"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Attacks/DA_Card_PommelStrike.DA_Card_PommelStrike"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Attacks/DA_Card_Uppercut.DA_Card_Uppercut"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Attacks/DA_Card_Strike.DA_Card_Strike"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/powers/DA_Card_Inflame.DA_Card_Inflame"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Attacks/DA_Card_PommelStrike.DA_Card_PommelStrike"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Attacks/DA_Card_TwinStrike.DA_Card_TwinStrike"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_SeeingRed.DA_Card_SeeingRed"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_BurningPact.DA_Card_BurningPact"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_TrueGrit.DA_Card_TrueGrit"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Warcry.DA_Card_Warcry"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/powers/DA_Card_FeelNoPain.DA_Card_FeelNoPain"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/powers/DA_Card_DarkEmbrace.DA_Card_DarkEmbrace"
+        }
+      ],
+      "debugStartingRelics": [
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Relics/DA_Relic_Sundial.DA_Relic_Sundial"
+        },
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Relics/DA_Relic_Abacus.DA_Relic_Abacus"
+        }
+      ],
+      "deckDebugSeed": 133,
+      "openingHandDrawCount": 5,
+      "playerTurnDrawCount": 5,
+      "maxEnergy": 5
+    },
+    "bp-select-original": {
+      "baseSelectionCount": 1,
+      "upgradedSelectionCount": 1
+    },
+    "bp-select-restored": {
+      "baseSelectionCount": 1,
+      "upgradedSelectionCount": 1
+    },
+    "performance-original": {
+      "bThrottleCPUWhenNotForeground": true
+    },
+    "performance-restored": {
+      "bThrottleCPUWhenNotForeground": true
+    }
+  },
+  "recordings": [
+    {
+      "stream": {
+        "width": 1490,
+        "height": 972,
+        "avg_frame_rate": "221/8",
+        "nb_frames": "221"
+      },
+      "file": "bp-continuous.mp4",
+      "duration": "8.000000"
+    },
+    {
+      "stream": {
+        "width": 1490,
+        "height": 972,
+        "avg_frame_rate": "6480/239",
+        "nb_frames": "216"
+      },
+      "file": "warcry-mouse.mp4",
+      "duration": "7.966667"
+    },
+    {
+      "stream": {
+        "width": 1490,
+        "height": 972,
+        "avg_frame_rate": "6570/239",
+        "nb_frames": "219"
+      },
+      "file": "shuffle.mp4",
+      "duration": "7.966667"
+    },
+    {
+      "stream": {
+        "width": 1490,
+        "height": 972,
+        "avg_frame_rate": "55/2",
+        "nb_frames": "220"
+      },
+      "file": "multi-exhaust.mp4",
+      "duration": "8.000000"
+    },
+    {
+      "stream": {
+        "width": 1490,
+        "height": 972,
+        "avg_frame_rate": "6570/239",
+        "nb_frames": "219"
+      },
+      "file": "endturn-mouse.mp4",
+      "duration": "7.966667"
+    },
+    {
+      "stream": {
+        "width": 1490,
+        "height": 972,
+        "avg_frame_rate": "221/8",
+        "nb_frames": "221"
+      },
+      "file": "power-departures.mp4",
+      "duration": "8.000000"
+    }
+  ]
+}
