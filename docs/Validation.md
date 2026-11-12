@@ -1,5 +1,17 @@
 # Validation
 
+## 2026-11-12 能力牌数值规则与补充回归
+
+基线：`b4dd547f7cc8ad303ea0910f7f49e57117724574`。用户明确能力效果不受力量、敏捷、脆弱等外部数值修饰；运行时代码和资产保留基线实现。本批更新总规则与回归测试。
+
+- UE 5.8 bundled .NET 工程生成 **4.74 s**、Development Editor Win64 构建 **36.60 s**，通过。日志：`Saved/Logs/Wave1DPowerRuleProjectFiles.log`、`Saved/Logs/Wave1DPowerRuleBuild.log`。
+- 新编辑器进程通过现有 UE MCP 执行 **3／3 通过，0 错误、0 警告**，耗时 0.0644 s。
+- `Wave1D.Content.FixedBlockIgnoresExternalModifiers`：真实出牌、基础／升级叠加，敏捷 5 单独存在或与脆弱 1 并存时，能力仍得 6／7；普通防御预览与结算为 10／7。
+- `Wave1D.Content.SavedAssetContracts`：新进程载入真实资产，固定格挡配置与中文描述正确。
+- `Wave1D.Effects.ReactionModifierPolicy`：固定数值策略冻结、零值 Action 和普通出牌隔离保持。上述用例均以 `SlayTheSpireDemo.CardExpansion.` 为完整前缀。
+
+结果文件：[MCP 自动化结果](references/wave1d/power-rule/automation.json)。本批无新增 PIE 门槛，组合 PIE 接入第 5 步。此前连续动画观感 `USER ACTION REQUIRED` 保留。
+
 ## 2026-11-12 Wave 1D 第 4 步（内容及 MCP PIE）
 
 基线 HEAD：`02acef2187b3800cf7b2362a42f767d80e92501b`，分支 `main`，加本批改动。

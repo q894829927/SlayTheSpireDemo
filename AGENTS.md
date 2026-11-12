@@ -85,6 +85,11 @@ Prefer reusable Actions, typed Modifiers, Events, Triggers and data composition.
 
 Do not introduce speculative frameworks, dependencies or future-phase mechanisms without a concrete implemented need. In particular, do not introduce a universal modifier context, a persistent Trigger Registry, premature GAS migration, or model a Relic/Keyword as a Status.
 
+### 能力牌数值规则
+
+能力牌（Power）自身效果及其施加的持续能力反应，数值由该能力的配置、升级和累计施加量决定，不受力量、敏捷、脆弱等外部数值修饰。
+通过通用 Effect／Action 配置表达该规则，不按具体 CardId／StatusId 特判。
+
 ## Gameplay and Presentation
 
 Gameplay commits immutable Presentation Records and continues independently. Presentation may lock UI input for readability, but never blocks Gameplay or owns its state. Presentation failure, timeout, skip, missing callback or disablement must not request a Gameplay `ResolutionFault`.

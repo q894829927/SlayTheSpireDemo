@@ -1,0 +1,30 @@
+{
+  "tests": [
+    {
+      "name": "SlayTheSpireDemo.CardExpansion.Wave1D.Content.FixedBlockIgnoresExternalModifiers",
+      "state": "Success",
+      "duration": 0.03238540142774582,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.CardExpansion.Wave1D.Content.SavedAssetContracts",
+      "state": "Success",
+      "duration": 0.01185549795627594,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.CardExpansion.Wave1D.Effects.ReactionModifierPolicy",
+      "state": "Success",
+      "duration": 0.020138900727033615,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "passed": 3,
+  "failed": 0,
+  "skipped": 0,
+  "total": 3,
+  "duration": 0.06437979638576508
+}

@@ -266,6 +266,8 @@ Ratio arithmetic uses explicit integer numerator/denominator, safe intermediates
 
 `FBlockSpec.bApplyModifiers` defaults to true. A fixed-value Block reaction can opt out through `UGainBlockCardEffect.bReactionAffectedByModifiers`; the choice is captured by the Action alongside its base value. The same pipeline still clamps the result, and the same Action owns commit and Presentation. Ordinary card play and preview retain modifiers.
 
+能力牌（Power）自身效果及其持续能力反应的数值，按自身配置、升级和累计施加量解析，不参与力量、敏捷、脆弱等外部数值修饰。无惧疼痛通过上述固定格挡配置执行此规则；普通防御继续经过完整修饰管线。
+
 ## 5. Events and Triggers
 
 A BattleEvent is a short-lived immutable-by-contract value fact. Dispatch/Trigger code must not cache its references.

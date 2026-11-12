@@ -258,12 +258,12 @@ bool FWave1DPowerLifetimeTest::RunTest(const FString& Parameters)
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FWave1DPowerDexterityTest,
-	"SlayTheSpireDemo.CardExpansion.Wave1D.Content.FixedBlockIgnoresDexterity",
+	"SlayTheSpireDemo.CardExpansion.Wave1D.Content.FixedBlockIgnoresExternalModifiers",
 	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
 
 bool FWave1DPowerDexterityTest::RunTest(const FString& Parameters)
 {
-	for (const bool bUpgrade : {false, true})
+	for (const bool bUpgrade : {false, true}) for (const bool bFrailty : {false, true})
 	{
 		FFixture F(ECardTargetType::Self);
 		UCardData* Power = LoadCard(TEXT("powers"), TEXT("FeelNoPain"));
@@ -287,16 +287,28 @@ bool FWave1DPowerDexterityTest::RunTest(const FString& Parameters)
 		UBattleActionQueue* Queue = F.Battle->GetActionQueueForTesting();
 		UApplyStatusAction* Apply = NewObject<UApplyStatusAction>(Queue);
 		Apply->Initialize(F.Battle, F.Player, F.Player, Dexterity, 5);
-		if (!Queue->AddToBack(Apply) || !Queue->StartProcessing()) return false;
+		if (!Queue->AddToBack(Apply)) return false;
+		if (bFrailty)
+		{
+			UStatusData* Frailty = LoadObject<UStatusData>(nullptr,
+				TEXT("/Game/SlayTheSpireDemo/Data/Status/DA_Status_Frailty.DA_Status_Frailty"));
+			if (!TestNotNull(TEXT("Production Frailty"), Frailty)) return false;
+			UApplyStatusAction* ApplyFrailty = NewObject<UApplyStatusAction>(Queue);
+			ApplyFrailty->Initialize(F.Battle, F.Player, F.Player, Frailty, 1);
+			if (!Queue->AddToBack(ApplyFrailty)) return false;
+		}
+		if (!Queue->StartProcessing()) return false;
 		F.DrainInitialReady();
 		if (!Play(*this, F, Find(F, TEXT("SeeingRed")))) return false;
-		TestEqual(TEXT("Real exhaust grants exactly the accumulated Power amount despite Dexterity"), F.Player->Block, Amount);
+		TestEqual(TEXT("Real exhaust grants the accumulated Power amount despite Dexterity and Frailty"), F.Player->Block, Amount);
 
 		UCardInstance* DefendCard = Find(F, TEXT("Defend"));
-		TestEqual(TEXT("Ordinary Block preview still includes Dexterity"),
-			FBattleTextResolver::ResolveCardDescription(DefendCard, F.Player).ToString(), FString(TEXT("获得 10 点格挡。")));
+		const int32 ExpectedDefendBlock = bFrailty ? 7 : 10;
+		TestEqual(TEXT("Ordinary Block preview retains both modifiers"),
+			FBattleTextResolver::ResolveCardDescription(DefendCard, F.Player).ToString(),
+			FString::Printf(TEXT("获得 %d 点格挡。"), ExpectedDefendBlock));
 		if (!Play(*this, F, DefendCard)) return false;
-		TestEqual(TEXT("Ordinary card Block still uses execution-time modifiers"), F.Player->Block, Amount + 10);
+		TestEqual(TEXT("Ordinary card Block still uses execution-time modifiers"), F.Player->Block, Amount + ExpectedDefendBlock);
 	}
 	return true;
 }

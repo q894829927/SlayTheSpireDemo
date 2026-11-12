@@ -1,5 +1,10 @@
 # Development Phases
 
+2026-11-12 **能力牌数值规则已确定，聚焦回归通过**：
+能力牌自身效果及其持续能力反应不受力量、敏捷、脆弱等外部数值修饰，已写入根 `AGENTS.md` 和架构文档。
+无惧疼痛保留原固定格挡实现；基础／升级叠加在敏捷与脆弱并存时仍获得 6／7 格挡，普通防御仍受两者修饰。
+规定工程生成／构建通过，MCP 聚焦 3／3 通过。用户已授权接续第 5 步组合验收；连续动画回执仍待补齐，不封板。
+
 2026-11-12 **Wave 1D 第 4 步：内容及自动门槛通过，连续动画观感 USER ACTION REQUIRED**：
 已配置无惧疼痛／黑暗之拥的卡牌、持续 Status 与图像，保存重载验证通过。
 按用户修订，无惧疼痛描述为“每消耗一张牌，获得 n 格挡。”，n 为累计施加量，格挡不受敏捷增长。
@@ -655,13 +660,13 @@ Card-expansion authority chain:
 - `docs/CardExpansionWave1CC0Execution.md` — Wave 1C-C0 final seal record
 - `docs/CardExpansionWave1CC1WarcryHandToDrawPileTopPlan.md` + amendments — historical C1 design authority; implementation merged by PR #18
 - `docs/CardExpansionWave1CC1Closure.md` — current independent C1 validation and final receipt status
-- `docs/CardExpansionWave1DReactiveExhaustPowers.md` — 2026-11-12 用户授权的 Wave 1D 六步契约；第 1–3 步完成，第 4–6 步未开始
+- `docs/CardExpansionWave1DReactiveExhaustPowers.md` — Wave 1D 六步契约；第 1–4 步实现完成，能力数值规则回归通过，第 5 步已授权，连续动画观感待回执
 
 The sealed ordinary-card model is one immutable `UCardData`, one `Effects[]` composition, typed Base/Upgraded values and the sole runtime `bUpgraded` bit. Upgrade names/colors remain presentation formatting of frozen state. Do not reopen this model for Card Expansion or restore the former upgrade configuration fields. Repeatable upgrade remains outside this sealed ordinary-card scope.
 
 Phase 8 is not a prerequisite for Card Expansion. Production Card Expansion has sealed Wave 1A, Wave 1B, Wave 1C-A, Wave 1C-B, Wave 1C-C0 and Wave 1C-C1. C1 moved the exact Hand→DrawPileTop / post-Draw current-Hand selection capability forward and was merged to `main` by PR #18 (`ffbc164905a875bea5c9ab3dfe0a07df5068b8cc`). The original True Grit C1 plan is superseded; True Grit remains a thin future content consumer of already-generalized primitives. The independent 2026-10-10 C1 Build, focused Automation, Native PIE and final user receipt establish COMPLETE / VALIDATED / SEALED.
 
-2026-11-12 用户已单独授权 Wave 1D：持续 Status 的消耗后反应和无惧疼痛／黑暗之拥，按专门文档分六步本地提交。第 1–3 步完成契约、Draw／Block 复用、消耗后 Effects Trigger、来源校验及相关自动门槛，真实能力资产与组合验收待第 4–6 步；Card Trigger Source Expansion、Sentinel、其他独立卡牌机制、多敌与 Phase 8 不在本轮范围。
+2026-11-12 用户已授权 Wave 1D：持续 Status 的消耗后反应和无惧疼痛／黑暗之拥，按专门文档分六步本地提交。第 1–4 步实现及能力数值规则回归已完成，第 5 步组合验收已授权，连续动画观感待回执，第 6 步未开始；Card Trigger Source Expansion、Sentinel、其他独立卡牌机制、多敌与 Phase 8 不在本轮范围。
 
 ## Card Face Visual Style
 
