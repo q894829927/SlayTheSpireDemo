@@ -1599,7 +1599,7 @@ CFV-4 author：
 
 | 控件 / 样式 | UE Font 包路径 | 初始字号 / 排版 |
 |---|---|---|
-| `Txt_CardName` | `/Game/SlayTheSpireDemo/UI/font/zhs/NotoSansMonoCJKsc-Regular_Font` | 当前字号 10.5，居中，沿用现有阴影；普通 `#FFFFFF`，升级 `#7FFF00` |
+| `Txt_CardName` | `/Game/SlayTheSpireDemo/UI/font/zhs/NotoSansMonoCJKsc-Regular_Font` | 字号 10.5，居中；普通 `#FFFFFF`、升级 `#7FFF00`；描边宽度 1、颜色 `#595959`，黑色阴影不透明度 25%、偏移 `(1, 1)` |
 | `Txt_CardType` | `/Game/SlayTheSpireDemo/UI/font/zhs/SourceHanSerifSC-Bold_Font` | 8，居中 |
 | `Txt_Cost` | `/Game/SlayTheSpireDemo/UI/font/Kreon-Bold_Font` | 23，居中，深色 Outline 1 |
 | Description Default / numeric styles | `/Game/SlayTheSpireDemo/UI/font/zhs/SourceHanSerifSC-Medium_Font` | 11，自动换行 |

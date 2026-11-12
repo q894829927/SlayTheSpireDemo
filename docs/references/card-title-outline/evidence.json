@@ -1,0 +1,141 @@
+{
+  "date": "2026-11-13",
+  "baseline": "d71502da99c65462b8ce26a18ac7eef1bd741065",
+  "map": "/Game/SlayTheSpireDemo/Maps/L_Battle_RuinedCitadel",
+  "mode": "PlayMode_InEditorFloating",
+  "titleReloaded": {
+    "font": {
+      "fontObject": {
+        "refPath": "/Game/SlayTheSpireDemo/UI/font/zhs/NotoSansMonoCJKsc-Regular_Font.NotoSansMonoCJKsc-Regular_Font"
+      },
+      "fontMaterial": "None",
+      "outlineSettings": {
+        "outlineSize": 1,
+        "bMiteredCorners": false,
+        "bSeparateFillAlpha": false,
+        "bApplyOutlineToDropShadows": false,
+        "outlineMaterial": "None",
+        "outlineColor": {
+          "r": 0.09989872574806213,
+          "g": 0.09989872574806213,
+          "b": 0.09989872574806213,
+          "a": 1
+        }
+      },
+      "typefaceFontName": "Default",
+      "size": 10.5,
+      "letterSpacing": 0,
+      "skewAmount": 0,
+      "bForceMonospaced": false,
+      "bMaterialIsStencil": false,
+      "monospacedWidth": 1
+    },
+    "colorAndOpacity": {
+      "specifiedColor": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "colorUseRule": "UseColor_Specified"
+    },
+    "shadowOffset": {
+      "x": 1,
+      "y": 1
+    },
+    "shadowColorAndOpacity": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0.25
+    }
+  },
+  "assetValidation": {
+    "path": "/Game/SlayTheSpireDemo/UI/Widgets/WBP_BattleCard_Native",
+    "result": "<DataValidationResult.VALID: 1>",
+    "errors": [],
+    "warnings": []
+  },
+  "baseCases": [
+    {
+      "displayName": "普通攻击",
+      "cardType": "Attack",
+      "rarity": "Common",
+      "bUpgraded": false
+    },
+    {
+      "displayName": "稀有能力",
+      "cardType": "Power",
+      "rarity": "Rare",
+      "bUpgraded": false
+    },
+    {
+      "displayName": "罕见技能",
+      "cardType": "Skill",
+      "rarity": "Uncommon",
+      "bUpgraded": false
+    },
+    {
+      "displayName": "普通技能",
+      "cardType": "Skill",
+      "rarity": "Common",
+      "bUpgraded": false
+    },
+    {
+      "displayName": "稀有技能",
+      "cardType": "Skill",
+      "rarity": "Rare",
+      "bUpgraded": false
+    },
+    {
+      "displayName": "燃烧",
+      "cardType": "Power",
+      "rarity": "Uncommon",
+      "bUpgraded": false
+    },
+    {
+      "displayName": "稀有攻击",
+      "cardType": "Attack",
+      "rarity": "Rare",
+      "bUpgraded": false
+    },
+    {
+      "displayName": "普通能力",
+      "cardType": "Power",
+      "rarity": "Common",
+      "bUpgraded": false
+    },
+    {
+      "displayName": "罕见攻击",
+      "cardType": "Attack",
+      "rarity": "Uncommon",
+      "bUpgraded": false
+    }
+  ],
+  "upgradedCases": [
+    "普通攻击+ / Common / 攻击",
+    "罕见技能+ / Uncommon / 技能",
+    "稀有能力+ / Rare / 能力"
+  ],
+  "finalState": {
+    "energy": 28,
+    "handCount": 7,
+    "strength": 3,
+    "enemyHP": 141,
+    "interactionState": "Idle",
+    "inputLocked": false
+  },
+  "screenshots": [
+    "Attack.png",
+    "Skill.png",
+    "Power.png",
+    "Upgraded.png"
+  ],
+  "screenshotMethod": "真实 PIE 窗口截图按控件位置裁切，原始像素不缩放；在外部添加牌型与稀有度标签。",
+  "fixture": "临时 CardData 复用打击、防御、燃烧的配置，覆盖三种牌型和三档稀有度；不保存测试卡。",
+  "mapConfigRestored": true,
+  "pieStopped": true,
+  "observerRemoved": true,
+  "userEditorKeptOpen": true,
+  "rawEvidence": "Saved/CardTitleOutline"
+}

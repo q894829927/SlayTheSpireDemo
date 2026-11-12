@@ -1,8 +1,19 @@
 # Validation
 
+## 2026-11-13 统一卡名描边与阴影
+
+**COMPLETE／VALIDATED**。基线 `main@d71502d` 加本批 Native 卡面资产。修正用户指出的亮蓝标题栏白字难辨问题：卡名统一使用**宽度 1 的深灰 `#595959` 描边**，黑色阴影不透明度 **25%**、偏移 **`(1, 1)`**；10.5 字号、字体及普通／升级名称颜色保持。
+
+Blueprint 编译、保存、指定资产包重载及属性读回通过；资产验证 **VALID，0 错误／警告**。生产地图 `L_Battle_RuinedCitadel` 的 MCP Native PIE 覆盖九种基础样式，以及 Common 攻击、Uncommon 技能、Rare 能力三个升级代表；白字、绿字与标题栏的边界清楚，名称和 `+` 完整，费用球无新增遮挡。两张升级代表实际出牌后能量 28、手牌 7、敌人 141／150、力量 3，`Idle` 且输入解锁。
+
+临时 CardData 复用打击、防御、燃烧的配置以覆盖样式，测试卡未保存；停止 PIE、恢复原测试配置并移除 observer，用户编辑器保持打开。截图按实际卡面区域裁切并排列，保留原始像素：[攻击](references/card-title-outline/Attack.png)、[技能](references/card-title-outline/Skill.png)、[能力](references/card-title-outline/Power.png)、[升级名称](references/card-title-outline/Upgraded.png)；[实读数据](references/card-title-outline/evidence.json)，原窗口截图在 `Saved/CardTitleOutline/`。
+
+本批无 C++ 或 StyleSet 映射变更，复用未受影响的 CFV 与 Gameplay 证据；未重跑构建或 Automation。
+
 ## 2026-11-13 卡名字体、颜色与字号
 
 **COMPLETE／VALIDATED**。基线 `main@ef739dc` 加本批 Native 卡面资产。对照本机《杀戮尖塔》一代游戏文件，卡名改用已有的 `NotoSansMonoCJKsc-Regular_Font`；按用户要求将字号从 **11.25 调为 10.5**。普通白色 `#FFFFFF`、升级黄绿色 `#7FFF00` 已与原版一致，继续沿用。
+后续用户指出亮蓝标题栏上的对比不足，文字边缘样式已由本页“统一卡名描边与阴影”批修正；本节保留字体、字号与颜色的历史验证记录。
 
 Blueprint 编译、保存和新编辑器重载通过；卡面资产验证 **VALID，0 错误／警告**。MCP 在生产地图 `/Game/SlayTheSpireDemo/Maps/L_Battle_RuinedCitadel` 的真实 Native PIE 中，逐一检查三种牌型×三档稀有度的九张普通卡名，以及 Common 攻击、Uncommon 技能、Rare 能力的升级代表；中文、绿色名称和 `+` 完整可读，字号与标题栏、费用球无冲突。
 三个升级代表实际出牌后：敌人 141／150、玩家 8 格挡、无惧疼痛 4、能量 27／30、手牌 6，`Idle` 且输入解锁。临时测试定义未保存，地图测试配置已恢复，PIE 已停止。

@@ -52,10 +52,12 @@ UI 按元数据选资源，不按卡名、资产文件夹或 Effect 类型猜牌
 | UE 字号 | **10.5**，按用户要求从 11.25 略微调小；居中、单行 |
 | 普通名称 | 白色 **`#FFFFFF`** |
 | 升级名称 | 黄绿色 **`#7FFF00`**，追加 `+`，沿用 `UpgradedNameColor` |
+| 描边 | 宽度 **1**，深灰 **`#595959`**，不透明；三种牌型、三档稀有度共用 |
+| 阴影 | 黑色，不透明度 **25%**，偏移 **`(1, 1)`** |
 
 字体和颜色已对照本机《杀戮尖塔》一代 `desktop-1.0.jar`（Steam build `10180494`）：`FontHelper.initialize` 为简体中文选用 `font/zhs/NotoSansMonoCJKsc-Regular.otf` 并创建 `cardTitleFont`；`AbstractCard.renderTitle` 使用白色 `renderColor` 或 `Settings.GREEN_TEXT_COLOR`。原版奶油色 `#FFF6E2` 用于描述文字。原版字体生成尺寸为 27 × 游戏缩放，UE 字号按本项目卡面布局确定。
 
-新增卡牌沿用此配置；修改共享卡名字体／字号时，检查九种样式下的普通卡名，以及三档稀有度的升级卡名，确认名称和 `+` 完整、无费用球遮挡。相关记录见 [Validation](Validation.md)。
+新增卡牌沿用此配置；修改共享卡名样式时，检查九种样式下的普通卡名，以及三档稀有度的升级卡名，确认名称和 `+` 完整、无费用球遮挡，尤其检查亮蓝标题栏上的字形边界。当前[截图](references/card-title-outline/Power.png)及验收范围见 [Validation](Validation.md)。
 
 ## 新卡制作顺序
 
