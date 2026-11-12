@@ -2,6 +2,8 @@
 
 日期：**2026-09-04**
 
+设计修订：**2026-11-12**，核对实现基线 **ab987bf / main**。
+
 状态：**PLANNING REFERENCE / IMPLEMENTATION NOT AUTHORIZED**
 
 本文件把《Slay the Spire 1》Ironclad 全部卡牌拆成长期内容需求与去重后的架构能力。它不是新的实施授权，也不扩大任何当前 active slice。
@@ -10,16 +12,29 @@
 
 本文不锁死每张卡的具体数值；数值属于 content authoring。本文锁定的是能力边界、公共合同、组合方式和长期实现/验证顺序。
 
-最新顺序决定：
+本轮新增设计以[Effect 与持续反应组合修订](CardEffectCompositionReview.md)为专门依据：
+补充 Built／NoOp／Failed、整牌提交前验证、Status 组合、固定收益、批次原子性和针对性验收。
+该修订等待确认后实施代码；普通升级、选择、G9 及 Wave 1D 的既有行为仍按各专门契约执行。
+用户已确认保留 Status 队首、Relic 队尾，修正本轮最初“所有反应先于后续效果”的表述。
+
+当前阶段：
 
 ```text
 Phase 8 Combo Architecture Validation
 → DEFERRED / not a blocker
 
-Card Expansion / Upgrade Foundation
-→ NEXT ACTIVE GOAL
-→ implementation still requires explicit authorization
+Ordinary Card Upgrade
+→ COMPLETE / VALIDATED / SEALED
+
+Wave 1D
+→ implementation and available automated/MCP gates completed
+→ remaining user acceptance pending / NOT SEALED
+
+Effect composition review
+→ DESIGN REVISION ONLY / implementation awaits confirmation
 ```
+
+卡牌扩展调度继续查阅 [Wave 1 修订](IroncladCardArchitecturePlanWave1Amendment.md) 和各批专门文档。
 
 ---
 
@@ -46,6 +61,9 @@ UDamageCardEffect
 UGainBlockCardEffect
 UDrawCardEffect
 UApplyStatusCardEffect
+UGainEnergyCardEffect
+USelectExhaustHandCardEffect
+USelectHandCardToDrawPileTopEffect
 ```
 
 已有相关基础：
@@ -60,21 +78,25 @@ Relic runtime + Trigger definitions
 GainEnergyAction
 CardPlayed committed Presentation
 A3 current-state Damage / Block / legality preview
+ordinary upgrade: one Effects[] + explicit Base/Upgraded fields + bUpgraded
+current-Hand Player/Random exact-N selection + typed SelectionResult continuation
+self/targeted Exhaust commit + exact CardExhausted event
+Status CardExhausted Trigger + ordered Draw/Block reaction Effects
+deterministic battle shuffle / random Hand selection
 ```
 
-当前关键缺口：
+后续规划能力，不视为现有支持：
 
 ```text
 BattleManager 仍是 Player + 单 Enemy 模型
 BattleEvent 当前只覆盖已实现的少量 committed facts
-UCardInstance 基本只有 Definition + RuntimeId
-没有正式 card-selection pending choice
+UCardInstance 尚无各类单卡成长所需的专门 runtime state
 没有通用 Card cost/destination/playability modifier pipeline
-没有 CardExhausted / CardDrawn / HPLost / BlockGained 等后续事件
-没有通用 battle RNG / random target / random card pool service
-没有正式 typed Result -> authored Continuation 合同
+CardDrawn / HPLost / BlockGained 等事件按真实消费者补充
+随机敌人与随机卡池仍需各自的领域能力，复用已有战斗 RNG 原则
+依赖 Damage/HP 等实际 CommitResult 的业务 Continuation 尚待具体消费者实现
 Trigger Runtime Source 当前只有 Status / Relic，没有 Card source
-没有正式 Upgrade Foundation runtime/effective-view implementation
+Effect 三态、持续规则自动描述及完整数值策略见本轮设计修订
 ```
 
 ---
@@ -216,13 +238,15 @@ Card Trait metadata
 Burning Pact：
 
 ```text
-CardSelectionRequest
+Effects[] = [SelectExhaust, Draw]
+
+SelectExhaust
+→ current-Hand CardSelectionRequest
 → SelectionResult
-→ authored orchestration
-→ ExhaustCardAction
-→ typed Exhaust CommitResult
-→ authored Continuation
-→ DrawCardsAction
+→ existing selection Continuation
+→ exact ExhaustCardAction(s) / committed events
+→ complete this Effect's dependent chain
+→ next independent Draw Effect / DrawCardsAction
 ```
 
 Selection 不知道 Exhaust；ExhaustAction 不知道后续 Draw。
@@ -263,116 +287,35 @@ Capability A
 
 ---
 
-## 2.6 Locked resolution-local authored Continuation contract
+## 2.6 Resolution-local authored Continuation 与当前时序
 
-需要真实前序 Result 才能决定后续 Action 的典型卡：
+新增业务 Continuation 仅用于后续 Action 依赖前序实际 CommitResult 的情况，例如 Second Wind、Fiend Fire 的实际消耗数量，Feed 的本次击杀，Reaper 的实际生命伤害。
+普通独立 Effects 保留有序列表；Burning Pact 的固定抽牌可接在 SelectExhaust 之后，不需要让 Exhaust primitive 知道 Draw。
 
-```text
-Burning Pact
-Second Wind
-Fiend Fire
-Feed
-Reaper
-```
+Continuation 保持 typed、resolution-local、authored、配置只读，只读取类型明确的结果并构建依赖动作。
+LastResult、PendingCard、CurrentTarget 等本次结算状态由 Action／局部调用保存，不写回共享定义，不建立 Event listener 或 Result Bus。
 
-Continuation 的目的只有一个：
+现有 SelectionResult → UAuthoredContinuation 是已实现的选择协议，保留其接口与行为；不把 SelectionResult 改称 CommitResult。
+本次收紧新增业务续接的使用条件，不重构既有选择或 Draw／Shuffle 剩余抽牌链。详见[本轮修订第 7 节](CardEffectCompositionReview.md#7-continuation-与事件顺序)。
 
-> **把“谁根据前序 typed Result 构建下游 Action”的职责从 primitive Action 移到 authored card/continuation object。**
-
-锁定：
-
-```text
-Continuation 必须：
-- typed
-- resolution-local
-- authored
-- immutable / stateless definition object
-- non-persistent registry
-- 只读 Result / Query / Predicate
-- 只负责构建 dependent Action batch
-
-Continuation 不是：
-- BattleEvent
-- Dispatcher listener
-- persistent Trigger Registry
-- Universal Result Bus
-- arbitrary key/value Context
-```
-
-禁止 authored definition object 保存：
-
-```text
-LastResult
-PendingCard
-CurrentTarget
-任何 resolution-specific mutable state
-```
-
-动态状态只能存在于：
-
-```text
-executing Action
-typed CommitResult
-local invocation data
-```
-
-### Sealed reaction-before-continuation ordering
-
-此处不发明新的 Queue 模型，直接泛化已 sealed 的 Draw/Shuffle precedent：
-
-```text
-DrawCardsAction
-→ first queues [Draw..., Shuffle, RemainingDraw] at Queue front
-
-ShuffleDeckAction
-→ commits Shuffle
-→ dispatches DeckShuffled
-
-Dispatcher
-→ inserts reactions at Queue front
-
-final:
-Shuffle
-→ reactions
-→ RemainingDraw
-→ previously pending work
-```
-
-未来同一次 commit 同时有 Continuation 和 BattleEvent 时，使用同一机制：
+同一次提交需要后续动作与事件时：
 
 ```text
 Action Execute
-→ authoritative commit
-→ obtain typed CommitResult
-→ Continuation builds dependent batch
-→ validate batch
-→ AddBatchToFrontPreserveOrder(ContinuationBatch)
+→ authoritative commit / typed CommitResult
+→ build and validate required dependent batch
+→ AddBatchToFrontPreserveOrder(dependent batch)
 → dispatch committed BattleEvent
-→ Dispatcher reactions insert ahead of ContinuationBatch
+→ Status reactions enter front; Relic reactions enter back
 → Finish
 ```
 
-最终执行顺序：
+Status 反应在当前依赖链之前执行；遗物按 [G9 时序修订](QueuedCardPlayAndRelicTimingAmendment.md) 在当前牌完整效果及清理后、下一张玩家牌前执行。
+例如抽牌跨洗牌时：Shuffle → RemainingDraw／当前牌后续与清理 → 队尾遗物。
+旧版“所有 Trigger reactions 均先于 continuation”的说法已被 G9 更新，本轮用户确认继续保留当前规则。
 
-```text
-same-commit Trigger reactions
-→ authored Continuation Actions
-→ previously pending Actions
-```
-
-失败路径：
-
-```text
-Continuation build/insert failure
-→ RequestResolutionFault
-→ Finish
-→ return immediately
-→ do NOT dispatch afterward from that failed path
-```
-
-不能依赖 `RequestResolutionFault` 后继续调用 Dispatcher 并期待它自动拒绝；Queue fault 只在 safe point 正式进入。
-
-Continuation 不参与 Trigger 的 source ordering。
+所需 Continuation 构建／插入失败继续 RequestResolutionFault → Finish → return，不再从该失败路径派发后续事件。
+Continuation 不参与 Trigger 来源排序；不增加 Queue 阶段或独立延迟队列。
 
 ---
 
@@ -436,42 +379,18 @@ PlayCardAction 同时承担 Gameplay commit + committed card-face freeze + Prese
 
 ### CAP-01 — Upgrade Foundation
 
-完整 authority：`docs/CardUpgradeFoundationDesign.md`。
-
-锁定：
+普通升级 authority 为 [CardUpgradeSTSStyleRefactor](CardUpgradeSTSStyleRefactor.md)，已 COMPLETE / VALIDATED / SEALED。
 
 ```text
-normal definition
-→ exactly-one Single runtime state
-→ bool bUpgraded semantics
-
-repeatable definition
-→ immutable RepeatableUpgradeCapability policy on CardData
-→ exactly-one Repeatable runtime state on CardInstance/dedicated runtime state
-→ RepeatCount
+one immutable CardData
+→ one Effects[] composition
+→ explicit typed Base / Upgraded values
+→ one runtime bUpgraded bit
 ```
 
-Single/Repeatable 两种 authoritative mutable state **互斥**；不允许同时维护 `bUpgraded` 和 `RepeatCount` 再同步。
-
-Upgrade Core 不知道 Damage/Draw/Block；Presentation 只消费 frozen `FUpgradeStateView`。
-
-Effective boundary 是 typed card/effect view，不是万能 flattened `EffectiveCardFacts` bag：
-
-```text
-EffectiveCardView
-├─ card-level typed facts
-└─ EffectiveEffects[]
-   └─ typed effective parameters per Effect
-```
-
-首个 Upgrade slice：
-
-```text
-Effect type/order/count unchanged
-only typed authored parameters change
-```
-
-**CAP-01 generic Foundation 现在是 next active goal，不再等待 Phase 8。** Armaments/Searing Blow 仍只是以后对应 card batch 的特殊消费者。
+不引入第二份 Effects、第二个升级标记或普通卡 UpgradeLevel；升级未变化的参数也显式填写。
+执行、描述、预览复用有效值解析，Presentation 保存冻结结果。
+Armaments 等消费者复用已存在升级动作；Searing Blow 的无限升级属于未来独立设计，不以早期 RepeatCount／EffectiveCardView 草案重新打开普通升级模型。
 
 ### CAP-02 — Card traits + zone/deck/hand queries
 
@@ -1004,19 +923,10 @@ Card Trigger Source Expansion                = Sentinel first direct validation 
 
 ## 6. Recommended implementation / validation order
 
-### Foundation 0 — Card Expansion / Upgrade Foundation — NEXT ACTIVE GOAL
+### Foundation 0 — 普通升级已封板
 
-当前 next bounded goal：
-
-```text
-Default Single upgrade state
-Optional Repeatable definition policy
-exactly-one runtime upgrade-state shape
-typed EffectiveCardView / EffectiveEffects[]
-first normal upgraded cards
-```
-
-Implementation 仍未授权；必须先显式授权第一个 Upgrade Foundation slice。
+普通升级已 COMPLETE / VALIDATED / SEALED，见 [最终模型](CardUpgradeSTSStyleRefactor.md)。无限升级仍为未来特殊消费者，不作为普通卡扩展前置。
+以下 Waves 保留能力需求与推荐顺序；当前实施状态以 [Wave 1 修订](IroncladCardArchitecturePlanWave1Amendment.md) 及专门文档为准，不重复实施已完成的消耗、选择和持续能力基础。
 
 ### Wave 1 — Exhaust fact surface
 
@@ -1179,10 +1089,10 @@ Production Draw-2 Pommel + Sundial PIE evidence 继续保留。
 4. 哪个 BattleAction 承担 mutation？
 5. 哪个 runtime owner authoritative commit？
 6. CommitResult 冻结哪些事实？
-7. 后续是 resolution-local Continuation 还是 post-commit BattleEvent？为什么？
+7. 后续是否独立，可直接使用 Effects 列表？依赖实际 CommitResult 时才新增业务 Continuation；独立事件消费者使用 BattleEvent。
 8. Continuation 是否 typed/authored/local/immutable/stateless？
-9. Continuation batch 是否先 front-insert，再 Dispatch，使 reactions 自然在其前？
-10. failure path 是否 RequestResolutionFault + Finish + return，不再 Dispatch？
+9. 所需依赖批次是否先排好再 Dispatch，保持 Status 队首、Relic 队尾及当前牌完整结算边界？
+10. 所需依赖批次构建／插入失败是否 RequestResolutionFault + Finish + return，不再从该路径 Dispatch？
 11. Event 是否真的有独立 post-commit consumer？
 12. Trigger 是否只读 Event/source snapshot + typed Query 并 Build Action？
 13. Selection 是否只返回 SelectionResult？
@@ -1193,6 +1103,9 @@ Production Draw-2 Pommel + Sundial PIE evidence 继续保留。
 18. 是否创建 Universal Result Bus / Universal Effective Facts / arbitrary property bag？
 19. 如果创建/复制 Card，是否从统一 NextRuntimeId allocator 分配 fresh RuntimeId？
 20. Gameplay/A3/A2 frozen card-face 是否读取同一个 effective card/effect view？
+21. Built / NoOp / Failed 是否明确传播；整牌是否在付费与移区前完成构建和必要验证？
+22. 反应是否按单来源完整构建、聚合后整体入队，并在开始前复核精确来源？
+23. 正常修饰／固定收益策略是否在执行、描述和预览中一致？
 ```
 
 15/16/17/18 任一为“是”，默认视为架构走偏。
@@ -1210,8 +1123,8 @@ Modifier 在 commit 前改变 typed spec
 mutable-state-dependent value/predicate 在 Execute-time 解析
 BattleEvent 只描述已 commit 的事实
 Trigger 只读 eligibility + Action build
-Continuation 只处理当前 resolution 内 typed Result-dependent downstream build
-same-commit ordering = reactions -> Continuation -> previously pending
+新增业务 Continuation 只处理实际 CommitResult-dependent downstream build；保留既有 SelectionResult 续接
+same-commit ordering = Status reactions -> card dependencies/cleanup -> tail Relic reactions
 Primitive capability 保持中立；authored composition 负责组合
 Selection core 不知道 Widget
 RNG 不知道领域语义
@@ -1258,10 +1171,11 @@ Inventory coverage:           75 / 75 distinct Ironclad card definitions
 Architecture capabilities:    CAP-00 .. CAP-20 mapped + explicit cross-cutting contracts
 Coupling rule:                ORTHOGONAL PRIMITIVES / AUTHORED COMPOSITION / CONTRACT-ONLY INTEGRATION
 Continuation rule:            TYPED / LOCAL / AUTHORED / IMMUTABLE / NON-EVENT
-Continuation ordering:        REACTIONS -> CONTINUATION -> PREVIOUSLY PENDING
+Continuation ordering:        STATUS FRONT / CARD DEPENDENCIES / RELIC TAIL
 Card Trigger source:          INDEPENDENT DESIGN SLICE / PROVIDER-BASED DISCOVERY
 Card Trigger ordering:        PRIORITY -> SOURCE TIER -> SEQUENCE KEY -> LOCAL INDEX
-Upgrade Foundation:           NEXT ACTIVE GOAL / IMPLEMENTATION NOT AUTHORIZED
+Upgrade Foundation:           ORDINARY MODEL COMPLETE / VALIDATED / SEALED
 Phase 8:                      DEFERRED / NOT A BLOCKER
-Implementation authorization: NONE
+Composition review:           DESIGN REVISION / SEE CardEffectCompositionReview.md
+New implementation:           AWAITS USER CONFIRMATION; existing phase receipts retained
 ```

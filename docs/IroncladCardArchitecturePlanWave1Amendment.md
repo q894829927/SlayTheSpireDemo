@@ -4,8 +4,13 @@
 
 2026-11-12 调度更新：用户已明确打开 Wave 1D 六步范围；
 [Wave 1D 专门契约](CardExpansionWave1DReactiveExhaustPowers.md) 为该 initiative 的接口与验收 authority。
-第 1–3 步已完成。第 4 步内容、自动化及 MCP 可覆盖的生产 PIE 检查通过，连续动画观感为 `USER ACTION REQUIRED`；第 5–6 步未开始。
+第 1–4 步实现已完成；第 5 步组合自动化及 MCP 可覆盖的生产 PIE 检查通过，鼠标按钮与连续动画观感为 `USER ACTION REQUIRED`；第 6 步未开始。
 Wave 1D 未整体验收或封板；此前 C0／C1 的封板不受影响。
+
+2026-11-12 后续设计评审见 [Effect 与持续反应组合修订](CardEffectCompositionReview.md)。
+该批仅修订文档，补充三态构建、整牌前置验证、Status 组合、数值策略、批次原子性及验收。
+用户确认保留现有 Status 队首、Relic 队尾；选择系统、普通升级和既有阶段证据保持。
+后续代码实施等待确认，本修订不启动新的功能批次。
 
 状态：
 
@@ -425,7 +430,8 @@ Status 队首／Relic 队尾及六步验收契约见 [Wave 1D](CardExpansionWave
 第 3 步已补齐事件 Deck、Effects Trigger、反应开始前身份复核、递归验证及 GC／continuation／writer 边界，相关生成、构建和聚焦自动化通过。
 第 4 步已配置两张能力与持续 Status，保存重载及聚焦 20／20 自动化通过。按用户修订，无惧疼痛采用累计层数决定的固定格挡。
 生产 Native 地图的 MCP 出牌、显示、收益、跨回合及重开检查通过；连续动画观感待用户回执，详见专门契约第 11 节。
-本批不进入第 5 步组合验证，不扩展其他独立卡牌机制。
+第 5 步组合自动化及 MCP 可覆盖检查已通过，鼠标按钮与连续动画观感待回执，详见专门契约第 13 节。
+第 6 步未开始；本轮仅修订后续设计，不扩展其他独立卡牌机制。
 
 ### Independent foundation — Card Trigger Source Expansion — FUTURE
 
@@ -589,9 +595,12 @@ Former Wave 1C-C1 — True Grit plan
 → future thin content consumer only
 
 Wave 1D — Reactive Exhaust Powers
-→ AUTHORIZED BY USER 2026-11-12 / STEP 1 DESIGN LOCKED
-→ STEP 2 EFFECT REUSE COMPLETE / VALIDATED
-→ STEPS 3–6 NOT STARTED / WAVE NOT SEALED
+→ STEPS 1–4 IMPLEMENTED
+→ STEP 5 AUTOMATED / MCP-COVERED GATES PASS
+→ REMAINING USER ACCEPTANCE PENDING / STEP 6 NOT STARTED / WAVE NOT SEALED
+
+Effect composition review
+→ DESIGN REVISION ONLY / IMPLEMENTATION AWAITS CONFIRMATION
 
 Card Trigger Source Expansion
 → FUTURE INDEPENDENT FOUNDATION
@@ -660,6 +669,7 @@ main
 → contains Wave 1A / 1B / 1C-A / 1C-B sealed implementation
 → contains sealed Wave 1C-C0 generalized Select-Exhaust capability
 → contains Wave 1C-C1 Hand→DrawPileTop implementation merged by PR #18
+→ contains Wave 1D reactive exhaust powers; remaining user acceptance pending
 
 Wave 1C-C0
 → COMPLETE / VALIDATED / SEALED
