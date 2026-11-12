@@ -1,0 +1,779 @@
+{
+  "date": "2026-11-13",
+  "branch": "main",
+  "baseHead": "bc4396baea34780e9240b6d6e7b830a34c29b72e",
+  "runtimeHead": "edbb11eab71f2bd0494b82d9a670bd127b4fcdca",
+  "map": "/Game/SlayTheSpireDemo/Maps/L_Battle_RuinedCitadel",
+  "pieMode": "PlayMode_InEditorFloating",
+  "simulate": false,
+  "cases": {
+    "base": {
+      "fixture": {
+        "maxEnergy": 3,
+        "openingHandDrawCount": 1,
+        "debugStartingDeck": [
+          {
+            "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Impervious.DA_Card_Impervious"
+          }
+        ],
+        "debugStartingRelics": [],
+        "playerTurnDrawCount": 1,
+        "deckDebugSeed": 1337
+      },
+      "before": {
+        "bInputLocked": false,
+        "interactionState": "Idle",
+        "player": {
+          "presentationId": "PlayerHero",
+          "bPlayer": true,
+          "displayName": "铁甲战士",
+          "hP": 80,
+          "maxHP": 80,
+          "block": 0,
+          "bDead": false,
+          "statuses": [],
+          "relics": []
+        },
+        "handCards": [
+          {
+            "runtimeId": 1,
+            "cardId": "Impervious",
+            "displayName": "岿然不动",
+            "bUpgraded": false,
+            "cost": 2,
+            "cardType": "Skill",
+            "rarity": "Rare",
+            "cardColor": "Red",
+            "targetType": "Self",
+            "description": "获得 30 点格挡。\n消耗。",
+            "richDescription": "获得 30 点格挡。\n<Exhaust>消耗。</>",
+            "cardArt": {
+              "refPath": "/Game/SlayTheSpireDemo/UI/Textures/red/skill/impervious.impervious"
+            },
+            "bGameplayPlayable": true,
+            "unplayableReason": ""
+          }
+        ],
+        "energy": 3,
+        "drawCount": 0,
+        "discardCount": 0,
+        "exhaustCount": 0
+      },
+      "after": {
+        "bInputLocked": false,
+        "interactionState": "Idle",
+        "player": {
+          "presentationId": "PlayerHero",
+          "bPlayer": true,
+          "displayName": "铁甲战士",
+          "hP": 80,
+          "maxHP": 80,
+          "block": 30,
+          "bDead": false,
+          "statuses": [],
+          "relics": []
+        },
+        "handCards": [],
+        "energy": 1,
+        "drawCount": 0,
+        "discardCount": 0,
+        "exhaustCount": 1
+      }
+    },
+    "upgraded": {
+      "fixture": {
+        "maxEnergy": 3,
+        "openingHandDrawCount": 1,
+        "debugStartingDeck": [
+          {
+            "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Impervious.DA_Card_Impervious"
+          }
+        ],
+        "debugStartingRelics": [],
+        "playerTurnDrawCount": 1,
+        "deckDebugSeed": 1337
+      },
+      "before": {
+        "bInputLocked": false,
+        "interactionState": "Idle",
+        "player": {
+          "presentationId": "PlayerHero",
+          "bPlayer": true,
+          "displayName": "铁甲战士",
+          "hP": 80,
+          "maxHP": 80,
+          "block": 0,
+          "bDead": false,
+          "statuses": [],
+          "relics": []
+        },
+        "handCards": [
+          {
+            "runtimeId": 1,
+            "cardId": "Impervious",
+            "displayName": "岿然不动",
+            "bUpgraded": true,
+            "cost": 2,
+            "cardType": "Skill",
+            "rarity": "Rare",
+            "cardColor": "Red",
+            "targetType": "Self",
+            "description": "获得 40 点格挡。\n消耗。",
+            "richDescription": "获得 40 点格挡。\n<Exhaust>消耗。</>",
+            "cardArt": {
+              "refPath": "/Game/SlayTheSpireDemo/UI/Textures/red/skill/impervious.impervious"
+            },
+            "bGameplayPlayable": true,
+            "unplayableReason": ""
+          }
+        ],
+        "energy": 3,
+        "drawCount": 0,
+        "discardCount": 0,
+        "exhaustCount": 0
+      },
+      "after": {
+        "bInputLocked": false,
+        "interactionState": "Idle",
+        "player": {
+          "presentationId": "PlayerHero",
+          "bPlayer": true,
+          "displayName": "铁甲战士",
+          "hP": 80,
+          "maxHP": 80,
+          "block": 40,
+          "bDead": false,
+          "statuses": [],
+          "relics": []
+        },
+        "handCards": [],
+        "energy": 1,
+        "drawCount": 0,
+        "discardCount": 0,
+        "exhaustCount": 1
+      }
+    },
+    "combo": {
+      "fixture": {
+        "debugStartingDeck": [
+          {
+            "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/powers/DA_Card_FeelNoPain.DA_Card_FeelNoPain"
+          },
+          {
+            "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/powers/DA_Card_DarkEmbrace.DA_Card_DarkEmbrace"
+          },
+          {
+            "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Impervious.DA_Card_Impervious"
+          },
+          {
+            "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Defend.DA_Card_Defend"
+          }
+        ],
+        "deckDebugSeed": 1337,
+        "playerTurnDrawCount": 1,
+        "debugStartingRelics": [],
+        "maxEnergy": 10,
+        "openingHandDrawCount": 4
+      },
+      "before": {
+        "bInputLocked": false,
+        "interactionState": "Idle",
+        "player": {
+          "presentationId": "PlayerHero",
+          "bPlayer": true,
+          "displayName": "铁甲战士",
+          "hP": 80,
+          "maxHP": 80,
+          "block": 10,
+          "bDead": false,
+          "statuses": [
+            {
+              "statusId": "FeelNoPain",
+              "runtimeSequence": 1,
+              "displayName": "无惧疼痛",
+              "description": "每消耗一张牌，获得 3 格挡。",
+              "amount": 3,
+              "bUseAtlasIcon": true,
+              "uVOffset": {
+                "x": 0.724609375,
+                "y": 0.7041015625
+              },
+              "uVScale": {
+                "x": 0.0166015625,
+                "y": 0.0322265625
+              },
+              "trimOffset": {
+                "x": 0.14583333333333334,
+                "y": 0.14583333333333334
+              },
+              "trimScale": {
+                "x": 0.7083333333333334,
+                "y": 0.6875
+              }
+            },
+            {
+              "statusId": "DarkEmbrace",
+              "runtimeSequence": 2,
+              "displayName": "黑暗之拥",
+              "description": "每消耗一张牌，抽 1 张牌。",
+              "amount": 1,
+              "bUseAtlasIcon": true,
+              "uVOffset": {
+                "x": 0.97265625,
+                "y": 0.7880859375
+              },
+              "uVScale": {
+                "x": 0.0166015625,
+                "y": 0.0361328125
+              },
+              "trimOffset": {
+                "x": 0.14583333333333334,
+                "y": 0.14583333333333334
+              },
+              "trimScale": {
+                "x": 0.7083333333333334,
+                "y": 0.7708333333333334
+              }
+            },
+            {
+              "statusId": "Frailty",
+              "runtimeSequence": 3,
+              "displayName": "脆弱",
+              "description": "获得的格挡降低25%。",
+              "amount": 3,
+              "bUseAtlasIcon": true,
+              "uVOffset": {
+                "x": 0.416504,
+                "y": 0.625
+              },
+              "uVScale": {
+                "x": 0.015625,
+                "y": 0.029297
+              },
+              "trimOffset": {
+                "x": 0.166667,
+                "y": 0.1875
+              },
+              "trimScale": {
+                "x": 0.666667,
+                "y": 0.625
+              }
+            },
+            {
+              "statusId": "Dexterity",
+              "runtimeSequence": 4,
+              "displayName": "敏捷",
+              "description": "每层敏捷使获得的格挡增加2点。",
+              "amount": 2,
+              "bUseAtlasIcon": true,
+              "uVOffset": {
+                "x": 0.333984,
+                "y": 0.524414
+              },
+              "uVScale": {
+                "x": 0.015625,
+                "y": 0.032227
+              },
+              "trimOffset": {
+                "x": 0.166667,
+                "y": 0.166667
+              },
+              "trimScale": {
+                "x": 0.666667,
+                "y": 0.6875
+              }
+            }
+          ],
+          "relics": []
+        },
+        "handCards": [
+          {
+            "runtimeId": 3,
+            "cardId": "Impervious",
+            "displayName": "岿然不动",
+            "bUpgraded": false,
+            "cost": 2,
+            "cardType": "Skill",
+            "rarity": "Rare",
+            "cardColor": "Red",
+            "targetType": "Self",
+            "description": "获得 24 点格挡。\n消耗。",
+            "richDescription": "获得 <PreviewDecrease>24</> 点格挡。\n<Exhaust>消耗。</>",
+            "cardArt": {
+              "refPath": "/Game/SlayTheSpireDemo/UI/Textures/red/skill/impervious.impervious"
+            },
+            "bGameplayPlayable": true,
+            "unplayableReason": ""
+          }
+        ],
+        "energy": 6,
+        "drawCount": 0,
+        "discardCount": 1,
+        "exhaustCount": 0
+      },
+      "after": {
+        "bInputLocked": false,
+        "interactionState": "Idle",
+        "player": {
+          "presentationId": "PlayerHero",
+          "bPlayer": true,
+          "displayName": "铁甲战士",
+          "hP": 80,
+          "maxHP": 80,
+          "block": 37,
+          "bDead": false,
+          "statuses": [
+            {
+              "statusId": "FeelNoPain",
+              "runtimeSequence": 1,
+              "displayName": "无惧疼痛",
+              "description": "每消耗一张牌，获得 3 格挡。",
+              "amount": 3,
+              "bUseAtlasIcon": true,
+              "uVOffset": {
+                "x": 0.724609375,
+                "y": 0.7041015625
+              },
+              "uVScale": {
+                "x": 0.0166015625,
+                "y": 0.0322265625
+              },
+              "trimOffset": {
+                "x": 0.14583333333333334,
+                "y": 0.14583333333333334
+              },
+              "trimScale": {
+                "x": 0.7083333333333334,
+                "y": 0.6875
+              }
+            },
+            {
+              "statusId": "DarkEmbrace",
+              "runtimeSequence": 2,
+              "displayName": "黑暗之拥",
+              "description": "每消耗一张牌，抽 1 张牌。",
+              "amount": 1,
+              "bUseAtlasIcon": true,
+              "uVOffset": {
+                "x": 0.97265625,
+                "y": 0.7880859375
+              },
+              "uVScale": {
+                "x": 0.0166015625,
+                "y": 0.0361328125
+              },
+              "trimOffset": {
+                "x": 0.14583333333333334,
+                "y": 0.14583333333333334
+              },
+              "trimScale": {
+                "x": 0.7083333333333334,
+                "y": 0.7708333333333334
+              }
+            },
+            {
+              "statusId": "Frailty",
+              "runtimeSequence": 3,
+              "displayName": "脆弱",
+              "description": "获得的格挡降低25%。",
+              "amount": 3,
+              "bUseAtlasIcon": true,
+              "uVOffset": {
+                "x": 0.416504,
+                "y": 0.625
+              },
+              "uVScale": {
+                "x": 0.015625,
+                "y": 0.029297
+              },
+              "trimOffset": {
+                "x": 0.166667,
+                "y": 0.1875
+              },
+              "trimScale": {
+                "x": 0.666667,
+                "y": 0.625
+              }
+            },
+            {
+              "statusId": "Dexterity",
+              "runtimeSequence": 4,
+              "displayName": "敏捷",
+              "description": "每层敏捷使获得的格挡增加2点。",
+              "amount": 2,
+              "bUseAtlasIcon": true,
+              "uVOffset": {
+                "x": 0.333984,
+                "y": 0.524414
+              },
+              "uVScale": {
+                "x": 0.015625,
+                "y": 0.032227
+              },
+              "trimOffset": {
+                "x": 0.166667,
+                "y": 0.166667
+              },
+              "trimScale": {
+                "x": 0.666667,
+                "y": 0.6875
+              }
+            }
+          ],
+          "relics": []
+        },
+        "handCards": [
+          {
+            "runtimeId": 4,
+            "cardId": "Defend",
+            "displayName": "防御",
+            "bUpgraded": false,
+            "cost": 1,
+            "cardType": "Skill",
+            "rarity": "Common",
+            "cardColor": "Red",
+            "targetType": "Self",
+            "description": "获得 5 点格挡。",
+            "richDescription": "获得 5 点格挡。",
+            "cardArt": {
+              "refPath": "/Game/SlayTheSpireDemo/UI/Textures/red/skill/T_defend.T_defend"
+            },
+            "bGameplayPlayable": true,
+            "unplayableReason": ""
+          }
+        ],
+        "energy": 4,
+        "drawCount": 0,
+        "discardCount": 0,
+        "exhaustCount": 1
+      },
+      "recovery": {
+        "bInputLocked": false,
+        "interactionState": "Idle",
+        "player": {
+          "presentationId": "PlayerHero",
+          "bPlayer": true,
+          "displayName": "铁甲战士",
+          "hP": 80,
+          "maxHP": 80,
+          "block": 42,
+          "bDead": false,
+          "statuses": [
+            {
+              "statusId": "FeelNoPain",
+              "runtimeSequence": 1,
+              "displayName": "无惧疼痛",
+              "description": "每消耗一张牌，获得 3 格挡。",
+              "amount": 3,
+              "bUseAtlasIcon": true,
+              "uVOffset": {
+                "x": 0.724609375,
+                "y": 0.7041015625
+              },
+              "uVScale": {
+                "x": 0.0166015625,
+                "y": 0.0322265625
+              },
+              "trimOffset": {
+                "x": 0.14583333333333334,
+                "y": 0.14583333333333334
+              },
+              "trimScale": {
+                "x": 0.7083333333333334,
+                "y": 0.6875
+              }
+            },
+            {
+              "statusId": "DarkEmbrace",
+              "runtimeSequence": 2,
+              "displayName": "黑暗之拥",
+              "description": "每消耗一张牌，抽 1 张牌。",
+              "amount": 1,
+              "bUseAtlasIcon": true,
+              "uVOffset": {
+                "x": 0.97265625,
+                "y": 0.7880859375
+              },
+              "uVScale": {
+                "x": 0.0166015625,
+                "y": 0.0361328125
+              },
+              "trimOffset": {
+                "x": 0.14583333333333334,
+                "y": 0.14583333333333334
+              },
+              "trimScale": {
+                "x": 0.7083333333333334,
+                "y": 0.7708333333333334
+              }
+            },
+            {
+              "statusId": "Frailty",
+              "runtimeSequence": 3,
+              "displayName": "脆弱",
+              "description": "获得的格挡降低25%。",
+              "amount": 3,
+              "bUseAtlasIcon": true,
+              "uVOffset": {
+                "x": 0.416504,
+                "y": 0.625
+              },
+              "uVScale": {
+                "x": 0.015625,
+                "y": 0.029297
+              },
+              "trimOffset": {
+                "x": 0.166667,
+                "y": 0.1875
+              },
+              "trimScale": {
+                "x": 0.666667,
+                "y": 0.625
+              }
+            },
+            {
+              "statusId": "Dexterity",
+              "runtimeSequence": 4,
+              "displayName": "敏捷",
+              "description": "每层敏捷使获得的格挡增加2点。",
+              "amount": 2,
+              "bUseAtlasIcon": true,
+              "uVOffset": {
+                "x": 0.333984,
+                "y": 0.524414
+              },
+              "uVScale": {
+                "x": 0.015625,
+                "y": 0.032227
+              },
+              "trimOffset": {
+                "x": 0.166667,
+                "y": 0.166667
+              },
+              "trimScale": {
+                "x": 0.666667,
+                "y": 0.6875
+              }
+            }
+          ],
+          "relics": []
+        },
+        "handCards": [],
+        "energy": 3,
+        "drawCount": 0,
+        "discardCount": 1,
+        "exhaustCount": 1
+      }
+    }
+  },
+  "assetValidation": {
+    "asset": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Impervious",
+    "result": "<DataValidationResult.VALID: 1>",
+    "errors": [],
+    "warnings": [],
+    "effect_class": "/Script/SlayTheSpireDemo.GainBlockCardEffect",
+    "block": [
+      30,
+      40
+    ],
+    "art": "/Game/SlayTheSpireDemo/UI/Textures/red/skill/impervious.impervious"
+  },
+  "authoredCard": {
+    "saved": true,
+    "effect": {
+      "descriptionArgumentName": "Block",
+      "baseAmount": 30,
+      "upgradedAmount": 40,
+      "reactionBlockPerStack": 1,
+      "bReactionAffectedByModifiers": true
+    },
+    "card": {
+      "bAutoGenerateDescription": true,
+      "cardColor": "Red",
+      "cardType": "Skill",
+      "defaultDestination": "Exhaust",
+      "effects": [
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Impervious.DA_Card_Impervious:GainBlockCardEffect_0"
+        }
+      ],
+      "rarity": "Rare",
+      "baseCost": 2,
+      "displayName": "岿然不动",
+      "cardId": "Impervious",
+      "targetType": "Self",
+      "description": "",
+      "upgradedCost": 2,
+      "cardArt": {
+        "refPath": "/Game/SlayTheSpireDemo/UI/Textures/red/skill/impervious.impervious"
+      }
+    }
+  },
+  "rareStyle": {
+    "banner": {
+      "texture": {
+        "refPath": "/Game/SlayTheSpireDemo/UI/Textures/CardUI/Cropped/cardui/512/banner_rare.banner_rare"
+      },
+      "placement": {
+        "position": {
+          "x": -12,
+          "y": 11
+        },
+        "size": {
+          "x": 324,
+          "y": 77
+        }
+      }
+    },
+    "attackFrame": {
+      "texture": "None",
+      "placement": {
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "size": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    "skillFrame": {
+      "texture": {
+        "refPath": "/Game/SlayTheSpireDemo/UI/Textures/CardUI/Cropped/cardui2/512/frame_skill_rare.frame_skill_rare"
+      },
+      "placement": {
+        "position": {
+          "x": 18,
+          "y": 61
+        },
+        "size": {
+          "x": 263,
+          "y": 178
+        }
+      }
+    },
+    "powerFrame": {
+      "texture": "None",
+      "placement": {
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "size": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    }
+  },
+  "movies": [
+    {
+      "video": {
+        "width": 1490,
+        "height": 972,
+        "avg_frame_rate": "55/2",
+        "duration": "8.000000",
+        "nb_frames": "220"
+      },
+      "file": "upgraded-play.mp4"
+    },
+    {
+      "video": {
+        "width": 1490,
+        "height": 972,
+        "avg_frame_rate": "137/5",
+        "duration": "10.000000",
+        "nb_frames": "274"
+      },
+      "file": "combo-play.mp4"
+    }
+  ],
+  "finalReload": {
+    "rareStyle": {
+      "banner": {
+        "texture": {
+          "refPath": "/Game/SlayTheSpireDemo/UI/Textures/CardUI/Cropped/cardui/512/banner_rare.banner_rare"
+        },
+        "placement": {
+          "position": {
+            "x": -12,
+            "y": 11
+          },
+          "size": {
+            "x": 324,
+            "y": 77
+          }
+        }
+      },
+      "attackFrame": {
+        "texture": "None",
+        "placement": {
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "size": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      "skillFrame": {
+        "texture": {
+          "refPath": "/Game/SlayTheSpireDemo/UI/Textures/CardUI/Cropped/cardui2/512/frame_skill_rare.frame_skill_rare"
+        },
+        "placement": {
+          "position": {
+            "x": 18,
+            "y": 61
+          },
+          "size": {
+            "x": 263,
+            "y": 178
+          }
+        }
+      },
+      "powerFrame": {
+        "texture": "None",
+        "placement": {
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "size": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      }
+    },
+    "card": {
+      "cardId": "Impervious",
+      "rarity": "Rare",
+      "cardType": "Skill",
+      "defaultDestination": "Exhaust",
+      "effects": [
+        {
+          "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Impervious.DA_Card_Impervious:GainBlockCardEffect_0"
+        }
+      ],
+      "baseCost": 2,
+      "upgradedCost": 2,
+      "bAutoGenerateDescription": true,
+      "cardArt": {
+        "refPath": "/Game/SlayTheSpireDemo/UI/Textures/red/skill/impervious.impervious"
+      }
+    },
+    "effect": {
+      "baseAmount": 30,
+      "upgradedAmount": 40
+    }
+  },
+  "cleanup": {
+    "taskEditorsStopped": true,
+    "editorSettingsRestored": true,
+    "originalMapReloadedUnchanged": true,
+    "performanceRestored": true
+  }
+}

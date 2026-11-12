@@ -1,5 +1,7 @@
 # CFV-4 Production StyleSet / Asset Authoring Execution
 
+2026-11-13 内容扩展：岿然不动新增了 `RareStyle.Banner` 与 `RareStyle.SkillFrame` 的实际配置和生产 Native PIE 覆盖；基础／升级卡面均通过。其余 StyleSet 字段保持，见[岿然不动验收](references/impervious/README.md)。以下保留原 CFV-4 的配置范围及历史验收。
+
 Date: 2026-09-06
 
 Status:

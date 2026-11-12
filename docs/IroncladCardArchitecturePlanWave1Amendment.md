@@ -91,12 +91,12 @@ repeatable upgrade / Searing Blow special runtime semantics
 
 ## 2. Current production card baseline
 
-2026-11-13 在 `main@b79a60f` 通过 UE MCP 读取实际资产，当前共有 12 张 CardData：
+2026-11-13 通过 UE MCP 核对原有 12 张资产，后续新增岿然不动并通过内容验收，当前共有 13 张 CardData：
 
 | 类型 | 已有内容 |
 | --- | --- |
 | 攻击 | 打击、剑柄打击、双重打击、上勾拳 |
-| 技能 | 防御、盛怒、燃烧契约、坚毅、战吼 |
+| 技能 | 防御、盛怒、燃烧契约、坚毅、战吼、岿然不动 |
 | 能力 | 燃烧、无惧疼痛、黑暗之拥 |
 
 用户确认这些现有卡牌的数值暂时保持。剑柄打击当前基础／升级均抽 2 张；上勾拳当前基础为 2 费、13 伤害，升级为 1 费、6 伤害。历史示例不作为自动改写这些资产的依据。
@@ -570,6 +570,8 @@ Wave 1A 使用 Seeing Red 作为 production validation card，以控制 slice �
 
 Wave 1A seal 后，其余只依赖已 sealed primitive 的 self-exhaust cards 可以作为后续 content-only batch author，而不需要再次重新设计 CardExhausted event surface。
 
+2026-11-13 岿然不动内容批已完成：2 费、基础 30／升级 40 格挡、自身消耗；补齐稀有技能样式。资产校验、重载及生产 MCP 单卡／联动验收见[岿然不动记录](references/impervious/README.md)。
+
 ---
 
 ## 9. Current implementation ordering
@@ -696,7 +698,7 @@ True Grit C1 plan
 → SUPERSEDED / NOT ACTIVE
 ```
 
-2026-11-13 Wave 1D 已封板，坚毅为已有内容。用户已授权下一独立内容批新增岿然不动，复用格挡 Effect 和自身消耗流程，现有卡牌数值保持。
+2026-11-13 Wave 1D 已封板，坚毅为已有内容。岿然不动独立内容批已完成并验证，复用格挡 Effect 和自身消耗流程，现有卡牌数值保持。
 Card Trigger Source Expansion、multi-enemy、Exhume 等后续机制仍需各自的专门契约与用户授权。
 
 独立 Selection Presentation 已完成 G0–G9 并封板，G9 交付见

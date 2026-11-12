@@ -1,0 +1,221 @@
+[2026.11.12-17.49.34:235][262]LogTemp: [Deck] Created runtime card Impervious#1 from definition DA_Card_Impervious.
+[2026.11.12-17.49.34:235][262]LogTemp: [Deck] Runtime deck initialized and initially shuffled. Seed=1337 Cards=1 DrawPile top is the array end.
+[2026.11.12-17.49.34:235][262]LogTemp: [Deck] Initial: Draw=1 [Impervious#1] Hand=0 [] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-17.49.34:240][262]LogTemp: [ActionQueue] AddBatchToBack: Count=1 Pending=1
+[2026.11.12-17.49.34:240][262]LogTemp: [ActionQueue] Execute: DrawCardsAction_0 Remaining=0 ResolutionCount=1/10000
+[2026.11.12-17.49.34:240][262]LogTemp: [ActionQueue] AddBatchToFront: Count=1 Pending=1
+[2026.11.12-17.49.34:240][262]LogTemp: [Action] DrawCardsAction planned Remaining=1 Immediate=1 AfterImmediate=0 Draw=1 Discard=0.
+[2026.11.12-17.49.34:240][262]LogTemp: [ActionQueue] Finished: DrawCardsAction_0
+[2026.11.12-17.49.34:240][262]LogTemp: [ActionQueue] Execute: DrawCardAction_0 Remaining=0 ResolutionCount=2/10000
+[2026.11.12-17.49.34:240][262]LogTemp: [Deck] Drew Impervious#1 from DrawPile to Hand.
+[2026.11.12-17.49.34:240][262]LogTemp: [Deck] AfterDraw: Draw=0 [] Hand=1 [Impervious#1] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-17.49.34:240][262]LogTemp: [ActionQueue] Finished: DrawCardAction_0
+[2026.11.12-17.49.34:241][262]LogTemp: [ActionQueue] Empty. Resolution actions executed=2.
+[2026.11.12-17.50.24:143][199]LogTemp: [ActionQueue] AddBatchToBack: Count=1 Pending=1
+[2026.11.12-17.50.24:143][199]LogTemp: [Battle] RequestPlayCard accepted for resolution: Impervious#1.
+[2026.11.12-17.50.24:143][199]LogTemp: [ActionQueue] Execute: PlayCardAction_0 Remaining=0 ResolutionCount=1/10000
+[2026.11.12-17.50.24:148][199]LogTemp: [Deck] Moved Impervious#1 from Hand to PlayArea.
+[2026.11.12-17.50.24:148][199]LogTemp: [Deck] AfterBeginPlay: Draw=0 [] Hand=0 [] Discard=0 [] Exhaust=0 [] Play=1 [Impervious#1] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-17.50.24:148][199]LogTemp: [Action] PlayCardAction committed: Card=Impervious#1 Cost=2 FollowUps=2.
+[2026.11.12-17.50.24:148][199]LogTemp: [ActionQueue] AddBatchToBack: Count=2 Pending=2
+[2026.11.12-17.50.24:148][199]LogTemp: [ActionQueue] Finished: PlayCardAction_0
+[2026.11.12-17.50.24:148][199]LogTemp: [ActionQueue] Execute: GainBlockAction_0 Remaining=1 ResolutionCount=2/10000
+[2026.11.12-17.50.24:148][199]LogTemp: [Action] GainBlockAction resolved: Source=BP_PlayerCombatant_C_1 Target=BP_PlayerCombatant_C_1 Base=30 Resolved=30
+[2026.11.12-17.50.24:148][199]LogTemp: [ActionQueue] Finished: GainBlockAction_0
+[2026.11.12-17.50.24:148][199]LogTemp: [ActionQueue] Execute: FinishCardPlayAction_0 Remaining=0 ResolutionCount=3/10000
+[2026.11.12-17.50.24:148][199]LogTemp: [Deck] Finished Impervious#1: PlayArea -> ExhaustPile.
+[2026.11.12-17.50.24:148][199]LogTemp: [Deck] AfterFinishPlay: Draw=0 [] Hand=0 [] Discard=0 [] Exhaust=1 [Impervious#1] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-17.50.24:148][199]LogTemp: [ActionQueue] Finished: FinishCardPlayAction_0
+[2026.11.12-17.50.24:148][199]LogTemp: [ActionQueue] Empty. Resolution actions executed=3.
+[2026.11.12-17.52.52:533][ 63]LogTemp: [Deck] Created runtime card Impervious#1 from definition DA_Card_Impervious.
+[2026.11.12-17.52.52:533][ 63]LogTemp: [Deck] Runtime deck initialized and initially shuffled. Seed=1337 Cards=1 DrawPile top is the array end.
+[2026.11.12-17.52.52:533][ 63]LogTemp: [Deck] Initial: Draw=1 [Impervious#1] Hand=0 [] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-17.52.52:533][ 63]LogTemp: [ActionQueue] AddBatchToBack: Count=1 Pending=1
+[2026.11.12-17.52.52:533][ 63]LogTemp: [ActionQueue] Execute: DrawCardsAction_0 Remaining=0 ResolutionCount=1/10000
+[2026.11.12-17.52.52:533][ 63]LogTemp: [ActionQueue] AddBatchToFront: Count=1 Pending=1
+[2026.11.12-17.52.52:533][ 63]LogTemp: [Action] DrawCardsAction planned Remaining=1 Immediate=1 AfterImmediate=0 Draw=1 Discard=0.
+[2026.11.12-17.52.52:533][ 63]LogTemp: [ActionQueue] Finished: DrawCardsAction_0
+[2026.11.12-17.52.52:533][ 63]LogTemp: [ActionQueue] Execute: DrawCardAction_0 Remaining=0 ResolutionCount=2/10000
+[2026.11.12-17.52.52:533][ 63]LogTemp: [Deck] Drew Impervious#1 from DrawPile to Hand.
+[2026.11.12-17.52.52:533][ 63]LogTemp: [Deck] AfterDraw: Draw=0 [] Hand=1 [Impervious#1] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-17.52.52:534][ 63]LogTemp: [ActionQueue] Finished: DrawCardAction_0
+[2026.11.12-17.52.52:534][ 63]LogTemp: [ActionQueue] Empty. Resolution actions executed=2.
+[2026.11.12-17.53.25:529][990]LogTemp: [ActionQueue] AddBatchToBack: Count=1 Pending=1
+[2026.11.12-17.53.25:529][990]LogTemp: [ActionQueue] Execute: UpgradeCardAction_0 Remaining=0 ResolutionCount=1/10000
+[2026.11.12-17.53.25:529][990]LogTemp: [Action] UpgradeCardAction committed: Impervious#1.
+[2026.11.12-17.53.25:529][990]LogTemp: [ActionQueue] Finished: UpgradeCardAction_0
+[2026.11.12-17.53.25:529][990]LogTemp: [ActionQueue] Empty. Resolution actions executed=1.
+[2026.11.12-17.55.55:860][949]LogPython: Error: Traceback (most recent call last):
+[2026.11.12-17.55.55:860][949]LogPython: Error:   File "<string>", line 1, in <module>
+[2026.11.12-17.55.55:860][949]LogPython: Error: AttributeError: module 'unreal' has no attribute 'WidgetBlueprintLibrary'
+[2026.11.12-17.56.17:772][263]LogTemp: [ActionQueue] AddBatchToBack: Count=1 Pending=1
+[2026.11.12-17.56.17:772][263]LogTemp: [Battle] RequestPlayCard accepted for resolution: Impervious#1.
+[2026.11.12-17.56.17:772][263]LogTemp: [ActionQueue] Execute: PlayCardAction_0 Remaining=0 ResolutionCount=1/10000
+[2026.11.12-17.56.17:772][263]LogTemp: [Deck] Moved Impervious#1 from Hand to PlayArea.
+[2026.11.12-17.56.17:772][263]LogTemp: [Deck] AfterBeginPlay: Draw=0 [] Hand=0 [] Discard=0 [] Exhaust=0 [] Play=1 [Impervious#1] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-17.56.17:773][263]LogTemp: [Action] PlayCardAction committed: Card=Impervious#1 Cost=2 FollowUps=2.
+[2026.11.12-17.56.17:773][263]LogTemp: [ActionQueue] AddBatchToBack: Count=2 Pending=2
+[2026.11.12-17.56.17:773][263]LogTemp: [ActionQueue] Finished: PlayCardAction_0
+[2026.11.12-17.56.17:773][263]LogTemp: [ActionQueue] Execute: GainBlockAction_0 Remaining=1 ResolutionCount=2/10000
+[2026.11.12-17.56.17:773][263]LogTemp: [Action] GainBlockAction resolved: Source=BP_PlayerCombatant_C_1 Target=BP_PlayerCombatant_C_1 Base=40 Resolved=40
+[2026.11.12-17.56.17:773][263]LogTemp: [ActionQueue] Finished: GainBlockAction_0
+[2026.11.12-17.56.17:773][263]LogTemp: [ActionQueue] Execute: FinishCardPlayAction_0 Remaining=0 ResolutionCount=3/10000
+[2026.11.12-17.56.17:773][263]LogTemp: [Deck] Finished Impervious#1: PlayArea -> ExhaustPile.
+[2026.11.12-17.56.17:773][263]LogTemp: [Deck] AfterFinishPlay: Draw=0 [] Hand=0 [] Discard=0 [] Exhaust=1 [Impervious#1] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-17.56.17:773][263]LogTemp: [ActionQueue] Finished: FinishCardPlayAction_0
+[2026.11.12-17.56.17:773][263]LogTemp: [ActionQueue] Empty. Resolution actions executed=3.
+[2026.11.12-17.56.45:028][718]LogTemp: [Deck] Created runtime card FeelNoPain#1 from definition DA_Card_FeelNoPain.
+[2026.11.12-17.56.45:028][718]LogTemp: [Deck] Created runtime card DarkEmbrace#2 from definition DA_Card_DarkEmbrace.
+[2026.11.12-17.56.45:028][718]LogTemp: [Deck] Created runtime card Impervious#3 from definition DA_Card_Impervious.
+[2026.11.12-17.56.45:028][718]LogTemp: [Deck] Created runtime card Defend#4 from definition DA_Card_Defend.
+[2026.11.12-17.56.45:028][718]LogTemp: [Deck] Runtime deck initialized and initially shuffled. Seed=1337 Cards=4 DrawPile top is the array end.
+[2026.11.12-17.56.45:028][718]LogTemp: [Deck] Initial: Draw=4 [Defend#4, FeelNoPain#1, Impervious#3, DarkEmbrace#2] Hand=0 [] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-17.56.45:028][718]LogTemp: [ActionQueue] AddBatchToBack: Count=1 Pending=1
+[2026.11.12-17.56.45:028][718]LogTemp: [ActionQueue] Execute: DrawCardsAction_0 Remaining=0 ResolutionCount=1/10000
+[2026.11.12-17.56.45:028][718]LogTemp: [ActionQueue] AddBatchToFront: Count=4 Pending=4
+[2026.11.12-17.56.45:028][718]LogTemp: [Action] DrawCardsAction planned Remaining=4 Immediate=4 AfterImmediate=0 Draw=4 Discard=0.
+[2026.11.12-17.56.45:028][718]LogTemp: [ActionQueue] Finished: DrawCardsAction_0
+[2026.11.12-17.56.45:028][718]LogTemp: [ActionQueue] Execute: DrawCardAction_0 Remaining=3 ResolutionCount=2/10000
+[2026.11.12-17.56.45:028][718]LogTemp: [Deck] Drew DarkEmbrace#2 from DrawPile to Hand.
+[2026.11.12-17.56.45:028][718]LogTemp: [Deck] AfterDraw: Draw=3 [Defend#4, FeelNoPain#1, Impervious#3] Hand=1 [DarkEmbrace#2] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-17.56.45:028][718]LogTemp: [ActionQueue] Finished: DrawCardAction_0
+[2026.11.12-17.56.45:028][718]LogTemp: [ActionQueue] Execute: DrawCardAction_1 Remaining=2 ResolutionCount=3/10000
+[2026.11.12-17.56.45:028][718]LogTemp: [Deck] Drew Impervious#3 from DrawPile to Hand.
+[2026.11.12-17.56.45:028][718]LogTemp: [Deck] AfterDraw: Draw=2 [Defend#4, FeelNoPain#1] Hand=2 [DarkEmbrace#2, Impervious#3] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-17.56.45:028][718]LogTemp: [ActionQueue] Finished: DrawCardAction_1
+[2026.11.12-17.56.45:028][718]LogTemp: [ActionQueue] Execute: DrawCardAction_2 Remaining=1 ResolutionCount=4/10000
+[2026.11.12-17.56.45:028][718]LogTemp: [Deck] Drew FeelNoPain#1 from DrawPile to Hand.
+[2026.11.12-17.56.45:028][718]LogTemp: [Deck] AfterDraw: Draw=1 [Defend#4] Hand=3 [DarkEmbrace#2, Impervious#3, FeelNoPain#1] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-17.56.45:028][718]LogTemp: [ActionQueue] Finished: DrawCardAction_2
+[2026.11.12-17.56.45:028][718]LogTemp: [ActionQueue] Execute: DrawCardAction_3 Remaining=0 ResolutionCount=5/10000
+[2026.11.12-17.56.45:028][718]LogTemp: [Deck] Drew Defend#4 from DrawPile to Hand.
+[2026.11.12-17.56.45:028][718]LogTemp: [Deck] AfterDraw: Draw=0 [] Hand=4 [DarkEmbrace#2, Impervious#3, FeelNoPain#1, Defend#4] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-17.56.45:028][718]LogTemp: [ActionQueue] Finished: DrawCardAction_3
+[2026.11.12-17.56.45:028][718]LogTemp: [ActionQueue] Empty. Resolution actions executed=5.
+[2026.11.12-17.57.03:175][708]LogTemp: [ActionQueue] AddBatchToBack: Count=1 Pending=1
+[2026.11.12-17.57.03:175][708]LogTemp: [Battle] RequestPlayCard accepted for resolution: Defend#4.
+[2026.11.12-17.57.03:175][708]LogTemp: [ActionQueue] Execute: PlayCardAction_0 Remaining=0 ResolutionCount=1/10000
+[2026.11.12-17.57.03:175][708]LogTemp: [Deck] Moved Defend#4 from Hand to PlayArea.
+[2026.11.12-17.57.03:175][708]LogTemp: [Deck] AfterBeginPlay: Draw=0 [] Hand=3 [DarkEmbrace#2, Impervious#3, FeelNoPain#1] Discard=0 [] Exhaust=0 [] Play=1 [Defend#4] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-17.57.03:175][708]LogTemp: [Action] PlayCardAction committed: Card=Defend#4 Cost=1 FollowUps=2.
+[2026.11.12-17.57.03:175][708]LogTemp: [ActionQueue] AddBatchToBack: Count=2 Pending=2
+[2026.11.12-17.57.03:175][708]LogTemp: [ActionQueue] Finished: PlayCardAction_0
+[2026.11.12-17.57.03:176][708]LogTemp: [ActionQueue] Execute: GainBlockAction_0 Remaining=1 ResolutionCount=2/10000
+[2026.11.12-17.57.03:176][708]LogTemp: [Action] GainBlockAction resolved: Source=BP_PlayerCombatant_C_1 Target=BP_PlayerCombatant_C_1 Base=5 Resolved=5
+[2026.11.12-17.57.03:176][708]LogTemp: [ActionQueue] Finished: GainBlockAction_0
+[2026.11.12-17.57.03:176][708]LogTemp: [ActionQueue] Execute: FinishCardPlayAction_0 Remaining=0 ResolutionCount=3/10000
+[2026.11.12-17.57.03:176][708]LogTemp: [Deck] Finished Defend#4: PlayArea -> DiscardPile.
+[2026.11.12-17.57.03:176][708]LogTemp: [Deck] AfterFinishPlay: Draw=0 [] Hand=3 [DarkEmbrace#2, Impervious#3, FeelNoPain#1] Discard=1 [Defend#4] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-17.57.03:176][708]LogTemp: [ActionQueue] Finished: FinishCardPlayAction_0
+[2026.11.12-17.57.03:176][708]LogTemp: [ActionQueue] Empty. Resolution actions executed=3.
+[2026.11.12-17.57.04:185][762]LogTemp: [ActionQueue] AddBatchToBack: Count=1 Pending=1
+[2026.11.12-17.57.04:185][762]LogTemp: [Battle] RequestPlayCard accepted for resolution: FeelNoPain#1.
+[2026.11.12-17.57.04:185][762]LogTemp: [ActionQueue] Execute: PlayCardAction_1 Remaining=0 ResolutionCount=1/10000
+[2026.11.12-17.57.04:185][762]LogTemp: [Deck] Moved FeelNoPain#1 from Hand to PlayArea.
+[2026.11.12-17.57.04:185][762]LogTemp: [Deck] AfterBeginPlay: Draw=0 [] Hand=2 [DarkEmbrace#2, Impervious#3] Discard=1 [Defend#4] Exhaust=0 [] Play=1 [FeelNoPain#1] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-17.57.04:185][762]LogTemp: [Action] PlayCardAction committed: Card=FeelNoPain#1 Cost=1 FollowUps=2.
+[2026.11.12-17.57.04:185][762]LogTemp: [ActionQueue] AddBatchToBack: Count=2 Pending=2
+[2026.11.12-17.57.04:185][762]LogTemp: [ActionQueue] Finished: PlayCardAction_1
+[2026.11.12-17.57.04:185][762]LogTemp: [ActionQueue] Execute: ApplyStatusAction_0 Remaining=1 ResolutionCount=2/10000
+[2026.11.12-17.57.04:195][762]LogTemp: [Action] ApplyStatusAction: Source=BP_PlayerCombatant_C_1 Target=BP_PlayerCombatant_C_1 Status=FeelNoPain AmountToAdd=3 CandidateSequence=1
+[2026.11.12-17.57.04:195][762]LogTemp: [Action] ApplyStatusAction committed: FeelNoPain#1 Amount=3 Created=true
+[2026.11.12-17.57.04:195][762]LogTemp: [ActionQueue] Finished: ApplyStatusAction_0
+[2026.11.12-17.57.04:195][762]LogTemp: [ActionQueue] Execute: FinishCardPlayAction_1 Remaining=0 ResolutionCount=3/10000
+[2026.11.12-17.57.04:195][762]LogTemp: [Deck] Finished FeelNoPain#1: PlayArea -> RemovedPile.
+[2026.11.12-17.57.04:195][762]LogTemp: [Deck] AfterFinishPlay: Draw=0 [] Hand=2 [DarkEmbrace#2, Impervious#3] Discard=1 [Defend#4] Exhaust=0 [] Play=0 [] Removed=1 [FeelNoPain#1] | DrawPile order is bottom -> top.
+[2026.11.12-17.57.04:195][762]LogTemp: [ActionQueue] Finished: FinishCardPlayAction_1
+[2026.11.12-17.57.04:195][762]LogTemp: [ActionQueue] Empty. Resolution actions executed=3.
+[2026.11.12-17.57.05:185][815]LogTemp: [ActionQueue] AddBatchToBack: Count=1 Pending=1
+[2026.11.12-17.57.05:185][815]LogTemp: [Battle] RequestPlayCard accepted for resolution: DarkEmbrace#2.
+[2026.11.12-17.57.05:185][815]LogTemp: [ActionQueue] Execute: PlayCardAction_2 Remaining=0 ResolutionCount=1/10000
+[2026.11.12-17.57.05:185][815]LogTemp: [Deck] Moved DarkEmbrace#2 from Hand to PlayArea.
+[2026.11.12-17.57.05:185][815]LogTemp: [Deck] AfterBeginPlay: Draw=0 [] Hand=1 [Impervious#3] Discard=1 [Defend#4] Exhaust=0 [] Play=1 [DarkEmbrace#2] Removed=1 [FeelNoPain#1] | DrawPile order is bottom -> top.
+[2026.11.12-17.57.05:185][815]LogTemp: [Action] PlayCardAction committed: Card=DarkEmbrace#2 Cost=2 FollowUps=2.
+[2026.11.12-17.57.05:185][815]LogTemp: [ActionQueue] AddBatchToBack: Count=2 Pending=2
+[2026.11.12-17.57.05:185][815]LogTemp: [ActionQueue] Finished: PlayCardAction_2
+[2026.11.12-17.57.05:185][815]LogTemp: [ActionQueue] Execute: ApplyStatusAction_1 Remaining=1 ResolutionCount=2/10000
+[2026.11.12-17.57.05:185][815]LogTemp: [Action] ApplyStatusAction: Source=BP_PlayerCombatant_C_1 Target=BP_PlayerCombatant_C_1 Status=DarkEmbrace AmountToAdd=1 CandidateSequence=2
+[2026.11.12-17.57.05:185][815]LogTemp: [Action] ApplyStatusAction committed: DarkEmbrace#2 Amount=1 Created=true
+[2026.11.12-17.57.05:185][815]LogTemp: [ActionQueue] Finished: ApplyStatusAction_1
+[2026.11.12-17.57.05:185][815]LogTemp: [ActionQueue] Execute: FinishCardPlayAction_2 Remaining=0 ResolutionCount=3/10000
+[2026.11.12-17.57.05:185][815]LogTemp: [Deck] Finished DarkEmbrace#2: PlayArea -> RemovedPile.
+[2026.11.12-17.57.05:185][815]LogTemp: [Deck] AfterFinishPlay: Draw=0 [] Hand=1 [Impervious#3] Discard=1 [Defend#4] Exhaust=0 [] Play=0 [] Removed=2 [FeelNoPain#1, DarkEmbrace#2] | DrawPile order is bottom -> top.
+[2026.11.12-17.57.05:185][815]LogTemp: [ActionQueue] Finished: FinishCardPlayAction_2
+[2026.11.12-17.57.05:185][815]LogTemp: [ActionQueue] Empty. Resolution actions executed=3.
+[2026.11.12-17.57.07:357][872]LogPython: Error: Traceback (most recent call last):
+[2026.11.12-17.57.07:357][872]LogPython: Error:   File "<string>", line 1, in <module>
+[2026.11.12-17.57.07:357][872]LogPython: Error: AttributeError: 'BattleManager' object has no attribute 'test_phase5_c_block_pipeline'
+[2026.11.12-17.57.27:294][875]LogTemp: [ActionQueue] AddBatchToBack: Count=1 Pending=1
+[2026.11.12-17.57.27:294][875]LogTemp: [ActionQueue] AddBatchToBack: Count=1 Pending=2
+[2026.11.12-17.57.27:294][875]LogTemp: [ActionQueue] AddBatchToBack: Count=1 Pending=3
+[2026.11.12-17.57.27:294][875]LogTemp: [ActionQueue] Execute: ApplyStatusAction_2 Remaining=2 ResolutionCount=1/10000
+[2026.11.12-17.57.27:294][875]LogTemp: [Action] ApplyStatusAction: Source=BP_PlayerCombatant_C_1 Target=BP_PlayerCombatant_C_1 Status=Frailty AmountToAdd=3 CandidateSequence=3
+[2026.11.12-17.57.27:294][875]LogTemp: [Action] ApplyStatusAction committed: Frailty#3 Amount=3 Created=true
+[2026.11.12-17.57.27:294][875]LogTemp: [ActionQueue] Finished: ApplyStatusAction_2
+[2026.11.12-17.57.27:294][875]LogTemp: [ActionQueue] Execute: ApplyStatusAction_3 Remaining=1 ResolutionCount=2/10000
+[2026.11.12-17.57.27:294][875]LogTemp: [Action] ApplyStatusAction: Source=BP_PlayerCombatant_C_1 Target=BP_PlayerCombatant_C_1 Status=Dexterity AmountToAdd=2 CandidateSequence=4
+[2026.11.12-17.57.27:294][875]LogTemp: [Action] ApplyStatusAction committed: Dexterity#4 Amount=2 Created=true
+[2026.11.12-17.57.27:294][875]LogTemp: [ActionQueue] Finished: ApplyStatusAction_3
+[2026.11.12-17.57.27:294][875]LogTemp: [ActionQueue] Execute: GainBlockAction_1 Remaining=0 ResolutionCount=3/10000
+[2026.11.12-17.57.27:294][875]LogTemp: [Action] GainBlockAction resolved: Source=BP_PlayerCombatant_C_1 Target=BP_PlayerCombatant_C_1 Base=5 Resolved=5
+[2026.11.12-17.57.27:294][875]LogTemp: [ActionQueue] Finished: GainBlockAction_1
+[2026.11.12-17.57.27:294][875]LogTemp: [ActionQueue] Empty. Resolution actions executed=3.
+[2026.11.12-17.57.50:063][118]LogTemp: [ActionQueue] AddBatchToBack: Count=1 Pending=1
+[2026.11.12-17.57.50:063][118]LogTemp: [Battle] RequestPlayCard accepted for resolution: Impervious#3.
+[2026.11.12-17.57.50:063][118]LogTemp: [ActionQueue] Execute: PlayCardAction_3 Remaining=0 ResolutionCount=1/10000
+[2026.11.12-17.57.50:063][118]LogTemp: [Deck] Moved Impervious#3 from Hand to PlayArea.
+[2026.11.12-17.57.50:063][118]LogTemp: [Deck] AfterBeginPlay: Draw=0 [] Hand=0 [] Discard=1 [Defend#4] Exhaust=0 [] Play=1 [Impervious#3] Removed=2 [FeelNoPain#1, DarkEmbrace#2] | DrawPile order is bottom -> top.
+[2026.11.12-17.57.50:063][118]LogTemp: [Action] PlayCardAction committed: Card=Impervious#3 Cost=2 FollowUps=2.
+[2026.11.12-17.57.50:063][118]LogTemp: [ActionQueue] AddBatchToBack: Count=2 Pending=2
+[2026.11.12-17.57.50:063][118]LogTemp: [ActionQueue] Finished: PlayCardAction_3
+[2026.11.12-17.57.50:063][118]LogTemp: [ActionQueue] Execute: GainBlockAction_2 Remaining=1 ResolutionCount=2/10000
+[2026.11.12-17.57.50:063][118]LogTemp: [Action] GainBlockAction resolved: Source=BP_PlayerCombatant_C_1 Target=BP_PlayerCombatant_C_1 Base=30 Resolved=24
+[2026.11.12-17.57.50:063][118]LogTemp: [ActionQueue] Finished: GainBlockAction_2
+[2026.11.12-17.57.50:063][118]LogTemp: [ActionQueue] Execute: FinishCardPlayAction_3 Remaining=0 ResolutionCount=3/10000
+[2026.11.12-17.57.50:063][118]LogTemp: [Deck] Finished Impervious#3: PlayArea -> ExhaustPile.
+[2026.11.12-17.57.50:063][118]LogTemp: [Deck] AfterFinishPlay: Draw=0 [] Hand=0 [] Discard=1 [Defend#4] Exhaust=1 [Impervious#3] Play=0 [] Removed=2 [FeelNoPain#1, DarkEmbrace#2] | DrawPile order is bottom -> top.
+[2026.11.12-17.57.50:063][118]LogTemp: [ActionQueue] Finished: FinishCardPlayAction_3
+[2026.11.12-17.57.50:063][118]LogTemp: [ActionQueue] Execute: ExecuteStatusReactionAction_0 Remaining=1 ResolutionCount=4/10000
+[2026.11.12-17.57.50:063][118]LogTemp: [ActionQueue] AddBatchToFront: Count=1 Pending=2
+[2026.11.12-17.57.50:063][118]LogTemp: [ActionQueue] Finished: ExecuteStatusReactionAction_0
+[2026.11.12-17.57.50:063][118]LogTemp: [ActionQueue] Execute: GainBlockAction_3 Remaining=1 ResolutionCount=5/10000
+[2026.11.12-17.57.50:063][118]LogTemp: [Action] GainBlockAction resolved: Source=BP_PlayerCombatant_C_1 Target=BP_PlayerCombatant_C_1 Base=3 Resolved=3
+[2026.11.12-17.57.50:063][118]LogTemp: [ActionQueue] Finished: GainBlockAction_3
+[2026.11.12-17.57.50:063][118]LogTemp: [ActionQueue] Execute: ExecuteStatusReactionAction_1 Remaining=0 ResolutionCount=6/10000
+[2026.11.12-17.57.50:063][118]LogTemp: [ActionQueue] AddBatchToFront: Count=1 Pending=1
+[2026.11.12-17.57.50:063][118]LogTemp: [ActionQueue] Finished: ExecuteStatusReactionAction_1
+[2026.11.12-17.57.50:063][118]LogTemp: [ActionQueue] Execute: DrawCardsAction_1 Remaining=0 ResolutionCount=7/10000
+[2026.11.12-17.57.50:063][118]LogTemp: [ActionQueue] AddBatchToFront: Count=2 Pending=2
+[2026.11.12-17.57.50:063][118]LogTemp: [Action] DrawCardsAction planned Remaining=1 Immediate=0 AfterImmediate=1 Draw=0 Discard=1.
+[2026.11.12-17.57.50:063][118]LogTemp: [ActionQueue] Finished: DrawCardsAction_1
+[2026.11.12-17.57.50:063][118]LogTemp: [ActionQueue] Execute: ShuffleDeckAction_0 Remaining=1 ResolutionCount=8/10000
+[2026.11.12-17.57.50:063][118]LogTemp: [Action] ShuffleDeckAction executing.
+[2026.11.12-17.57.50:063][118]LogTemp: [Deck] Gameplay shuffle committed. MovedCards=1 Draw=1 Discard=0.
+[2026.11.12-17.57.50:063][118]LogTemp: [Deck] AfterShuffle: Draw=1 [Defend#4] Hand=0 [] Discard=0 [] Exhaust=1 [Impervious#3] Play=0 [] Removed=2 [FeelNoPain#1, DarkEmbrace#2] | DrawPile order is bottom -> top.
+[2026.11.12-17.57.50:063][118]LogTemp: [Action] DeckShuffled event dispatched after committed gameplay shuffle. MovedCards=1.
+[2026.11.12-17.57.50:063][118]LogTemp: [ActionQueue] Finished: ShuffleDeckAction_0
+[2026.11.12-17.57.50:063][118]LogTemp: [ActionQueue] Execute: DrawCardsAction_2 Remaining=0 ResolutionCount=9/10000
+[2026.11.12-17.57.50:063][118]LogTemp: [ActionQueue] AddBatchToFront: Count=1 Pending=1
+[2026.11.12-17.57.50:063][118]LogTemp: [Action] DrawCardsAction planned Remaining=1 Immediate=1 AfterImmediate=0 Draw=1 Discard=0.
+[2026.11.12-17.57.50:063][118]LogTemp: [ActionQueue] Finished: DrawCardsAction_2
+[2026.11.12-17.57.50:063][118]LogTemp: [ActionQueue] Execute: DrawCardAction_4 Remaining=0 ResolutionCount=10/10000
+[2026.11.12-17.57.50:063][118]LogTemp: [Deck] Drew Defend#4 from DrawPile to Hand.
+[2026.11.12-17.57.50:063][118]LogTemp: [Deck] AfterDraw: Draw=0 [] Hand=1 [Defend#4] Discard=0 [] Exhaust=1 [Impervious#3] Play=0 [] Removed=2 [FeelNoPain#1, DarkEmbrace#2] | DrawPile order is bottom -> top.
+[2026.11.12-17.57.50:063][118]LogTemp: [ActionQueue] Finished: DrawCardAction_4
+[2026.11.12-17.57.50:063][118]LogTemp: [ActionQueue] Empty. Resolution actions executed=10.
+[2026.11.12-17.57.52:360][239]LogTemp: [ActionQueue] AddBatchToBack: Count=1 Pending=1
+[2026.11.12-17.57.52:360][239]LogTemp: [Battle] RequestPlayCard accepted for resolution: Defend#4.
+[2026.11.12-17.57.52:360][239]LogTemp: [ActionQueue] Execute: PlayCardAction_4 Remaining=0 ResolutionCount=1/10000
+[2026.11.12-17.57.52:360][239]LogTemp: [Deck] Moved Defend#4 from Hand to PlayArea.
+[2026.11.12-17.57.52:360][239]LogTemp: [Deck] AfterBeginPlay: Draw=0 [] Hand=0 [] Discard=0 [] Exhaust=1 [Impervious#3] Play=1 [Defend#4] Removed=2 [FeelNoPain#1, DarkEmbrace#2] | DrawPile order is bottom -> top.
+[2026.11.12-17.57.52:360][239]LogTemp: [Action] PlayCardAction committed: Card=Defend#4 Cost=1 FollowUps=2.
+[2026.11.12-17.57.52:360][239]LogTemp: [ActionQueue] AddBatchToBack: Count=2 Pending=2
+[2026.11.12-17.57.52:360][239]LogTemp: [ActionQueue] Finished: PlayCardAction_4
+[2026.11.12-17.57.52:360][239]LogTemp: [ActionQueue] Execute: GainBlockAction_4 Remaining=1 ResolutionCount=2/10000
+[2026.11.12-17.57.52:360][239]LogTemp: [Action] GainBlockAction resolved: Source=BP_PlayerCombatant_C_1 Target=BP_PlayerCombatant_C_1 Base=5 Resolved=5
+[2026.11.12-17.57.52:360][239]LogTemp: [ActionQueue] Finished: GainBlockAction_4
+[2026.11.12-17.57.52:360][239]LogTemp: [ActionQueue] Execute: FinishCardPlayAction_4 Remaining=0 ResolutionCount=3/10000
+[2026.11.12-17.57.52:366][239]LogTemp: [Deck] Finished Defend#4: PlayArea -> DiscardPile.
+[2026.11.12-17.57.52:366][239]LogTemp: [Deck] AfterFinishPlay: Draw=0 [] Hand=0 [] Discard=1 [Defend#4] Exhaust=1 [Impervious#3] Play=0 [] Removed=2 [FeelNoPain#1, DarkEmbrace#2] | DrawPile order is bottom -> top.
+[2026.11.12-17.57.52:366][239]LogTemp: [ActionQueue] Finished: FinishCardPlayAction_4
+[2026.11.12-17.57.52:366][239]LogTemp: [ActionQueue] Empty. Resolution actions executed=3.
