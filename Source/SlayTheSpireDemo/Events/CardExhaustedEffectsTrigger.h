@@ -16,6 +16,7 @@ public:
 	TArray<TObjectPtr<UCardEffect>> Effects;
 
 	virtual bool CanReact(const FBattleEvent& Event, const FTriggerContext& Context) const override;
+	virtual FText GetStatusDescription(int32 StatusAmount) const override;
 	virtual void BuildReactions(const FBattleEvent& Event, const FTriggerContext& Context,
 		TArray<UBattleAction*>& OutActions) const override;
 	virtual void ValidateConfiguration(TArray<FText>& OutErrors) const override;

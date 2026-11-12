@@ -56,6 +56,18 @@ int32 UDrawCardEffect::GetEffectiveDrawCount(bool bIsUpgraded) const
 	return bIsUpgraded ? UpgradedDrawCount : DrawCount;
 }
 
+int32 UDrawCardEffect::GetReactionDrawCount(int32 StatusAmount) const
+{
+	return static_cast<int32>(FMath::Min<int64>(
+		static_cast<int64>(ReactionDrawCountPerStack) * StatusAmount, MAX_int32));
+}
+
+FText UDrawCardEffect::GetReactionDescription(int32 StatusAmount) const
+{
+	return FText::FormatNamed(NSLOCTEXT("CardEffect", "ReactionDrawDescription", "抽 {Count} 张牌"),
+		TEXT("Count"), FText::AsNumber(GetReactionDrawCount(StatusAmount)));
+}
+
 bool UDrawCardEffect::BuildActions(
 	const FCardPlayContext& Context,
 	TArray<UBattleAction*>& OutActions
@@ -82,10 +94,8 @@ bool UDrawCardEffect::BuildReactionActions(
 		return false;
 	}
 
-	const int32 Count = static_cast<int32>(FMath::Min<int64>(
-		static_cast<int64>(ReactionDrawCountPerStack) * Context.FrozenStatusAmount, MAX_int32));
 	return BuildResolvedDrawActions(
-		Context.ActionOuter, Context.Deck, Count,
+		Context.ActionOuter, Context.Deck, GetReactionDrawCount(Context.FrozenStatusAmount),
 		Context.EventDispatcher, Context.EventCombatants, Context.Source,
 		Context.PresentationRecordWriter, OutActions);
 }

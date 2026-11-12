@@ -89,6 +89,7 @@ public:
 	int32 Priority = 0;
 
 	virtual bool CanReact(const FBattleEvent& Event, const FTriggerContext& Context) const;
+	virtual FText GetStatusDescription(int32 StatusAmount) const { return FText::GetEmpty(); }
 	virtual void ValidateConfiguration(TArray<FText>& OutErrors) const {}
 	virtual void BuildReactions(
 		const FBattleEvent& Event,

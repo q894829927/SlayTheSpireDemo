@@ -1,5 +1,44 @@
 # Validation
 
+## 2026-11-12 能力牌 Trigger＋Effects 自动描述
+
+基线 HEAD：`fed8aa3`，`main`，加本批代码、测试和四个能力资产的描述配置；本记录与实现同批提交。
+无惧疼痛与黑暗之拥的卡面和状态说明共用组合描述。卡面读取本次基础／升级施加量，状态说明读取累计量；Draw／Block 的反应构建和描述共用数值计算。
+
+### 构建、资产与自动化
+
+- UE 5.8 bundled .NET 工程生成 **8.83 s**，`Development Editor | Win64` 构建 **273.21 s**，均通过。
+- 通过现有 UE MCP `ObjectTools` 修改两张 CardData 和两个 StatusData 的自动描述开关、清空旧模板，`AssetTools.save_assets` 定向保存。关闭作者会话后启动新编辑器，真实资产重载及递归验证通过。
+- 新编辑器 MCP Automation：**15／15 通过，0 错误、0 警告，0.428163 s**。
+- 收尾保留自动模式下原有 Modifier 配置验证，并补对应断言；最终增量构建 **8.00 s** 通过。重跑 `ValidationAndZero`、下表三项 `DynamicText` 及 `SavedAssetContracts`：NullRHI 会话 **4／5 通过**，资产用例仅卡图尺寸的两处断言失败；正常渲染编辑器中单独重跑资产用例 **1／1 通过，0 错误、0 警告**。其余有效结果及描述展示 PIE 证据复用，共 15 个不同测试取得通过结果。
+
+精确范围（以下均以 `SlayTheSpireDemo.` 开头）：
+
+| 测试前缀 | 用例 |
+| --- | --- |
+| `Cards.AbilityDescription` | `CompositionAndValues`、`ValidationAndZero` |
+| `Cards.AutomaticDescription` | `CompositionAndPreview`、`EffectVocabulary`、`ExistingAssets` |
+| `CardExpansion.Wave1D.Content` | `SavedAssetContracts`、`BaseUpgradeRealPlay`、`MixedUpgradeStacking`、`FixedBlockIgnoresExternalModifiers` |
+| `CardExpansion.Wave1D.Effects` | `CardAndReactionParity`、`SaturatedReactionValues`、`ReactionModifierPolicy` |
+| `Phase6UIA3.DynamicText` | `StatusFlatValueTracksRuntimeAmount`、`StatusRatioPercentComesFromModifier`、`InvalidArgumentsFailSoftAndInvalidateAsset` |
+
+新增覆盖：非 1 系数、基础／升级、多 Effect 与重复 Effect、交换顺序、多个 Trigger、累计量及实际收益一致、冻结文本、零数量、缺少描述的资产错误。既有普通施加状态和手写状态模板回归通过，能力固定收益规则保持。
+本地证据：`Saved/Logs/AbilityDescriptionsProjectFiles.log`、`AbilityDescriptionsBuild.log`、`AbilityDescriptionsValidationBuild.log`；`Saved/AbilityDescriptions/migration.json`、`automation.json`、`automation-final-validation.json`、`automation-asset-reload.json`、`selected-tests.json`。
+
+### MCP 生产地图 PIE
+
+地图：`/Game/SlayTheSpireDemo/Maps/L_Battle_RuinedCitadel`，Native HUD，`PlayMode_InEditorFloating`、`bSimulate=false`，实际渲染截图 1491×972。使用工作区已有地图／HUD 修改；任务会话采用 `-nosound`。
+临时卡组为两张无惧疼痛和两张黑暗之拥，开场全抽，能量 10，无遗物。升级通过现有 BattleManager 的 `TestUpgradeFirstHandCard` 编辑器按钮执行，出牌通过 MCP 实际拖拽。
+
+1. 基础卡面：无惧疼痛显示“每消耗一张牌，获得 3 格挡。”；黑暗之拥显示“每消耗一张牌，抽 1 张牌。”。
+2. 分别升级一张：无惧疼痛显示 4 格挡；黑暗之拥仍显示抽 1 张牌、费用变为 1。展开卡面文字完整、自动换行正常。
+3. 四张能力出牌后，状态提示分别显示“每消耗一张牌，获得 7 格挡。”和“每消耗一张牌，抽 2 张牌。”；累计数值与 ViewModel 一致，提示完整显示，最终能量 5、交互 `Idle`、输入未锁定。
+4. 停止 PIE，恢复原卡组、遗物、抽牌数量和最大能量并读回确认，注销 observer、退出任务编辑器。临时地图配置未保存。
+
+初次悬停未命中目标，切换到正确的 Slate 窗口后完成上述检查。本地画面：`Saved/AbilityDescriptions/pie-fnp-base.png`、`pie-fnp-upgraded.png`、`pie-de-base.png`、`pie-de-upgraded.png`、`pie-status-stacked.png`；状态证据为同目录 `pie-base.json`、`pie-fnp-upgraded.json`、`pie-de-upgraded.json`、`pie-final.json`、`pie-restored.json`；日志为 `Saved/Logs/AbilityDescriptionsValidation.log`。
+
+本批门槛通过；Wave 1D 既有用户验收待办保持。
+
 ## 2026-11-12 普通出牌构建失败返回
 
 基线 HEAD：`bf796d88b7088d016f4e7aef6e0c8d8cbc96b9e9`，`main`，加本批代码与测试改动；本记录与实现同批提交。

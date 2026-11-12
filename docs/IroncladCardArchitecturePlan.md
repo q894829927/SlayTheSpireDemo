@@ -19,6 +19,8 @@
 
 随后按用户授权完成普通出牌失败返回的最小实现及验收：BuildActions 使用 bool＋动作数组，失败时整牌不扣费、不移区；已有反应入口保持。三态保留为语义约定，不统一迁移枚举，其余扩展仍待确认。
 
+能力组合描述亦已按用户授权完成：两张消耗能力的卡面和状态说明由 Trigger＋Effects 自动生成，构建、15 项聚焦测试、资产重载和 MCP 生产 PIE 通过。规则见 [自动卡牌描述](AutomaticCardDescriptions.md)。
+
 当前阶段：
 
 ```text
@@ -33,7 +35,8 @@ Wave 1D
 → remaining user acceptance pending / NOT SEALED
 
 Effect composition review
-→ ordinary build-failure propagation COMPLETE / VALIDATED; further extensions await confirmation
+→ ordinary build-failure propagation and ability descriptions COMPLETE / VALIDATED
+→ further extensions await confirmation
 ```
 
 卡牌扩展调度继续查阅 [Wave 1 修订](IroncladCardArchitecturePlanWave1Amendment.md) 和各批专门文档。
@@ -1179,5 +1182,6 @@ Card Trigger ordering:        PRIORITY -> SOURCE TIER -> SEQUENCE KEY -> LOCAL I
 Upgrade Foundation:           ORDINARY MODEL COMPLETE / VALIDATED / SEALED
 Phase 8:                      DEFERRED / NOT A BLOCKER
 Composition review:           DESIGN REVISION / SEE CardEffectCompositionReview.md
-Current implementation:       ORDINARY BUILD FAILURE / BOOL RESULT; further extensions await confirmation
+Current implementation:       ORDINARY BUILD FAILURE / BOOL RESULT + TRIGGER/EFFECT DESCRIPTIONS
+Further extensions:          AWAIT USER CONFIRMATION
 ```

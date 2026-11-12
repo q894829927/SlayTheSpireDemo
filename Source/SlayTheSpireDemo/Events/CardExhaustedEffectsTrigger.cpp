@@ -15,6 +15,21 @@
 #include "../Status/StatusInstance.h"
 #include "UObject/StrongObjectPtr.h"
 
+FText UCardExhaustedEffectsTrigger::GetStatusDescription(int32 StatusAmount) const
+{
+	TArray<FText> Clauses;
+	for (const UCardEffect* Effect : Effects)
+	{
+		if (!IsValid(Effect)) return FText::GetEmpty();
+		const FText Clause = Effect->GetReactionDescription(StatusAmount);
+		if (Clause.IsEmpty()) return FText::GetEmpty();
+		Clauses.Add(Clause);
+	}
+	if (Clauses.IsEmpty()) return FText::GetEmpty();
+	return FText::FormatNamed(NSLOCTEXT("ExhaustReaction", "Description", "每消耗一张牌，{Effects}。"),
+		TEXT("Effects"), FText::Join(NSLOCTEXT("ExhaustReaction", "EffectSeparator", "，"), Clauses));
+}
+
 bool UCardExhaustedEffectsTrigger::CanReact(const FBattleEvent& Event, const FTriggerContext& Context) const
 {
 	const FCardExhaustedEvent* Exhaust = Event.TryGet<FCardExhaustedEvent>();

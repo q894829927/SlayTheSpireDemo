@@ -190,7 +190,7 @@ Presentation 故障始终不属于该故障条件。
 Block 复用 `FBlockSpec / FBlockModifierPipeline / UGainBlockAction`。无惧疼痛关闭反应修饰后，层数 `7` 对应 `7` 点格挡。
 其他默认配置仍在执行时收集修饰；每个 Block Effect 只解析一次管线，不按层数复制多次格挡。
 
-无惧疼痛卡面使用 [既有自定义模板](AutomaticCardDescriptions.md)，通过 ApplyStatus 的 `{StatusAmount}` 取值；黑暗之拥保留自动 ApplyStatus 描述。
+2026-11-12 后续描述批：两张能力的卡面和状态说明统一由 Trigger＋Effects 自动生成。ApplyStatus 提供本次基础／升级施加量，状态说明提供累计 Amount，各收益片段读取自己的反应系数。无惧疼痛显示“每消耗一张牌，获得 n 格挡。”，黑暗之拥显示“每消耗一张牌，抽 n 张牌。”；卡牌和 Status 的手写模板由自动模式替代。见 [自动卡牌描述](AutomaticCardDescriptions.md)。
 Status 说明使用冻结的 `{Amount}` 显示累计格挡量／抽牌数；无惧疼痛按用户要求显示“每消耗一张牌，获得 n 格挡。”。
 第 4 步同步中文名称、基础／升级卡面、状态说明及必要图标；不硬编码 UI 数值或引入整套描述生成框架。
 

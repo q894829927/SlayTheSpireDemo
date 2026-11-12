@@ -26,12 +26,14 @@ public:
 	int32 ReactionDrawCountPerStack = 1;
 
 	int32 GetEffectiveDrawCount(bool bIsUpgraded) const;
+	int32 GetReactionDrawCount(int32 StatusAmount) const;
 
 	virtual bool BuildActions(
 		const FCardPlayContext& Context,
 		TArray<UBattleAction*>& OutActions
 	) const override;
 	virtual bool SupportsReaction() const override { return true; }
+	virtual FText GetReactionDescription(int32 StatusAmount) const override;
 	virtual bool BuildReactionActions(
 		const FCardEffectReactionContext& Context,
 		TArray<UBattleAction*>& OutActions

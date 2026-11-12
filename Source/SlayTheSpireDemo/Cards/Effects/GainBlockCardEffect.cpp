@@ -48,6 +48,18 @@ int32 UGainBlockCardEffect::GetEffectiveAmount(bool bIsUpgraded) const
 	return bIsUpgraded ? UpgradedAmount : BaseAmount;
 }
 
+int32 UGainBlockCardEffect::GetReactionBlockAmount(int32 StatusAmount) const
+{
+	return static_cast<int32>(FMath::Min<int64>(
+		static_cast<int64>(ReactionBlockPerStack) * StatusAmount, MAX_int32));
+}
+
+FText UGainBlockCardEffect::GetReactionDescription(int32 StatusAmount) const
+{
+	return FText::FormatNamed(NSLOCTEXT("CardEffect", "ReactionBlockDescription", "获得 {Block} 格挡"),
+		TEXT("Block"), FText::AsNumber(GetReactionBlockAmount(StatusAmount)));
+}
+
 bool UGainBlockCardEffect::BuildActions(
 	const FCardPlayContext& Context,
 	TArray<UBattleAction*>& OutActions
@@ -72,10 +84,8 @@ bool UGainBlockCardEffect::BuildReactionActions(
 		return false;
 	}
 
-	const int32 Amount = static_cast<int32>(FMath::Min<int64>(
-		static_cast<int64>(ReactionBlockPerStack) * Context.FrozenStatusAmount, MAX_int32));
 	return BuildResolvedBlockActions(
-		Context.ActionOuter, Context.Source, Context.Target, Amount, bReactionAffectedByModifiers,
+		Context.ActionOuter, Context.Source, Context.Target, GetReactionBlockAmount(Context.FrozenStatusAmount), bReactionAffectedByModifiers,
 		Context.SourcePresentationId, Context.TargetPresentationId,
 		Context.PresentationRecordWriter, OutActions);
 }

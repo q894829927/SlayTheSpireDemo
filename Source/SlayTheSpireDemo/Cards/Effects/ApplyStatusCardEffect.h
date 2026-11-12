@@ -39,5 +39,7 @@ public:
 		FPreviewTextArgumentBuilder& OutArguments
 	) const override;
 	virtual FText GetAutoDescriptionFormat(const FCardEffectPreviewContext& Context) const override;
+	virtual void BuildAutoDescriptionArguments(const FCardEffectPreviewContext& Context,
+		FPreviewTextArgumentBuilder& OutArguments) const override;
 	virtual void ValidatePreviewConfiguration(TArray<FText>& OutErrors) const override;
 };

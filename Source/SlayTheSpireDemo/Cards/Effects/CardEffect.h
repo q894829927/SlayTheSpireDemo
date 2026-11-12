@@ -26,6 +26,9 @@ public:
 
 	virtual bool SupportsReaction() const { return false; }
 
+	// Localized reaction clause without a trailing separator or full stop.
+	virtual FText GetReactionDescription(int32 StatusAmount) const { return FText::GetEmpty(); }
+
 	// Success may append no Actions (for example Draw(0)). Failure must leave
 	// OutActions unchanged, so callers can reject a whole authored reaction.
 	virtual bool BuildReactionActions(

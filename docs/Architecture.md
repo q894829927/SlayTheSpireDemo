@@ -298,6 +298,8 @@ Ordinary CardEffect::BuildActions returns bool: true permits a valid empty outpu
 
 Card descriptions default to localized sentences contributed by each Effect in array order, followed by the card's Exhaust keyword when applicable. Each contribution resolves read-only preview arguments independently; target-specific overrides are scoped by EffectIndex. Shared definitions remain immutable and the resulting FText follows the existing frozen snapshot pipeline. Explicit custom-template mode retains the old authored Description contract. See `docs/AutomaticCardDescriptions.md`.
 
+Status definitions can explicitly generate descriptions from their Triggers and Effects. ApplyStatus uses the same description builder with the card's effective application amount; Status tooltips use the instance's accumulated amount. Triggers own conditions and ordering, while reaction Effects own localized reward clauses and share their numeric calculation with Action construction. Existing manually authored Status descriptions remain the default.
+
 Draw uses a two-level Action model:
 
 ```text

@@ -1,5 +1,18 @@
 #include "StatusData.h"
 
+FText UStatusData::BuildAutoDescription(int32 StatusAmount) const
+{
+	TArray<FText> Lines;
+	for (const UBattleTrigger* Trigger : Triggers)
+	{
+		if (!IsValid(Trigger)) return FText::GetEmpty();
+		const FText Line = Trigger->GetStatusDescription(StatusAmount);
+		if (Line.IsEmpty()) return FText::GetEmpty();
+		Lines.Add(Line);
+	}
+	return FText::Join(FText::AsCultureInvariant(TEXT("\n")), Lines);
+}
+
 #if WITH_EDITOR
 #include "Misc/DataValidation.h"
 #include "../Battle/BattleTextResolver.h"
