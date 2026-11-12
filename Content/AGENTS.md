@@ -18,6 +18,8 @@ Do not substitute speculative C++ changes for required Blueprint work.
 
 ## Battle UI Content
 
+新增卡牌或修改卡面资源时，遵循 [卡牌 UI 配置与验收流程](../docs/CardUIAuthoringWorkflow.md)。显式核对 CardData 的牌型、稀有度、颜色与插画，复用生产 Native 卡面；验证 CardData 和统一 StyleSet，并在生产地图检查受影响组合的基础／升级显示。共享样式跨牌型、跨稀有度变更须覆盖三种牌型×三档稀有度。
+
 Native is the active battle UI stack. Follow root Legacy protection rules and `docs/LegacyUIPreservationPolicy.md` when touching battle UI assets or dependencies. UI-A2E is sealed history; its old remaining-steps document is not a current work queue.
 
 Status update/removal playback must use exact historical identity: `TargetPresentationId + StatusId + RuntimeSequence`.

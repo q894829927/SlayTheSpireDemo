@@ -1,5 +1,15 @@
 # Validation
 
+## 2026-11-13 卡牌 UI 工作流与完整样式
+
+**COMPLETE／VALIDATED**。基线 `main@f3125e2` 加本批代码、测试和 StyleSet 两处缺框配置。
+UE 5.8 工程生成 **10.15 s**、`Development Editor | Win64` 构建 **33.18 s** 通过；MCP `SlayTheSpireDemo.CFV` **5／5 通过，0 错误／警告**，包含生产资产的 **18 组**基础／升级映射和缺框／无效尺寸检查。
+新编辑器重载样式一致；13 张 CardData 与 StyleSet 共 **14 个资产 VALID，0 错误／警告**。
+
+生产地图 `L_Battle_RuinedCitadel` 的 Native PIE 中，临时定义覆盖三种牌型×三档稀有度，九张卡逐一悬停显示通过；三种牌型升级代表的名称、数值和样式保持通过。实际完成两张攻击牌的选牌／目标点击和稀有能力牌拖拽出牌，最终敌人 135／150、能量 27／30、手牌 6、`Idle`、输入解锁。Message Log 遮挡点击的问题在关闭浮窗后解决。
+已恢复临时配置并退出任务会话，无剩余人工待办；现有卡牌数值、用户已有地图／HUD 等修改保持。本批无 Gameplay／输入实现变更，复用既有连续播放证据。
+精确范围、状态数据和截图见[卡牌 UI 验收](references/card-ui-workflow/README.md)，后续遵循[制作流程](CardUIAuthoringWorkflow.md)。本批独立本地提交，不 push。
+
 ## 2026-11-13 岿然不动内容与稀有技能样式
 
 **COMPLETE／VALIDATED**。基线 `main@bc4396b` 加新增 CardData 与 StyleSet 两项配置；运行时代码仍为 `edbb11e`，现有卡牌数值保持。

@@ -4,6 +4,8 @@ Applies to `Source/SlayTheSpireDemo/Cards/**`.
 
 Before adding or changing a CardEffect, read `docs/AutomaticCardDescriptions.md`. Its fixed Chinese wording and automatic-description contract are part of Effect implementation acceptance.
 
+新增卡牌或修改牌型、稀有度、颜色、插画时，遵循 [卡牌 UI 配置与验收流程](../../../docs/CardUIAuthoringWorkflow.md)，明确元数据并验证实际 Native 卡面。
+
 ## Effects and descriptions must change together
 
 - Every new concrete CardEffect must supply a non-empty `GetAutoDescriptionFormat` for its supported configurations. Implementing `BuildActions` alone is incomplete; do not rely on the base class's empty description or disable automatic descriptions to bypass this requirement.

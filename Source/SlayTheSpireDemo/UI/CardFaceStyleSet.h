@@ -105,6 +105,10 @@ class SLAYTHESPIREDEMO_API UCardFaceStyleSet : public UDataAsset
 public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Card Face")
 	FCardFaceStyleConfig Config;
+
+#if WITH_EDITOR
+	virtual EDataValidationResult IsDataValid(class FDataValidationContext& Context) const override;
+#endif
 };
 
 /** Presentation-only shape derived from semantic CardType. */

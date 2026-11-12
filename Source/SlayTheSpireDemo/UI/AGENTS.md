@@ -2,6 +2,8 @@
 
 Applies to `Source/SlayTheSpireDemo/UI/**`.
 
+卡面样式、资源选择与绑定遵循 [卡牌 UI 配置与验收流程](../../../docs/CardUIAuthoringWorkflow.md)。牌型决定形状，稀有度决定卡框与标题栏；改动时验证真实生产 StyleSet 和受影响的 Native PIE 显示。
+
 Consult documents by changed contract: `docs/Phase6UIA3CardFacePreviewAmendment.md` for card-face Preview; `docs/Phase6UIA2EImplementation.md` for historical playback; `docs/CardSelectionPresentationConstraints.md` for Selection; `docs/SelectionPresentationGroupDesign.md` and its implementation plan for ownership/group redesign. These are targeted references, not an all-files reading prerequisite.
 
 Selection ownership/group rules below define the target design. Staged activation and acceptance remain governed by the implementation plan; they do not imply that all stages already exist or are authorized.

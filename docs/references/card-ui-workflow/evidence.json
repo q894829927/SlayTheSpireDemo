@@ -1,0 +1,889 @@
+{
+  "date": "2026-11-13",
+  "baselineHead": "f3125e2890e642eb808a719b2dad1e713cabe9e1",
+  "branch": "main",
+  "build": {
+    "engine": "UE 5.8",
+    "configuration": "Development Editor | Win64",
+    "projectFilesSeconds": 10.15,
+    "buildSeconds": 33.18,
+    "result": "Succeeded"
+  },
+  "automation": {
+    "tests": [
+      {
+        "name": "SlayTheSpireDemo.CFV.CardMetadataContract",
+        "state": "Success",
+        "duration": 0.04149309918284416,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "name": "SlayTheSpireDemo.CFV.ProductionStyleMatrix",
+        "state": "Success",
+        "duration": 0.010738898068666458,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "name": "SlayTheSpireDemo.CFV.StyleSetValidation",
+        "state": "Success",
+        "duration": 0.01631760224699974,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "name": "SlayTheSpireDemo.CFV.VisualResolver",
+        "state": "Success",
+        "duration": 0.01590290293097496,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "name": "SlayTheSpireDemo.CFV.WidgetStyle",
+        "state": "Success",
+        "duration": 0.01517999917268753,
+        "errors": [],
+        "warnings": []
+      }
+    ],
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "total": 5,
+    "duration": 0.09963250905275345
+  },
+  "assetValidation": [
+    {
+      "path": "/Game/SlayTheSpireDemo/Data/Styles/DA_CardFaceStyleSet",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Attacks/DA_Card_PommelStrike.DA_Card_PommelStrike",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Attacks/DA_Card_Strike.DA_Card_Strike",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Attacks/DA_Card_TwinStrike.DA_Card_TwinStrike",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Attacks/DA_Card_Uppercut.DA_Card_Uppercut",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/powers/DA_Card_DarkEmbrace.DA_Card_DarkEmbrace",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/powers/DA_Card_FeelNoPain.DA_Card_FeelNoPain",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/powers/DA_Card_Inflame.DA_Card_Inflame",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_BurningPact.DA_Card_BurningPact",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Defend.DA_Card_Defend",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Impervious.DA_Card_Impervious",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_SeeingRed.DA_Card_SeeingRed",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_TrueGrit.DA_Card_TrueGrit",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "path": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Warcry.DA_Card_Warcry",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "cardInventory": [
+    {
+      "path": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Attacks/DA_Card_PommelStrike.DA_Card_PommelStrike",
+      "name": "剑柄打击",
+      "card_type": "<CardType.ATTACK: 0>",
+      "rarity": "<CardRarity.COMMON: 1>",
+      "color": "<CardColor.RED: 0>"
+    },
+    {
+      "path": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Attacks/DA_Card_Strike.DA_Card_Strike",
+      "name": "打击",
+      "card_type": "<CardType.ATTACK: 0>",
+      "rarity": "<CardRarity.COMMON: 1>",
+      "color": "<CardColor.RED: 0>"
+    },
+    {
+      "path": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Attacks/DA_Card_TwinStrike.DA_Card_TwinStrike",
+      "name": "双重打击",
+      "card_type": "<CardType.ATTACK: 0>",
+      "rarity": "<CardRarity.COMMON: 1>",
+      "color": "<CardColor.RED: 0>"
+    },
+    {
+      "path": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Attacks/DA_Card_Uppercut.DA_Card_Uppercut",
+      "name": "上勾拳",
+      "card_type": "<CardType.ATTACK: 0>",
+      "rarity": "<CardRarity.COMMON: 1>",
+      "color": "<CardColor.RED: 0>"
+    },
+    {
+      "path": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/powers/DA_Card_DarkEmbrace.DA_Card_DarkEmbrace",
+      "name": "黑暗之拥",
+      "card_type": "<CardType.POWER: 2>",
+      "rarity": "<CardRarity.UNCOMMON: 2>",
+      "color": "<CardColor.RED: 0>"
+    },
+    {
+      "path": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/powers/DA_Card_FeelNoPain.DA_Card_FeelNoPain",
+      "name": "无惧疼痛",
+      "card_type": "<CardType.POWER: 2>",
+      "rarity": "<CardRarity.UNCOMMON: 2>",
+      "color": "<CardColor.RED: 0>"
+    },
+    {
+      "path": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/powers/DA_Card_Inflame.DA_Card_Inflame",
+      "name": "燃烧",
+      "card_type": "<CardType.POWER: 2>",
+      "rarity": "<CardRarity.UNCOMMON: 2>",
+      "color": "<CardColor.RED: 0>"
+    },
+    {
+      "path": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_BurningPact.DA_Card_BurningPact",
+      "name": "燃烧契约",
+      "card_type": "<CardType.SKILL: 1>",
+      "rarity": "<CardRarity.UNCOMMON: 2>",
+      "color": "<CardColor.RED: 0>"
+    },
+    {
+      "path": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Defend.DA_Card_Defend",
+      "name": "防御",
+      "card_type": "<CardType.SKILL: 1>",
+      "rarity": "<CardRarity.COMMON: 1>",
+      "color": "<CardColor.RED: 0>"
+    },
+    {
+      "path": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Impervious.DA_Card_Impervious",
+      "name": "岿然不动",
+      "card_type": "<CardType.SKILL: 1>",
+      "rarity": "<CardRarity.RARE: 3>",
+      "color": "<CardColor.RED: 0>"
+    },
+    {
+      "path": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_SeeingRed.DA_Card_SeeingRed",
+      "name": "盛怒",
+      "card_type": "<CardType.SKILL: 1>",
+      "rarity": "<CardRarity.UNCOMMON: 2>",
+      "color": "<CardColor.RED: 0>"
+    },
+    {
+      "path": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_TrueGrit.DA_Card_TrueGrit",
+      "name": "坚毅",
+      "card_type": "<CardType.SKILL: 1>",
+      "rarity": "<CardRarity.BASIC: 0>",
+      "color": "<CardColor.RED: 0>"
+    },
+    {
+      "path": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Warcry.DA_Card_Warcry",
+      "name": "战吼",
+      "card_type": "<CardType.SKILL: 1>",
+      "rarity": "<CardRarity.COMMON: 1>",
+      "color": "<CardColor.RED: 0>"
+    }
+  ],
+  "productionStyle": {
+    "colorStyles": {
+      "red": {
+        "attackBackground": {
+          "texture": {
+            "refPath": "/Game/SlayTheSpireDemo/UI/Textures/CardUI/Cropped/cardui4/512/bg_attack_red.bg_attack_red"
+          },
+          "placement": {
+            "position": {
+              "x": 0,
+              "y": 1
+            },
+            "size": {
+              "x": 300,
+              "y": 420
+            }
+          }
+        },
+        "skillBackground": {
+          "texture": {
+            "refPath": "/Game/SlayTheSpireDemo/UI/Textures/CardUI/Cropped/cardui4/512/bg_skill_red.bg_skill_red"
+          },
+          "placement": {
+            "position": {
+              "x": 0,
+              "y": 1
+            },
+            "size": {
+              "x": 300,
+              "y": 420
+            }
+          }
+        },
+        "powerBackground": {
+          "texture": {
+            "refPath": "/Game/SlayTheSpireDemo/UI/Textures/CardUI/Cropped/cardui4/512/bg_power_red.bg_power_red"
+          },
+          "placement": {
+            "position": {
+              "x": 0,
+              "y": 1
+            },
+            "size": {
+              "x": 300,
+              "y": 420
+            }
+          }
+        },
+        "costOrb": {
+          "texture": {
+            "refPath": "/Game/SlayTheSpireDemo/UI/Textures/CardUI/Cropped/cardui/512/card_red_orb.card_red_orb"
+          },
+          "placement": {
+            "position": {
+              "x": -19,
+              "y": -17
+            },
+            "size": {
+              "x": 72,
+              "y": 71
+            }
+          }
+        }
+      }
+    },
+    "commonStyle": {
+      "banner": {
+        "texture": {
+          "refPath": "/Game/SlayTheSpireDemo/UI/Textures/CardUI/Cropped/cardui/512/banner_common.banner_common"
+        },
+        "placement": {
+          "position": {
+            "x": -12,
+            "y": 11
+          },
+          "size": {
+            "x": 324,
+            "y": 77
+          }
+        }
+      },
+      "attackFrame": {
+        "texture": {
+          "refPath": "/Game/SlayTheSpireDemo/UI/Textures/CardUI/Cropped/cardui2/512/frame_attack_common.frame_attack_common"
+        },
+        "placement": {
+          "position": {
+            "x": 19,
+            "y": 62
+          },
+          "size": {
+            "x": 262,
+            "y": 180
+          }
+        }
+      },
+      "skillFrame": {
+        "texture": {
+          "refPath": "/Game/SlayTheSpireDemo/UI/Textures/CardUI/Cropped/cardui/512/frame_skill_common.frame_skill_common"
+        },
+        "placement": {
+          "position": {
+            "x": 18,
+            "y": 61
+          },
+          "size": {
+            "x": 263,
+            "y": 178
+          }
+        }
+      },
+      "powerFrame": {
+        "texture": {
+          "refPath": "/Game/SlayTheSpireDemo/UI/Textures/CardUI/Cropped/cardui/512/frame_power_common.frame_power_common"
+        },
+        "placement": {
+          "position": {
+            "x": 19,
+            "y": 12
+          },
+          "size": {
+            "x": 261,
+            "y": 227
+          }
+        }
+      }
+    },
+    "uncommonStyle": {
+      "banner": {
+        "texture": {
+          "refPath": "/Game/SlayTheSpireDemo/UI/Textures/CardUI/Cropped/cardui2/512/banner_uncommon.banner_uncommon"
+        },
+        "placement": {
+          "position": {
+            "x": -12,
+            "y": 11
+          },
+          "size": {
+            "x": 324,
+            "y": 77
+          }
+        }
+      },
+      "attackFrame": {
+        "texture": {
+          "refPath": "/Game/SlayTheSpireDemo/UI/Textures/CardUI/Cropped/cardui/512/frame_attack_uncommon.frame_attack_uncommon"
+        },
+        "placement": {
+          "position": {
+            "x": 18,
+            "y": 62
+          },
+          "size": {
+            "x": 262,
+            "y": 180
+          }
+        }
+      },
+      "skillFrame": {
+        "texture": {
+          "refPath": "/Game/SlayTheSpireDemo/UI/Textures/CardUI/Cropped/cardui2/512/frame_skill_uncommon.frame_skill_uncommon"
+        },
+        "placement": {
+          "position": {
+            "x": 18,
+            "y": 61
+          },
+          "size": {
+            "x": 263,
+            "y": 178
+          }
+        }
+      },
+      "powerFrame": {
+        "texture": {
+          "refPath": "/Game/SlayTheSpireDemo/UI/Textures/CardUI/Cropped/cardui/512/frame_power_uncommon.frame_power_uncommon"
+        },
+        "placement": {
+          "position": {
+            "x": 19,
+            "y": 12
+          },
+          "size": {
+            "x": 261,
+            "y": 227
+          }
+        }
+      }
+    },
+    "rareStyle": {
+      "banner": {
+        "texture": {
+          "refPath": "/Game/SlayTheSpireDemo/UI/Textures/CardUI/Cropped/cardui/512/banner_rare.banner_rare"
+        },
+        "placement": {
+          "position": {
+            "x": -12,
+            "y": 11
+          },
+          "size": {
+            "x": 324,
+            "y": 77
+          }
+        }
+      },
+      "attackFrame": {
+        "texture": {
+          "refPath": "/Game/SlayTheSpireDemo/UI/Textures/CardUI/Cropped/cardui2/512/frame_attack_rare.frame_attack_rare"
+        },
+        "placement": {
+          "position": {
+            "x": 19,
+            "y": 62
+          },
+          "size": {
+            "x": 262,
+            "y": 180
+          }
+        }
+      },
+      "skillFrame": {
+        "texture": {
+          "refPath": "/Game/SlayTheSpireDemo/UI/Textures/CardUI/Cropped/cardui2/512/frame_skill_rare.frame_skill_rare"
+        },
+        "placement": {
+          "position": {
+            "x": 18,
+            "y": 61
+          },
+          "size": {
+            "x": 263,
+            "y": 178
+          }
+        }
+      },
+      "powerFrame": {
+        "texture": {
+          "refPath": "/Game/SlayTheSpireDemo/UI/Textures/CardUI/Cropped/cardui/512/frame_power_rare.frame_power_rare"
+        },
+        "placement": {
+          "position": {
+            "x": 19,
+            "y": 12
+          },
+          "size": {
+            "x": 261,
+            "y": 227
+          }
+        }
+      }
+    }
+  },
+  "pie": {
+    "map": "/Game/SlayTheSpireDemo/Maps/L_Battle_RuinedCitadel",
+    "hud": "/Game/SlayTheSpireDemo/UI/Widgets/WBP_BattleHUD_Native",
+    "mode": "PlayMode_InEditorFloating",
+    "simulate": false,
+    "imageSize": "1491 x 972",
+    "fixture": "Transient CardData: Strike / Defend / FeelNoPain x Common / Uncommon / Rare",
+    "seed": 42,
+    "openingHand": 9,
+    "initialEnergy": 30,
+    "relics": [],
+    "baseCards": [
+      {
+        "runtimeId": 2,
+        "cardId": "UI_Attack_UNCOMMON",
+        "displayName": "罕见攻击",
+        "bUpgraded": false,
+        "cost": 1,
+        "cardType": "Attack",
+        "rarity": "Uncommon",
+        "cardColor": "Red",
+        "targetType": "Enemy",
+        "description": "造成 6 点伤害。",
+        "richDescription": "造成 6 点伤害。",
+        "cardArt": {
+          "refPath": "/Game/SlayTheSpireDemo/UI/Textures/red/attack/T_strike.T_strike"
+        },
+        "bGameplayPlayable": true,
+        "unplayableReason": ""
+      },
+      {
+        "runtimeId": 9,
+        "cardId": "UI_Power_RARE",
+        "displayName": "稀有能力",
+        "bUpgraded": false,
+        "cost": 1,
+        "cardType": "Power",
+        "rarity": "Rare",
+        "cardColor": "Red",
+        "targetType": "Self",
+        "description": "每消耗一张牌，获得 3 格挡。",
+        "richDescription": "每消耗一张牌，获得 3 格挡。",
+        "cardArt": {
+          "refPath": "/Game/SlayTheSpireDemo/UI/Textures/red/power/T_feel_no_pain.T_feel_no_pain"
+        },
+        "bGameplayPlayable": true,
+        "unplayableReason": ""
+      },
+      {
+        "runtimeId": 5,
+        "cardId": "UI_Skill_UNCOMMON",
+        "displayName": "罕见技能",
+        "bUpgraded": false,
+        "cost": 1,
+        "cardType": "Skill",
+        "rarity": "Uncommon",
+        "cardColor": "Red",
+        "targetType": "Self",
+        "description": "获得 5 点格挡。",
+        "richDescription": "获得 5 点格挡。",
+        "cardArt": {
+          "refPath": "/Game/SlayTheSpireDemo/UI/Textures/red/skill/T_defend.T_defend"
+        },
+        "bGameplayPlayable": true,
+        "unplayableReason": ""
+      },
+      {
+        "runtimeId": 4,
+        "cardId": "UI_Skill_COMMON",
+        "displayName": "普通技能",
+        "bUpgraded": false,
+        "cost": 1,
+        "cardType": "Skill",
+        "rarity": "Common",
+        "cardColor": "Red",
+        "targetType": "Self",
+        "description": "获得 5 点格挡。",
+        "richDescription": "获得 5 点格挡。",
+        "cardArt": {
+          "refPath": "/Game/SlayTheSpireDemo/UI/Textures/red/skill/T_defend.T_defend"
+        },
+        "bGameplayPlayable": true,
+        "unplayableReason": ""
+      },
+      {
+        "runtimeId": 6,
+        "cardId": "UI_Skill_RARE",
+        "displayName": "稀有技能",
+        "bUpgraded": false,
+        "cost": 1,
+        "cardType": "Skill",
+        "rarity": "Rare",
+        "cardColor": "Red",
+        "targetType": "Self",
+        "description": "获得 5 点格挡。",
+        "richDescription": "获得 5 点格挡。",
+        "cardArt": {
+          "refPath": "/Game/SlayTheSpireDemo/UI/Textures/red/skill/T_defend.T_defend"
+        },
+        "bGameplayPlayable": true,
+        "unplayableReason": ""
+      },
+      {
+        "runtimeId": 8,
+        "cardId": "UI_Power_UNCOMMON",
+        "displayName": "罕见能力",
+        "bUpgraded": false,
+        "cost": 1,
+        "cardType": "Power",
+        "rarity": "Uncommon",
+        "cardColor": "Red",
+        "targetType": "Self",
+        "description": "每消耗一张牌，获得 3 格挡。",
+        "richDescription": "每消耗一张牌，获得 3 格挡。",
+        "cardArt": {
+          "refPath": "/Game/SlayTheSpireDemo/UI/Textures/red/power/T_feel_no_pain.T_feel_no_pain"
+        },
+        "bGameplayPlayable": true,
+        "unplayableReason": ""
+      },
+      {
+        "runtimeId": 3,
+        "cardId": "UI_Attack_RARE",
+        "displayName": "稀有攻击",
+        "bUpgraded": false,
+        "cost": 1,
+        "cardType": "Attack",
+        "rarity": "Rare",
+        "cardColor": "Red",
+        "targetType": "Enemy",
+        "description": "造成 6 点伤害。",
+        "richDescription": "造成 6 点伤害。",
+        "cardArt": {
+          "refPath": "/Game/SlayTheSpireDemo/UI/Textures/red/attack/T_strike.T_strike"
+        },
+        "bGameplayPlayable": true,
+        "unplayableReason": ""
+      },
+      {
+        "runtimeId": 7,
+        "cardId": "UI_Power_COMMON",
+        "displayName": "普通能力",
+        "bUpgraded": false,
+        "cost": 1,
+        "cardType": "Power",
+        "rarity": "Common",
+        "cardColor": "Red",
+        "targetType": "Self",
+        "description": "每消耗一张牌，获得 3 格挡。",
+        "richDescription": "每消耗一张牌，获得 3 格挡。",
+        "cardArt": {
+          "refPath": "/Game/SlayTheSpireDemo/UI/Textures/red/power/T_feel_no_pain.T_feel_no_pain"
+        },
+        "bGameplayPlayable": true,
+        "unplayableReason": ""
+      },
+      {
+        "runtimeId": 1,
+        "cardId": "UI_Attack_COMMON",
+        "displayName": "普通攻击",
+        "bUpgraded": false,
+        "cost": 1,
+        "cardType": "Attack",
+        "rarity": "Common",
+        "cardColor": "Red",
+        "targetType": "Enemy",
+        "description": "造成 6 点伤害。",
+        "richDescription": "造成 6 点伤害。",
+        "cardArt": {
+          "refPath": "/Game/SlayTheSpireDemo/UI/Textures/red/attack/T_strike.T_strike"
+        },
+        "bGameplayPlayable": true,
+        "unplayableReason": ""
+      }
+    ],
+    "upgradedCards": [
+      {
+        "runtimeId": 2,
+        "cardId": "UI_Attack_UNCOMMON",
+        "displayName": "罕见攻击",
+        "bUpgraded": true,
+        "cost": 1,
+        "cardType": "Attack",
+        "rarity": "Uncommon",
+        "cardColor": "Red",
+        "targetType": "Enemy",
+        "description": "造成 9 点伤害。",
+        "richDescription": "造成 9 点伤害。",
+        "cardArt": {
+          "refPath": "/Game/SlayTheSpireDemo/UI/Textures/red/attack/T_strike.T_strike"
+        },
+        "bGameplayPlayable": true,
+        "unplayableReason": ""
+      },
+      {
+        "runtimeId": 9,
+        "cardId": "UI_Power_RARE",
+        "displayName": "稀有能力",
+        "bUpgraded": true,
+        "cost": 1,
+        "cardType": "Power",
+        "rarity": "Rare",
+        "cardColor": "Red",
+        "targetType": "Self",
+        "description": "每消耗一张牌，获得 4 格挡。",
+        "richDescription": "每消耗一张牌，获得 4 格挡。",
+        "cardArt": {
+          "refPath": "/Game/SlayTheSpireDemo/UI/Textures/red/power/T_feel_no_pain.T_feel_no_pain"
+        },
+        "bGameplayPlayable": true,
+        "unplayableReason": ""
+      },
+      {
+        "runtimeId": 5,
+        "cardId": "UI_Skill_UNCOMMON",
+        "displayName": "罕见技能",
+        "bUpgraded": true,
+        "cost": 1,
+        "cardType": "Skill",
+        "rarity": "Uncommon",
+        "cardColor": "Red",
+        "targetType": "Self",
+        "description": "获得 8 点格挡。",
+        "richDescription": "获得 8 点格挡。",
+        "cardArt": {
+          "refPath": "/Game/SlayTheSpireDemo/UI/Textures/red/skill/T_defend.T_defend"
+        },
+        "bGameplayPlayable": true,
+        "unplayableReason": ""
+      }
+    ],
+    "plays": [
+      "罕见攻击+：拖拽选牌后点击敌人，造成 9 伤害",
+      "稀有能力+：拖拽到玩家，施加 4 层无惧疼痛",
+      "稀有攻击：拖拽选牌后点击敌人，造成 6 伤害"
+    ],
+    "final": {
+      "handCards": [
+        {
+          "runtimeId": 5,
+          "cardId": "UI_Skill_UNCOMMON",
+          "displayName": "罕见技能",
+          "bUpgraded": true,
+          "cost": 1,
+          "cardType": "Skill",
+          "rarity": "Uncommon",
+          "cardColor": "Red",
+          "targetType": "Self",
+          "description": "获得 8 点格挡。",
+          "richDescription": "获得 8 点格挡。",
+          "cardArt": {
+            "refPath": "/Game/SlayTheSpireDemo/UI/Textures/red/skill/T_defend.T_defend"
+          },
+          "bGameplayPlayable": true,
+          "unplayableReason": ""
+        },
+        {
+          "runtimeId": 4,
+          "cardId": "UI_Skill_COMMON",
+          "displayName": "普通技能",
+          "bUpgraded": false,
+          "cost": 1,
+          "cardType": "Skill",
+          "rarity": "Common",
+          "cardColor": "Red",
+          "targetType": "Self",
+          "description": "获得 5 点格挡。",
+          "richDescription": "获得 5 点格挡。",
+          "cardArt": {
+            "refPath": "/Game/SlayTheSpireDemo/UI/Textures/red/skill/T_defend.T_defend"
+          },
+          "bGameplayPlayable": true,
+          "unplayableReason": ""
+        },
+        {
+          "runtimeId": 6,
+          "cardId": "UI_Skill_RARE",
+          "displayName": "稀有技能",
+          "bUpgraded": false,
+          "cost": 1,
+          "cardType": "Skill",
+          "rarity": "Rare",
+          "cardColor": "Red",
+          "targetType": "Self",
+          "description": "获得 5 点格挡。",
+          "richDescription": "获得 5 点格挡。",
+          "cardArt": {
+            "refPath": "/Game/SlayTheSpireDemo/UI/Textures/red/skill/T_defend.T_defend"
+          },
+          "bGameplayPlayable": true,
+          "unplayableReason": ""
+        },
+        {
+          "runtimeId": 8,
+          "cardId": "UI_Power_UNCOMMON",
+          "displayName": "罕见能力",
+          "bUpgraded": false,
+          "cost": 1,
+          "cardType": "Power",
+          "rarity": "Uncommon",
+          "cardColor": "Red",
+          "targetType": "Self",
+          "description": "每消耗一张牌，获得 3 格挡。",
+          "richDescription": "每消耗一张牌，获得 3 格挡。",
+          "cardArt": {
+            "refPath": "/Game/SlayTheSpireDemo/UI/Textures/red/power/T_feel_no_pain.T_feel_no_pain"
+          },
+          "bGameplayPlayable": true,
+          "unplayableReason": ""
+        },
+        {
+          "runtimeId": 7,
+          "cardId": "UI_Power_COMMON",
+          "displayName": "普通能力",
+          "bUpgraded": false,
+          "cost": 1,
+          "cardType": "Power",
+          "rarity": "Common",
+          "cardColor": "Red",
+          "targetType": "Self",
+          "description": "每消耗一张牌，获得 3 格挡。",
+          "richDescription": "每消耗一张牌，获得 3 格挡。",
+          "cardArt": {
+            "refPath": "/Game/SlayTheSpireDemo/UI/Textures/red/power/T_feel_no_pain.T_feel_no_pain"
+          },
+          "bGameplayPlayable": true,
+          "unplayableReason": ""
+        },
+        {
+          "runtimeId": 1,
+          "cardId": "UI_Attack_COMMON",
+          "displayName": "普通攻击",
+          "bUpgraded": false,
+          "cost": 1,
+          "cardType": "Attack",
+          "rarity": "Common",
+          "cardColor": "Red",
+          "targetType": "Enemy",
+          "description": "造成 6 点伤害。",
+          "richDescription": "造成 6 点伤害。",
+          "cardArt": {
+            "refPath": "/Game/SlayTheSpireDemo/UI/Textures/red/attack/T_strike.T_strike"
+          },
+          "bGameplayPlayable": true,
+          "unplayableReason": ""
+        }
+      ],
+      "bInputLocked": false,
+      "interactionState": "Idle",
+      "energy": 27,
+      "player": {
+        "presentationId": "PlayerHero",
+        "bPlayer": true,
+        "displayName": "铁甲战士",
+        "hP": 80,
+        "maxHP": 80,
+        "block": 0,
+        "bDead": false,
+        "statuses": [
+          {
+            "statusId": "FeelNoPain",
+            "runtimeSequence": 1,
+            "displayName": "无惧疼痛",
+            "description": "每消耗一张牌，获得 4 格挡。",
+            "amount": 4,
+            "bUseAtlasIcon": true,
+            "uVOffset": {
+              "x": 0.724609375,
+              "y": 0.7041015625
+            },
+            "uVScale": {
+              "x": 0.0166015625,
+              "y": 0.0322265625
+            },
+            "trimOffset": {
+              "x": 0.14583333333333334,
+              "y": 0.14583333333333334
+            },
+            "trimScale": {
+              "x": 0.7083333333333334,
+              "y": 0.6875
+            }
+          }
+        ],
+        "relics": []
+      },
+      "enemy": {
+        "presentationId": "EnemyCultist01",
+        "bPlayer": false,
+        "displayName": "实验体",
+        "hP": 135,
+        "maxHP": 150,
+        "block": 0,
+        "bDead": false,
+        "statuses": [],
+        "relics": []
+      },
+      "discardCount": 2,
+      "exhaustCount": 0
+    },
+    "cleanup": "PIE / observer ended; original map settings and background CPU throttling restored; task editor exited"
+  }
+}

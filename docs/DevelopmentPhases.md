@@ -1,5 +1,7 @@
 # Development Phases
 
+2026-11-13 **卡牌 UI 工作流 COMPLETE／VALIDATED**：补齐 Red 三种牌型×三档稀有度的生产样式，新增 StyleSet 资产校验与真实资产测试。构建、5 项 CFV 自动化、14 个资产验证及 MCP 九种卡面、升级代表和相关出牌通过。后续新卡执行[统一制作流程](CardUIAuthoringWorkflow.md)，Content／Cards／UI 的 AGENTS 已接入；[验收记录](references/card-ui-workflow/README.md)。现有卡牌数值保持，本批独立本地提交、不 push。
+
 2026-11-13 **岿然不动内容批 COMPLETE／VALIDATED**：新增 2 费、基础 30／升级 40 格挡、自身消耗的稀有技能牌，复用现有 Effect／Action。补齐 Rare 技能卡框和标题栏，现有卡牌数值保持。
 资产校验、保存重载、MCP 生产地图基础／升级出牌、双能力联动和操作恢复通过；原卡组及测试配置已恢复。详见[内容与验收记录](references/impervious/README.md)。
 

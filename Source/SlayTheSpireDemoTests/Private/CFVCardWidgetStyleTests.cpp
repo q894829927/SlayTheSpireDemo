@@ -10,6 +10,7 @@
 #include "Components/RichTextBlock.h"
 #include "Components/TextBlock.h"
 #include "Engine/Texture2D.h"
+#include "Misc/DataValidation.h"
 #include "UI/CardFaceStyleSet.h"
 
 namespace CFVCardWidgetStyle
@@ -275,6 +276,93 @@ bool FCFVCardWidgetStyleTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("Missing decorative controls do not block core name"), CoreOnlyProbe.Name->GetText().ToString() == TEXT("Probe"));
 	TestTrue(TEXT("Missing decorative controls do not block frozen CardArt"), GetImageResource(CoreOnlyProbe.Art) == ArtA);
 
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+	FCFVProductionStyleMatrixTest,
+	"SlayTheSpireDemo.CFV.ProductionStyleMatrix",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+
+bool FCFVProductionStyleMatrixTest::RunTest(const FString& Parameters)
+{
+	UCardFaceStyleSet* StyleSet = LoadObject<UCardFaceStyleSet>(nullptr,
+		TEXT("/Game/SlayTheSpireDemo/Data/Styles/DA_CardFaceStyleSet.DA_CardFaceStyleSet"));
+	if (!TestNotNull(TEXT("生产卡面样式资产可加载"), StyleSet))
+	{
+		return false;
+	}
+
+	const struct { ECardType Type; const TCHAR* Resource; const TCHAR* Label; } Types[] = {
+		{ ECardType::Attack, TEXT("attack"), TEXT("攻击") },
+		{ ECardType::Skill, TEXT("skill"), TEXT("技能") },
+		{ ECardType::Power, TEXT("power"), TEXT("能力") }
+	};
+	const struct { ECardRarity Rarity; const TCHAR* Resource; } Rarities[] = {
+		{ ECardRarity::Common, TEXT("common") },
+		{ ECardRarity::Uncommon, TEXT("uncommon") },
+		{ ECardRarity::Rare, TEXT("rare") }
+	};
+	FProbeSurface Probe = MakeProbe(true);
+	Probe.Card->SetStyleSetForTesting(StyleSet);
+	for (const auto& Type : Types)
+	{
+		for (const auto& Rarity : Rarities)
+		{
+			for (const bool bUpgraded : { false, true })
+			{
+				const FString Label = FString::Printf(TEXT("%s/%s/%s"), Type.Resource, Rarity.Resource, bUpgraded ? TEXT("升级") : TEXT("基础"));
+				Probe.Card->SetCardView(MakeView(ECardColor::Red, Type.Type, Rarity.Rarity, nullptr, bUpgraded));
+				TestEqual(Label + TEXT(" 背景"), GetNameSafe(GetImageResource(Probe.Background)), FString::Printf(TEXT("bg_%s_red"), Type.Resource));
+				TestEqual(Label + TEXT(" 卡框"), GetNameSafe(GetImageResource(Probe.Frame)), FString::Printf(TEXT("frame_%s_%s"), Type.Resource, Rarity.Resource));
+				TestEqual(Label + TEXT(" 标题栏"), GetNameSafe(GetImageResource(Probe.Banner)), FString::Printf(TEXT("banner_%s"), Rarity.Resource));
+				TestEqual(Label + TEXT(" 费用球"), GetNameSafe(GetImageResource(Probe.CostOrb)), FString(TEXT("card_red_orb")));
+				TestEqual(Label + TEXT(" 类型文字"), Probe.Type->GetText().ToString(), FString(Type.Label));
+				TestEqual(Label + TEXT(" 升级名称"), Probe.Name->GetText().ToString(), FString(bUpgraded ? TEXT("Probe+") : TEXT("Probe")));
+				TestEqual(Label + TEXT(" 卡框可见"), Probe.Frame->GetVisibility(), ESlateVisibility::HitTestInvisible);
+			}
+		}
+	}
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+	FCFVStyleSetValidationTest,
+	"SlayTheSpireDemo.CFV.StyleSetValidation",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+
+bool FCFVStyleSetValidationTest::RunTest(const FString& Parameters)
+{
+#if WITH_EDITOR
+	UCardFaceStyleSet* Production = LoadObject<UCardFaceStyleSet>(nullptr,
+		TEXT("/Game/SlayTheSpireDemo/Data/Styles/DA_CardFaceStyleSet.DA_CardFaceStyleSet"));
+	if (!TestNotNull(TEXT("生产卡面样式资产可加载"), Production))
+	{
+		return false;
+	}
+	FDataValidationContext ValidContext;
+	TestEqual(TEXT("生产样式完整有效"), Production->IsDataValid(ValidContext), EDataValidationResult::Valid);
+	TestEqual(TEXT("生产样式没有错误"), ValidContext.GetNumErrors(), 0u);
+
+	UCardFaceStyleSet* Incomplete = NewObject<UCardFaceStyleSet>();
+	Incomplete->Config = Production->Config;
+	Incomplete->Config.RareStyle.AttackFrame.Texture = nullptr;
+	FDataValidationContext MissingFrame;
+	TestEqual(TEXT("遗漏稀有攻击框报错"), Incomplete->IsDataValid(MissingFrame), EDataValidationResult::Invalid);
+	TestTrue(TEXT("报错定位到缺失字段"), MissingFrame.GetIssues().ContainsByPredicate([](const FDataValidationContext::FIssue& Issue)
+	{
+		return Issue.Message.ToString().Contains(TEXT("RareStyle.AttackFrame"));
+	}));
+
+	Incomplete->Config = Production->Config;
+	Incomplete->Config.RareStyle.PowerFrame.Placement.Size.X = 0.0;
+	FDataValidationContext ZeroSize;
+	TestEqual(TEXT("不可见的零宽卡框报错"), Incomplete->IsDataValid(ZeroSize), EDataValidationResult::Invalid);
+	Incomplete->Config = Production->Config;
+	Incomplete->Config.ColorStyles.Reset();
+	FDataValidationContext NoColor;
+	TestEqual(TEXT("未配置任何颜色报错"), Incomplete->IsDataValid(NoColor), EDataValidationResult::Invalid);
+#endif
 	return true;
 }
 

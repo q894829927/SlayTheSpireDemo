@@ -1,5 +1,54 @@
 #include "CardFaceStyleSet.h"
 
+#if WITH_EDITOR
+#include "Engine/Texture2D.h"
+#include "Misc/DataValidation.h"
+
+EDataValidationResult UCardFaceStyleSet::IsDataValid(FDataValidationContext& Context) const
+{
+	bool bValid = Super::IsDataValid(Context) != EDataValidationResult::Invalid;
+	const auto ValidateRegion = [&Context, &bValid](const FCardFaceTextureRegion& Region, const FString& Path)
+	{
+		if (!IsValid(Region.Texture))
+		{
+			Context.AddError(FText::FromString(Path + TEXT("：缺少贴图。")));
+			bValid = false;
+		}
+		if (Region.Placement.Position.ContainsNaN() || Region.Placement.Size.ContainsNaN()
+			|| Region.Placement.Size.X <= KINDA_SMALL_NUMBER || Region.Placement.Size.Y <= KINDA_SMALL_NUMBER)
+		{
+			Context.AddError(FText::FromString(Path + TEXT("：位置和尺寸须为有限值，宽高须大于零。")));
+			bValid = false;
+		}
+	};
+
+	if (Config.ColorStyles.IsEmpty())
+	{
+		Context.AddError(FText::FromString(TEXT("ColorStyles：至少配置一种卡牌颜色。")));
+		bValid = false;
+	}
+	for (const auto& Entry : Config.ColorStyles)
+	{
+		const FString Path = FString::Printf(TEXT("ColorStyles[%s]."), *StaticEnum<ECardColor>()->GetNameStringByValue(static_cast<int64>(Entry.Key)));
+		ValidateRegion(Entry.Value.AttackBackground, Path + TEXT("AttackBackground"));
+		ValidateRegion(Entry.Value.SkillBackground, Path + TEXT("SkillBackground"));
+		ValidateRegion(Entry.Value.PowerBackground, Path + TEXT("PowerBackground"));
+		ValidateRegion(Entry.Value.CostOrb, Path + TEXT("CostOrb"));
+	}
+	const auto ValidateRarity = [&ValidateRegion](const FCardRarityVisualStyle& Style, const FString& Path)
+	{
+		ValidateRegion(Style.Banner, Path + TEXT(".Banner"));
+		ValidateRegion(Style.AttackFrame, Path + TEXT(".AttackFrame"));
+		ValidateRegion(Style.SkillFrame, Path + TEXT(".SkillFrame"));
+		ValidateRegion(Style.PowerFrame, Path + TEXT(".PowerFrame"));
+	};
+	ValidateRarity(Config.CommonStyle, TEXT("CommonStyle"));
+	ValidateRarity(Config.UncommonStyle, TEXT("UncommonStyle"));
+	ValidateRarity(Config.RareStyle, TEXT("RareStyle"));
+	return bValid ? EDataValidationResult::Valid : EDataValidationResult::Invalid;
+}
+#endif
+
 namespace
 {
 	ECardFaceVisualShape ResolveVisualShape(ECardType CardType)

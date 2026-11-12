@@ -1,5 +1,7 @@
 # CFV-4 Production StyleSet / Asset Authoring Execution
 
+2026-11-13 **卡牌 UI 工作流补齐**：Red 的三种牌型×三档稀有度现已完整配置，新增 StyleSet 编辑器资产校验与真实生产资产矩阵测试。9 种基础卡面及三种牌型升级代表的 MCP 生产 PIE 通过；日常制作采用[卡牌 UI 工作流](CardUIAuthoringWorkflow.md)，证据见[本轮记录](references/card-ui-workflow/README.md)。下方的 Common／Uncommon 配置范围属于原 CFV-4 历史。
+
 2026-11-13 内容扩展：岿然不动新增了 `RareStyle.Banner` 与 `RareStyle.SkillFrame` 的实际配置和生产 Native PIE 覆盖；基础／升级卡面均通过。其余 StyleSet 字段保持，见[岿然不动验收](references/impervious/README.md)。以下保留原 CFV-4 的配置范围及历史验收。
 
 Date: 2026-09-06
