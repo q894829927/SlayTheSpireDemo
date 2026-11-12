@@ -1,0 +1,155 @@
+{
+  "date": "2026-11-13",
+  "baseline": "ef739dc811aec1770debc63751e881777df55dd1",
+  "map": "/Game/SlayTheSpireDemo/Maps/L_Battle_RuinedCitadel",
+  "mode": "PlayMode_InEditorFloating",
+  "source": {
+    "game": "Slay the Spire 1",
+    "steamBuild": "10180494",
+    "archive": "E:/SteamLibrary/steamapps/common/SlayTheSpire/desktop-1.0.jar",
+    "titleFont": "font/zhs/NotoSansMonoCJKsc-Regular.otf",
+    "normalName": "#FFFFFF",
+    "upgradedName": "#7FFF00",
+    "methods": [
+      "FontHelper.initialize",
+      "AbstractCard.renderTitle",
+      "Settings.GREEN_TEXT_COLOR"
+    ]
+  },
+  "savedAndReloaded": {
+    "font": {
+      "fontObject": {
+        "refPath": "/Game/SlayTheSpireDemo/UI/font/zhs/NotoSansMonoCJKsc-Regular_Font.NotoSansMonoCJKsc-Regular_Font"
+      },
+      "fontMaterial": "None",
+      "outlineSettings": {
+        "outlineSize": 0,
+        "bMiteredCorners": false,
+        "bSeparateFillAlpha": false,
+        "bApplyOutlineToDropShadows": false,
+        "outlineMaterial": "None",
+        "outlineColor": {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 1
+        }
+      },
+      "typefaceFontName": "Default",
+      "size": 10.5,
+      "letterSpacing": 0,
+      "skewAmount": 0,
+      "bForceMonospaced": false,
+      "bMaterialIsStencil": false,
+      "monospacedWidth": 1
+    },
+    "colorAndOpacity": {
+      "specifiedColor": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      },
+      "colorUseRule": "UseColor_Specified"
+    },
+    "shadowOffset": {
+      "x": 1.542394,
+      "y": 1.009236
+    },
+    "shadowColorAndOpacity": {
+      "r": 0,
+      "g": 0,
+      "b": 0,
+      "a": 0.5
+    }
+  },
+  "upgradedNameColor": {
+    "r": 0.21223075687885284,
+    "g": 1,
+    "b": 0,
+    "a": 1
+  },
+  "assetValidation": {
+    "path": "/Game/SlayTheSpireDemo/UI/Widgets/WBP_BattleCard_Native",
+    "result": "<DataValidationResult.VALID: 1>",
+    "errors": [],
+    "warnings": []
+  },
+  "baseCases": [
+    {
+      "displayName": "普通攻击",
+      "cardType": "Attack",
+      "rarity": "Common",
+      "bUpgraded": false
+    },
+    {
+      "displayName": "稀有能力",
+      "cardType": "Power",
+      "rarity": "Rare",
+      "bUpgraded": false
+    },
+    {
+      "displayName": "罕见技能",
+      "cardType": "Skill",
+      "rarity": "Uncommon",
+      "bUpgraded": false
+    },
+    {
+      "displayName": "普通技能",
+      "cardType": "Skill",
+      "rarity": "Common",
+      "bUpgraded": false
+    },
+    {
+      "displayName": "稀有技能",
+      "cardType": "Skill",
+      "rarity": "Rare",
+      "bUpgraded": false
+    },
+    {
+      "displayName": "罕见能力",
+      "cardType": "Power",
+      "rarity": "Uncommon",
+      "bUpgraded": false
+    },
+    {
+      "displayName": "稀有攻击",
+      "cardType": "Attack",
+      "rarity": "Rare",
+      "bUpgraded": false
+    },
+    {
+      "displayName": "普通能力",
+      "cardType": "Power",
+      "rarity": "Common",
+      "bUpgraded": false
+    },
+    {
+      "displayName": "罕见攻击",
+      "cardType": "Attack",
+      "rarity": "Uncommon",
+      "bUpgraded": false
+    }
+  ],
+  "upgradedCases": [
+    "普通攻击+ / Common / 攻击",
+    "罕见技能+ / Uncommon / 技能",
+    "稀有能力+ / Rare / 能力"
+  ],
+  "finalState": {
+    "energy": 27,
+    "handCount": 6,
+    "playerBlock": 8,
+    "feelNoPain": 4,
+    "enemyHP": 141,
+    "interactionState": "Idle",
+    "inputLocked": false
+  },
+  "mapConfigRestored": true,
+  "pieStopped": true,
+  "screenshots": [
+    "Power-Rare.png",
+    "Power-Rare-Upgraded.png"
+  ],
+  "rawEvidence": "Saved/CardTitleStyle"
+}

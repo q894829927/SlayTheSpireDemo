@@ -42,6 +42,21 @@ UI 按元数据选资源，不按卡名、资产文件夹或 Effect 类型猜牌
 采用现有 `512` 图集资源。每层配置包含贴图、位置和尺寸：纹理设计空间为 **300×420**，外部卡面 **150×210**，由现有 ScaleBox 缩放。标题、费用、类型、描述和插画的布局继续由 Widget Designer 管理。
 新增稀有度资源时复用同牌型已确认的位置与尺寸，并观察实际卡框贴合情况；不能只填贴图而留下零尺寸。费用球、标题栏的负坐标是现有合法布局。
 
+## 卡名字体与颜色
+
+`WBP_BattleCard_Native.Txt_CardName` 统一使用下列配置，三种牌型、三档稀有度和升级名称共用：
+
+| 项目 | 配置 |
+| --- | --- |
+| 简体中文字体 | `/Game/SlayTheSpireDemo/UI/font/zhs/NotoSansMonoCJKsc-Regular_Font`，Typeface `Default` |
+| UE 字号 | **10.5**，按用户要求从 11.25 略微调小；居中、单行 |
+| 普通名称 | 白色 **`#FFFFFF`** |
+| 升级名称 | 黄绿色 **`#7FFF00`**，追加 `+`，沿用 `UpgradedNameColor` |
+
+字体和颜色已对照本机《杀戮尖塔》一代 `desktop-1.0.jar`（Steam build `10180494`）：`FontHelper.initialize` 为简体中文选用 `font/zhs/NotoSansMonoCJKsc-Regular.otf` 并创建 `cardTitleFont`；`AbstractCard.renderTitle` 使用白色 `renderColor` 或 `Settings.GREEN_TEXT_COLOR`。原版奶油色 `#FFF6E2` 用于描述文字。原版字体生成尺寸为 27 × 游戏缩放，UE 字号按本项目卡面布局确定。
+
+新增卡牌沿用此配置；修改共享卡名字体／字号时，检查九种样式下的普通卡名，以及三档稀有度的升级卡名，确认名称和 `+` 完整、无费用球遮挡。相关记录见 [Validation](Validation.md)。
+
 ## 新卡制作顺序
 
 1. 在 CardData 中明确填写 `CardType`、`Rarity`、`CardColor` 和 `CardArt`；复制已有卡时逐项改正继承值。名称、基础／升级配置与自动描述同步完成。

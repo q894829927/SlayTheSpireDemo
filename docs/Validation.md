@@ -1,5 +1,14 @@
 # Validation
 
+## 2026-11-13 卡名字体、颜色与字号
+
+**COMPLETE／VALIDATED**。基线 `main@ef739dc` 加本批 Native 卡面资产。对照本机《杀戮尖塔》一代游戏文件，卡名改用已有的 `NotoSansMonoCJKsc-Regular_Font`；按用户要求将字号从 **11.25 调为 10.5**。普通白色 `#FFFFFF`、升级黄绿色 `#7FFF00` 已与原版一致，继续沿用。
+
+Blueprint 编译、保存和新编辑器重载通过；卡面资产验证 **VALID，0 错误／警告**。MCP 在生产地图 `/Game/SlayTheSpireDemo/Maps/L_Battle_RuinedCitadel` 的真实 Native PIE 中，逐一检查三种牌型×三档稀有度的九张普通卡名，以及 Common 攻击、Uncommon 技能、Rare 能力的升级代表；中文、绿色名称和 `+` 完整可读，字号与标题栏、费用球无冲突。
+三个升级代表实际出牌后：敌人 141／150、玩家 8 格挡、无惧疼痛 4、能量 27／30、手牌 6，`Idle` 且输入解锁。临时测试定义未保存，地图测试配置已恢复，PIE 已停止。
+
+本批只调整共享卡名的字体与字号；复用 `ef739dc` 已通过的 5 项 CFV 测试及 StyleSet／卡牌资产证据，无新增 C++ 构建或 Automation。字体来源与后续配置见[制作流程](CardUIAuthoringWorkflow.md#卡名字体与颜色)，[实读数据](references/card-title-style/evidence.json)、[普通名称](references/card-title-style/Power-Rare.png)、[升级名称](references/card-title-style/Power-Rare-Upgraded.png)。九种卡面及三个升级代表的完整截图、MCP 结果在 `Saved/CardTitleStyle/`。
+
 ## 2026-11-13 卡牌 UI 工作流与完整样式
 
 **COMPLETE／VALIDATED**。基线 `main@f3125e2` 加本批代码、测试和 StyleSet 两处缺框配置。

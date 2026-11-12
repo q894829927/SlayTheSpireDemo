@@ -1593,13 +1593,13 @@ Description
 
 ## 22. 字体策略
 
-中文标题、类型和正文使用同一简体中文字体族；费用数字保留参考图的大号数字风格。
+中文卡名使用原版的 `NotoSansMonoCJKsc-Regular`；类型、正文及费用保留现有字体。当前配置依据与后续制作要求见[卡牌 UI 工作流](CardUIAuthoringWorkflow.md#卡名字体与颜色)。
 
 CFV-4 author：
 
 | 控件 / 样式 | UE Font 包路径 | 初始字号 / 排版 |
 |---|---|---|
-| `Txt_CardName` | `/Game/SlayTheSpireDemo/UI/font/zhs/SourceHanSerifSC-Bold_Font` | 14，居中，深色 Outline 1；升级仍 `#7FFF00` |
+| `Txt_CardName` | `/Game/SlayTheSpireDemo/UI/font/zhs/NotoSansMonoCJKsc-Regular_Font` | 当前字号 10.5，居中，沿用现有阴影；普通 `#FFFFFF`，升级 `#7FFF00` |
 | `Txt_CardType` | `/Game/SlayTheSpireDemo/UI/font/zhs/SourceHanSerifSC-Bold_Font` | 8，居中 |
 | `Txt_Cost` | `/Game/SlayTheSpireDemo/UI/font/Kreon-Bold_Font` | 23，居中，深色 Outline 1 |
 | Description Default / numeric styles | `/Game/SlayTheSpireDemo/UI/font/zhs/SourceHanSerifSC-Medium_Font` | 11，自动换行 |
