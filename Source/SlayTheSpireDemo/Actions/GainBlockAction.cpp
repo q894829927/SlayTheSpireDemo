@@ -4,11 +4,12 @@
 #include "../Modifiers/Block/BlockModifierPipeline.h"
 #include "../Modifiers/Block/BlockSpec.h"
 
-void UGainBlockAction::Initialize(ACombatant* InSource, ACombatant* InTarget, int32 InBaseAmount)
+void UGainBlockAction::Initialize(ACombatant* InSource, ACombatant* InTarget, int32 InBaseAmount, bool bInAffectedByModifiers)
 {
 	Source = InSource;
 	Target = InTarget;
 	BaseAmount = InBaseAmount;
+	bAffectedByModifiers = bInAffectedByModifiers;
 	SourcePresentationId = NAME_None;
 	TargetPresentationId = NAME_None;
 }
@@ -42,6 +43,7 @@ void UGainBlockAction::Execute(UBattleActionQueue* /*Queue*/)
 	Spec.Source = Source.Get();
 	Spec.Target = Target.Get();
 	Spec.BaseAmount = BaseAmount;
+	Spec.bApplyModifiers = bAffectedByModifiers;
 
 	FBlockModifierPipeline::Resolve(Spec);
 

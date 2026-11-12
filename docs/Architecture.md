@@ -264,6 +264,8 @@ Phase → Priority → RuntimeSequence → LocalModifierIndex
 
 Ratio arithmetic uses explicit integer numerator/denominator, safe intermediates and floors after every modifier.
 
+`FBlockSpec.bApplyModifiers` defaults to true. A fixed-value Block reaction can opt out through `UGainBlockCardEffect.bReactionAffectedByModifiers`; the choice is captured by the Action alongside its base value. The same pipeline still clamps the result, and the same Action owns commit and Presentation. Ordinary card play and preview retain modifiers.
+
 ## 5. Events and Triggers
 
 A BattleEvent is a short-lived immutable-by-contract value fact. Dispatch/Trigger code must not cache its references.

@@ -2,11 +2,11 @@
 
 日期：**2026-11-12**。分支：`main`。契约核对基线：`75dee0eb30b037d9024e59163c170454b9b98c5e`。
 
-状态：**第 1 步契约已锁定；第 2 步 Effect 复用及第 3 步消耗后 Effects 列表 COMPLETE／VALIDATED；第 4–6 步未开始；Wave 1D 未整体验收、未封板。**
+状态：**第 1–3 步完成；第 4 步内容、自动化及 MCP 可覆盖的 PIE 检查通过，连续动画观感 USER ACTION REQUIRED；第 5–6 步未开始；Wave 1D 未封板。**
 
 本文件依据用户本轮六步计划，定义 Wave 1D 的接口、行为、迁移顺序及验收门槛。
 它取代 [Wave 1 调度修订](IroncladCardArchitecturePlanWave1Amendment.md) 中 Wave 1D 尚未授权的旧状态，
-不重开 C1、G6、G9 的有效封板证据。第 1 步文档提交为 `b3449ff`，第 2 步实现为 `288cc36`；当前批次仅实现第 3 步。
+不重开 C1、G6、G9 的有效封板证据。第 1 步为 `b3449ff`，第 2 步为 `288cc36`，第 3 步为 `02acef2`；当前批次为第 4 步。
 
 ## 1. 目标与范围
 
@@ -24,6 +24,13 @@
 本轮不扩展 Sentinel、Card Trigger Source、其他独立卡牌机制、多敌模型、通用数值表达式、
 持久 Trigger Registry 或通用 modifier context。遗物保留自身定义和队尾规则。
 Native 是唯一生产 UI；不修改保留 Legacy 资产及其引用策略。
+
+2026-11-12 第 4 步用户修订：无惧疼痛按累计层数给予固定格挡，不受敏捷增长。
+卡面为“每消耗一张牌，获得 {StatusAmount} 格挡。”，状态说明为“每消耗一张牌，获得 {Amount} 格挡。”；
+基础施加 3、升级施加 4，同名状态相加。卡面使用现有显式自定义模板，数值仍取 ApplyStatus 的有效升级配置。
+`UGainBlockCardEffect.bReactionAffectedByModifiers` 默认 `true`，无惧疼痛配置为 `false`；
+该选择与数值一起冻结到 Action。既有 Block 管线继续负责解析、钳制和提交，固定格挡不收集 modifiers。
+普通出牌及其他默认配置保留执行时修饰；本修订取代下文历史契约对无惧疼痛的修饰约定。
 
 ## 2. 第 1 步核实的基线与必要增量
 
@@ -162,15 +169,15 @@ Presentation 故障始终不属于该故障条件。
 
 ## 5. 数值、叠加和升级
 
-第 4 步采用以下项目内容配置；此表是制作约定，当前尚无新资产或运行证据：
+第 4 步采用以下内容配置，实际证据见第 11 节：
 
 | 内容 | 普通牌费用（基础／升级） | ApplyStatus Amount（基础／升级） | Status 的消耗后 Effects |
 | --- | --- | --- | --- |
-| 无惧疼痛 | `1 / 1` | `3 / 4` | 一个现有 Block Effect，`ReactionBlockPerStack=1` |
+| 无惧疼痛 | `1 / 1` | `3 / 4` | 一个现有 Block Effect，`ReactionBlockPerStack=1`，`bReactionAffectedByModifiers=false` |
 | 黑暗之拥 | `2 / 1` | `1 / 1` | 一个现有 Draw Effect，`ReactionDrawCountPerStack=1` |
 
 两张牌均为 Power／Self，正常清理进入 Removed；Status 不配置回合衰减，持续到移除或战斗重开。
-基础和升级使用同一 StatusDefinition：无惧疼痛以每次消耗的基础格挡量表示 Amount；黑暗之拥以抽牌数量表示 Amount。
+基础和升级使用同一 StatusDefinition：无惧疼痛以每次消耗的固定格挡量表示 Amount；黑暗之拥以抽牌数量表示 Amount。
 施加 Status 的 Action 由能力牌当次基础／升级配置解析 Amount；黑暗之拥的费用升级由普通卡费用模型解析。
 能力生效后不再读取能力牌，更不读取被消耗牌的升级位。
 
@@ -179,11 +186,11 @@ Presentation 故障始终不属于该故障条件。
 黑暗之拥重复两次为 Amount=`2`，一次消耗构建 Draw(2)，不是复制两个 Trigger。
 两种不同 Status 各反应一次；排序由 Priority、实际 RuntimeSequence 和 LocalTriggerIndex 决定，不硬编码卡牌顺序。
 
-Block 使用现有 `FBlockSpec / FBlockModifierPipeline / UGainBlockAction`：基础值冻结为 `7` 不等于保证最终获得 `7`。
-敏捷、脆弱等仍在执行时按现有规则参与；每个 Block Effect 只解析一次管线，不按层数复制多次格挡。
+Block 复用 `FBlockSpec / FBlockModifierPipeline / UGainBlockAction`。无惧疼痛关闭反应修饰后，层数 `7` 对应 `7` 点格挡。
+其他默认配置仍在执行时收集修饰；每个 Block Effect 只解析一次管线，不按层数复制多次格挡。
 
-卡面沿用 [自动中文描述](AutomaticCardDescriptions.md) 和现有 ApplyStatus 描述入口；
-Status 说明使用冻结的 `{Amount}` 显示每次消耗的基础格挡量／抽牌数，格挡说明明确受当前格挡修饰影响。
+无惧疼痛卡面使用 [既有自定义模板](AutomaticCardDescriptions.md)，通过 ApplyStatus 的 `{StatusAmount}` 取值；黑暗之拥保留自动 ApplyStatus 描述。
+Status 说明使用冻结的 `{Amount}` 显示累计格挡量／抽牌数；无惧疼痛按用户要求显示“每消耗一张牌，获得 n 格挡。”。
 第 4 步同步中文名称、基础／升级卡面、状态说明及必要图标；不硬编码 UI 数值或引入整套描述生成框架。
 
 ## 6. 队列时序与现有系统
@@ -332,4 +339,45 @@ Dispatcher 同步构建期间保持上下文、候选及前序批次的 GC 引�
 首轮 11 条警告的来源、测试修正原因和实际报告路径记录于 [Validation](Validation.md#2026-11-12-wave-1d-第-3-步消耗后-effects-列表通过)。
 第 3 步 **COMPLETE／VALIDATED**，独立本地提交，不 push。
 本批没有制作真实能力资产，也没有新增 PIE 门槛；未将 Automation 当作生产地图或视觉通过。
-下一批为第 4 步两张真实能力与持续 Status 的数据配置、保存后重载和 MCP 优先的单卡 PIE。
+该批当时下一步为两张真实能力配置和单卡 PIE；第 4 步实际结果如下。
+
+## 11. 第 4 步内容与验收
+
+实施基线：`02acef2187b3800cf7b2362a42f767d80e92501b`，分支 `main`。按本轮用户修订，无惧疼痛采用第 1 节的固定格挡与简短文案。
+
+| 内容 | 新增资产（均位于 `/Game/SlayTheSpireDemo/`） |
+| --- | --- |
+| 无惧疼痛 | `Data/Cards/Ironclad/powers/DA_Card_FeelNoPain`、`Data/Status/DA_Status_FeelNoPain`、`UI/Textures/red/power/T_feel_no_pain` |
+| 黑暗之拥 | `Data/Cards/Ironclad/powers/DA_Card_DarkEmbrace`、`Data/Status/DA_Status_DarkEmbrace`、`UI/Textures/red/power/T_dark_embrace` |
+
+两张卡图从项目已有 PNG 导入；状态图标复用 `T_PowersAtlas` 的 `48/noPain`／`48/darkembrace` 区域。
+资产经现有 UE MCP 创建、定向保存，并在新编辑器进程重载后验证。无专用卡牌逻辑、重复 Trigger 或 Legacy 引用。
+
+| 自动验收（`SlayTheSpireDemo.CardExpansion.Wave1D.Content`） | 实际通过内容 |
+| --- | --- |
+| `SavedAssetContracts` | 六个资产载入、递归验证、基础／升级费用、中文文案、图像及图标区域 |
+| `BaseUpgradeRealPlay` | 真实 Request 出牌、能力进入 Removed 后仍触发；消耗牌的相反升级状态不影响能力值 |
+| `MixedUpgradeStacking` | 同一 Status 实例与序号保留，无惧疼痛 `3+4=7`、黑暗之拥 `1+1=2` |
+| `PersistsAcrossTurnAndClearsOnRestart` | 真实回合请求后继续反应，StartBattle 清空状态与旧 Removed |
+| `FixedBlockIgnoresDexterity` | 敏捷 5 下无惧疼痛叠加 `6 / 7` 不增加；普通防御的预览和结算均为 10 |
+
+另补 `Effects.ReactionModifierPolicy`，覆盖固定格挡策略冻结、固定零值、默认零值受修饰及普通入口隔离。
+最终聚焦 **20／20 通过**；构建、一次 RHI 警告及早期夹具修正见 [Validation](Validation.md#2026-11-12-wave-1d-第-4-步内容及-mcp-pie)。
+
+生产地图 `/Game/SlayTheSpireDemo/Maps/L_Battle_RuinedCitadel` 中，由 MCP 实际拖拽出牌、鼠标结束回合、读取日志并观察截图：
+
+| 场景 | 实际结果 |
+| --- | --- |
+| 无惧疼痛最终版 | 基础／升级卡面显示 3／4；合并为 7，敏捷 5 时消耗仍得 7，防御另得 10；下回合仍得 7；重开无旧状态 |
+| 黑暗之拥基础／升级 | 费用 2／1，每次真实消耗各抽 1；卡面、图标和提示已观察；下回合继续抽牌，重开清空 |
+| 卡牌离场及操作恢复 | 日志确认能力进入 Removed、盛怒进入 Exhaust；后续拖拽与鼠标结束回合可用，稳定画面无残留牌 |
+| 连续动画观感 | 截图只能证明采样时刻；工具无连续录屏接口，本机窗口录屏得到黑屏，保留以下用户检查 |
+
+证据和精确卡组见 [第 4 步验收记录](references/wave1d/step4/README.md)。临时地图配置已恢复，任务 PIE／observer／编辑器均已退出。
+本批独立本地提交，不 push；第 5 步组合验证和第 6 步封板未开始。
+
+### USER ACTION REQUIRED — 连续动画观感
+
+仅需补看卡牌离场与反应抽牌的全过程是否出现闪回、重复牌或中断；数值、卡面和输入链无需重验。
+未覆盖原因、验证版本、完整资产路径、固定卡组、操作与通过条件见 [具体步骤](references/wave1d/step4/README.md#待用户检查连续动画观感)。
+此项未回执前，第 4 步不标记全面 VALIDATED，Wave 1D 不封板。

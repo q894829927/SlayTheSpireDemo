@@ -70,8 +70,11 @@ void FBlockModifierPipeline::Resolve(FBlockSpec& Spec)
 	Spec.ResolvedAmount = Spec.WorkingAmount;
 
 	TArray<FCollectedBlockModifier> Entries;
-	CollectFromCombatant(Spec.Source, EModifierScope::Source, Entries);
-	CollectFromCombatant(Spec.Target, EModifierScope::Target, Entries);
+	if (Spec.bApplyModifiers)
+	{
+		CollectFromCombatant(Spec.Source, EModifierScope::Source, Entries);
+		CollectFromCombatant(Spec.Target, EModifierScope::Target, Entries);
+	}
 
 	Entries.Sort(
 		[](const FCollectedBlockModifier& A, const FCollectedBlockModifier& B)

@@ -415,4 +415,41 @@ bool FWave1DSaturatedReactionValuesTest::RunTest(const FString& Parameters)
 	return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FWave1DReactionModifierPolicyTest,
+	"SlayTheSpireDemo.CardExpansion.Wave1D.Effects.ReactionModifierPolicy",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+
+bool FWave1DReactionModifierPolicyTest::RunTest(const FString& Parameters)
+{
+	using namespace Wave1DEffects;
+	FHUDTestFixture F(ECardTargetType::Self);
+	UBattleActionQueue* Queue = NewObject<UBattleActionQueue>(F.World);
+	const FCardEffectReactionContext Context = MakeContext(F, MakeDeck(F.World, 1), Queue, 3);
+	UGainBlockCardEffect* Block = NewObject<UGainBlockCardEffect>(F.World);
+	Block->BaseAmount = 3;
+	Block->bReactionAffectedByModifiers = false;
+	TArray<UBattleAction*> Fixed;
+	if (!TestTrue(TEXT("Fixed reaction builds"), Block->BuildReactionActions(Context, Fixed))) return false;
+	Block->ReactionBlockPerStack = 0;
+	if (!TestTrue(TEXT("Fixed zero reaction builds"), Block->BuildReactionActions(Context, Fixed))) return false;
+	TestEqual(TEXT("Fixed zero still builds an Action"), Fixed.Num(), 2);
+	// Changing the definition after construction cannot change either pending Action's policy.
+	Block->bReactionAffectedByModifiers = true;
+	Fixed.Insert(MakeBlockBonus(F, Queue, F.Player, 2), 0);
+	if (!Run(*this, Queue, Fixed)) return false;
+	TestEqual(TEXT("Fixed positive and zero Block ignore the subsequently applied bonus"), F.Player->Block, 3);
+
+	TArray<UBattleAction*> ModifiedZero;
+	if (!TestTrue(TEXT("Default zero reaction builds"), Block->BuildReactionActions(Context, ModifiedZero))) return false;
+	if (!Run(*this, Queue, ModifiedZero)) return false;
+	TestEqual(TEXT("Default zero still gains the live bonus"), F.Player->Block, 5);
+
+	Block->bReactionAffectedByModifiers = false;
+	TArray<UBattleAction*> Ordinary;
+	Block->BuildActions(MakePlayContext(Context), Ordinary);
+	if (!Run(*this, Queue, Ordinary)) return false;
+	TestEqual(TEXT("Reaction policy does not change ordinary card behavior"), F.Player->Block, 10);
+	return true;
+}
+
 #endif

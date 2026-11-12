@@ -1,0 +1,143 @@
+[2026.11.12-05.23.18:998][606]LogTemp: [Deck] Initial: Draw=10 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6, Defend#5, Defend#9, SeeingRed#10, SeeingRed#7, FeelNoPain#4] Hand=0 [] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-05.23.18:998][606]LogTemp: [Battle] Battle started. BattleId=1 ActionQueue, EventDispatcher, DeckRuntime, RelicContainer and StatusContainers initialized.
+[2026.11.12-05.23.18:998][606]LogTemp: [Deck] AfterDraw: Draw=9 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6, Defend#5, Defend#9, SeeingRed#10, SeeingRed#7] Hand=1 [FeelNoPain#4] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-05.23.18:998][606]LogTemp: [Deck] AfterDraw: Draw=8 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6, Defend#5, Defend#9, SeeingRed#10] Hand=2 [FeelNoPain#4, SeeingRed#7] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-05.23.18:998][606]LogTemp: [Deck] AfterDraw: Draw=7 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6, Defend#5, Defend#9] Hand=3 [FeelNoPain#4, SeeingRed#7, SeeingRed#10] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-05.23.18:998][606]LogTemp: [Deck] AfterDraw: Draw=6 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6, Defend#5] Hand=4 [FeelNoPain#4, SeeingRed#7, SeeingRed#10, Defend#9] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-05.23.18:998][606]LogTemp: [Deck] AfterDraw: Draw=5 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6] Hand=5 [FeelNoPain#4, SeeingRed#7, SeeingRed#10, Defend#9, Defend#5] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-05.23.18:998][606]LogTemp: [Battle] Player turn is gameplay request-eligible. Energy=5/5 Hand=5 Revision=4
+[2026.11.12-05.23.19:310][607]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=4 State=2 PresentationAvailable=true
+[2026.11.12-05.24.47:485][120]LogTemp: [Battle] RequestPlayCard accepted for resolution: FeelNoPain#4.
+[2026.11.12-05.24.47:485][120]LogTemp: [Action] PlayCardAction committed: Card=FeelNoPain#4 Cost=1 FollowUps=2.
+[2026.11.12-05.24.47:485][120]LogTemp: [Status] BP_PlayerCombatant_C_1 AfterCreate Statuses=[FeelNoPain#1 Amount=3]
+[2026.11.12-05.24.47:485][120]LogTemp: [Action] ApplyStatusAction committed: FeelNoPain#1 Amount=3 Created=true
+[2026.11.12-05.24.47:485][120]LogTemp: [Deck] AfterFinishPlay: Draw=5 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6] Hand=4 [SeeingRed#7, SeeingRed#10, Defend#9, Defend#5] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=1 [FeelNoPain#4] | DrawPile order is bottom -> top.
+[2026.11.12-05.24.47:494][121]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=5 State=2 PresentationAvailable=true
+[2026.11.12-05.25.29:788][203]LogTemp: [Battle] RequestPlayCard accepted for resolution: SeeingRed#7.
+[2026.11.12-05.25.29:788][203]LogTemp: [Action] PlayCardAction committed: Card=SeeingRed#7 Cost=1 FollowUps=2.
+[2026.11.12-05.25.29:788][203]LogTemp: [Deck] AfterFinishPlay: Draw=5 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6] Hand=3 [SeeingRed#10, Defend#9, Defend#5] Discard=0 [] Exhaust=1 [SeeingRed#7] Play=0 [] Removed=1 [FeelNoPain#4] | DrawPile order is bottom -> top.
+[2026.11.12-05.25.29:788][203]LogTemp: [ActionQueue] Execute: ExecuteStatusReactionAction_0 Remaining=0 ResolutionCount=4/10000
+[2026.11.12-05.25.29:788][203]LogTemp: [ActionQueue] Finished: ExecuteStatusReactionAction_0
+[2026.11.12-05.25.29:788][203]LogTemp: [Action] GainBlockAction resolved: Source=BP_PlayerCombatant_C_1 Target=BP_PlayerCombatant_C_1 Base=3 Resolved=3
+[2026.11.12-05.25.29:788][204]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=6 State=2 PresentationAvailable=true
+[2026.11.12-05.25.41:453][749]LogTemp: [Deck] AfterDraw: Draw=4 [Defend#3, Defend#2, Defend#8, SeeingRed#1] Hand=1 [SeeingRed#6] Discard=3 [SeeingRed#10, Defend#9, Defend#5] Exhaust=1 [SeeingRed#7] Play=0 [] Removed=1 [FeelNoPain#4] | DrawPile order is bottom -> top.
+[2026.11.12-05.25.41:453][749]LogTemp: [Battle] Player turn is gameplay request-eligible. Energy=5/5 Hand=1 Revision=11
+[2026.11.12-05.25.41:453][750]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=11 State=2 PresentationAvailable=true
+[2026.11.12-05.26.02:095][785]LogTemp: [Battle] RequestPlayCard accepted for resolution: SeeingRed#6.
+[2026.11.12-05.26.02:095][785]LogTemp: [Action] PlayCardAction committed: Card=SeeingRed#6 Cost=1 FollowUps=2.
+[2026.11.12-05.26.02:095][785]LogTemp: [Deck] AfterFinishPlay: Draw=4 [Defend#3, Defend#2, Defend#8, SeeingRed#1] Hand=0 [] Discard=3 [SeeingRed#10, Defend#9, Defend#5] Exhaust=2 [SeeingRed#7, SeeingRed#6] Play=0 [] Removed=1 [FeelNoPain#4] | DrawPile order is bottom -> top.
+[2026.11.12-05.26.02:095][785]LogTemp: [ActionQueue] Execute: ExecuteStatusReactionAction_1 Remaining=0 ResolutionCount=4/10000
+[2026.11.12-05.26.02:095][785]LogTemp: [ActionQueue] Finished: ExecuteStatusReactionAction_1
+[2026.11.12-05.26.02:095][785]LogTemp: [Action] GainBlockAction resolved: Source=BP_PlayerCombatant_C_1 Target=BP_PlayerCombatant_C_1 Base=3 Resolved=3
+[2026.11.12-05.26.02:095][786]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=12 State=2 PresentationAvailable=true
+[2026.11.12-05.26.16:473][466]LogTemp: [Deck] Initial: Draw=10 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6, Defend#5, Defend#9, SeeingRed#10, SeeingRed#7, FeelNoPain#4] Hand=0 [] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-05.26.16:473][466]LogTemp: [Battle] Battle started. BattleId=1 ActionQueue, EventDispatcher, DeckRuntime, RelicContainer and StatusContainers initialized.
+[2026.11.12-05.26.16:477][466]LogTemp: [Deck] AfterDraw: Draw=9 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6, Defend#5, Defend#9, SeeingRed#10, SeeingRed#7] Hand=1 [FeelNoPain#4] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-05.26.16:477][466]LogTemp: [Deck] AfterDraw: Draw=8 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6, Defend#5, Defend#9, SeeingRed#10] Hand=2 [FeelNoPain#4, SeeingRed#7] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-05.26.16:477][466]LogTemp: [Deck] AfterDraw: Draw=7 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6, Defend#5, Defend#9] Hand=3 [FeelNoPain#4, SeeingRed#7, SeeingRed#10] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-05.26.16:477][466]LogTemp: [Deck] AfterDraw: Draw=6 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6, Defend#5] Hand=4 [FeelNoPain#4, SeeingRed#7, SeeingRed#10, Defend#9] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-05.26.16:477][466]LogTemp: [Deck] AfterDraw: Draw=5 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6] Hand=5 [FeelNoPain#4, SeeingRed#7, SeeingRed#10, Defend#9, Defend#5] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-05.26.16:477][466]LogTemp: [Battle] Player turn is gameplay request-eligible. Energy=5/5 Hand=5 Revision=4
+[2026.11.12-05.26.16:582][466]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=4 State=2 PresentationAvailable=true
+[2026.11.12-05.27.31:257][317]LogTemp: [Action] UpgradeCardAction committed: FeelNoPain#4.
+[2026.11.12-05.27.31:259][317]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=5 State=2 PresentationAvailable=true
+[2026.11.12-05.27.42:081][837]LogTemp: [Battle] RequestPlayCard accepted for resolution: FeelNoPain#4.
+[2026.11.12-05.27.42:081][837]LogTemp: [Action] PlayCardAction committed: Card=FeelNoPain#4 Cost=1 FollowUps=2.
+[2026.11.12-05.27.42:081][837]LogTemp: [Status] BP_PlayerCombatant_C_1 AfterCreate Statuses=[FeelNoPain#1 Amount=4]
+[2026.11.12-05.27.42:081][837]LogTemp: [Action] ApplyStatusAction committed: FeelNoPain#1 Amount=4 Created=true
+[2026.11.12-05.27.42:081][837]LogTemp: [Deck] AfterFinishPlay: Draw=5 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6] Hand=4 [SeeingRed#7, SeeingRed#10, Defend#9, Defend#5] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=1 [FeelNoPain#4] | DrawPile order is bottom -> top.
+[2026.11.12-05.27.42:084][838]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=6 State=2 PresentationAvailable=true
+[2026.11.12-05.28.00:302][745]LogTemp: [Battle] RequestPlayCard accepted for resolution: SeeingRed#7.
+[2026.11.12-05.28.00:307][745]LogTemp: [Action] PlayCardAction committed: Card=SeeingRed#7 Cost=1 FollowUps=2.
+[2026.11.12-05.28.00:307][745]LogTemp: [Deck] AfterFinishPlay: Draw=5 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6] Hand=3 [SeeingRed#10, Defend#9, Defend#5] Discard=0 [] Exhaust=1 [SeeingRed#7] Play=0 [] Removed=1 [FeelNoPain#4] | DrawPile order is bottom -> top.
+[2026.11.12-05.28.00:307][745]LogTemp: [ActionQueue] Execute: ExecuteStatusReactionAction_0 Remaining=0 ResolutionCount=4/10000
+[2026.11.12-05.28.00:307][745]LogTemp: [ActionQueue] Finished: ExecuteStatusReactionAction_0
+[2026.11.12-05.28.00:307][745]LogTemp: [Action] GainBlockAction resolved: Source=BP_PlayerCombatant_C_1 Target=BP_PlayerCombatant_C_1 Base=4 Resolved=4
+[2026.11.12-05.28.00:311][745]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=7 State=2 PresentationAvailable=true
+[2026.11.12-05.28.14:754][446]LogTemp: [Deck] AfterDraw: Draw=4 [Defend#3, Defend#2, Defend#8, SeeingRed#1] Hand=1 [SeeingRed#6] Discard=3 [SeeingRed#10, Defend#9, Defend#5] Exhaust=1 [SeeingRed#7] Play=0 [] Removed=1 [FeelNoPain#4] | DrawPile order is bottom -> top.
+[2026.11.12-05.28.14:754][446]LogTemp: [Battle] Player turn is gameplay request-eligible. Energy=5/5 Hand=1 Revision=12
+[2026.11.12-05.28.14:754][447]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=12 State=2 PresentationAvailable=true
+[2026.11.12-05.28.33:109][366]LogTemp: [Battle] RequestPlayCard accepted for resolution: SeeingRed#6.
+[2026.11.12-05.28.33:109][366]LogTemp: [Action] PlayCardAction committed: Card=SeeingRed#6 Cost=1 FollowUps=2.
+[2026.11.12-05.28.33:109][366]LogTemp: [Deck] AfterFinishPlay: Draw=4 [Defend#3, Defend#2, Defend#8, SeeingRed#1] Hand=0 [] Discard=3 [SeeingRed#10, Defend#9, Defend#5] Exhaust=2 [SeeingRed#7, SeeingRed#6] Play=0 [] Removed=1 [FeelNoPain#4] | DrawPile order is bottom -> top.
+[2026.11.12-05.28.33:109][366]LogTemp: [ActionQueue] Execute: ExecuteStatusReactionAction_1 Remaining=0 ResolutionCount=4/10000
+[2026.11.12-05.28.33:109][366]LogTemp: [ActionQueue] Finished: ExecuteStatusReactionAction_1
+[2026.11.12-05.28.33:109][366]LogTemp: [Action] GainBlockAction resolved: Source=BP_PlayerCombatant_C_1 Target=BP_PlayerCombatant_C_1 Base=4 Resolved=4
+[2026.11.12-05.28.33:109][367]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=13 State=2 PresentationAvailable=true
+[2026.11.12-05.28.57:670][571]LogTemp: [Deck] Initial: Draw=10 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6, Defend#5, Defend#9, SeeingRed#10, SeeingRed#7, DarkEmbrace#4] Hand=0 [] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-05.28.57:670][571]LogTemp: [Battle] Battle started. BattleId=1 ActionQueue, EventDispatcher, DeckRuntime, RelicContainer and StatusContainers initialized.
+[2026.11.12-05.28.57:670][571]LogTemp: [Deck] AfterDraw: Draw=9 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6, Defend#5, Defend#9, SeeingRed#10, SeeingRed#7] Hand=1 [DarkEmbrace#4] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-05.28.57:670][571]LogTemp: [Deck] AfterDraw: Draw=8 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6, Defend#5, Defend#9, SeeingRed#10] Hand=2 [DarkEmbrace#4, SeeingRed#7] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-05.28.57:670][571]LogTemp: [Deck] AfterDraw: Draw=7 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6, Defend#5, Defend#9] Hand=3 [DarkEmbrace#4, SeeingRed#7, SeeingRed#10] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-05.28.57:670][571]LogTemp: [Deck] AfterDraw: Draw=6 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6, Defend#5] Hand=4 [DarkEmbrace#4, SeeingRed#7, SeeingRed#10, Defend#9] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-05.28.57:670][571]LogTemp: [Deck] AfterDraw: Draw=5 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6] Hand=5 [DarkEmbrace#4, SeeingRed#7, SeeingRed#10, Defend#9, Defend#5] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-05.28.57:670][571]LogTemp: [Battle] Player turn is gameplay request-eligible. Energy=5/5 Hand=5 Revision=4
+[2026.11.12-05.28.57:762][571]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=4 State=2 PresentationAvailable=true
+[2026.11.12-05.29.48:383][243]LogTemp: [Battle] RequestPlayCard accepted for resolution: DarkEmbrace#4.
+[2026.11.12-05.29.48:383][243]LogTemp: [Action] PlayCardAction committed: Card=DarkEmbrace#4 Cost=2 FollowUps=2.
+[2026.11.12-05.29.48:383][243]LogTemp: [Status] BP_PlayerCombatant_C_1 AfterCreate Statuses=[DarkEmbrace#1 Amount=1]
+[2026.11.12-05.29.48:383][243]LogTemp: [Action] ApplyStatusAction committed: DarkEmbrace#1 Amount=1 Created=true
+[2026.11.12-05.29.48:383][243]LogTemp: [Deck] AfterFinishPlay: Draw=5 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6] Hand=4 [SeeingRed#7, SeeingRed#10, Defend#9, Defend#5] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=1 [DarkEmbrace#4] | DrawPile order is bottom -> top.
+[2026.11.12-05.29.48:385][244]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=5 State=2 PresentationAvailable=true
+[2026.11.12-05.30.25:679][464]LogTemp: [Battle] RequestPlayCard accepted for resolution: SeeingRed#7.
+[2026.11.12-05.30.25:679][464]LogTemp: [Action] PlayCardAction committed: Card=SeeingRed#7 Cost=1 FollowUps=2.
+[2026.11.12-05.30.25:679][464]LogTemp: [Deck] AfterFinishPlay: Draw=5 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6] Hand=3 [SeeingRed#10, Defend#9, Defend#5] Discard=0 [] Exhaust=1 [SeeingRed#7] Play=0 [] Removed=1 [DarkEmbrace#4] | DrawPile order is bottom -> top.
+[2026.11.12-05.30.25:679][464]LogTemp: [ActionQueue] Execute: ExecuteStatusReactionAction_0 Remaining=0 ResolutionCount=4/10000
+[2026.11.12-05.30.25:679][464]LogTemp: [ActionQueue] Finished: ExecuteStatusReactionAction_0
+[2026.11.12-05.30.25:679][464]LogTemp: [Deck] AfterDraw: Draw=4 [Defend#3, Defend#2, Defend#8, SeeingRed#1] Hand=4 [SeeingRed#10, Defend#9, Defend#5, SeeingRed#6] Discard=0 [] Exhaust=1 [SeeingRed#7] Play=0 [] Removed=1 [DarkEmbrace#4] | DrawPile order is bottom -> top.
+[2026.11.12-05.30.25:680][465]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=6 State=2 PresentationAvailable=true
+[2026.11.12-05.30.51:081][970]LogTemp: [Deck] AfterDraw: Draw=3 [Defend#3, Defend#2, Defend#8] Hand=1 [SeeingRed#1] Discard=4 [SeeingRed#10, Defend#9, Defend#5, SeeingRed#6] Exhaust=1 [SeeingRed#7] Play=0 [] Removed=1 [DarkEmbrace#4] | DrawPile order is bottom -> top.
+[2026.11.12-05.30.51:081][970]LogTemp: [Battle] Player turn is gameplay request-eligible. Energy=5/5 Hand=1 Revision=11
+[2026.11.12-05.30.51:081][971]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=11 State=2 PresentationAvailable=true
+[2026.11.12-05.31.07:464][953]LogTemp: [Battle] RequestPlayCard accepted for resolution: SeeingRed#1.
+[2026.11.12-05.31.07:464][953]LogTemp: [Action] PlayCardAction committed: Card=SeeingRed#1 Cost=1 FollowUps=2.
+[2026.11.12-05.31.07:464][953]LogTemp: [Deck] AfterFinishPlay: Draw=3 [Defend#3, Defend#2, Defend#8] Hand=0 [] Discard=4 [SeeingRed#10, Defend#9, Defend#5, SeeingRed#6] Exhaust=2 [SeeingRed#7, SeeingRed#1] Play=0 [] Removed=1 [DarkEmbrace#4] | DrawPile order is bottom -> top.
+[2026.11.12-05.31.07:464][953]LogTemp: [ActionQueue] Execute: ExecuteStatusReactionAction_1 Remaining=0 ResolutionCount=4/10000
+[2026.11.12-05.31.07:464][953]LogTemp: [ActionQueue] Finished: ExecuteStatusReactionAction_1
+[2026.11.12-05.31.07:465][953]LogTemp: [Deck] AfterDraw: Draw=2 [Defend#3, Defend#2] Hand=1 [Defend#8] Discard=4 [SeeingRed#10, Defend#9, Defend#5, SeeingRed#6] Exhaust=2 [SeeingRed#7, SeeingRed#1] Play=0 [] Removed=1 [DarkEmbrace#4] | DrawPile order is bottom -> top.
+[2026.11.12-05.31.07:467][953]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=12 State=2 PresentationAvailable=true
+[2026.11.12-05.31.22:646][838]LogTemp: [Deck] Initial: Draw=10 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6, Defend#5, Defend#9, SeeingRed#10, SeeingRed#7, DarkEmbrace#4] Hand=0 [] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-05.31.22:646][838]LogTemp: [Battle] Battle started. BattleId=1 ActionQueue, EventDispatcher, DeckRuntime, RelicContainer and StatusContainers initialized.
+[2026.11.12-05.31.22:646][838]LogTemp: [Deck] AfterDraw: Draw=9 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6, Defend#5, Defend#9, SeeingRed#10, SeeingRed#7] Hand=1 [DarkEmbrace#4] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-05.31.22:646][838]LogTemp: [Deck] AfterDraw: Draw=8 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6, Defend#5, Defend#9, SeeingRed#10] Hand=2 [DarkEmbrace#4, SeeingRed#7] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-05.31.22:646][838]LogTemp: [Deck] AfterDraw: Draw=7 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6, Defend#5, Defend#9] Hand=3 [DarkEmbrace#4, SeeingRed#7, SeeingRed#10] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-05.31.22:647][838]LogTemp: [Deck] AfterDraw: Draw=6 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6, Defend#5] Hand=4 [DarkEmbrace#4, SeeingRed#7, SeeingRed#10, Defend#9] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-05.31.22:647][838]LogTemp: [Deck] AfterDraw: Draw=5 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6] Hand=5 [DarkEmbrace#4, SeeingRed#7, SeeingRed#10, Defend#9, Defend#5] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-05.31.22:647][838]LogTemp: [Battle] Player turn is gameplay request-eligible. Energy=5/5 Hand=5 Revision=4
+[2026.11.12-05.31.22:686][838]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=4 State=2 PresentationAvailable=true
+[2026.11.12-05.31.56:386][822]LogTemp: [Action] UpgradeCardAction committed: DarkEmbrace#4.
+[2026.11.12-05.31.56:387][822]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=5 State=2 PresentationAvailable=true
+[2026.11.12-05.31.58:293][908]LogTemp: [Battle] RequestPlayCard accepted for resolution: DarkEmbrace#4.
+[2026.11.12-05.31.58:293][908]LogTemp: [Action] PlayCardAction committed: Card=DarkEmbrace#4 Cost=1 FollowUps=2.
+[2026.11.12-05.31.58:293][908]LogTemp: [Status] BP_PlayerCombatant_C_1 AfterCreate Statuses=[DarkEmbrace#1 Amount=1]
+[2026.11.12-05.31.58:293][908]LogTemp: [Action] ApplyStatusAction committed: DarkEmbrace#1 Amount=1 Created=true
+[2026.11.12-05.31.58:293][908]LogTemp: [Deck] AfterFinishPlay: Draw=5 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6] Hand=4 [SeeingRed#7, SeeingRed#10, Defend#9, Defend#5] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=1 [DarkEmbrace#4] | DrawPile order is bottom -> top.
+[2026.11.12-05.31.58:296][909]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=6 State=2 PresentationAvailable=true
+[2026.11.12-05.32.18:710][133]LogTemp: [Battle] RequestPlayCard accepted for resolution: SeeingRed#7.
+[2026.11.12-05.32.18:710][133]LogTemp: [Action] PlayCardAction committed: Card=SeeingRed#7 Cost=1 FollowUps=2.
+[2026.11.12-05.32.18:710][133]LogTemp: [Deck] AfterFinishPlay: Draw=5 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6] Hand=3 [SeeingRed#10, Defend#9, Defend#5] Discard=0 [] Exhaust=1 [SeeingRed#7] Play=0 [] Removed=1 [DarkEmbrace#4] | DrawPile order is bottom -> top.
+[2026.11.12-05.32.18:710][133]LogTemp: [ActionQueue] Execute: ExecuteStatusReactionAction_0 Remaining=0 ResolutionCount=4/10000
+[2026.11.12-05.32.18:710][133]LogTemp: [ActionQueue] Finished: ExecuteStatusReactionAction_0
+[2026.11.12-05.32.18:710][133]LogTemp: [Deck] AfterDraw: Draw=4 [Defend#3, Defend#2, Defend#8, SeeingRed#1] Hand=4 [SeeingRed#10, Defend#9, Defend#5, SeeingRed#6] Discard=0 [] Exhaust=1 [SeeingRed#7] Play=0 [] Removed=1 [DarkEmbrace#4] | DrawPile order is bottom -> top.
+[2026.11.12-05.32.18:711][134]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=7 State=2 PresentationAvailable=true
+[2026.11.12-05.32.20:775][257]LogTemp: [Deck] AfterDraw: Draw=3 [Defend#3, Defend#2, Defend#8] Hand=1 [SeeingRed#1] Discard=4 [SeeingRed#10, Defend#9, Defend#5, SeeingRed#6] Exhaust=1 [SeeingRed#7] Play=0 [] Removed=1 [DarkEmbrace#4] | DrawPile order is bottom -> top.
+[2026.11.12-05.32.20:775][257]LogTemp: [Battle] Player turn is gameplay request-eligible. Energy=5/5 Hand=1 Revision=12
+[2026.11.12-05.32.20:778][257]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=12 State=2 PresentationAvailable=true
+[2026.11.12-05.32.42:635][568]LogTemp: [Battle] RequestPlayCard accepted for resolution: SeeingRed#1.
+[2026.11.12-05.32.42:635][568]LogTemp: [Action] PlayCardAction committed: Card=SeeingRed#1 Cost=1 FollowUps=2.
+[2026.11.12-05.32.42:635][568]LogTemp: [Deck] AfterFinishPlay: Draw=3 [Defend#3, Defend#2, Defend#8] Hand=0 [] Discard=4 [SeeingRed#10, Defend#9, Defend#5, SeeingRed#6] Exhaust=2 [SeeingRed#7, SeeingRed#1] Play=0 [] Removed=1 [DarkEmbrace#4] | DrawPile order is bottom -> top.
+[2026.11.12-05.32.42:635][568]LogTemp: [ActionQueue] Execute: ExecuteStatusReactionAction_1 Remaining=0 ResolutionCount=4/10000
+[2026.11.12-05.32.42:635][568]LogTemp: [ActionQueue] Finished: ExecuteStatusReactionAction_1
+[2026.11.12-05.32.42:635][568]LogTemp: [Deck] AfterDraw: Draw=2 [Defend#3, Defend#2] Hand=1 [Defend#8] Discard=4 [SeeingRed#10, Defend#9, Defend#5, SeeingRed#6] Exhaust=2 [SeeingRed#7, SeeingRed#1] Play=0 [] Removed=1 [DarkEmbrace#4] | DrawPile order is bottom -> top.
+[2026.11.12-05.32.42:638][569]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=13 State=2 PresentationAvailable=true
+[2026.11.12-05.32.45:778][732]LogTemp: [Deck] Initial: Draw=10 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6, Defend#5, Defend#9, SeeingRed#10, SeeingRed#7, DarkEmbrace#4] Hand=0 [] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-05.32.45:778][732]LogTemp: [Battle] Battle started. BattleId=1 ActionQueue, EventDispatcher, DeckRuntime, RelicContainer and StatusContainers initialized.
+[2026.11.12-05.32.45:778][732]LogTemp: [Deck] AfterDraw: Draw=9 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6, Defend#5, Defend#9, SeeingRed#10, SeeingRed#7] Hand=1 [DarkEmbrace#4] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-05.32.45:778][732]LogTemp: [Deck] AfterDraw: Draw=8 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6, Defend#5, Defend#9, SeeingRed#10] Hand=2 [DarkEmbrace#4, SeeingRed#7] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-05.32.45:778][732]LogTemp: [Deck] AfterDraw: Draw=7 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6, Defend#5, Defend#9] Hand=3 [DarkEmbrace#4, SeeingRed#7, SeeingRed#10] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-05.32.45:778][732]LogTemp: [Deck] AfterDraw: Draw=6 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6, Defend#5] Hand=4 [DarkEmbrace#4, SeeingRed#7, SeeingRed#10, Defend#9] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-05.32.45:778][732]LogTemp: [Deck] AfterDraw: Draw=5 [Defend#3, Defend#2, Defend#8, SeeingRed#1, SeeingRed#6] Hand=5 [DarkEmbrace#4, SeeingRed#7, SeeingRed#10, Defend#9, Defend#5] Discard=0 [] Exhaust=0 [] Play=0 [] Removed=0 [] | DrawPile order is bottom -> top.
+[2026.11.12-05.32.45:778][732]LogTemp: [Battle] Player turn is gameplay request-eligible. Energy=5/5 Hand=5 Revision=4
+[2026.11.12-05.32.45:813][732]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=4 State=2 PresentationAvailable=true
+[2026.11.12-05.35.58:148][797]LogTemp: [Action] UpgradeCardAction committed: DarkEmbrace#4.
+[2026.11.12-05.35.58:148][797]LogTemp: [Battle] ReadStateReady. BattleId=1 Revision=5 State=2 PresentationAvailable=true

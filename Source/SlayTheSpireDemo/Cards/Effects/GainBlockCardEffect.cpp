@@ -16,6 +16,7 @@ namespace
 		ACombatant* Source,
 		ACombatant* Target,
 		int32 Amount,
+		bool bAffectedByModifiers,
 		FName SourcePresentationId,
 		FName TargetPresentationId,
 		const FPresentationRecordWriter& Writer,
@@ -34,7 +35,7 @@ namespace
 			return false;
 		}
 		// Zero base still enters the existing Execute-time modifier pipeline.
-		Action->Initialize(Source, Target, Amount);
+		Action->Initialize(Source, Target, Amount, bAffectedByModifiers);
 		Action->SetPresentationParticipantIds(SourcePresentationId, TargetPresentationId);
 		Action->SetPresentationRecordWriter(Writer);
 		OutActions.Add(Action);
@@ -54,7 +55,7 @@ void UGainBlockCardEffect::BuildActions(
 {
 	const bool bIsUpgraded = IsValid(Context.Card) && Context.Card->IsUpgraded();
 	BuildResolvedBlockActions(
-		Context.ActionOuter, Context.Source, Context.Target, GetEffectiveAmount(bIsUpgraded),
+		Context.ActionOuter, Context.Source, Context.Target, GetEffectiveAmount(bIsUpgraded), true,
 		Context.SourcePresentationId, Context.TargetPresentationId,
 		Context.PresentationRecordWriter, OutActions);
 }
@@ -74,7 +75,7 @@ bool UGainBlockCardEffect::BuildReactionActions(
 	const int32 Amount = static_cast<int32>(FMath::Min<int64>(
 		static_cast<int64>(ReactionBlockPerStack) * Context.FrozenStatusAmount, MAX_int32));
 	return BuildResolvedBlockActions(
-		Context.ActionOuter, Context.Source, Context.Target, Amount,
+		Context.ActionOuter, Context.Source, Context.Target, Amount, bReactionAffectedByModifiers,
 		Context.SourcePresentationId, Context.TargetPresentationId,
 		Context.PresentationRecordWriter, OutActions);
 }

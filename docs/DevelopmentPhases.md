@@ -1,6 +1,13 @@
 # Development Phases
 
-2026-11-12 **Wave 1D 第 3 步：消耗后 Effects 列表 COMPLETE／VALIDATED**：
+2026-11-12 **Wave 1D 第 4 步：内容及自动门槛通过，连续动画观感 USER ACTION REQUIRED**：
+已配置无惧疼痛／黑暗之拥的卡牌、持续 Status 与图像，保存重载验证通过。
+按用户修订，无惧疼痛描述为“每消耗一张牌，获得 n 格挡。”，n 为累计施加量，格挡不受敏捷增长。
+规定生成／构建通过，最终聚焦 20／20 通过；MCP 已在生产 Native 地图完成拖拽出牌、基础／升级、状态提示、收益、跨回合和重开检查。
+连续动画观感尚无可靠录屏，具体剩余步骤见 [验收记录](references/wave1d/step4/README.md#待用户检查连续动画观感)。
+本批独立本地提交，不 push；第 5–6 步未开始，Wave 1D 不封板。详见 [专门契约](CardExpansionWave1DReactiveExhaustPowers.md) 和 [Validation](Validation.md)。
+
+2026-11-12 **Wave 1D 第 3 步历史：消耗后 Effects 列表 COMPLETE／VALIDATED**：
 真实消耗事件显式传递 Deck；新增可配置“消耗后” Trigger，将既有 Effects 按序完整构建后交给一个精确来源校验 Action。
 反应开始前复核 Status／Owner／Battle／Deck／Queue；已冻结基础值不随层数变化，Block 修饰和抽牌空间继续在执行时解析。
 补齐递归资产验证、同步构建及等待期间 GC 保持、writer 重绑和 Group 隔离；复用现有 continuation、Status 队首及遗物队尾规则。

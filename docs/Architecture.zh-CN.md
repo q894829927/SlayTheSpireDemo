@@ -205,7 +205,9 @@ Trigger source 按需收集。资格判断使用 snapshot 语义；构建出的 
 
 Trigger 是只读的 builder。它们绝不直接修改 Gameplay，也不驱动 Queue。Event 只在成功 commit 后发出，反应批次会在 source Action 完成前原子插入。
 
-`FCardExhaustedEvent` 显式携带精确 Deck，以及自身消耗或指定手牌消耗已提交的卡牌／牌区事实。Status 所属的 `UCardExhaustedEffectsTrigger` 校验当前战斗上下文，用冻结的基础数值按配置顺序构建既有 `Effects[]`。一个 `UExecuteStatusReactionAction` 持有完整批次，在准入前复核精确 Status 成员、Definition、RuntimeSequence、存活 Owner 及当前 Battle／Deck／Queue；移除、同名替换或战斗重开使整个待执行反应失效。子 Action 使用准入 Action 当时的 writer；每个 Effect 的 continuation 完成后才执行下一项。抽牌空间和 Block 修饰仍在执行时解析。详见 [Wave 1D](CardExpansionWave1DReactiveExhaustPowers.md)。
+`FCardExhaustedEvent` 显式携带精确 Deck，以及自身消耗或指定手牌消耗已提交的卡牌／牌区事实。Status 所属的 `UCardExhaustedEffectsTrigger` 校验当前战斗上下文，用冻结的基础数值按配置顺序构建既有 `Effects[]`。一个 `UExecuteStatusReactionAction` 持有完整批次，在准入前复核精确 Status 成员、Definition、RuntimeSequence、存活 Owner 及当前 Battle／Deck／Queue；移除、同名替换或战斗重开使整个待执行反应失效。子 Action 使用准入 Action 当时的 writer；每个 Effect 的 continuation 完成后才执行下一项。抽牌空间和启用的 Block 修饰仍在执行时解析。详见 [Wave 1D](CardExpansionWave1DReactiveExhaustPowers.md)。
+
+`FBlockSpec.bApplyModifiers` 默认为 `true`。固定格挡反应可用 `UGainBlockCardEffect.bReactionAffectedByModifiers` 关闭修饰，该选择与基础值一起冻结到 Action；仍复用原管线的钳制、原 Action 的提交和显示记录。普通卡牌出牌与预览保留修饰。
 
 `FDeckShuffledEvent` 只会在 Gameplay 的 `UShuffleDeckAction` 完成 commit 后、剩余 bulk-draw continuation 执行前发生。一次已提交的 shuffle 通常会把 `DiscardPile` 中的卡移入空的 `DrawPile`，但如果该 `ShuffleAction` 是更早的 bulk-draw 步骤在可用 `DrawPile` 被消耗前预先计划的，那么 `MovedCardCount` 可以是 `0`。当 `DrawPile=0 / DiscardPile=0` 时，新发起的 draw request 不会安排 `ShuffleAction`。Battle 初始设置阶段的随机化属于 normalization，不是 Gameplay Event。
 

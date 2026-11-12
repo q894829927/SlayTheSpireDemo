@@ -12,7 +12,7 @@ class SLAYTHESPIREDEMO_API UGainBlockAction : public UBattleAction
 	GENERATED_BODY()
 
 public:
-	void Initialize(ACombatant* InSource, ACombatant* InTarget, int32 InBaseAmount);
+	void Initialize(ACombatant* InSource, ACombatant* InTarget, int32 InBaseAmount, bool bInAffectedByModifiers = true);
 	void SetPresentationParticipantIds(FName InSourcePresentationId, FName InTargetPresentationId);
 	virtual void Execute(UBattleActionQueue* Queue) override;
 
@@ -24,6 +24,7 @@ private:
 	TObjectPtr<ACombatant> Target = nullptr;
 
 	int32 BaseAmount = 0;
+	bool bAffectedByModifiers = true;
 	FName SourcePresentationId = NAME_None;
 	FName TargetPresentationId = NAME_None;
 };

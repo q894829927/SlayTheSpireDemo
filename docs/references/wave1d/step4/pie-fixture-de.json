@@ -1,0 +1,38 @@
+{
+  "openingHandDrawCount": 5,
+  "debugStartingRelics": [],
+  "deckDebugSeed": 1337,
+  "debugStartingDeck": [
+    {
+      "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_SeeingRed.DA_Card_SeeingRed"
+    },
+    {
+      "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Defend.DA_Card_Defend"
+    },
+    {
+      "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Defend.DA_Card_Defend"
+    },
+    {
+      "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/powers/DA_Card_DarkEmbrace.DA_Card_DarkEmbrace"
+    },
+    {
+      "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Defend.DA_Card_Defend"
+    },
+    {
+      "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_SeeingRed.DA_Card_SeeingRed"
+    },
+    {
+      "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_SeeingRed.DA_Card_SeeingRed"
+    },
+    {
+      "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Defend.DA_Card_Defend"
+    },
+    {
+      "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Defend.DA_Card_Defend"
+    },
+    {
+      "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_SeeingRed.DA_Card_SeeingRed"
+    }
+  ],
+  "playerTurnDrawCount": 1
+}

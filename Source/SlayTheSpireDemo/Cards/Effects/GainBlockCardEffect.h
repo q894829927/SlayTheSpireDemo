@@ -25,6 +25,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Card|Effect|Reaction", meta = (ClampMin = "0"))
 	int32 ReactionBlockPerStack = 1;
 
+	// Fixed-value reactions can opt out; ordinary card play keeps its modifier pipeline.
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Card|Effect|Reaction")
+	bool bReactionAffectedByModifiers = true;
+
 	int32 GetEffectiveAmount(bool bIsUpgraded) const;
 
 	virtual void BuildActions(

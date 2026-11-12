@@ -1,5 +1,54 @@
 # Validation
 
+## 2026-11-12 Wave 1D 第 4 步（内容及 MCP PIE）
+
+基线 HEAD：`02acef2187b3800cf7b2362a42f767d80e92501b`，分支 `main`，加本批改动。
+最终实现版本用 `git log -1 --format=%H -- Source/SlayTheSpireDemoTests/Private/CardExpansionWave1DPowerContentTests.cpp` 定位；此记录与实现同批提交。
+范围：两张能力、两个 Status、两张卡图；按用户修订增加可配置固定反应格挡，简化无惧疼痛卡面和状态文案。
+
+### 工程与自动化
+
+均先执行根 AGENTS 的 UE 5.8 bundled .NET 工程生成，再构建 `Development Editor | Win64`：
+
+| 批次 | 生成／构建 | 原因与日志 |
+| --- | --- | --- |
+| 首轮 | 10.79 s／19.19 s，通过 | 新内容测试；`Saved/Logs/Wave1DStep4ProjectFiles.log`、`Wave1DStep4Build.log` |
+| R2 | 8.65 s／5.56 s，通过 | 修正测试自身目标；对应 `Wave1DStep4ProjectFilesR2.log`、`Wave1DStep4BuildR2.log` |
+| R3 最终代码 | 6.77 s／42.68 s，通过 | 用户修订固定格挡；对应 `Wave1DStep4ProjectFilesR3.log`、`Wave1DStep4BuildR3.log` |
+
+无 C++ 编译错误或警告；工具链仍提示 VS2022 的 .NET 10 工程限制及本地 UBA 废弃设置。
+MCP 首轮内容测试 1／4 通过；其余三项因测试为 Self 卡传入空目标而失败。改传玩家后只重跑三项，3／3 通过。
+随后用户修订使相关内容证据失效，增加敏捷及固定策略测试并重跑受影响范围。
+
+最终 MCP Automation：**20／20 通过，0 错误，1 条警告，0.6642819 s**。精确名称和结果见 [原始报告](references/wave1d/step4/automation-final.json)。
+
+- `Wave1D.Content` 五项；`Wave1D.Effects` 七项，均带 `SlayTheSpireDemo.CardExpansion.` 前缀。
+- `Wave1D.Reactions` 的 `CompositionOrder`、`FrozenValuesAndLiveConditions`、`AssetValidationAndZeroOutput`。
+- `SlayTheSpireDemo.Phase5.Block` 四项：零值、敏捷层数、脆弱、阶段排序。
+- `SlayTheSpireDemo.Cards.AutomaticDescription.CompositionAndPreview`。
+
+唯一警告为 `CompositionOrder` 执行期间 RHI 报告保留虚拟资源 258 GB 超出 256 GB 预算，非 Gameplay 断言失败；不将其记为零警告。
+资产最终保存后关闭编辑器，再由新进程执行上述测试；六个资产已重载、递归验证。黑暗之拥的未受影响 PIE 证据保留，不重跑整个历史套件。
+本地完整结果：`Saved/AutomationReports/Wave1DStep4Final/index.json`；日志：`Saved/Logs/Wave1DStep4ValidationFinal.log`。
+
+### 实际生产 PIE
+
+通过项目已启用的 UE MCP HTTP 服务执行；先核对 schema，未增装或改配插件。
+地图 `/Game/SlayTheSpireDemo/Maps/L_Battle_RuinedCitadel`，`PlayMode_InViewPort`、`bSimulate=false`，实际渲染，窗口截图 1727×1087；`-nosound`，不验音频。
+MCP `Drag` 实际触发正式出牌请求，`Click` 实际结束回合；结合 Gameplay 日志与稳定截图确认结果。
+基础／升级能力、卡图、状态提示、Removed 后反应、跨回合和重开清理均取得证据。最终无惧疼痛 `4+3=7`、敏捷 5 时仍得 7，普通防御另得 10。
+升级使用现有 `TestUpgradeFirstHandCard` 的 Details 按钮。敏捷场景使用未保存的验证卡，其现有 ApplyStatus Effect 通过真实出牌施加敏捷 5；未直接改写战斗真值。
+卡组、输入步骤、截图及日志摘录见 [完整记录](references/wave1d/step4/README.md)。
+
+MCP 没有连续录屏接口，现有 ffmpeg 的 UE 窗口捕获探测为黑屏；截图不证明全程无闪烁。
+**连续动画观感为 USER ACTION REQUIRED**，仅需补 [指定两种单能力场景](references/wave1d/step4/README.md#待用户检查连续动画观感)。第 4 步不标全面 VALIDATED，Wave 1D 不封板。
+PIE 时另有一次引擎 `r.MotionVectorSimulation` 线程标记警告，未观察到对应静态显示异常，连续观感仍按上述待验处理。
+
+收尾已执行：StopPIE 返回未运行、注销 observer、恢复原地图 Actor 配置并比对一致、退出任务自有编辑器；临时敏捷卡未保存。
+原有 HUD、编辑器配置和 Cat-B 七个文件 SHA-256 保持，排除提交；未保存生产地图、未打包、未执行 Shipping、不 push。
+九份本批文档的 177 个本地引用、代码围栏及含新增文件的暂存差异格式检查通过。
+本批本地独立提交；第 5 步组合验收及第 6 步封板未开始。
+
 ## 2026-11-12 Wave 1D 第 3 步（消耗后 Effects 列表通过）
 
 实施／验收基线 HEAD：`da20d72c91af835fd99898c96ba365deebd242e8`，分支 `main`，加本批工作区变更。

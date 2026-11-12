@@ -4,7 +4,7 @@
 
 2026-11-12 调度更新：用户已明确打开 Wave 1D 六步范围；
 [Wave 1D 专门契约](CardExpansionWave1DReactiveExhaustPowers.md) 为该 initiative 的接口与验收 authority。
-第 1 步文档、第 2 步 Draw／Block Effect 复用及第 3 步消耗后 Effects 列表已完成，相关自动门槛通过；第 4–6 步未开始。
+第 1–3 步已完成。第 4 步内容、自动化及 MCP 可覆盖的生产 PIE 检查通过，连续动画观感为 `USER ACTION REQUIRED`；第 5–6 步未开始。
 Wave 1D 未整体验收或封板；此前 C0／C1 的封板不受影响。
 
 状态：
@@ -398,7 +398,7 @@ No True-Grit-specific Gameplay primitive is required. Production True Grit conte
 
 Exhume remains deferred because it additionally requires ExhaustPile selection + non-Hand zone movement (CAP-05), which broadens the slice.
 
-### Wave 1D — Reactive Exhaust Powers — 第 3 步 COMPLETE／VALIDATED
+### Wave 1D — Reactive Exhaust Powers — 第 4 步已实施，连续动画待验
 
 典型卡：
 
@@ -423,7 +423,9 @@ CardExhausted committed event (explicit Deck)
 Status 队首／Relic 队尾及六步验收契约见 [Wave 1D](CardExpansionWave1DReactiveExhaustPowers.md)。
 第 1 步只修改文档；第 2 步已完成已有 Draw／Block Effect 双入口、共用构建和配置验证接口。
 第 3 步已补齐事件 Deck、Effects Trigger、反应开始前身份复核、递归验证及 GC／continuation／writer 边界，相关生成、构建和聚焦自动化通过。
-下一批第 4 步配置两张能力与持续 Status，验证保存重载并优先用 MCP 完成生产 Native 单卡 PIE；不扩展其他独立卡牌机制。
+第 4 步已配置两张能力与持续 Status，保存重载及聚焦 20／20 自动化通过。按用户修订，无惧疼痛采用累计层数决定的固定格挡。
+生产 Native 地图的 MCP 出牌、显示、收益、跨回合及重开检查通过；连续动画观感待用户回执，详见专门契约第 11 节。
+本批不进入第 5 步组合验证，不扩展其他独立卡牌机制。
 
 ### Independent foundation — Card Trigger Source Expansion — FUTURE
 

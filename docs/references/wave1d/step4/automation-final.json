@@ -1,0 +1,151 @@
+{
+  "tests": [
+    {
+      "name": "SlayTheSpireDemo.CardExpansion.Wave1D.Content.BaseUpgradeRealPlay",
+      "state": "Success",
+      "duration": 0.06247499957680702,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.CardExpansion.Wave1D.Content.FixedBlockIgnoresDexterity",
+      "state": "Success",
+      "duration": 0.033714499324560165,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.CardExpansion.Wave1D.Content.MixedUpgradeStacking",
+      "state": "Success",
+      "duration": 0.03968049958348274,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.CardExpansion.Wave1D.Content.PersistsAcrossTurnAndClearsOnRestart",
+      "state": "Success",
+      "duration": 0.03701379895210266,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.CardExpansion.Wave1D.Content.SavedAssetContracts",
+      "state": "Success",
+      "duration": 0.02798999845981598,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.CardExpansion.Wave1D.Effects.BlockParticipants",
+      "state": "Success",
+      "duration": 0.0334681011736393,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.CardExpansion.Wave1D.Effects.CardAndReactionParity",
+      "state": "Success",
+      "duration": 0.036602698266506195,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.CardExpansion.Wave1D.Effects.DrawContextAndContinuation",
+      "state": "Success",
+      "duration": 0.029040999710559845,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.CardExpansion.Wave1D.Effects.ReactionModifierPolicy",
+      "state": "Success",
+      "duration": 0.022778600454330444,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.CardExpansion.Wave1D.Effects.SaturatedReactionValues",
+      "state": "Success",
+      "duration": 0.02086459845304489,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.CardExpansion.Wave1D.Effects.SharedDefinitionSnapshot",
+      "state": "Success",
+      "duration": 0.028252098709344864,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.CardExpansion.Wave1D.Effects.ZeroAndBuildFailures",
+      "state": "Success",
+      "duration": 0.02357739955186844,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.CardExpansion.Wave1D.Reactions.AssetValidationAndZeroOutput",
+      "state": "Success",
+      "duration": 0.07519190013408661,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.CardExpansion.Wave1D.Reactions.CompositionOrder",
+      "state": "Success",
+      "duration": 0.050317998975515366,
+      "errors": [],
+      "warnings": [
+        "LogRHICore: Total reserved resource allocated virtual size (258 GB) exceeds the budget (256 GB). Use `rhi.DumpMemory` and `rhi.DumpResourceMemory` console commands to investigate."
+      ]
+    },
+    {
+      "name": "SlayTheSpireDemo.CardExpansion.Wave1D.Reactions.FrozenValuesAndLiveConditions",
+      "state": "Success",
+      "duration": 0.028999902307987213,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.Cards.AutomaticDescription.CompositionAndPreview",
+      "state": "Success",
+      "duration": 0.021486598998308182,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.Phase5.Block.BaseZeroCanReceiveFlatAdd",
+      "state": "Success",
+      "duration": 0.025225799530744553,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.Phase5.Block.DexterityScalesWithAmount",
+      "state": "Success",
+      "duration": 0.025445599108934402,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.Phase5.Block.FrailtyPresenceOnly",
+      "state": "Success",
+      "duration": 0.02145940065383911,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.Phase5.Block.PhaseBeforeRuntimeSequence",
+      "state": "Success",
+      "duration": 0.020696397870779037,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "passed": 20,
+  "failed": 0,
+  "skipped": 0,
+  "total": 20,
+  "duration": 0.6642819046974182
+}
