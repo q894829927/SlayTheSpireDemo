@@ -29,7 +29,7 @@ public:
 
 	int32 GetEffectiveAmount(bool bIsUpgraded) const;
 
-	virtual void BuildActions(
+	virtual bool BuildActions(
 		const FCardPlayContext& Context,
 		TArray<UBattleAction*>& OutActions
 	) const override;

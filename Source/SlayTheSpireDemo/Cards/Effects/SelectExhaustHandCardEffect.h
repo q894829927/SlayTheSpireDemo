@@ -59,7 +59,7 @@ public:
 	ESelectExhaustSelectionMode GetEffectiveSelectionMode(bool bIsUpgraded) const;
 	int32 GetEffectiveSelectionCount(bool bIsUpgraded) const;
 
-	virtual void BuildActions(
+	virtual bool BuildActions(
 		const FCardPlayContext& Context,
 		TArray<UBattleAction*>& OutActions
 	) const override;

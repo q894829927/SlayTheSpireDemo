@@ -27,7 +27,7 @@ public:
 
 	int32 GetEffectiveDrawCount(bool bIsUpgraded) const;
 
-	virtual void BuildActions(
+	virtual bool BuildActions(
 		const FCardPlayContext& Context,
 		TArray<UBattleAction*>& OutActions
 	) const override;

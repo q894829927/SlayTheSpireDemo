@@ -15,7 +15,7 @@ int32 USelectHandCardToDrawPileTopEffect::GetEffectiveSelectionCount(bool bIsUpg
 	return bIsUpgraded ? UpgradedSelectionCount : BaseSelectionCount;
 }
 
-void USelectHandCardToDrawPileTopEffect::BuildActions(
+bool USelectHandCardToDrawPileTopEffect::BuildActions(
 	const FCardPlayContext& Context,
 	TArray<UBattleAction*>& OutActions
 ) const
@@ -26,20 +26,25 @@ void USelectHandCardToDrawPileTopEffect::BuildActions(
 		|| !IsValid(Context.Card))
 	{
 		UE_LOG(LogTemp, Warning, TEXT("[CardEffect] SelectHandCardToDrawPileTop build skipped: invalid ActionOuter, Battle, Deck or Card."));
-		return;
+		return false;
 	}
 
 	const int32 EffectiveCount = GetEffectiveSelectionCount(Context.Card->IsUpgraded());
-	if (EffectiveCount <= 0)
+	if (EffectiveCount < 0)
 	{
-		return;
+		UE_LOG(LogTemp, Warning, TEXT("[CardEffect] SelectHandCardToDrawPileTop build rejected negative count=%d."), EffectiveCount);
+		return false;
+	}
+	if (EffectiveCount == 0)
+	{
+		return true;
 	}
 
 	USelectionResolver* Resolver = Context.Battle->GetSelectionResolver();
 	if (!IsValid(Resolver))
 	{
 		UE_LOG(LogTemp, Warning, TEXT("[CardEffect] SelectHandCardToDrawPileTop build skipped: Battle has no SelectionResolver."));
-		return;
+		return false;
 	}
 
 	UMoveSelectedHandCardsToDrawPileTopContinuation* Continuation =
@@ -55,6 +60,7 @@ void USelectHandCardToDrawPileTopEffect::BuildActions(
 		ESelectionCancelPolicy::Forbidden, TEXT("SelectHandCardToDrawPileTop"),
 		EDeferredSelectionMode::Player, Boundary);
 	OutActions.Add(DeferredSelection);
+	return true;
 }
 
 void USelectHandCardToDrawPileTopEffect::GetPreviewArgumentNames(TArray<FName>& OutNames) const

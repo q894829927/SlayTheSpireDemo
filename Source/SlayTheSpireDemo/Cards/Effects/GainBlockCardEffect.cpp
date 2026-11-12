@@ -48,13 +48,13 @@ int32 UGainBlockCardEffect::GetEffectiveAmount(bool bIsUpgraded) const
 	return bIsUpgraded ? UpgradedAmount : BaseAmount;
 }
 
-void UGainBlockCardEffect::BuildActions(
+bool UGainBlockCardEffect::BuildActions(
 	const FCardPlayContext& Context,
 	TArray<UBattleAction*>& OutActions
 ) const
 {
 	const bool bIsUpgraded = IsValid(Context.Card) && Context.Card->IsUpgraded();
-	BuildResolvedBlockActions(
+	return BuildResolvedBlockActions(
 		Context.ActionOuter, Context.Source, Context.Target, GetEffectiveAmount(bIsUpgraded), true,
 		Context.SourcePresentationId, Context.TargetPresentationId,
 		Context.PresentationRecordWriter, OutActions);

@@ -17,7 +17,7 @@ class SLAYTHESPIREDEMOTESTS_API USelectionNoDestinationEffectProbe : public UCar
 {
 	GENERATED_BODY()
 public:
-	virtual void BuildActions(const FCardPlayContext& Context, TArray<UBattleAction*>& OutActions) const override;
+	virtual bool BuildActions(const FCardPlayContext& Context, TArray<UBattleAction*>& OutActions) const override;
 	virtual void GetPreviewArgumentNames(TArray<FName>& OutNames) const override {}
 	virtual void ValidatePreviewConfiguration(TArray<FText>& OutErrors) const override {}
 	virtual void BuildPreviewArguments(const FCardEffectPreviewContext& Context, FPreviewTextArgumentBuilder& OutArguments) const override {}

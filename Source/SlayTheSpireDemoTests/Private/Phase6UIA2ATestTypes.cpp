@@ -54,20 +54,21 @@ void UPhase6UIA2AProbeCardEffect::Initialize(
 	bAppendRecord = bInAppendRecord;
 }
 
-void UPhase6UIA2AProbeCardEffect::BuildActions(
+bool UPhase6UIA2AProbeCardEffect::BuildActions(
 	const FCardPlayContext& Context,
 	TArray<UBattleAction*>& OutActions
 ) const
 {
 	if (!IsValid(State) || !IsValid(Context.ActionOuter))
 	{
-		return;
+		return false;
 	}
 
 	State->RecordContextWriter(Context.PresentationRecordWriter);
 	UPhase6UIA2AProbeAction* Action = NewObject<UPhase6UIA2AProbeAction>(Context.ActionOuter);
 	Action->Initialize(State.Get(), bAppendRecord);
 	OutActions.Add(Action);
+	return true;
 }
 
 void UPhase6UIA2AProbeCardEffect::GetPreviewArgumentNames(TArray<FName>& OutNames) const

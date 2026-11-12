@@ -56,13 +56,13 @@ int32 UDrawCardEffect::GetEffectiveDrawCount(bool bIsUpgraded) const
 	return bIsUpgraded ? UpgradedDrawCount : DrawCount;
 }
 
-void UDrawCardEffect::BuildActions(
+bool UDrawCardEffect::BuildActions(
 	const FCardPlayContext& Context,
 	TArray<UBattleAction*>& OutActions
 ) const
 {
 	const bool bIsUpgraded = IsValid(Context.Card) && Context.Card->IsUpgraded();
-	BuildResolvedDrawActions(
+	return BuildResolvedDrawActions(
 		Context.ActionOuter, Context.Deck, GetEffectiveDrawCount(bIsUpgraded),
 		Context.EventDispatcher, Context.EventCombatants, Context.Source,
 		Context.PresentationRecordWriter, OutActions);

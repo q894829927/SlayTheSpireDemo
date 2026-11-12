@@ -14,8 +14,10 @@
 
 本轮新增设计以[Effect 与持续反应组合修订](CardEffectCompositionReview.md)为专门依据：
 补充 Built／NoOp／Failed、整牌提交前验证、Status 组合、固定收益、批次原子性和针对性验收。
-该修订等待确认后实施代码；普通升级、选择、G9 及 Wave 1D 的既有行为仍按各专门契约执行。
+普通升级、选择、G9 及 Wave 1D 的既有行为仍按各专门契约执行；后续实施范围见下文。
 用户已确认保留 Status 队首、Relic 队尾，修正本轮最初“所有反应先于后续效果”的表述。
+
+随后按用户授权完成普通出牌失败返回的最小实现及验收：BuildActions 使用 bool＋动作数组，失败时整牌不扣费、不移区；已有反应入口保持。三态保留为语义约定，不统一迁移枚举，其余扩展仍待确认。
 
 当前阶段：
 
@@ -31,7 +33,7 @@ Wave 1D
 → remaining user acceptance pending / NOT SEALED
 
 Effect composition review
-→ DESIGN REVISION ONLY / implementation awaits confirmation
+→ ordinary build-failure propagation COMPLETE / VALIDATED; further extensions await confirmation
 ```
 
 卡牌扩展调度继续查阅 [Wave 1 修订](IroncladCardArchitecturePlanWave1Amendment.md) 和各批专门文档。
@@ -1177,5 +1179,5 @@ Card Trigger ordering:        PRIORITY -> SOURCE TIER -> SEQUENCE KEY -> LOCAL I
 Upgrade Foundation:           ORDINARY MODEL COMPLETE / VALIDATED / SEALED
 Phase 8:                      DEFERRED / NOT A BLOCKER
 Composition review:           DESIGN REVISION / SEE CardEffectCompositionReview.md
-New implementation:           AWAITS USER CONFIRMATION; existing phase receipts retained
+Current implementation:       ORDINARY BUILD FAILURE / BOOL RESULT; further extensions await confirmation
 ```

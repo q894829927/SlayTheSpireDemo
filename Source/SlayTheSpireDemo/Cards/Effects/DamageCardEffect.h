@@ -38,7 +38,7 @@ public:
 	int32 GetEffectiveAmount(bool bIsUpgraded) const;
 	int32 GetEffectiveHitCount(bool bIsUpgraded) const;
 
-	virtual void BuildActions(
+	virtual bool BuildActions(
 		const FCardPlayContext& Context,
 		TArray<UBattleAction*>& OutActions
 	) const override;

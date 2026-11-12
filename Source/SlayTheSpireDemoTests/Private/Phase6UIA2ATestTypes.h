@@ -49,7 +49,7 @@ class SLAYTHESPIREDEMOTESTS_API UPhase6UIA2AProbeCardEffect : public UCardEffect
 
 public:
 	void Initialize(UPhase6UIA2AProbeState* InState, bool bInAppendRecord = false);
-	virtual void BuildActions(
+	virtual bool BuildActions(
 		const FCardPlayContext& Context,
 		TArray<UBattleAction*>& OutActions
 	) const override;

@@ -11,7 +11,7 @@ int32 UGainEnergyCardEffect::GetEffectiveAmount(bool bIsUpgraded) const
 	return bIsUpgraded ? UpgradedAmount : BaseAmount;
 }
 
-void UGainEnergyCardEffect::BuildActions(
+bool UGainEnergyCardEffect::BuildActions(
 	const FCardPlayContext& Context,
 	TArray<UBattleAction*>& OutActions
 ) const
@@ -19,19 +19,25 @@ void UGainEnergyCardEffect::BuildActions(
 	if (!IsValid(Context.ActionOuter) || !IsValid(Context.Battle))
 	{
 		UE_LOG(LogTemp, Warning, TEXT("[CardEffect] GainEnergy build skipped: invalid ActionOuter or Battle."));
-		return;
+		return false;
 	}
 
 	const bool bIsUpgraded = IsValid(Context.Card) && Context.Card->IsUpgraded();
 	const int32 EffectiveAmount = GetEffectiveAmount(bIsUpgraded);
-	if (EffectiveAmount <= 0)
+	if (EffectiveAmount < 0)
 	{
-		return;
+		UE_LOG(LogTemp, Warning, TEXT("[CardEffect] GainEnergy build rejected negative Amount=%d."), EffectiveAmount);
+		return false;
+	}
+	if (EffectiveAmount == 0)
+	{
+		return true;
 	}
 
 	UGainEnergyAction* Action = NewObject<UGainEnergyAction>(Context.ActionOuter);
 	Action->Initialize(Context.Battle, EffectiveAmount);
 	OutActions.Add(Action);
+	return true;
 }
 
 void UGainEnergyCardEffect::GetPreviewArgumentNames(TArray<FName>& OutNames) const

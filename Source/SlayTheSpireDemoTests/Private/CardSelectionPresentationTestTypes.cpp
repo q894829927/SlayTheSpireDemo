@@ -15,7 +15,7 @@
 #include "Selection/SelectionCandidateSource.h"
 #include "CardExpansionWave1CTestTypes.h"
 
-void USelectionNoDestinationEffectProbe::BuildActions(const FCardPlayContext& Context, TArray<UBattleAction*>& OutActions) const
+bool USelectionNoDestinationEffectProbe::BuildActions(const FCardPlayContext& Context, TArray<UBattleAction*>& OutActions) const
 {
 	UWave1CTestContinuation* Continuation = NewObject<UWave1CTestContinuation>(Context.ActionOuter);
 	Continuation->Configure(nullptr, TEXT("G5NoDestination"), 0);
@@ -27,6 +27,7 @@ void USelectionNoDestinationEffectProbe::BuildActions(const FCardPlayContext& Co
 	Action->Initialize(Source, Context.Battle->GetSelectionResolver(), Continuation, 1,
 		ESelectionCancelPolicy::Forbidden, TEXT("G5NoDestination"), EDeferredSelectionMode::Player, Boundary);
 	OutActions.Add(Action);
+	return true;
 }
 
 void UCardSelectionPresentationHUDProbe::SetTestWorld(UWorld* InWorld)

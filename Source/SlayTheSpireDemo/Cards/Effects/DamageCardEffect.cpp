@@ -18,7 +18,7 @@ int32 UDamageCardEffect::GetEffectiveHitCount(bool bIsUpgraded) const
 	return bIsUpgraded ? UpgradedHitCount : HitCount;
 }
 
-void UDamageCardEffect::BuildActions(
+bool UDamageCardEffect::BuildActions(
 	const FCardPlayContext& Context,
 	TArray<UBattleAction*>& OutActions
 ) const
@@ -26,7 +26,7 @@ void UDamageCardEffect::BuildActions(
 	if (!IsValid(Context.ActionOuter))
 	{
 		UE_LOG(LogTemp, Warning, TEXT("[CardEffect] Damage build skipped: invalid ActionOuter."));
-		return;
+		return false;
 	}
 
 	const bool bIsUpgraded = IsValid(Context.Card) && Context.Card->IsUpgraded();
@@ -40,7 +40,7 @@ void UDamageCardEffect::BuildActions(
 			TEXT("[CardEffect] Damage build skipped: invalid effective values Amount=%d HitCount=%d."),
 			EffectiveAmount,
 			EffectiveHitCount);
-		return;
+		return false;
 	}
 
 	for (int32 HitIndex = 0; HitIndex < EffectiveHitCount; ++HitIndex)
@@ -53,6 +53,7 @@ void UDamageCardEffect::BuildActions(
 		);
 		OutActions.Add(Action);
 	}
+	return true;
 }
 
 void UDamageCardEffect::GetPreviewArgumentNames(TArray<FName>& OutNames) const

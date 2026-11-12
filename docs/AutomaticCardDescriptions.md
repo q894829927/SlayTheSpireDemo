@@ -61,9 +61,9 @@ Wave 1D 无惧疼痛按用户指定文案使用此自定义路径：`每消耗�
 | Draw | `抽 {Value} 张牌。` | 有效 DrawCount |
 | GainEnergy | `获得 {Value} 点能量。` | 有效能量增量 |
 | ApplyStatus，自身 | `获得 {Value} 层{Status}。` | 有效 Amount、StatusDefinition.DisplayName |
-| ApplyStatus，敌方目标 | `给予目标 {Value} 层{Status}。` | 有效 Amount、StatusDefinition.DisplayName |
-| SelectExhaust，随机 | `随机消耗 {Count} 张手牌。` | 有效 SelectionMode / SelectionCount |
-| SelectExhaust，玩家选择 | `选择 {Count} 张手牌消耗。` | 有效 SelectionMode / SelectionCount |
+| ApplyStatus，敌方目标 | `给予 {Value} 层{Status}。` | 有效 Amount、StatusDefinition.DisplayName |
+| SelectExhaust，随机 | `消耗 {Count} 张随机手牌。` | 有效 SelectionMode / SelectionCount |
+| SelectExhaust，玩家选择 | `消耗 {Count} 张手牌。` | 有效 SelectionMode / SelectionCount |
 | SelectHandCardToDrawPileTop | `将手牌中的 {Count} 张牌放到你的抽牌堆顶部。` | 有效 BaseSelectionCount / UpgradedSelectionCount |
 | 本牌消耗，由卡牌 resolver 追加 | `消耗。` | 卡牌 ResolveDestination 为 Exhaust |
 

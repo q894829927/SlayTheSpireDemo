@@ -17,10 +17,12 @@ class SLAYTHESPIREDEMO_API UCardEffect : public UObject
 	GENERATED_BODY()
 
 public:
-	virtual void BuildActions(
+	// Success may append no Actions. Failure leaves OutActions unchanged and
+	// rejects the whole card before its energy or zone commits.
+	virtual bool BuildActions(
 		const FCardPlayContext& Context,
 		TArray<UBattleAction*>& OutActions
-	) const PURE_VIRTUAL(UCardEffect::BuildActions, );
+	) const PURE_VIRTUAL(UCardEffect::BuildActions, return false;);
 
 	virtual bool SupportsReaction() const { return false; }
 

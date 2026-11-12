@@ -1,5 +1,10 @@
 # Development Phases
 
+2026-11-12 **普通出牌构建失败返回：最小实现及验收完成**：
+普通 Effect 返回 bool；构建失败在扣费、移区之前拒绝整牌，合法空操作继续执行，已有反应入口保持。
+规定工程生成／Development Editor Win64 构建通过，20 个聚焦测试取得通过结果；MCP 生产地图验证失败牌不扣费、不移区，随后正常出牌恢复。
+详见 [设计修订](CardEffectCompositionReview.md) 和 [验收记录](Validation.md#2026-11-12-普通出牌构建失败返回)。其余设计扩展等待确认，Wave 1D 原有待验状态保持。
+
 2026-11-12 **Wave 1D 第 5 步：组合自动门槛及 MCP 可覆盖检查通过**：
 六项新增 Integration 测试及三项相关回归通过，工程生成和最终 Development Editor Win64 构建通过。
 MCP 已在生产地图验证双能力、Burning Pact／Warcry、抽牌边界、日晷／算盘、多选、G9 排队与结束回合、播放中 Skip 后恢复。

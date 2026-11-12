@@ -37,7 +37,7 @@ int32 USelectExhaustHandCardEffect::GetEffectiveSelectionCount(bool bIsUpgraded)
 	return bIsUpgraded ? UpgradedSelectionCount : BaseSelectionCount;
 }
 
-void USelectExhaustHandCardEffect::BuildActions(
+bool USelectExhaustHandCardEffect::BuildActions(
 	const FCardPlayContext& Context,
 	TArray<UBattleAction*>& OutActions
 ) const
@@ -48,15 +48,27 @@ void USelectExhaustHandCardEffect::BuildActions(
 		|| !IsValid(Context.Card))
 	{
 		UE_LOG(LogTemp, Warning, TEXT("[CardEffect] SelectExhaust build skipped: invalid ActionOuter, Battle, Deck or Card."));
-		return;
+		return false;
 	}
 
 	const bool bIsUpgraded = Context.Card->IsUpgraded();
 	const ESelectExhaustSelectionMode EffectiveMode = GetEffectiveSelectionMode(bIsUpgraded);
 	const int32 AuthoredSelectionCount = GetEffectiveSelectionCount(bIsUpgraded);
-	if (AuthoredSelectionCount <= 0)
+	if (AuthoredSelectionCount < 0
+		|| (EffectiveMode != ESelectExhaustSelectionMode::Player && EffectiveMode != ESelectExhaustSelectionMode::Random))
 	{
-		return;
+		UE_LOG(LogTemp, Warning, TEXT("[CardEffect] SelectExhaust build rejected invalid count or selection mode."));
+		return false;
+	}
+	if (AuthoredSelectionCount == 0)
+	{
+		return true;
+	}
+	USelectionResolver* Resolver = Context.Battle->GetSelectionResolver();
+	if (EffectiveMode == ESelectExhaustSelectionMode::Player && !IsValid(Resolver))
+	{
+		UE_LOG(LogTemp, Warning, TEXT("[CardEffect] SelectExhaust build skipped: Battle has no SelectionResolver."));
+		return false;
 	}
 
 	UCurrentHandSelectionSource* CandidateSource = NewObject<UCurrentHandSelectionSource>(Context.ActionOuter);
@@ -75,11 +87,12 @@ void USelectExhaustHandCardEffect::BuildActions(
 	FSelectionRandomIndexChooser Random;
 	Random.BindUObject(Context.Deck, &UDeckRuntime::TryChooseRandomIndex);
 	UDeferredSelectionAction* Action = NewObject<UDeferredSelectionAction>(Context.ActionOuter);
-	Action->Initialize(CandidateSource, Context.Battle->GetSelectionResolver(), Continuation,
+	Action->Initialize(CandidateSource, Resolver, Continuation,
 		AuthoredSelectionCount, ESelectionCancelPolicy::Forbidden, TEXT("SelectExhaustHandCard"),
 		EffectiveMode == ESelectExhaustSelectionMode::Random ? EDeferredSelectionMode::Random : EDeferredSelectionMode::Player,
 		Boundary, Random);
 	OutActions.Add(Action);
+	return true;
 }
 
 void USelectExhaustHandCardEffect::GetPreviewArgumentNames(TArray<FName>& OutNames) const

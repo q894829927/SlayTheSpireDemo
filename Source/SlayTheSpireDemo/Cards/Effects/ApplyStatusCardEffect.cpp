@@ -13,7 +13,7 @@ int32 UApplyStatusCardEffect::GetEffectiveAmount(bool bIsUpgraded) const
 	return bIsUpgraded ? UpgradedAmount : Amount;
 }
 
-void UApplyStatusCardEffect::BuildActions(
+bool UApplyStatusCardEffect::BuildActions(
 	const FCardPlayContext& Context,
 	TArray<UBattleAction*>& OutActions
 ) const
@@ -25,7 +25,7 @@ void UApplyStatusCardEffect::BuildActions(
 		!IsValid(StatusDefinition))
 	{
 		UE_LOG(LogTemp, Warning, TEXT("[CardEffect] ApplyStatus build skipped: invalid dependency."));
-		return;
+		return false;
 	}
 
 	const bool bIsUpgraded = IsValid(Context.Card) && Context.Card->IsUpgraded();
@@ -33,7 +33,7 @@ void UApplyStatusCardEffect::BuildActions(
 	if (EffectiveAmount <= 0)
 	{
 		UE_LOG(LogTemp, Warning, TEXT("[CardEffect] ApplyStatus build skipped: effective Amount=%d."), EffectiveAmount);
-		return;
+		return false;
 	}
 
 	UApplyStatusAction* Action = NewObject<UApplyStatusAction>(Context.ActionOuter);
@@ -45,6 +45,7 @@ void UApplyStatusCardEffect::BuildActions(
 		EffectiveAmount
 	);
 	OutActions.Add(Action);
+	return true;
 }
 
 void UApplyStatusCardEffect::GetPreviewArgumentNames(TArray<FName>& OutNames) const

@@ -1,5 +1,46 @@
 # Validation
 
+## 2026-11-12 普通出牌构建失败返回
+
+基线 HEAD：`bf796d88b7088d016f4e7aef6e0c8d8cbc96b9e9`，`main`，加本批代码与测试改动；本记录与实现同批提交。
+范围：普通 `BuildActions` 返回 bool，任一 Effect 构建失败时在扣费、移区之前拒绝整牌；合法空输出继续执行。已有反应入口保持 bool＋动作数组。
+
+### 构建与聚焦自动化
+
+- UE 5.8 bundled .NET 工程生成通过，**6.32 s**。首次构建在新测试直接调用私有 `CommitUpgrade` 处失败；改用现有 `UpgradeCardAction` 后构建通过，**5.93 s**。测试断言修正后的最终 `Development Editor | Win64` 构建通过，**7.08 s**。
+- MCP 首轮 **18／20 通过，5 条错误、0 警告**。失败原因是新测试的日志正则未转义方括号，以及既有描述测试的三处断言落后于当前文案。
+- 修正这两项测试和对应描述文本表后，仅重跑两项：**2／2 通过，0 错误、0 警告**。产品文案未改；首轮其余 18 项结果仍有效，共 **20 个不同测试通过**。
+
+精确范围（以下名称均以 `SlayTheSpireDemo.` 开头）：
+
+| 测试前缀 | 用例 |
+| --- | --- |
+| `Cards.BuildFailure` | `RejectsWholeCardBeforeCommit`、`LegalNoOpContinues` |
+| `Cards.AutomaticDescription` | `CompositionAndPreview`、`EffectVocabulary`、`ExistingAssets` |
+| `CardUpgrade` | `EffectiveConsumers`、`SingleConfig` |
+| `CardExpansion.Wave1A` | `GainEnergyCardEffect` |
+| `CardExpansion.Wave1CC0` | `Random.SingleSelect`、`SelectExhaust.CountZeroNoOpContinues` |
+| `CardExpansion.Wave1CC1.DrawPileTop.Effect` | `ConfigurableExactNAndFinish`、`UpgradedExecutionAndCanonicalOrder` |
+| `CardExpansion.Wave1D.Effects` | `BlockParticipants`、`CardAndReactionParity`、`DrawContextAndContinuation`、`ReactionModifierPolicy`、`SaturatedReactionValues`、`SharedDefinitionSnapshot`、`ZeroAndBuildFailures` |
+| `Phase6UIA2A.Infrastructure` | `WriterAndController` |
+
+新增拒绝用例覆盖七种 Effect 及无效选择模式的基础／升级共 16 种情况：中间 Effect 失败后，前后效果均未结算，能量、手牌身份与顺序、各牌区保持，无已提交记录或待选请求，队列可继续处理正常牌。合法空操作用例覆盖 Draw／Energy／两种选择的零数量与后续格挡组合。
+
+本地证据：`Saved/Logs/CardBuildFailureProjectFiles.log`、`CardBuildFailureBuild.log`、`CardBuildFailureBuildRetry.log`、`CardBuildFailureFinalBuild.log`；`Saved/CardBuildFailure/automation.json`、`automation-repair.json`、`selected-tests.json`。
+
+### MCP 生产地图 PIE
+
+地图：`/Game/SlayTheSpireDemo/Maps/L_Battle_RuinedCitadel`，Native HUD，`PlayMode_InEditorFloating`，`bSimulate=false`，实际渲染；任务编辑器使用 `-nosound`。沿用工作区已有地图与 HUD 修改，它们保留在本批提交之外。
+临时配置：基础燃烧契约＋防御，开场全抽，能量 5，无遗物；仅在编辑器内存中将燃烧契约第二个 Draw Effect 的 `DrawCount` 改为 -1，未保存资产。
+
+1. MCP 悬停并拖拽燃烧契约到玩家。日志确认正式出牌请求到达，并在 `Effect[1]` 构建处拒绝；前后 ViewModel 状态完全一致：能量 5、手牌身份顺序 `[1,2]`、格挡 0、弃牌／消耗均为 0，交互为 `Idle`、输入未锁定，画面未出现选择界面。
+2. MCP 拖拽防御到玩家。完成后能量 4、格挡 5、手牌仅保留燃烧契约、弃牌 1、消耗 0；画面数值和牌区一致，交互恢复 `Idle`，防御移动结束后无残留卡面。
+3. 停止 PIE，恢复原卡组、抽牌数量、遗物及 DrawCount=2／UpgradedDrawCount=3，并读回确认；注销 observer，退出任务编辑器。
+
+本地证据：`Saved/CardBuildFailure/pie-before.json`、`pie-after-failure.json`、`pie-after-recovery.json`、`pie-restored.json`；同目录 `pie-before.png`、`pie-after-failure.png`、`pie-after-recovery-settled.png`；日志 `Saved/Logs/CardBuildFailureFinalEditor.log`。
+
+本批门槛通过。Wave 1D 既有用户验收待办仍见下方第 5 步记录。
+
 ## 2026-11-12 Wave 1D 第 5 步组合验收
 
 基线 HEAD：`354fadb6c1b693e057091117573c12c9d467c0e3`，`main`，加本批测试改动。运行时代码和能力资产与 `b4dd547` 一致。

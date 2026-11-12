@@ -16,7 +16,7 @@ class UWave1DReactionProbeEffect : public UCardEffect
 public:
 	EWave1DProbeMode Mode = EWave1DProbeMode::Build;
 	mutable TWeakObjectPtr<UBattleAction> LastBuiltAction;
-	virtual void BuildActions(const FCardPlayContext&, TArray<UBattleAction*>&) const override {}
+	virtual bool BuildActions(const FCardPlayContext&, TArray<UBattleAction*>&) const override { return true; }
 	virtual bool SupportsReaction() const override { return true; }
 	virtual void ValidateReactionConfiguration(TArray<FText>&) const override {}
 	virtual bool BuildReactionActions(const FCardEffectReactionContext& Context, TArray<UBattleAction*>& OutActions) const override;

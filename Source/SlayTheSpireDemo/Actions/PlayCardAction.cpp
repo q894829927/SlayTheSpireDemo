@@ -222,9 +222,9 @@ void UPlayCardAction::Execute(UBattleActionQueue* Queue)
 
 	const TArray<TObjectPtr<UCardEffect>>& Effects = Card->GetEffects();
 	TArray<UBattleAction*> FollowUpActions;
-	for (const TObjectPtr<UCardEffect>& EffectPtr : Effects)
+	for (int32 EffectIndex = 0; EffectIndex < Effects.Num(); ++EffectIndex)
 	{
-		const UCardEffect* Effect = EffectPtr.Get();
+		const UCardEffect* Effect = Effects[EffectIndex].Get();
 		if (!IsValid(Effect))
 		{
 			UE_LOG(LogTemp, Error, TEXT("[Action] PlayCardAction aborted: %s contains an invalid Effect definition."), *Card->GetDebugLabel());
@@ -232,7 +232,13 @@ void UPlayCardAction::Execute(UBattleActionQueue* Queue)
 			return;
 		}
 
-		Effect->BuildActions(Context, FollowUpActions);
+		if (!Effect->BuildActions(Context, FollowUpActions))
+		{
+			UE_LOG(LogTemp, Error, TEXT("[Action] PlayCardAction aborted: %s Effect[%d] (%s) failed to build."),
+				*Card->GetDebugLabel(), EffectIndex, *GetNameSafe(Effect));
+			Finish();
+			return;
+		}
 	}
 
 	for (UBattleAction* FollowUpAction : FollowUpActions)

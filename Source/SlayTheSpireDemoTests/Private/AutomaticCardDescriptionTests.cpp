@@ -103,13 +103,13 @@ bool FAutomaticCardDescriptionEffectsTest::RunTest(const FString& Parameters)
 	Card->Initialize(Definition, 1);
 	TestEqual(TEXT("Chinese vocabulary and legacy None selection fields"),
 		FBattleTextResolver::ResolveCardDescription(Card, Source).ToString(),
-		FString(TEXT("获得 5 点格挡。\n获得 1 点能量。\n获得 1 层力量。\n随机消耗 1 张手牌。")));
+		FString(TEXT("获得 5 点格挡。\n获得 1 点能量。\n获得 1 层力量。\n消耗 1 张随机手牌。")));
 	UCardInstance* Upgraded = NewObject<UCardInstance>(World);
 	Upgraded->Initialize(Definition, 2, true);
-	TestTrue(TEXT("Selection upgrade changes wording and count"), FBattleTextResolver::ResolveCardDescription(Upgraded, Source).ToString().EndsWith(TEXT("选择 2 张手牌消耗。")));
+	TestTrue(TEXT("Selection upgrade changes wording and count"), FBattleTextResolver::ResolveCardDescription(Upgraded, Source).ToString().EndsWith(TEXT("消耗 2 张手牌。")));
 	Definition->TargetType = ECardTargetType::Enemy;
 	Definition->Effects = {Status};
-	TestEqual(TEXT("Enemy status wording"), FBattleTextResolver::ResolveCardDescription(Card, Source).ToString(), FString(TEXT("给予目标 1 层力量。")));
+	TestEqual(TEXT("Enemy status wording"), FBattleTextResolver::ResolveCardDescription(Card, Source).ToString(), FString(TEXT("给予 1 层力量。")));
 	World->DestroyWorld(false);
 	return true;
 }
