@@ -1,0 +1,46 @@
+{
+  "debugStartingRelics": [
+    {
+      "refPath": "/Game/SlayTheSpireDemo/Data/Relics/DA_Relic_Sundial.DA_Relic_Sundial"
+    },
+    {
+      "refPath": "/Game/SlayTheSpireDemo/Data/Relics/DA_Relic_Abacus.DA_Relic_Abacus"
+    }
+  ],
+  "openingHandDrawCount": 6,
+  "deckDebugSeed": 1337,
+  "debugStartingDeck": [
+    {
+      "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Defend.DA_Card_Defend"
+    },
+    {
+      "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Defend.DA_Card_Defend"
+    },
+    {
+      "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Defend.DA_Card_Defend"
+    },
+    {
+      "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/powers/DA_Card_FeelNoPain.DA_Card_FeelNoPain"
+    },
+    {
+      "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_SeeingRed.DA_Card_SeeingRed"
+    },
+    {
+      "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Defend.DA_Card_Defend"
+    },
+    {
+      "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/powers/DA_Card_DarkEmbrace.DA_Card_DarkEmbrace"
+    },
+    {
+      "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Defend.DA_Card_Defend"
+    },
+    {
+      "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_Warcry.DA_Card_Warcry"
+    },
+    {
+      "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_BurningPact.DA_Card_BurningPact"
+    }
+  ],
+  "maxEnergy": 10,
+  "playerTurnDrawCount": 2
+}

@@ -1,0 +1,44 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "LAPTOP-CPTM1FFM",
+			"instance": "6CA9D1B14B925D7B79BF85AC4D29468B",
+			"instanceName": "LAPTOP-CPTM1FFM-28136",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (26H2) [10.0.26300.9974] ",
+			"model": "Default",
+			"gPU": "Intel(R) UHD Graphics",
+			"cPUModel": "Intel(R) Core(TM) i9-14900HX",
+			"rAMInGB": 32,
+			"renderMode": "SM6",
+			"rHI": "",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.11.12-07.40.58",
+	"succeeded": 1,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 0.023002102971076965,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "SelectionCardChains",
+			"fullTestPath": "SlayTheSpireDemo.CardExpansion.Wave1D.Integration.SelectionCardChains",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"6CA9D1B14B925D7B79BF85AC4D29468B"
+			],
+			"duration": 0.023002102971076965,
+			"dateTime": "2026.11.12-07.40.58",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

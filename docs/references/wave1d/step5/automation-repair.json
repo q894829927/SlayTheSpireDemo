@@ -1,0 +1,37 @@
+{
+  "tests": [
+    {
+      "name": "SlayTheSpireDemo.CardExpansion.Wave1D.Content.BaseUpgradeRealPlay",
+      "state": "Success",
+      "duration": 0.027263600379228592,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.CardExpansion.Wave1D.Integration.MultiSelectDrawKeepsGroup",
+      "state": "Success",
+      "duration": 0.015557002276182175,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.SelectionPresentation.G2.FutureMemberInterference",
+      "state": "Success",
+      "duration": 0.01331070065498352,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.SelectionPresentation.G6.ParallelVisualSerialReducer",
+      "state": "Success",
+      "duration": 0.019168198108673096,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "passed": 4,
+  "failed": 0,
+  "skipped": 0,
+  "total": 4,
+  "duration": 0.07529950141906738
+}

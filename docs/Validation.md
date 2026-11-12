@@ -1,5 +1,19 @@
 # Validation
 
+## 2026-11-12 Wave 1D 第 5 步组合验收
+
+基线 HEAD：`354fadb6c1b693e057091117573c12c9d467c0e3`，`main`，加本批测试改动。运行时代码和能力资产与 `b4dd547` 一致。
+本批版本、配置与完整证据见[第 5 步记录](references/wave1d/step5/README.md)。
+
+- bundled .NET 工程生成 **5.68 s**，最终 Development Editor Win64 构建 **6.80 s**，通过。
+- MCP 首轮 Integration **5／6**；G6 夹具修正后连同三项相关回归 **4／4**，0 错误、0 警告。
+- Burning Pact 顺序断言补强后，UnrealEditor-Cmd／NullRHI 单独重跑 `SelectionCardChains` **1／1**，0 错误、0 警告，退出码 0。其余有效结果复用，共六项新增和三项相关测试通过。
+- 生产 `/Game/SlayTheSpireDemo/Maps/L_Battle_RuinedCitadel`：MCP 实际拖拽出牌与选择，完成双能力、Burning Pact、Warcry、多选、手满／空牌库／跨洗牌、日晷阈值与算盘、G9 FIFO／结束回合、播放中 Skip 及恢复操作。状态、日志和截图逐项核对。
+- Skip 通过 MCP 操作 UE 控制台，调用现有 HUD 接口；未增加运行时调试 API。G9 实际为 true；Skip 后仅一次收益、清除待执行牌，重新出牌正常。
+- 临时地图／HUD CDO 配置恢复，PIE、observer 与任务编辑器退出，未保存生产资产或内存探针。
+
+`USER ACTION REQUIRED`：本会话 MCP 单击确认／结束回合按钮未提交请求，Enter 路径已通过；真实鼠标按钮及连续动画观感仍待用户检查。[具体步骤](references/wave1d/step5/README.md#user-action-required--鼠标按钮与连续动画) 合并覆盖第 4 步观感待办。第 6 步未开始，Wave 1D 不封板。
+
 ## 2026-11-12 能力牌数值规则与补充回归
 
 基线：`b4dd547f7cc8ad303ea0910f7f49e57117724574`。用户明确能力效果不受力量、敏捷、脆弱等外部数值修饰；运行时代码和资产保留基线实现。本批更新总规则与回归测试。

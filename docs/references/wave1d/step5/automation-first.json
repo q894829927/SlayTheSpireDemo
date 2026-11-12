@@ -1,0 +1,57 @@
+{
+  "tests": [
+    {
+      "name": "SlayTheSpireDemo.CardExpansion.Wave1D.Integration.DrawBoundaries",
+      "state": "Success",
+      "duration": 0.022631201893091202,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.CardExpansion.Wave1D.Integration.DualPowersStableOrder",
+      "state": "Success",
+      "duration": 0.01587510108947754,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.CardExpansion.Wave1D.Integration.G9QueuedPowersAndRecovery",
+      "state": "Success",
+      "duration": 0.02661590278148651,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.CardExpansion.Wave1D.Integration.MultiSelectDrawKeepsGroup",
+      "state": "Fail",
+      "duration": 0.08747430145740509,
+      "errors": [
+        "Expected '组合播放结束' to be false.",
+        "Expected 'Reducer 最终手牌与 Gameplay 一致' to be 4, but it was 2."
+      ],
+      "warnings": [
+        "LogTemp: [BattleHUD][CardPlayedReject] Token(Battle=2 Resolution=4 Seq=7 Gen=3) Record(Battle=2 Resolution=4 Seq=7) Card=Wave1DSelectTwo#3 HandIndex=0 PlayAreaIndexAfter=0 | VM=1 Hand=0 PlayArea=0 CardSnapshot=1 Source=1 Target=1 HandIndexNonNegative=1 PlayAreaIndexZero=1 EnergyBeforeNonNegative=1 EnergyAfterNonNegative=1 EnergyOrder=1 CostPaidNonNegative=1 CostDelta=1 CostMatchesCard=1 VMEnergyMatches=1 PlayAreaChildrenMatch=0 VMHandIndexMatches=1 HandCountMatchesVM=0 RequiredHandWidgetMatches=0 VMRuntimeMatches=1 HandWidgetRuntimeMatches=0 | Energy VM=7 Before=7 After=6 CostPaid=1 CardCost=1 | HandChildren=-1 VMHand=3 PlayAreaChildren=-1",
+        "LogTemp: [BattleHUD][CardPlayedReject] HandChildren=[<invalid>] PlayAreaChildren=[<invalid>]"
+      ]
+    },
+    {
+      "name": "SlayTheSpireDemo.CardExpansion.Wave1D.Integration.RelicTailAfterPowerContinuation",
+      "state": "Success",
+      "duration": 0.0163642019033432,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.CardExpansion.Wave1D.Integration.SelectionCardChains",
+      "state": "Success",
+      "duration": 0.0193387009203434,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "passed": 5,
+  "failed": 1,
+  "skipped": 0,
+  "total": 6,
+  "duration": 0.18829940259456635
+}

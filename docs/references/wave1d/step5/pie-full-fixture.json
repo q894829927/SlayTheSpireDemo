@@ -1,0 +1,51 @@
+{
+  "debugStartingRelics": [],
+  "openingHandDrawCount": 10,
+  "deckDebugSeed": 1337,
+  "debugStartingDeck": [
+    {
+      "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_SeeingRed.DA_Card_SeeingRed"
+    },
+    {
+      "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_SeeingRed.DA_Card_SeeingRed"
+    },
+    {
+      "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_SeeingRed.DA_Card_SeeingRed"
+    },
+    {
+      "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_SeeingRed.DA_Card_SeeingRed"
+    },
+    {
+      "refPath": "/Game/__Wave1DValidation/DA_FullHandProbe.DA_FullHandProbe"
+    },
+    {
+      "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_SeeingRed.DA_Card_SeeingRed"
+    },
+    {
+      "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_SeeingRed.DA_Card_SeeingRed"
+    },
+    {
+      "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_SeeingRed.DA_Card_SeeingRed"
+    },
+    {
+      "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_SeeingRed.DA_Card_SeeingRed"
+    },
+    {
+      "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_SeeingRed.DA_Card_SeeingRed"
+    },
+    {
+      "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_SeeingRed.DA_Card_SeeingRed"
+    },
+    {
+      "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_SeeingRed.DA_Card_SeeingRed"
+    },
+    {
+      "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_SeeingRed.DA_Card_SeeingRed"
+    },
+    {
+      "refPath": "/Game/SlayTheSpireDemo/Data/Cards/Ironclad/Skills/DA_Card_SeeingRed.DA_Card_SeeingRed"
+    }
+  ],
+  "maxEnergy": 10,
+  "playerTurnDrawCount": 2
+}
