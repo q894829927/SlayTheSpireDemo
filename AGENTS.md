@@ -162,6 +162,12 @@ The first command regenerates `.sln`/`.slnx` files; it does not compile the proj
 
 ## Documentation
 
+### 卡牌资料维护
+
+- 新增卡牌时，必须在同一批次更新 `docs/CardCatalog.csv`；修改已有卡牌信息时同步更新对应记录。
+- 一张牌一行，沿用 `CardId、名称、归属、类型、稀有度、基础费用、升级费用、基础效果、升级效果` 九列。
+- 基础版与升级版分别记录完整效果；“消耗”等关键词写入对应版本的效果。表内只维护卡牌信息。
+
 ### 验收清单语言
 
 今后新增或更新的验收清单必须使用中文，包括操作步骤、预期现象、
