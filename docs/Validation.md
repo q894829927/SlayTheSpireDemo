@@ -1,6 +1,17 @@
 # Validation
 
+## 2026-11-13 选中高亮配色与轮廓修正
+
+**COMPLETE／VALIDATED**。基线 `main@e95757e` 加本批 `DA_CardFaceStyleSet` 配置。根据用户反馈，将选中提示改为原版瞄准金黄色、80% 不透明度；按各牌型原图裁切尺寸与偏移校正轮廓，采用 `1.03` 选中描边放大。原版依据及本项目配置见[制作流程](CardUIAuthoringWorkflow.md#选中高亮)。
+
+StyleSet 定向保存、包重载及属性读回通过，资产验证 **VALID，0 错误／警告**。MCP `SlayTheSpireDemo.CFV` **6／6 通过，0 错误／警告**，包含 18 组基础／升级样式映射；本批无 C++ 改动，复用 `e95757e` 的构建与输入流程测试。
+MCP 在生产地图 `/Game/SlayTheSpireDemo/Maps/L_Battle_RuinedCitadel` 的 Native 浮动 PIE 中检查三种牌型×三档稀有度，主体轮廓显示及取消清理通过；标题带、费用球继续覆盖主体轮廓。实际点击目标打出攻击牌、拖动技能牌出牌，最终敌人 144／150、玩家 5 格挡、能量 28、手牌 7，选中 ID 为 `-1`、`Idle`、输入解锁，高亮清除。
+
+生产截图：[攻击](references/card-selection-highlight/corrected/Attack-Common.png)、[技能](references/card-selection-highlight/corrected/Skill-Common.png)、[能力](references/card-selection-highlight/corrected/Power-Common.png)；[自动化](references/card-selection-highlight/corrected/automation.json)、[资产验证](references/card-selection-highlight/corrected/asset-validation.json)。完整窗口截图、原版核对和状态读回在 `Saved/CardSelectionHighlightFix/`。测试配置已恢复，PIE 已停止，编辑器保持打开；独立本地提交，不 push。
+
 ## 2026-11-13 选中卡牌高亮
+
+本节记录首版实现；用户随后指出配色与原版不同、局部边缘缺失，显示配置及视觉验收已由上方修正批更新。
 
 **COMPLETE／VALIDATED**。基线 `main@087239f` 加本批 Native 卡牌代码、StyleSet 和卡面资产。攻击、技能、能力分别使用已有轮廓贴图；普通选牌、瞄准、拖动和待确认多选共用青蓝色光边，取消、切换或提交后清除。配置与后续制作要求见[卡牌 UI 工作流](CardUIAuthoringWorkflow.md#选中高亮)。
 

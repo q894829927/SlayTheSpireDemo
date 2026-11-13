@@ -44,14 +44,15 @@ UI 按元数据选资源，不按卡名、资产文件夹或 Effect 类型猜牌
 
 ## 选中高亮
 
-生产 Native 卡面通过 `Img_SelectionGlow` 在背景后显示常亮青蓝色轮廓。普通选牌、攻击瞄准、持牌拖动及待确认的多选卡牌共用这一显示入口，由现有选中状态驱动；鼠标悬停沿用抬升和放大。
+生产 Native 卡面通过 `Img_SelectionGlow` 在背景后显示金黄色选中轮廓。普通选牌、攻击瞄准、持牌拖动及待确认的多选卡牌共用这一显示入口，由现有选中状态驱动；鼠标悬停沿用抬升和放大。
 
 - `DA_CardFaceStyleSet` 的 `AttackSelectionGlow`、`SkillSelectionGlow`、`PowerSelectionGlow` 分别使用已有 `bg_attack_silhouette`、`bg_skill_silhouette`、`bg_power_silhouette` 贴图；沿用每层贴图、位置和尺寸配置。
-- 三种牌型及各稀有度统一使用 `SelectionGlowColor`；稀有度仍由卡框和标题栏表达。
+- 三种牌型及各稀有度统一使用 `SelectionGlowColor`：金黄色约 `#FFD050`、不透明度 `0.8`。取自原版 `AbstractCard.HOVER_IMG_COLOR` 的 `(1, 0.815, 0.314, 0.8)`，RGB 转换为 UE 线性颜色保存；稀有度仍由卡框和标题栏表达。
+- 轮廓按原图的裁切尺寸、偏移和原始 `512×512` 中心对齐，再采用 `1.03` 的选中描边放大。攻击轮廓原图为 `308×421`，技能／能力为 `298×419`，不可统一拉伸为同一尺寸。标题带和费用球覆盖主体轮廓，沿用原版层次关系。
 - 光边跟随卡牌移动和缩放，不参与鼠标命中。取消、切换或成功提交后随选中状态清除；待确认多选中的每张牌独立显示，确认后清除。
 - 新卡复用此配置。修改共享高亮时，检查三种牌型×三档稀有度的贴合与裁切，并覆盖普通选择、取消、切换、多选和出牌后的清理。
 
-轮廓画法参考本机《杀戮尖塔》一代的 `AbstractCard.renderMainBorder` 与 `CardGlowBorder`；本项目使用选中状态控制显示。自动验证归入 `SlayTheSpireDemo.CFV.ProductionStyleMatrix`、`SelectionFeedback` 和 `StyleSetValidation`，实际输入与画面使用生产地图 MCP PIE 检查。
+原版参考来自本机 `desktop-1.0.jar` 的 `AbstractCard.renderImage`：瞄准／拖入出牌区使用金黄色，列表选择描边使用 `1.03` 放大；本项目将金色用于既有选中状态。`renderMainBorder`／`CardGlowBorder` 的青蓝扩散光用于可打出提示，与此选中配置分开。自动验证归入 `SlayTheSpireDemo.CFV.ProductionStyleMatrix`、`SelectionFeedback` 和 `StyleSetValidation`，实际输入与画面使用生产地图 MCP PIE 检查。
 
 ## 卡名字体与颜色
 

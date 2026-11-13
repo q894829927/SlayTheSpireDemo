@@ -1,0 +1,51 @@
+{
+  "tests": [
+    {
+      "name": "SlayTheSpireDemo.CFV.CardMetadataContract",
+      "state": "Success",
+      "duration": 0.02506590262055397,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.CFV.ProductionStyleMatrix",
+      "state": "Success",
+      "duration": 0.010544698685407639,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.CFV.SelectionFeedback",
+      "state": "Success",
+      "duration": 0.01508379727602005,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.CFV.StyleSetValidation",
+      "state": "Success",
+      "duration": 0.014989200979471207,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.CFV.VisualResolver",
+      "state": "Success",
+      "duration": 0.014692198485136032,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.CFV.WidgetStyle",
+      "state": "Success",
+      "duration": 0.01526549831032753,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "passed": 6,
+  "failed": 0,
+  "skipped": 0,
+  "total": 6,
+  "duration": 0.09564130008220673
+}
