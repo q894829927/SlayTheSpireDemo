@@ -1,0 +1,289 @@
+{
+  "assets": [
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Characters/Manny/Meshes/SK_Mannequin",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Characters/Manny/Anims/Rifle/MF_Rifle_Idle_ADS",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Characters/Manny/Anims/Rifle/MM_Rifle_Fire",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Characters/Manny/Anims/Rifle/MM_Rifle_Reload",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Characters/Manny/Rigs/PA_Mannequin",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Characters/Manny/Textures/Manny/T_Manny_01_BN",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Characters/Manny/Textures/Manny/T_Manny_01_D",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Characters/Manny/Textures/Manny/T_Manny_01_MRA",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Characters/Manny/Textures/Manny/T_Manny_02_BN",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Characters/Manny/Textures/Manny/T_Manny_02_D",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Characters/Manny/Textures/Manny/T_Manny_02_MRA",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Characters/Manny/Textures/Shared/T_UE_Logo_M",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Characters/Manny/Materials/M_Mannequin",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Characters/Manny/Materials/Manny/MI_Manny_01_New",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Characters/Manny/Materials/Manny/MI_Manny_02_New",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Characters/Manny/Meshes/SKM_Manny_Simple",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Weapons/Rifle/Meshes/PA_Rifle",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Weapons/Rifle/Meshes/SK_Rifle",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Weapons/Rifle/Textures/T_Rifle_BC",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Weapons/Rifle/Textures/T_Rifle_N",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Weapons/Rifle/Materials/M_Rifle",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Weapons/Rifle/Meshes/SKM_Rifle",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Maps/L_FPS_CombatLab",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Materials/M_FPSWall",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Materials/M_FPSTarget",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Materials/M_FPSFloor",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Characters/Manny/Anims/Rifle/MM_Rifle_DryFire",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Characters/Manny/Anims/Rifle/MM_Rifle_Equip",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Characters/Manny/Anims/Rifle/Jog/MF_Rifle_Jog_Fwd",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Characters/Manny/Anims/Unarmed/MM_Idle",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Characters/Manny/Anims/Unarmed/Jog/MF_Unarmed_Jog_Fwd",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Characters/Manny/Anims/Unarmed/Jump/MM_Dash",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Characters/Manny/Anims/Unarmed/Jump/MM_Fall_Loop",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Characters/Manny/Anims/Unarmed/Jump/MM_Jump",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Characters/Manny/Anims/Unarmed/Jump/MM_Land",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Characters/Manny/Materials/Quinn/MI_Quinn_01",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Characters/Manny/Materials/Quinn/MI_Quinn_02",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Characters/Manny/Meshes/SKM_Quinn_Simple",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Characters/Manny/Rigs/CR_Mannequin_Body",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Characters/Manny/Textures/Quinn/T_Quinn_01_D",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Characters/Manny/Textures/Quinn/T_Quinn_01_MRA",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Characters/Manny/Textures/Quinn/T_Quinn_01_N",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Characters/Manny/Textures/Quinn/T_Quinn_02_D",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Characters/Manny/Textures/Quinn/T_Quinn_02_MRA",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Characters/Manny/Textures/Quinn/T_Quinn_02_N",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Weapons/Rifle/Materials/M_Weapon",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "asset": "/Game/SlayTheSpireDemo/FPS/Weapons/Rifle/Meshes/SM_Rifle",
+      "result": "<DataValidationResult.VALID: 1>",
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "valid": 47,
+  "errors": 0,
+  "warnings": 0
+}

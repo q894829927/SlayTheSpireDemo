@@ -1,0 +1,13 @@
+{
+  "before": {
+    "ammo": 9,
+    "reload": true,
+    "progress": 0.07575840502977371,
+    "reserve": 114
+  },
+  "after": {
+    "ammo": 30,
+    "reload": false,
+    "reserve": 92
+  }
+}

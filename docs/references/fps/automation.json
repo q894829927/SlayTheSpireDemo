@@ -1,0 +1,23 @@
+{
+  "tests": [
+    {
+      "name": "SlayTheSpireDemo.FPS.Rifle.CadenceReloadAndEmpty",
+      "state": "Success",
+      "duration": 0.23327340185642242,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.FPS.Rifle.WallBlocksHit",
+      "state": "Success",
+      "duration": 0.026195500046014786,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "passed": 2,
+  "failed": 0,
+  "skipped": 0,
+  "total": 2,
+  "duration": 0.2594689130783081
+}

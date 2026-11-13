@@ -1,0 +1,131 @@
+Log started at 11/14/2026 02:53:40 (2026-11-13T18:53:40Z)
+Resolved project argument E:\UE_DEMO\SlayTheSpireDemo\SlayTheSpireDemo.uproject to E:\UE_DEMO\SlayTheSpireDemo\SlayTheSpireDemo.uproject
+No config file at C:\ProgramData\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+No config file at C:\Users\zhang\AppData\Local\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+No config file at C:\Users\zhang\OneDrive\文档\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Configuration will be read from:
+  C:\Users\zhang\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (E:\UE_DEMO\SlayTheSpireDemo\Intermediate\Build\XmlConfigCache.bin): C:\Users\zhang\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (E:\UE_DEMO\SlayTheSpireDemo\Intermediate\Build\XmlConfigCache.bin): E:\UE_DEMO\SlayTheSpireDemo\Saved\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (E:\UE_DEMO\SlayTheSpireDemo\Intermediate\Build\XmlConfigCache.bin): C:\Users\zhang\AppData\Local\UnrealEngine\Intermediate\Build\UnrealBuildTool.Env.BuildConfiguration.xml
+Setting temp directory to 'C:\Users\zhang\AppData\Local\Temp\UnrealBuildTool\56b01e2e'
+Deprecated setting found in "C:\Users\zhang\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml":
+The setting "bAllowUBALocalExecutor" is deprecated. Support for this setting will be removed in a future version of Unreal Engine.
+    Registering build platform: UnrealBuildTool.AndroidPlatformFactory
+    Registering build platform: UnrealBuildTool.IOSPlatformFactory
+    Registering build platform: UnrealBuildTool.LinuxPlatformFactory
+    Registering build platform: UnrealBuildTool.MacPlatformFactory
+    Registering build platform: UnrealBuildTool.TVOSPlatformFactory
+    Registering build platform: UnrealBuildTool.WindowsPlatformFactory
+Found Windows 10 SDK root at C:\Program Files (x86)\Windows Kits\10 (1)
+Found Windows 10 SDK root at C:\Program Files (x86)\Windows Kits\10 (2)
+Found Windows 10 SDK version 10.0.19041.0 at C:\Program Files (x86)\Windows Kits\10
+Found Universal CRT version 10.0.19041.0 at C:\Program Files (x86)\Windows Kits\10
+Found Windows 10 SDK version 10.0.22621.0 at C:\Program Files (x86)\Windows Kits\10
+Found Universal CRT version 10.0.22621.0 at C:\Program Files (x86)\Windows Kits\10
+Found Windows 10 SDK version 10.0.26100.0 at C:\Program Files (x86)\Windows Kits\10
+Found Universal CRT version 10.0.26100.0 at C:\Program Files (x86)\Windows Kits\10
+Win64 Installed SDK(s): MinVersion_Sdk=10.0.19041.0, MaxVersion_Sdk=10.9.99999.0, CurrentVersion_Sdk=10.0.22621.0, Version_AutoSdk=10.0.22621.0, CurrentVersion_AutoSdk=
+        Registering build platform: Win64 - buildable: True
+    Registering build platform: UnrealBuildTool.VisionOSPlatformFactory
+Command line: "E:\Unreal engine\UE_5.8\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" SlayTheSpireDemoEditor Win64 Development -Project=E:\UE_DEMO\SlayTheSpireDemo\SlayTheSpireDemo.uproject -WaitMutex -FromMsBuild -2022 -architecture=x64
+Log file: C:\Users\zhang\AppData\Local\UnrealBuildTool\Log.txt
+Deleting old log file: C:\Users\zhang\AppData\Local\UnrealBuildTool\Log-backup-2026.11.12-11.33.14.txt
+Deleting old log file: C:\Users\zhang\AppData\Local\UnrealBuildTool\Log-backup-2026.11.12-11.33.14.json
+
+Deprecated setting found in "C:\Users\zhang\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml":
+The setting "bAllowUBALocalExecutor" is deprecated. Support for this setting will be removed in a future version of Unreal Engine.
+Determining max actions to execute in parallel (24 physical cores, 32 logical cores)
+  Executing up to 24 processes, one per physical core
+  Requested 1.5 GB memory per action, 31.63 GB available: limiting max parallel actions to 21
+Using 'git status' to determine working set for adaptive non-unity build (E:\UE_DEMO\SlayTheSpireDemo).
+UbaSessionServer - Disable remote execution (remote sessions will finish current processes)
+Skipping E:\Unreal engine\UE_5.8\Engine\Intermediate\Build\BuildRules\UE5Rules.dll: File is installed
+Skipping E:\Unreal engine\UE_5.8\Engine\Intermediate\Build\BuildRules\UE5ProgramRules.dll: File is installed
+Found VisualStudio2022 installation: E:\VS2022 (Product=Microsoft.VisualStudio.Product.Community, Version=17.14.36811.4)
+Found VisualStudioUnsupported installation: C:\Program Files (x86)\Microsoft Visual Studio\2019\BuildTools (Product=Microsoft.VisualStudio.Product.BuildTools, Version=16.11.35731.53)
+Found Visual Studio toolchain: E:\VS2022\VC\Tools\MSVC\14.34.31933 (Family=14.34.31933, FamilyRank=2, Version=14.34.31948, HostArchitecture=x64, ReleaseChannel=Latest, Architecture=x64, Error=True, Redist=E:\VS2022\VC\Redist\MSVC\14.44.35112)
+Found Visual Studio toolchain: E:\VS2022\VC\Tools\MSVC\14.38.33130 (Family=14.38.33130, FamilyRank=2, Version=14.38.33145, HostArchitecture=x64, ReleaseChannel=Latest, Architecture=x64, Error=False, Redist=E:\VS2022\VC\Redist\MSVC\14.38.33130)
+Found Visual Studio toolchain: E:\VS2022\VC\Tools\MSVC\14.44.35207 (Family=14.44.35207, FamilyRank=1, Version=14.44.35222, HostArchitecture=x64, ReleaseChannel=Latest, Architecture=x64, Error=False, Redist=E:\VS2022\VC\Redist\MSVC\14.44.35112)
+Building UnrealEditor - SlayTheSpireDemoEditor - Win64 - Development
+Generated code is up to date.
+Checking for live coding mutex: Global\LiveCoding_E++Unreal engine+UE_5.8+Engine+Binaries+Win64+UnrealEditor.exe
+Deleting outdated item: E:\UE_DEMO\SlayTheSpireDemo\Intermediate\Build\Win64\x64\UnrealEditor\Development\SlayTheSpireDemo\UnrealEditor-SlayTheSpireDemo.lib
+Deleting outdated item: E:\UE_DEMO\SlayTheSpireDemo\Binaries\Win64\UnrealEditor-SlayTheSpireDemo.pdb
+Deleting outdated item: E:\UE_DEMO\SlayTheSpireDemo\Binaries\Win64\UnrealEditor-SlayTheSpireDemoTests.pdb
+Deleting outdated item: E:\UE_DEMO\SlayTheSpireDemo\Intermediate\Build\Win64\x64\UnrealEditor\Development\SlayTheSpireDemoTests\UnrealEditor-SlayTheSpireDemoTests.lib
+Building SlayTheSpireDemoEditor...
+===== Toolchain Information =====
+Using ISPC compiler (E:\Unreal engine\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2)
+Using Visual Studio 2022 14.44.35222 toolchain (E:\VS2022\VC\Tools\MSVC\14.44.35207) and Windows 10.0.22621.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Adaptive Build] Excluded from SlayTheSpireDemo unity file: FPSAnimInstance.cpp, FPSCharacter.cpp, FPSGameMode.cpp, FPSPracticeTarget.cpp, FPSRifleComponent.cpp
+[Adaptive Build] Excluded from SlayTheSpireDemoTests unity file: FPSRifleTests.cpp
+=================================
+Using Unreal Build Accelerator local executor to run 7 action(s)
+  CPU 24 physical cores, 32 logical cores
+  Memory 31.63 GB physical, 32.12 GB/51.63 GB committed
+  UBA Storage capacity 40 GB
+  UBA RootDir C:\ProgramData\Epic\UnrealBuildAccelerator
+Cache bucket 3088845645 used. Action: Compile [x64] FPSAnimInstance.cpp ()
+Cache bucket 416513229 used. Action: Link [x64] UnrealEditor-SlayTheSpireDemo.lib ()
+Cache bucket 2826853136 used. Action: Compile [x64] FPSRifleTests.cpp ()
+All processes queued
+[1/7] Compile [x64] FPSRifleTests.cpp [NoUba]
+[2/7] Compile [x64] FPSAnimInstance.cpp [NoUba]
+[3/7] Link [x64] UnrealEditor-SlayTheSpireDemoTests.lib [NoUba]
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ E:/UE_DEMO/SlayTheSpireDemo/Intermediate/Build/Win64/x64/UnrealEditor/Development/SlayTheSpireDemoTests/UnrealEditor-SlayTheSpireDemoTests.lib ﾺￍﾶￔￏ￳ E:/UE_DEMO/SlayTheSpireDemo/Intermediate/Build/Win64/x64/UnrealEditor/Development/SlayTheSpireDemoTests/UnrealEditor-SlayTheSpireDemoTests.exp
+[4/7] Link [x64] UnrealEditor-SlayTheSpireDemo.lib [NoUba]
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ E:/UE_DEMO/SlayTheSpireDemo/Intermediate/Build/Win64/x64/UnrealEditor/Development/SlayTheSpireDemo/UnrealEditor-SlayTheSpireDemo.lib ﾺￍﾶￔￏ￳ E:/UE_DEMO/SlayTheSpireDemo/Intermediate/Build/Win64/x64/UnrealEditor/Development/SlayTheSpireDemo/UnrealEditor-SlayTheSpireDemo.exp
+[5/7] Link [x64] UnrealEditor-SlayTheSpireDemo.dll [NoUba]
+[6/7] Link [x64] UnrealEditor-SlayTheSpireDemoTests.dll [NoUba]
+[7/7] WriteMetadata SlayTheSpireDemoEditor.target [NoUba]
+
+Total time in Unreal Build Accelerator local executor: 5.76 seconds
+Output binary: E:\Unreal engine\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe
+WriteFileIfChanged() wrote 0 changed files of 1 requested writes.
+
+Timeline:
+[  0.000]  +0.432 Main
+   0.014          [  0.014]  +0.081 Apply XmlConfig
+   0.097          [  0.097]  +0.060 AddTelemetry
+   0.178          [  0.177]  +0.254 RegisterPlatforms
+[  0.479]  +0.037 ParseCommandLine
+[  0.596]  +0.218 LoadMakefile
+   0.634          [  0.037]  +0.033 EngineRulesPlugins
+   0.671          [  0.075]  +0.007 EngineRulesFetchDirs
+   0.690          [  0.094]  +0.012 EngineRulesAssembly
+   0.703          [  0.107]  +0.001 ProgramRulesAssembly
+   0.713          [  0.116]  +0.007 ProjectRulesAssembly
+   0.720          [  0.124]  +0.440 CreateTargetRules
+   0.857             0.261          [  0.136]  +0.000 FindPlugins
+   0.906             0.309          [  0.185]  +0.123 MakefileValid
+[  0.814]  +0.401 <unknown>
+[  1.216]  +0.007 CppDependencyCache
+[  1.234]  +0.067 SlayTheSpireDemoEditor Win64 Development
+[  1.303]  +0.027 UHTWait
+   1.304          [  0.000]  +0.024 UHTManifest
+   1.329          [  0.026]  +0.019 UHTTimestamps
+[  1.356]  +0.004 CppDependencyCache
+[  1.360]  +0.103 Preparing ActionGraph
+   1.391          [  0.031]  +0.005 LinkActions
+   1.397             0.036          [  0.005]  +0.000 DetectActionGraphCycles
+   1.398          [  0.037]  +0.000 GatherPrerequisiteActions
+   1.400          [  0.039]  +0.000 CppDependencyCacheWait
+   1.400          [  0.040]  +0.030 GatherOutdatedActions
+   1.434          [  0.074]  +0.007 LinkActions
+   1.434             0.074          [  0.000]  +0.000 DetectActionGraphCycles
+   1.444          [  0.083]  +0.018 DeleteOutdatedProducedItems
+   1.462          [  0.101]  +0.001 SaveActionHistory
+   1.463          [  0.103]  +0.000 CreateDirectoriesForProducedItems
+[  1.476]  +0.145 GarbageCollect
+[  1.621]  +5.612 <unknown>
+[  7.233]  +0.000 Deploying targets
+[  7.235]  +0.000 DisconnectCache
+[  7.239]  +0.000 SaveCasTable
+[  7.244]  +0.059 Saving caches
+[  7.304]  +0.003 TelemetryService.FlushEvents
+[  7.308]
+
+Result: Succeeded
+Total execution time: 7.31 seconds

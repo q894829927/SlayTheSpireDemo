@@ -1,5 +1,7 @@
 # Development Phases
 
+2026-11-14 **独立 FPS 首个可玩关卡 COMPLETE／VALIDATED**：新增 `L_FPS_CombatLab`，使用 Epic 现成 Manny、步枪与动作，跑通第一人称移动、跳跃、持枪、瞄准、连射和换弹。专属 C++ Gameplay、GameMode、输入与 HUD；构建、2 项 Automation、47 个资产验证、真实 MCP PIE 12 项检查及换弹录像通过。打开方式、素材边界和证据见 [FPS 首版](FPSFirstPlayable.md)。本批独立本地提交，不 push。
+
 2026-11-13 **Paper 2D 剑士试剑场已交付**。独立 `L_MV_Swordsman2DLab` 使用正交镜头、平面场景图和三组 Flipbook。已补足下劈与收势并加密待机呼吸帧，真实 PIE 确认扣血与后仰同帧。首版已核对平面移动、边界、跳跃和复位。打开方式与证据见 [试剑场](MetroidvaniaSwordsman2DPreview.md)。
 
 2026-11-13 **卡名描边统一 COMPLETE／VALIDATED**：补齐宽度 1 的深灰描边，阴影统一为黑色 25% 不透明度、偏移 `(1, 1)`，改善亮蓝标题栏的辨识度。资产编译／重载／验证及 MCP 九种基础样式、三个升级代表通过；[截图与验收](Validation.md)。

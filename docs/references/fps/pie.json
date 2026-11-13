@@ -1,0 +1,886 @@
+{
+  "passed": true,
+  "map": "L_FPS_CombatLab",
+  "input": "Enhanced Input Action 注入",
+  "checks": [
+    {
+      "通过": true,
+      "检查": "按住瞄准后视野收窄"
+    },
+    {
+      "通过": true,
+      "检查": "瞄准连射按射速消耗子弹"
+    },
+    {
+      "通过": true,
+      "检查": "实际射线命中靶子"
+    },
+    {
+      "通过": true,
+      "检查": "松开左键停止开火"
+    },
+    {
+      "通过": true,
+      "检查": "松开右键恢复视野"
+    },
+    {
+      "通过": true,
+      "检查": "R 输入开始换弹"
+    },
+    {
+      "通过": true,
+      "检查": "换弹按时完成且补满弹匣"
+    },
+    {
+      "通过": true,
+      "检查": "储备弹药按缺额扣除"
+    },
+    {
+      "通过": true,
+      "检查": "前进输入产生实际位移"
+    },
+    {
+      "通过": true,
+      "检查": "跳跃实际离地"
+    },
+    {
+      "通过": true,
+      "检查": "跳跃后落回地面"
+    },
+    {
+      "通过": true,
+      "检查": "转向输入改变视角"
+    }
+  ],
+  "samples": [
+    {
+      "time": 0.017,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 67.391908, y: 2.873275, z: 137.737830}>"
+    },
+    {
+      "time": 0.033,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 64.878743, y: 0.823544, z: 137.060069}>"
+    },
+    {
+      "time": 0.05,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 63.364608, y: 0.175407, z: 136.167111}>"
+    },
+    {
+      "time": 0.067,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 61.794889, y: -0.469263, z: 135.358380}>"
+    },
+    {
+      "time": 0.083,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 60.715733, y: 0.003315, z: 134.746001}>"
+    },
+    {
+      "time": 0.1,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 59.620872, y: 0.466935, z: 134.139663}>"
+    },
+    {
+      "time": 0.117,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 59.220068, y: 1.873041, z: 133.875947}>"
+    },
+    {
+      "time": 0.133,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 58.783241, y: 3.261008, z: 133.653272}>"
+    },
+    {
+      "time": 0.15,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 59.086690, y: 4.828689, z: 133.818883}>"
+    },
+    {
+      "time": 0.167,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 59.324794, y: 6.368078, z: 134.066815}>"
+    },
+    {
+      "time": 0.183,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 59.956360, y: 7.563784, z: 134.430226}>"
+    },
+    {
+      "time": 0.2,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 60.530515, y: 8.743603, z: 134.846519}>"
+    },
+    {
+      "time": 0.217,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 61.230571, y: 8.804847, z: 135.094764}>"
+    },
+    {
+      "time": 0.233,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 61.923026, y: 8.859324, z: 135.367105}>"
+    },
+    {
+      "time": 0.25,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 62.754758, y: 6.828021, z: 135.314429}>"
+    },
+    {
+      "time": 0.267,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 63.495151, y: 4.784017, z: 135.374375}>"
+    },
+    {
+      "time": 0.283,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 65.284586, y: 1.260547, z: 134.629656}>"
+    },
+    {
+      "time": 0.3,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 66.756508, y: -2.551984, z: 134.189987}>"
+    },
+    {
+      "time": 0.317,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 67.892233, y: -8.367548, z: 133.196598}>"
+    },
+    {
+      "time": 0.333,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 68.164252, y: -14.547985, z: 132.758473}>"
+    },
+    {
+      "time": 0.35,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 66.037101, y: -21.876403, z: 134.148120}>"
+    },
+    {
+      "time": 0.367,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 62.883373, y: -28.577125, z: 136.135036}>"
+    },
+    {
+      "time": 0.383,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 59.974084, y: -36.840388, z: 138.133734}>"
+    },
+    {
+      "time": 0.4,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 55.263356, y: -44.511547, z: 140.337863}>"
+    },
+    {
+      "time": 0.417,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 50.312953, y: -52.555857, z: 142.028738}>"
+    },
+    {
+      "time": 0.433,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 43.279098, y: -59.190413, z: 144.029921}>"
+    },
+    {
+      "time": 0.45,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 36.455059, y: -63.128535, z: 146.757499}>"
+    },
+    {
+      "time": 0.467,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 29.174730, y: -65.558424, z: 150.298393}>"
+    },
+    {
+      "time": 0.483,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 24.921933, y: -65.007680, z: 147.616563}>"
+    },
+    {
+      "time": 0.5,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 20.488042, y: -64.047495, z: 145.784833}>"
+    },
+    {
+      "time": 0.517,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 18.021850, y: -61.094423, z: 140.983961}>"
+    },
+    {
+      "time": 0.533,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 14.731939, y: -57.308263, z: 136.591593}>"
+    },
+    {
+      "time": 0.55,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 16.483311, y: -53.484150, z: 133.628420}>"
+    },
+    {
+      "time": 0.567,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 18.574780, y: -49.177103, z: 131.585354}>"
+    },
+    {
+      "time": 0.583,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 22.024990, y: -43.874692, z: 129.521518}>"
+    },
+    {
+      "time": 0.6,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 25.705012, y: -38.501823, z: 129.171451}>"
+    },
+    {
+      "time": 0.617,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 26.277557, y: -32.686023, z: 126.930719}>"
+    },
+    {
+      "time": 0.633,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 26.793039, y: -26.941696, z: 125.634998}>"
+    },
+    {
+      "time": 0.65,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 28.899070, y: -26.446984, z: 126.125900}>"
+    },
+    {
+      "time": 0.667,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 30.950600, y: -25.829951, z: 126.781679}>"
+    },
+    {
+      "time": 0.683,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 33.624169, y: -24.533496, z: 128.417021}>"
+    },
+    {
+      "time": 0.7,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 35.995331, y: -22.931384, z: 130.167231}>"
+    },
+    {
+      "time": 0.717,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 39.295676, y: -21.279810, z: 132.361908}>"
+    },
+    {
+      "time": 0.733,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 42.188935, y: -19.265309, z: 134.730819}>"
+    },
+    {
+      "time": 0.75,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 45.702453, y: -16.332202, z: 136.751909}>"
+    },
+    {
+      "time": 0.767,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 48.673769, y: -12.977372, z: 139.009586}>"
+    },
+    {
+      "time": 0.783,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 51.366111, y: -9.465999, z: 140.346250}>"
+    },
+    {
+      "time": 0.8,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 53.554456, y: -5.559324, z: 141.889139}>"
+    },
+    {
+      "time": 0.817,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 55.441128, y: -2.202600, z: 142.385730}>"
+    },
+    {
+      "time": 0.833,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 56.939038, y: 1.480482, z: 143.004866}>"
+    },
+    {
+      "time": 0.85,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 58.431779, y: 4.534396, z: 142.761317}>"
+    },
+    {
+      "time": 0.867,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 59.631818, y: 7.839518, z: 142.568426}>"
+    },
+    {
+      "time": 0.883,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 62.677251, y: 9.581827, z: 143.828418}>"
+    },
+    {
+      "time": 0.9,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 65.437358, y: 12.087048, z: 145.529763}>"
+    },
+    {
+      "time": 0.917,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 65.817960, y: 13.469975, z: 144.790824}>"
+    },
+    {
+      "time": 0.933,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 66.120872, y: 14.875592, z: 144.055186}>"
+    },
+    {
+      "time": 0.95,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 64.947933, y: 15.705148, z: 143.414402}>"
+    },
+    {
+      "time": 0.967,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 63.732226, y: 16.542597, z: 142.934053}>"
+    },
+    {
+      "time": 0.983,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 61.997218, y: 16.864789, z: 142.655155}>"
+    },
+    {
+      "time": 1.0,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 60.335806, y: 17.262147, z: 142.730013}>"
+    },
+    {
+      "time": 1.017,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 60.220899, y: 16.621611, z: 142.679536}>"
+    },
+    {
+      "time": 1.033,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 60.175750, y: 15.963729, z: 142.819210}>"
+    },
+    {
+      "time": 1.05,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 60.053274, y: 14.895371, z: 142.089073}>"
+    },
+    {
+      "time": 1.067,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 59.879588, y: 13.955315, z: 141.442249}>"
+    },
+    {
+      "time": 1.083,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 59.145452, y: 13.183286, z: 140.366238}>"
+    },
+    {
+      "time": 1.1,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 58.354714, y: 12.542211, z: 139.335735}>"
+    },
+    {
+      "time": 1.117,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 57.516185, y: 11.656200, z: 138.275122}>"
+    },
+    {
+      "time": 1.133,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 56.610074, y: 10.876547, z: 137.244452}>"
+    },
+    {
+      "time": 1.15,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 55.732160, y: 10.097605, z: 136.114887}>"
+    },
+    {
+      "time": 1.167,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 54.765045, y: 9.455730, z: 135.024663}>"
+    },
+    {
+      "time": 1.183,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 54.155082, y: 9.357857, z: 133.255357}>"
+    },
+    {
+      "time": 1.2,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 53.391032, y: 9.376009, z: 131.509797}>"
+    },
+    {
+      "time": 1.217,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 53.252724, y: 10.241951, z: 129.364025}>"
+    },
+    {
+      "time": 1.233,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 52.942195, y: 11.162162, z: 127.250592}>"
+    },
+    {
+      "time": 1.25,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 53.662185, y: 12.798260, z: 126.380964}>"
+    },
+    {
+      "time": 1.267,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 54.345699, y: 14.478468, z: 125.647821}>"
+    },
+    {
+      "time": 1.283,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 56.531353, y: 16.627951, z: 126.808112}>"
+    },
+    {
+      "time": 1.3,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 58.672289, y: 18.631195, z: 128.201317}>"
+    },
+    {
+      "time": 1.317,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 61.238831, y: 20.752464, z: 129.715014}>"
+    },
+    {
+      "time": 1.333,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 63.710570, y: 22.640186, z: 131.447201}>"
+    },
+    {
+      "time": 1.35,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 65.260609, y: 24.397430, z: 132.429121}>"
+    },
+    {
+      "time": 1.367,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 66.718394, y: 26.016935, z: 133.586995}>"
+    },
+    {
+      "time": 1.383,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 66.528049, y: 26.947667, z: 134.079570}>"
+    },
+    {
+      "time": 1.4,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 66.265614, y: 27.828511, z: 134.584210}>"
+    },
+    {
+      "time": 1.417,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 63.532056, y: 27.364336, z: 133.234277}>"
+    },
+    {
+      "time": 1.433,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 60.733227, y: 26.587417, z: 131.987654}>"
+    },
+    {
+      "time": 1.45,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 56.498541, y: 24.543973, z: 129.036126}>"
+    },
+    {
+      "time": 1.467,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 52.163911, y: 22.084401, z: 126.681815}>"
+    },
+    {
+      "time": 1.483,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 48.518920, y: 18.645098, z: 123.130399}>"
+    },
+    {
+      "time": 1.5,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 44.646604, y: 15.053443, z: 120.550443}>"
+    },
+    {
+      "time": 1.517,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 43.452522, y: 11.275967, z: 118.008577}>"
+    },
+    {
+      "time": 1.533,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 41.817148, y: 7.459453, z: 116.031510}>"
+    },
+    {
+      "time": 1.55,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 42.396969, y: 4.394230, z: 115.594116}>"
+    },
+    {
+      "time": 1.567,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 42.817082, y: 1.274233, z: 115.406370}>"
+    },
+    {
+      "time": 1.583,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 45.002317, y: -0.266460, z: 116.775092}>"
+    },
+    {
+      "time": 1.6,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 47.105197, y: -1.798854, z: 118.335235}>"
+    },
+    {
+      "time": 1.617,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 50.291375, y: -1.823272, z: 120.777086}>"
+    },
+    {
+      "time": 1.633,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 53.275096, y: -1.842235, z: 123.514327}>"
+    },
+    {
+      "time": 1.65,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 56.835860, y: -1.138798, z: 125.862031}>"
+    },
+    {
+      "time": 1.667,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 60.226717, y: -0.488109, z: 128.669416}>"
+    },
+    {
+      "time": 1.683,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 63.587888, y: 0.418329, z: 130.292981}>"
+    },
+    {
+      "time": 1.7,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 66.819215, y: 1.255501, z: 132.346819}>"
+    },
+    {
+      "time": 1.717,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 69.379854, y: 2.284794, z: 132.983471}>"
+    },
+    {
+      "time": 1.733,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 71.769171, y: 3.299714, z: 133.856392}>"
+    },
+    {
+      "time": 1.75,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 73.063664, y: 4.178153, z: 134.491504}>"
+    },
+    {
+      "time": 1.767,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 74.247994, y: 5.086192, z: 135.201242}>"
+    },
+    {
+      "time": 1.783,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 74.653981, y: 5.324722, z: 135.717452}>"
+    },
+    {
+      "time": 1.8,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 75.036246, y: 5.578679, z: 136.258296}>"
+    },
+    {
+      "time": 1.817,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 74.885950, y: 5.546104, z: 136.563096}>"
+    },
+    {
+      "time": 1.833,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 74.731556, y: 5.516613, z: 136.866692}>"
+    },
+    {
+      "time": 1.85,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 74.533880, y: 5.528266, z: 137.078378}>"
+    },
+    {
+      "time": 1.867,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 74.327784, y: 5.545116, z: 137.279590}>"
+    },
+    {
+      "time": 1.883,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 74.099560, y: 5.563611, z: 137.466356}>"
+    },
+    {
+      "time": 1.9,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 73.863946, y: 5.586872, z: 137.644458}>"
+    },
+    {
+      "time": 1.917,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 73.620711, y: 5.597724, z: 137.810997}>"
+    },
+    {
+      "time": 1.933,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 73.371596, y: 5.611390, z: 137.975308}>"
+    },
+    {
+      "time": 1.95,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 73.117375, y: 5.559316, z: 138.143478}>"
+    },
+    {
+      "time": 1.967,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 72.858117, y: 5.507720, z: 138.312139}>"
+    },
+    {
+      "time": 1.983,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 72.759284, y: 5.905014, z: 138.248948}>"
+    },
+    {
+      "time": 2.0,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 73.052446, y: 7.604172, z: 137.867726}>"
+    },
+    {
+      "time": 2.017,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 73.471953, y: 9.718477, z: 137.712224}>"
+    },
+    {
+      "time": 2.033,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 73.660981, y: 12.079839, z: 137.944636}>"
+    },
+    {
+      "time": 2.05,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 73.132433, y: 14.573238, z: 138.904067}>"
+    },
+    {
+      "time": 2.067,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 71.951754, y: 17.083179, z: 140.505308}>"
+    },
+    {
+      "time": 2.083,
+      "reload": true,
+      "ammo": 24,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 70.070286, y: 19.413583, z: 142.693641}>"
+    },
+    {
+      "time": 2.1,
+      "reload": false,
+      "ammo": 30,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 67.585941, y: 21.285883, z: 145.311455}>"
+    },
+    {
+      "time": 2.117,
+      "reload": false,
+      "ammo": 30,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 67.574482, y: 21.286745, z: 145.301891}>"
+    },
+    {
+      "time": 2.133,
+      "reload": false,
+      "ammo": 30,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 67.563239, y: 21.291988, z: 145.293715}>"
+    },
+    {
+      "time": 2.15,
+      "reload": false,
+      "ammo": 30,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 67.551434, y: 21.298784, z: 145.288922}>"
+    },
+    {
+      "time": 2.167,
+      "reload": false,
+      "ammo": 30,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 67.539338, y: 21.306380, z: 145.285854}>"
+    },
+    {
+      "time": 2.183,
+      "reload": false,
+      "ammo": 30,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 67.526620, y: 21.303133, z: 145.283676}>"
+    },
+    {
+      "time": 2.2,
+      "reload": false,
+      "ammo": 30,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 67.513582, y: 21.294333, z: 145.281936}>"
+    },
+    {
+      "time": 2.217,
+      "reload": false,
+      "ammo": 30,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 67.499416, y: 21.290640, z: 145.279862}>"
+    },
+    {
+      "time": 2.233,
+      "reload": false,
+      "ammo": 30,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 67.484677, y: 21.289553, z: 145.277602}>"
+    },
+    {
+      "time": 2.25,
+      "reload": false,
+      "ammo": 30,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 67.468891, y: 21.290103, z: 145.271104}>"
+    },
+    {
+      "time": 2.267,
+      "reload": false,
+      "ammo": 30,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801A0) {x: 67.452554, y: 21.291503, z: 145.262450}>"
+    },
+    {
+      "time": 2.283,
+      "reload": false,
+      "ammo": 30,
+      "left_hand": "<Struct 'Vector' (0x0000023213F801F0) {x: 67.434195, y: 21.297698, z: 145.261307}>"
+    },
+    {
+      "time": 2.3,
+      "reload": false,
+      "ammo": 30,
+      "left_hand": "<Struct 'Vector' (0x0000023213F80060) {x: 67.414790, y: 21.306358, z: 145.264038}>"
+    }
+  ],
+  "error": null
+}

@@ -394,3 +394,13 @@ rules at 30/60/120 FPS. It does not promise exact cross-frame-rate or cross-mach
 lockstep simulation; frame-rate traversal checks cannot establish those stronger properties.
 The platform domain owns its input context and removes only that context on exit, with no change
 to existing default maps or other modes' input and UI ownership.
+
+## 11. Independent First-Person Shooter Gameplay
+
+The user authorized the [FPS first playable](FPSFirstPlayable.md) on 2026-11-14. Its dedicated
+map selects `FPSGameMode`, `FPSCharacter` and its own Enhanced Input context. CharacterMovement
+owns movement; `FPSRifleComponent` owns fire cadence, ammo, reload timing and damage requests.
+The native animation instance and HUD read Gameplay state. Reload completes on simulation time,
+independent of animation playback or callbacks. This separate single-player domain does not use
+the card action queue or platform combat objects. Template assets are copied and remapped into
+the FPS subtree; existing maps, defaults and other modes' assets retain their ownership.

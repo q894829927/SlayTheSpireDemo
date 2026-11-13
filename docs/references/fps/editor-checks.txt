@@ -1,0 +1,8 @@
+[2026.11.13-18.54.35:165][  0]MapCheck: Map check complete: 0 Error(s), 0 Warning(s), took 0.058ms to complete.
+[2026.11.13-18.55.52:029][432]LogAutomationController: Display: Test Completed. Result={Success} Name={CadenceReloadAndEmpty} Path={SlayTheSpireDemo.FPS.Rifle.CadenceReloadAndEmpty}
+[2026.11.13-18.55.52:029][432]LogAutomationController: BeginEvents: SlayTheSpireDemo.FPS.Rifle.CadenceReloadAndEmpty
+[2026.11.13-18.55.52:029][432]LogAutomationController: EndEvents: SlayTheSpireDemo.FPS.Rifle.CadenceReloadAndEmpty
+[2026.11.13-18.55.52:071][434]LogAutomationController: Display: Test Completed. Result={Success} Name={WallBlocksHit} Path={SlayTheSpireDemo.FPS.Rifle.WallBlocksHit}
+[2026.11.13-18.55.52:072][434]LogAutomationController: BeginEvents: SlayTheSpireDemo.FPS.Rifle.WallBlocksHit
+[2026.11.13-18.55.52:072][434]LogAutomationController: EndEvents: SlayTheSpireDemo.FPS.Rifle.WallBlocksHit
+[2026.11.13-18.56.52:983][ 39]LogExit: Editor shut down

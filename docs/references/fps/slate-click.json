@@ -1,0 +1,10 @@
+{
+  "before": {
+    "ammo": 10,
+    "hits": 26
+  },
+  "after": {
+    "ammo": 9,
+    "hits": 27
+  }
+}
