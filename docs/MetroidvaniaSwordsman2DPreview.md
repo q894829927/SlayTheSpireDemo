@@ -15,3 +15,9 @@
 | 左移到边界，再跳跃和复位 | 首版实测左移止于约 X=-376，角色转向，跳起后落地。复位回到 X=-85，采样中 Y=0。 |
 
 玩家蓝图编译通过，地图重载后 Map Check 零错误／警告，35 个 UE 资产为 `VALID`。本机 `Saved/SpriteGen/SwordsmanPreview/UE2D/Motion/` 包含正常速度的 1280×720 实录 `swordsman-2d-pie-motion.mp4`、半速对照 `swordsman-before-after.gif`、逐帧状态 `motion-swing.json` 和资产验证结果。首版录像及平面移动记录在上一级目录。
+
+## 2026-11-14 剑士分层动画样片
+
+源文件为 `Characters/Swordsman/Source/SwordsmanRig.blend`（Blender 5.3），已内嵌分层绘图、独立胸甲和剑纹理。造型沿用原剑士，部件以原始角色立绘为参考，通过内置 ImageGen 补画。两手由剑柄上的约束目标带动，腿部约束固定脚底，骨盆、躯干与围巾分别有动画曲线。预览由正交相机以 60 fps 渲染。这个文件用于角色动作试制，目前 UE 试剑场播放上一版的 Flipbook。
+
+打开源文件后按空格预览，时间线上第 1–73 帧为待机，第 73–110 帧为挥砍及收势，第 126–162 帧为受击及回稳。第 85 帧标记挥砍接触姿势。按 `Ctrl+F12` 可重渲染整段透明 PNG 序列，默认输出到源文件旁的 `Frames/`。本机 `Saved/SpriteGen/SwordsmanPreview/Rig/` 保存正常速度的 `swordsman-2d-rig.mp4`、与现版挥砍的对照 `swordsman-rig-compare.mp4`、逐帧检查和出图提示。

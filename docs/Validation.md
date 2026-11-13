@@ -1,5 +1,9 @@
 # Validation
 
+## 2026-11-14 剑士分层动画样片
+
+基线 `f47f707` 加 Blender 剑士源文件。以 Blender 5.3 重开交付文件，核对三张纹理已内嵌、四条肢体 IK 约束已保存，并重渲染第 85 帧。检查 172 张透明渲染帧，角色与剑全程在取景内，站姿双脚固定，挥砍和受击均回到持剑站姿。验证范围为角色动画样片，UE 试剑场仍播放上一批资产。录像及源文件见 [试剑场记录](MetroidvaniaSwordsman2DPreview.md#2026-11-14-剑士分层动画样片)。
+
 ## 2026-11-13 Paper 2D 剑士动作调整
 
 基线 `228edce` 加本批角色图集、Flipbook 与玩家 Blueprint。玩家 Blueprint 编译通过，地图重载后 Map Check 零错误／警告，35 个资产为 `VALID`。通过 UE MCP 启动真实浮动 PIE 并点击左键，采样到六张挥砍姿势和五张受击姿势。首个命中采样同时记录到 `Active`、挥砍第 4 张姿势、受击第 1 张姿势及训练剑士 3→2 HP。双方恢复待机，站位 X 保持不变。证据见 [试剑场记录](MetroidvaniaSwordsman2DPreview.md)。
