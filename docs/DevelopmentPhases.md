@@ -1,6 +1,6 @@
 # Development Phases
 
-2026-11-13 **Paper 2D 剑士试剑场已交付**。独立 `L_MV_Swordsman2DLab` 使用正交镜头、平面场景图和三组 Flipbook。真实 PIE 检查待机、出刀、扣血与受击，另核对平面移动、边界、跳跃和复位。打开方式与证据见 [试剑场](MetroidvaniaSwordsman2DPreview.md)。
+2026-11-13 **Paper 2D 剑士试剑场已交付**。独立 `L_MV_Swordsman2DLab` 使用正交镜头、平面场景图和三组 Flipbook。已补足下劈与收势并加密待机呼吸帧，真实 PIE 确认扣血与后仰同帧。首版已核对平面移动、边界、跳跃和复位。打开方式与证据见 [试剑场](MetroidvaniaSwordsman2DPreview.md)。
 
 2026-11-13 **卡名描边统一 COMPLETE／VALIDATED**：补齐宽度 1 的深灰描边，阴影统一为黑色 25% 不透明度、偏移 `(1, 1)`，改善亮蓝标题栏的辨识度。资产编译／重载／验证及 MCP 九种基础样式、三个升级代表通过；[截图与验收](Validation.md)。
 
