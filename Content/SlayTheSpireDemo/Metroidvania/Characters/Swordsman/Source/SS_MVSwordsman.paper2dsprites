@@ -1,0 +1,203 @@
+{
+  "meta": {
+    "image": "T_MVSwordsman.png",
+    "app": "http://www.codeandweb.com/texturepacker (compatible format)"
+  },
+  "frames": [
+    {
+      "rotated": false,
+      "pivot": {
+        "y": 0.9459134615384616,
+        "x": 0.5
+      },
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 672,
+        "h": 416
+      },
+      "trimmed": false,
+      "filename": "S_MVSwordsman_idle_00"
+    },
+    {
+      "rotated": false,
+      "pivot": {
+        "y": 0.9459134615384616,
+        "x": 0.5
+      },
+      "frame": {
+        "x": 672,
+        "y": 0,
+        "w": 672,
+        "h": 416
+      },
+      "trimmed": false,
+      "filename": "S_MVSwordsman_idle_01"
+    },
+    {
+      "rotated": false,
+      "pivot": {
+        "y": 0.9459134615384616,
+        "x": 0.5
+      },
+      "frame": {
+        "x": 1344,
+        "y": 0,
+        "w": 672,
+        "h": 416
+      },
+      "trimmed": false,
+      "filename": "S_MVSwordsman_idle_02"
+    },
+    {
+      "rotated": false,
+      "pivot": {
+        "y": 0.9459134615384616,
+        "x": 0.5
+      },
+      "frame": {
+        "x": 2016,
+        "y": 0,
+        "w": 672,
+        "h": 416
+      },
+      "trimmed": false,
+      "filename": "S_MVSwordsman_idle_03"
+    },
+    {
+      "rotated": false,
+      "pivot": {
+        "y": 0.9459134615384616,
+        "x": 0.5
+      },
+      "frame": {
+        "x": 0,
+        "y": 416,
+        "w": 672,
+        "h": 416
+      },
+      "trimmed": false,
+      "filename": "S_MVSwordsman_attack_00"
+    },
+    {
+      "rotated": false,
+      "pivot": {
+        "y": 0.9459134615384616,
+        "x": 0.5
+      },
+      "frame": {
+        "x": 672,
+        "y": 416,
+        "w": 672,
+        "h": 416
+      },
+      "trimmed": false,
+      "filename": "S_MVSwordsman_attack_01"
+    },
+    {
+      "rotated": false,
+      "pivot": {
+        "y": 0.9459134615384616,
+        "x": 0.5
+      },
+      "frame": {
+        "x": 1344,
+        "y": 416,
+        "w": 672,
+        "h": 416
+      },
+      "trimmed": false,
+      "filename": "S_MVSwordsman_attack_02"
+    },
+    {
+      "rotated": false,
+      "pivot": {
+        "y": 0.9459134615384616,
+        "x": 0.5
+      },
+      "frame": {
+        "x": 2016,
+        "y": 416,
+        "w": 672,
+        "h": 416
+      },
+      "trimmed": false,
+      "filename": "S_MVSwordsman_attack_03"
+    },
+    {
+      "rotated": false,
+      "pivot": {
+        "y": 0.9459134615384616,
+        "x": 0.5
+      },
+      "frame": {
+        "x": 2688,
+        "y": 416,
+        "w": 672,
+        "h": 416
+      },
+      "trimmed": false,
+      "filename": "S_MVSwordsman_attack_04"
+    },
+    {
+      "rotated": false,
+      "pivot": {
+        "y": 0.9459134615384616,
+        "x": 0.5
+      },
+      "frame": {
+        "x": 0,
+        "y": 832,
+        "w": 672,
+        "h": 416
+      },
+      "trimmed": false,
+      "filename": "S_MVSwordsman_hurt_00"
+    },
+    {
+      "rotated": false,
+      "pivot": {
+        "y": 0.9459134615384616,
+        "x": 0.5
+      },
+      "frame": {
+        "x": 672,
+        "y": 832,
+        "w": 672,
+        "h": 416
+      },
+      "trimmed": false,
+      "filename": "S_MVSwordsman_hurt_01"
+    },
+    {
+      "rotated": false,
+      "pivot": {
+        "y": 0.9459134615384616,
+        "x": 0.5
+      },
+      "frame": {
+        "x": 1344,
+        "y": 832,
+        "w": 672,
+        "h": 416
+      },
+      "trimmed": false,
+      "filename": "S_MVSwordsman_hurt_02"
+    },
+    {
+      "rotated": false,
+      "pivot": {
+        "y": 0.9459134615384616,
+        "x": 0.5
+      },
+      "frame": {
+        "x": 2016,
+        "y": 832,
+        "w": 672,
+        "h": 416
+      },
+      "trimmed": false,
+      "filename": "S_MVSwordsman_hurt_03"
+    }
+  ]
+}

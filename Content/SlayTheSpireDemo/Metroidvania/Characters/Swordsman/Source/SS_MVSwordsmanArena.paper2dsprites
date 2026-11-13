@@ -1,0 +1,23 @@
+{
+  "frames": [
+    {
+      "trimmed": false,
+      "pivot": {
+        "y": 0.7242295430393199,
+        "x": 0.5
+      },
+      "filename": "S_MVSwordsmanArena",
+      "rotated": false,
+      "frame": {
+        "h": 941,
+        "x": 0,
+        "w": 1672,
+        "y": 0
+      }
+    }
+  ],
+  "meta": {
+    "image": "T_MVSwordsmanArena.png",
+    "app": "http://www.codeandweb.com/texturepacker (compatible format)"
+  }
+}

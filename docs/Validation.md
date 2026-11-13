@@ -1,5 +1,9 @@
 # Validation
 
+## 2026-11-13 Paper 2D 剑士试剑场
+
+基线 `34e7ad3` 加本批独立地图与资源。三份角色／关卡 Blueprint 编译保存，地图保存重载，Map Check 零错误／警告，25 个地图与角色相关资产均为 `VALID`。通过 UE MCP 启动真实浮动 PIE 并点击左键，确认扣血发生在 `Active` 段，训练靶 3→2 HP，完整观察到 5 帧挥砍和 4 帧受击，双方随后恢复待机。通过 Enhanced Input Action 验证左侧边界、转向、跳跃与复位，深度坐标 Y 全程为 0。复用现有 C++ 逻辑，本批未追加 Automation。录屏和状态证据见 [试剑场记录](MetroidvaniaSwordsman2DPreview.md)。
+
 ## 2026-11-13 选中高亮配色与轮廓修正
 
 **COMPLETE／VALIDATED**。基线 `main@e95757e` 加本批 `DA_CardFaceStyleSet` 配置。根据用户反馈，将选中提示改为原版瞄准金黄色、80% 不透明度；按各牌型原图裁切尺寸与偏移校正轮廓，采用 `1.03` 选中描边放大。原版依据及本项目配置见[制作流程](CardUIAuthoringWorkflow.md#选中高亮)。
