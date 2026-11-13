@@ -43,9 +43,12 @@ public:
 	void ApplyImmediatePreview(const FImmediateCardPreview& Preview);
 	void ClearImmediatePreview();
 
+	// Shared visual feedback for ordinary drafts and pending selection choices.
+	void SetSelectionHighlighted(bool bSelected);
+
 	// C0-5 Presentation-only exact-N selection feedback. This never changes the
 	// frozen card DTO or Gameplay playability; it only dims non-candidates and
-	// slightly scales a locally selected RuntimeId.
+	// highlights and slightly scales a locally selected RuntimeId.
 	void SetPendingSelectionPresentation(
 		bool bSelectionActive,
 		bool bCandidate,
@@ -128,6 +131,9 @@ protected:
 	UPROPERTY(meta = (BindWidgetOptional))
 	TObjectPtr<UImage> Img_CostOrb;
 
+	UPROPERTY(meta = (BindWidgetOptional))
+	TObjectPtr<UImage> Img_SelectionGlow;
+
 private:
 #if WITH_DEV_AUTOMATION_TESTS
 	friend struct FNativeCardPointerPressTestProbe;
@@ -143,6 +149,7 @@ private:
 	bool bNativeBindingsValid = false;
 	bool bCardDelegateBound = false;
 	bool bImmediatePreviewApplied = false;
+	bool bSelectionHighlighted = false;
 	// -1 = at least one decrease and no increase, 0 = neutral, +1 = any increase.
 	// This is test-only semantic evidence; RichText may style multiple values independently.
 	int8 ImmediatePreviewTone = 0;

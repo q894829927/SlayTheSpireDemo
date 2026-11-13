@@ -216,6 +216,10 @@ void UBattleHUDWidget::RefreshCardInputVisuals()
 		|| (!bCardPlayRequestInFlight && !ViewModel->bInputLocked && ViewModel->SelectedCardRuntimeId == INDEX_NONE))) SubmittedCardVisual.Reset();
 	const int32 Selected = ViewModel && !ViewModel->HasAuthoritativePendingCardSelection()
 		? (IsBufferedPlayerInputEnabled() ? GetBufferedCardDraftRuntimeId() : ViewModel->SelectedCardRuntimeId) : INDEX_NONE;
+	if (HB_Hand)
+		for (UWidget* Child : HB_Hand->GetAllChildren())
+			if (UBattleCardWidget* Card = Cast<UBattleCardWidget>(Child))
+				Card->SetSelectionHighlighted(Selected != INDEX_NONE && Card->GetRuntimeId() == Selected);
 	bool bPointerDraft = false;
 	TSet<int32> Visuals;
 	if (ViewModel && (IsBufferedPlayerInputEnabled() || !ViewModel->bInputLocked))

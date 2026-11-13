@@ -1,0 +1,144 @@
+{
+  "tests": [
+    {
+      "name": "SlayTheSpireDemo.CFV.CardMetadataContract",
+      "state": "Success",
+      "duration": 0.033124200999736786,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.CFV.ProductionStyleMatrix",
+      "state": "Success",
+      "duration": 0.05112389847636223,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.CFV.SelectionFeedback",
+      "state": "Success",
+      "duration": 0.013157598674297333,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.CFV.StyleSetValidation",
+      "state": "Success",
+      "duration": 0.01451219990849495,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.CFV.VisualResolver",
+      "state": "Success",
+      "duration": 0.014728900045156479,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.CFV.WidgetStyle",
+      "state": "Success",
+      "duration": 0.01578950136899948,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.HandInteraction.CardDrag.BusyQueueAndReentry",
+      "state": "Success",
+      "duration": 0.08105409890413284,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.HandInteraction.CardDrag.ForcedChoiceRetiresGesture",
+      "state": "Success",
+      "duration": 0.02428320050239563,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.HandInteraction.CardDrag.PressCaptureRouting",
+      "state": "Success",
+      "duration": 0.010684497654438019,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.HandInteraction.CardDrag.ReleaseRegionsAndOnce",
+      "state": "Success",
+      "duration": 0.09204179793596268,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.HandInteraction.CardDrag.ShortClickAndRetirement",
+      "state": "Success",
+      "duration": 0.07535850256681442,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.HandInteraction.CardPress.ClickAndHoldSelection",
+      "state": "Success",
+      "duration": 0.024552401155233383,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.HandInteraction.PointerCard.FirstPoseAndToken",
+      "state": "Success",
+      "duration": 0.13501819968223572,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.HandInteraction.PointerCard.IdentityCancelAndResize",
+      "state": "Success",
+      "duration": 0.07329259812831879,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.HandInteraction.PointerCard.SelfAndNoneRequests",
+      "state": "Success",
+      "duration": 0.04436719790101051,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.HandInteraction.FanSlots",
+      "state": "Success",
+      "duration": 0.016001101583242416,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.HandInteraction.GeometryProtection",
+      "state": "Success",
+      "duration": 0.015509098768234253,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.HandInteraction.NativeAssetIntegration",
+      "state": "Success",
+      "duration": 0.02692130208015442,
+      "errors": [],
+      "warnings": [
+        "LogRHICore: Total reserved resource allocated virtual size (258 GB) exceeds the budget (256 GB). Use `rhi.DumpMemory` and `rhi.DumpResourceMemory` console commands to investigate."
+      ]
+    },
+    {
+      "name": "SlayTheSpireDemo.HandInteraction.TargetArrowPolicy",
+      "state": "Success",
+      "duration": 0.01520949974656105,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "passed": 19,
+  "failed": 0,
+  "skipped": 0,
+  "total": 19,
+  "duration": 0.7767297625541687
+}

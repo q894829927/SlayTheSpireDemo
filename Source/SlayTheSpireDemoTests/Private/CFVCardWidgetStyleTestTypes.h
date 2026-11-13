@@ -36,12 +36,14 @@ public:
 		UImage* Background,
 		UImage* Frame,
 		UImage* Banner,
-		UImage* CostOrb)
+		UImage* CostOrb,
+		UImage* SelectionGlow)
 	{
 		Img_CardBackground = Background;
 		Img_CardFrame = Frame;
 		Img_CardBanner = Banner;
 		Img_CostOrb = CostOrb;
+		Img_SelectionGlow = SelectionGlow;
 	}
 
 	void SetStyleSetForTesting(UCardFaceStyleSet* StyleSet)

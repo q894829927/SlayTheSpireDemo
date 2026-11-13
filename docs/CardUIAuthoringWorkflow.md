@@ -42,6 +42,17 @@ UI 按元数据选资源，不按卡名、资产文件夹或 Effect 类型猜牌
 采用现有 `512` 图集资源。每层配置包含贴图、位置和尺寸：纹理设计空间为 **300×420**，外部卡面 **150×210**，由现有 ScaleBox 缩放。标题、费用、类型、描述和插画的布局继续由 Widget Designer 管理。
 新增稀有度资源时复用同牌型已确认的位置与尺寸，并观察实际卡框贴合情况；不能只填贴图而留下零尺寸。费用球、标题栏的负坐标是现有合法布局。
 
+## 选中高亮
+
+生产 Native 卡面通过 `Img_SelectionGlow` 在背景后显示常亮青蓝色轮廓。普通选牌、攻击瞄准、持牌拖动及待确认的多选卡牌共用这一显示入口，由现有选中状态驱动；鼠标悬停沿用抬升和放大。
+
+- `DA_CardFaceStyleSet` 的 `AttackSelectionGlow`、`SkillSelectionGlow`、`PowerSelectionGlow` 分别使用已有 `bg_attack_silhouette`、`bg_skill_silhouette`、`bg_power_silhouette` 贴图；沿用每层贴图、位置和尺寸配置。
+- 三种牌型及各稀有度统一使用 `SelectionGlowColor`；稀有度仍由卡框和标题栏表达。
+- 光边跟随卡牌移动和缩放，不参与鼠标命中。取消、切换或成功提交后随选中状态清除；待确认多选中的每张牌独立显示，确认后清除。
+- 新卡复用此配置。修改共享高亮时，检查三种牌型×三档稀有度的贴合与裁切，并覆盖普通选择、取消、切换、多选和出牌后的清理。
+
+轮廓画法参考本机《杀戮尖塔》一代的 `AbstractCard.renderMainBorder` 与 `CardGlowBorder`；本项目使用选中状态控制显示。自动验证归入 `SlayTheSpireDemo.CFV.ProductionStyleMatrix`、`SelectionFeedback` 和 `StyleSetValidation`，实际输入与画面使用生产地图 MCP PIE 检查。
+
 ## 卡名字体与颜色
 
 `WBP_BattleCard_Native.Txt_CardName` 统一使用下列配置，三种牌型、三档稀有度和升级名称共用：

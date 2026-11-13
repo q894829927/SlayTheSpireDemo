@@ -94,6 +94,18 @@ struct SLAYTHESPIREDEMO_API FCardFaceStyleConfig
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Card Face")
 	FCardRarityVisualStyle RareStyle;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Card Face|Selection")
+	FCardFaceTextureRegion AttackSelectionGlow;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Card Face|Selection")
+	FCardFaceTextureRegion SkillSelectionGlow;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Card Face|Selection")
+	FCardFaceTextureRegion PowerSelectionGlow;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Card Face|Selection")
+	FLinearColor SelectionGlowColor = FLinearColor::FromSRGBColor(FColor(51, 230, 255));
 };
 
 /** Narrow authored presentation DataAsset. It is not Gameplay state or a registry. */
@@ -127,6 +139,7 @@ struct SLAYTHESPIREDEMO_API FResolvedCardFaceStyle
 	FCardFaceTextureRegion FrameRegion;
 	FCardFaceTextureRegion BannerRegion;
 	FCardFaceTextureRegion CostOrbRegion;
+	FCardFaceTextureRegion SelectionGlowRegion;
 };
 
 /** Pure Presentation resolver. No Widget, Gameplay, asset loading or TMap iteration fallback. */

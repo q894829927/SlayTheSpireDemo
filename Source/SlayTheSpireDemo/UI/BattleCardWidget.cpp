@@ -176,6 +176,7 @@ FReply UBattleCardWidget::NativeOnPreviewMouseButtonDown(const FGeometry& Geomet
 
 void UBattleCardWidget::SetCardView(const FBattleHUDCardView& View)
 {
+	if (CurrentCardView.RuntimeId != View.RuntimeId) SetSelectionHighlighted(false);
 	CurrentCardView = View;
 	bImmediatePreviewApplied = false;
 	ImmediatePreviewTone = 0;
@@ -234,12 +235,23 @@ void UBattleCardWidget::ClearImmediatePreview()
 	}
 }
 
+void UBattleCardWidget::SetSelectionHighlighted(bool bSelected)
+{
+	bSelectionHighlighted = bSelected;
+	if (Img_SelectionGlow)
+	{
+		Img_SelectionGlow->SetVisibility(bSelected && Img_SelectionGlow->GetBrush().GetResourceObject()
+			? ESlateVisibility::HitTestInvisible : ESlateVisibility::Hidden);
+	}
+}
+
 void UBattleCardWidget::SetPendingSelectionPresentation(
 	bool bSelectionActive,
 	bool bCandidate,
 	bool bSelected
 )
 {
+	SetSelectionHighlighted(bSelectionActive && bCandidate && bSelected);
 	if (!bSelectionActive)
 	{
 		SetRenderOpacity(1.0f);
@@ -325,6 +337,9 @@ void UBattleCardWidget::RefreshVisualStyle()
 	ApplyTextureRegion(Img_CardFrame, Resolved.FrameRegion);
 	ApplyTextureRegion(Img_CardBanner, Resolved.BannerRegion);
 	ApplyTextureRegion(Img_CostOrb, Resolved.CostOrbRegion);
+	ApplyTextureRegion(Img_SelectionGlow, Resolved.SelectionGlowRegion);
+	if (Img_SelectionGlow) Img_SelectionGlow->SetColorAndOpacity(CardFaceStyleSet->Config.SelectionGlowColor);
+	SetSelectionHighlighted(bSelectionHighlighted);
 }
 
 void UBattleCardWidget::ClearDecorativeVisualStyle()
@@ -333,6 +348,7 @@ void UBattleCardWidget::ClearDecorativeVisualStyle()
 	ClearImage(Img_CardFrame, true);
 	ClearImage(Img_CardBanner, true);
 	ClearImage(Img_CostOrb, true);
+	ClearImage(Img_SelectionGlow, true);
 }
 
 void UBattleCardWidget::HandleCardClicked()

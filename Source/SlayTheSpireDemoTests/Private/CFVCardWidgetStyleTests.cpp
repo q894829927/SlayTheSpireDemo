@@ -27,6 +27,7 @@ namespace CFVCardWidgetStyle
 		TObjectPtr<UImage> Frame;
 		TObjectPtr<UImage> Banner;
 		TObjectPtr<UImage> CostOrb;
+		TObjectPtr<UImage> SelectionGlow;
 	};
 
 	UTexture2D* MakeTexture()
@@ -84,6 +85,8 @@ namespace CFVCardWidgetStyle
 		Surface.Frame = NewObject<UImage>(Surface.Card);
 		Surface.Banner = NewObject<UImage>(Surface.Card);
 		Surface.CostOrb = NewObject<UImage>(Surface.Card);
+		Surface.SelectionGlow = NewObject<UImage>(Surface.Card);
+		TextureCanvas->AddChildToCanvas(Surface.SelectionGlow);
 		TextureCanvas->AddChildToCanvas(Surface.Background);
 		TextureCanvas->AddChildToCanvas(Surface.Frame);
 		TextureCanvas->AddChildToCanvas(Surface.Banner);
@@ -93,7 +96,8 @@ namespace CFVCardWidgetStyle
 			Surface.Background,
 			Surface.Frame,
 			Surface.Banner,
-			Surface.CostOrb);
+			Surface.CostOrb,
+			Surface.SelectionGlow);
 		return Surface;
 	}
 
@@ -320,9 +324,49 @@ bool FCFVProductionStyleMatrixTest::RunTest(const FString& Parameters)
 				TestEqual(Label + TEXT(" 类型文字"), Probe.Type->GetText().ToString(), FString(Type.Label));
 				TestEqual(Label + TEXT(" 升级名称"), Probe.Name->GetText().ToString(), FString(bUpgraded ? TEXT("Probe+") : TEXT("Probe")));
 				TestEqual(Label + TEXT(" 卡框可见"), Probe.Frame->GetVisibility(), ESlateVisibility::HitTestInvisible);
+				TestEqual(Label + TEXT(" 高亮轮廓按牌型选择"), GetNameSafe(GetImageResource(Probe.SelectionGlow)), FString::Printf(TEXT("bg_%s_silhouette"), Type.Resource));
+				TestEqual(Label + TEXT(" 未选中时隐藏光边"), Probe.SelectionGlow->GetVisibility(), ESlateVisibility::Hidden);
+				Probe.Card->SetSelectionHighlighted(true);
+				TestEqual(Label + TEXT(" 选中光边可见且不拦截输入"), Probe.SelectionGlow->GetVisibility(), ESlateVisibility::HitTestInvisible);
+				TestEqual(Label + TEXT(" 高亮颜色统一"), Probe.SelectionGlow->GetColorAndOpacity(), StyleSet->Config.SelectionGlowColor);
+				Probe.Card->RefreshForTesting();
+				TestEqual(Label + TEXT(" 同一实例刷新卡面保留选中光边"), Probe.SelectionGlow->GetVisibility(), ESlateVisibility::HitTestInvisible);
+				Probe.Card->SetSelectionHighlighted(false);
 			}
 		}
 	}
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+	FCFVSelectionFeedbackTest,
+	"SlayTheSpireDemo.CFV.SelectionFeedback",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ProductFilter)
+
+bool FCFVSelectionFeedbackTest::RunTest(const FString& Parameters)
+{
+	UCardFaceStyleSet* StyleSet = LoadObject<UCardFaceStyleSet>(nullptr,
+		TEXT("/Game/SlayTheSpireDemo/Data/Styles/DA_CardFaceStyleSet.DA_CardFaceStyleSet"));
+	if (!TestNotNull(TEXT("生产卡面样式可加载"), StyleSet)) return false;
+	FProbeSurface Probe = MakeProbe(true);
+	Probe.Card->SetStyleSetForTesting(StyleSet);
+	FBattleHUDCardView View = MakeView(ECardColor::Red, ECardType::Skill, ECardRarity::Rare, nullptr);
+	Probe.Card->SetCardView(View);
+	Probe.Card->SetPendingSelectionPresentation(true, true, true);
+	TestEqual(TEXT("待确认选择显示光边"), Probe.SelectionGlow->GetVisibility(), ESlateVisibility::HitTestInvisible);
+	Probe.Card->SetPendingSelectionPresentation(true, true, false);
+	TestEqual(TEXT("撤销单张选择清除光边"), Probe.SelectionGlow->GetVisibility(), ESlateVisibility::Hidden);
+	Probe.Card->SetPendingSelectionPresentation(true, true, true);
+	Probe.Card->SetPendingSelectionPresentation(false, false, false);
+	TestEqual(TEXT("选择提交后清除光边"), Probe.SelectionGlow->GetVisibility(), ESlateVisibility::Hidden);
+	Probe.Card->SetSelectionHighlighted(true);
+	++View.RuntimeId;
+	Probe.Card->SetCardView(View);
+	TestEqual(TEXT("复用到另一个实例不会继承高亮"), Probe.SelectionGlow->GetVisibility(), ESlateVisibility::Hidden);
+	Probe.Card->SetSelectionHighlighted(true);
+	Probe.Card->SetStyleSetForTesting(nullptr);
+	Probe.Card->RefreshForTesting();
+	TestEqual(TEXT("缺少样式时清除旧光边"), Probe.SelectionGlow->GetVisibility(), ESlateVisibility::Hidden);
 	return true;
 }
 
@@ -354,6 +398,14 @@ bool FCFVStyleSetValidationTest::RunTest(const FString& Parameters)
 		return Issue.Message.ToString().Contains(TEXT("RareStyle.AttackFrame"));
 	}));
 
+	Incomplete->Config = Production->Config;
+	Incomplete->Config.SkillSelectionGlow.Texture = nullptr;
+	FDataValidationContext MissingGlow;
+	TestEqual(TEXT("遗漏选中轮廓报错"), Incomplete->IsDataValid(MissingGlow), EDataValidationResult::Invalid);
+	TestTrue(TEXT("报错定位到技能高亮字段"), MissingGlow.GetIssues().ContainsByPredicate([](const FDataValidationContext::FIssue& Issue)
+	{
+		return Issue.Message.ToString().Contains(TEXT("SkillSelectionGlow"));
+	}));
 	Incomplete->Config = Production->Config;
 	Incomplete->Config.RareStyle.PowerFrame.Placement.Size.X = 0.0;
 	FDataValidationContext ZeroSize;

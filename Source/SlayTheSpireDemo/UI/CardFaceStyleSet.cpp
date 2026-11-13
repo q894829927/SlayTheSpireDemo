@@ -45,6 +45,9 @@ EDataValidationResult UCardFaceStyleSet::IsDataValid(FDataValidationContext& Con
 	ValidateRarity(Config.CommonStyle, TEXT("CommonStyle"));
 	ValidateRarity(Config.UncommonStyle, TEXT("UncommonStyle"));
 	ValidateRarity(Config.RareStyle, TEXT("RareStyle"));
+	ValidateRegion(Config.AttackSelectionGlow, TEXT("AttackSelectionGlow"));
+	ValidateRegion(Config.SkillSelectionGlow, TEXT("SkillSelectionGlow"));
+	ValidateRegion(Config.PowerSelectionGlow, TEXT("PowerSelectionGlow"));
 	return bValid ? EDataValidationResult::Valid : EDataValidationResult::Invalid;
 }
 #endif
@@ -127,6 +130,18 @@ FResolvedCardFaceStyle ResolveCardFaceStyle(
 {
 	FResolvedCardFaceStyle Resolved;
 	Resolved.VisualShape = ResolveVisualShape(CardType);
+	switch (Resolved.VisualShape)
+	{
+	case ECardFaceVisualShape::Attack:
+		Resolved.SelectionGlowRegion = Config.AttackSelectionGlow;
+		break;
+	case ECardFaceVisualShape::Power:
+		Resolved.SelectionGlowRegion = Config.PowerSelectionGlow;
+		break;
+	case ECardFaceVisualShape::Skill:
+		Resolved.SelectionGlowRegion = Config.SkillSelectionGlow;
+		break;
+	}
 
 	if (const FCardColorVisualStyle* ColorStyle = Config.ColorStyles.Find(CardColor))
 	{

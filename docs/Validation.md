@@ -1,5 +1,17 @@
 # Validation
 
+## 2026-11-13 选中卡牌高亮
+
+**COMPLETE／VALIDATED**。基线 `main@087239f` 加本批 Native 卡牌代码、StyleSet 和卡面资产。攻击、技能、能力分别使用已有轮廓贴图；普通选牌、瞄准、拖动和待确认多选共用青蓝色光边，取消、切换或提交后清除。配置与后续制作要求见[卡牌 UI 工作流](CardUIAuthoringWorkflow.md#选中高亮)。
+
+- UE 5.8 工程生成、`Development Editor | Win64` 构建通过，构建 **382.43 s**。MCP Automation **19／19 通过**：`SlayTheSpireDemo.CFV` 6 项、`SlayTheSpireDemo.HandInteraction` 13 项；覆盖三种牌型×三档稀有度×基础／升级、选择反馈清理和现有输入流程。[自动化结果](references/card-selection-highlight/automation.json)保留一条 RHI 虚拟资源预算警告，无测试错误。
+- `WBP_BattleCard_Native` 编译、两项资产保存及包重载通过；卡面和 `DA_CardFaceStyleSet` 验证均为 **VALID，0 错误／警告**。
+- MCP 在生产地图 `/Game/SlayTheSpireDemo/Maps/L_Battle_RuinedCitadel` 的 Native 浮动 PIE 中逐一选择九种基础样式，检查轮廓贴合及取消、切换清理。实际点击目标打出攻击牌，再拖动技能牌出牌；最终敌人 144／150、玩家 5 格挡、能量 28，`Idle` 且输入解锁。
+- 临时双选消耗牌中，两张候选牌各自高亮；撤销一张后另一张保持，重新选满后点击确认。实际消耗 2 张，光边及选择区清除，恢复 `Idle`、输入解锁。
+
+生产画面：[攻击](references/card-selection-highlight/Attack-Common.png)、[技能](references/card-selection-highlight/Skill-Common.png)、[能力](references/card-selection-highlight/Power-Common.png)、[同时选择两张](references/card-selection-highlight/Multi-Two-Selected.png)、[确认后恢复](references/card-selection-highlight/Multi-Complete.png)。完整窗口截图、构建日志、资产验证及状态读回位于 `Saved/CardSelectionHighlight/`。
+临时测试定义未保存，原地图测试配置已逐项恢复，PIE 已停止，编辑器保持打开；无剩余人工待办。本批独立本地提交，不 push。
+
 ## 2026-11-13 统一卡名描边与阴影
 
 **COMPLETE／VALIDATED**。基线 `main@d71502d` 加本批 Native 卡面资产。修正用户指出的亮蓝标题栏白字难辨问题：卡名统一使用**宽度 1 的深灰 `#595959` 描边**，黑色阴影不透明度 **25%**、偏移 **`(1, 1)`**；10.5 字号、字体及普通／升级名称颜色保持。
