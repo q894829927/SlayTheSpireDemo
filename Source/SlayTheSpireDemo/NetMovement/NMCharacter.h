@@ -23,5 +23,9 @@ protected:
 private:
 	void Move(const FInputActionValue& Value);
 	void Look(const FInputActionValue& Value);
+	void SprintPressed();
+	void SprintReleased();
+	void SlidePressed();
+	void SlideReleased();
 	UPROPERTY(Transient) TObjectPtr<UInputMappingContext> Mapping;
 };

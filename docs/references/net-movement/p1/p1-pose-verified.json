@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "copies": [
+    {
+      "role": "<NetRole.ROLE_SIMULATED_PROXY: 1>",
+      "crouched": true,
+      "anim_crouched": true,
+      "head_z": 78.41441658918924,
+      "left_foot_z": 17.458735598240924,
+      "right_foot_z": 19.868863929124032
+    },
+    {
+      "role": "<NetRole.ROLE_AUTONOMOUS_PROXY: 2>",
+      "crouched": true,
+      "anim_crouched": true,
+      "head_z": 78.41441658918924,
+      "left_foot_z": 17.458735598240924,
+      "right_foot_z": 19.868863929124032
+    },
+    {
+      "role": "<NetRole.ROLE_AUTHORITY: 3>",
+      "crouched": true,
+      "anim_crouched": true,
+      "head_z": 78.41441658918924,
+      "left_foot_z": 17.458735598240924,
+      "right_foot_z": 19.868863929124032
+    }
+  ]
+}

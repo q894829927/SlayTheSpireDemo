@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "version": "77e53a7f + P1 工作区",
+  "saved_move_evidence": "首次运行通过；两行物理入口修复不影响 SavedMove 实现",
+  "tests": [
+    {
+      "name": "SlayTheSpireDemo.NetMovement.SavedMoveIntentReplay",
+      "state": "Success",
+      "duration": 0.03317370265722275,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.NetMovement.SlideCollisionAndFalling",
+      "state": "Success",
+      "duration": 0.08455559611320496,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.NetMovement.SprintSlideAndLowCeiling",
+      "state": "Success",
+      "duration": 0.18949079513549805,
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "asset": "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/Unarmed/ABP_Unarmed.ABP_Unarmed",
+  "pose_clip": "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/AS_NMSlidePose.AS_NMSlidePose",
+  "pose_time": 0.1,
+  "scope": "Dash 起跳前的低姿态，独立副本锁定根位置；蒙太奇位于其后，拥有全身覆盖优先级"
+}

@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "problems": 0,
+  "details": "<Struct 'ValidateAssetsResults' (0x0000022ED3493FE0) {num_requested: 2, num_external_objects: 0, num_checked: 2, num_valid: 2, num_invalid: 0, num_skipped: 0, num_warnings: 0, num_unable_to_validate: 0, asset_limit_reached: False, validator_statistics: ((\"/Script/DataValidation.DirtyFilesChangelistValidator\", (TotalDurationSeconds=0.000006)),(\"/Script/DataValidation.EditorValidator_ActionUtility\", (TotalDurationSeconds=0.000004)),(\"/Script/DataValidation.EditorValidator_Localization\", (AssetsValidated=2,TotalDurationSeconds=0.000014)),(\"/Script/DataValidation.EditorValidator_Material\", (TotalDurationSeconds=0.000001)),(\"/Script/DataValidation.PackageFileValidator\", (AssetsValidated=2,TotalDurationSeconds=0.000566)),(\"/Script/DataValidation.WorldPartitionChangelistValidator\", (TotalDurationSeconds=0.000004)),(\"/Script/InputBlueprintNodes.EnhancedInputUserWidgetValidator\", (TotalDurationSeconds=0.000003)),(\"/Script/MutableValidation.AssetValidator_CustomizableObjects\", (TotalDurationSeconds=0.000002)),(\"/Script/MutableValidation.AssetValidator_ReferencedCustomizableObjects\", (TotalDurationSeconds=0.000001)),(\"/Script/AssetReferenceRestrictions.AssetValidator_AssetReferenceRestrictions\", (AssetsValidated=2,TotalDurationSeconds=0.000191)),(\"/Script/AssetReferenceRestrictions.EditorValidator_PluginAssetReferences\", (TotalDurationSeconds=0.000001)),(\"/Script/GameFeaturesEditor.IllegalPluginDependenciesValidator\", (TotalDurationSeconds=0.000002))), assets_details: ()}>",
+  "assets": [
+    "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/AS_NMSlidePose",
+    "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/Unarmed/ABP_Unarmed"
+  ]
+}

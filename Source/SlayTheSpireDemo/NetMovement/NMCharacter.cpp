@@ -1,4 +1,5 @@
 #include "NMCharacter.h"
+#include "NMCharacterMovementComponent.h"
 #include "Animation/AnimInstance.h"
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -15,7 +16,8 @@
 #include "InputMappingContext.h"
 #include "InputModifiers.h"
 
-ANMCharacter::ANMCharacter(const FObjectInitializer& ObjectInitializer) : Super(ObjectInitializer)
+ANMCharacter::ANMCharacter(const FObjectInitializer& ObjectInitializer)
+	: Super(ObjectInitializer.SetDefaultSubobjectClass<UNMCharacterMovementComponent>(ACharacter::CharacterMovementComponentName))
 {
 	bReplicates = true;
 	SetNetUpdateFrequency(60);
@@ -69,10 +71,21 @@ void ANMCharacter::SetupPlayerInputComponent(UInputComponent* Input)
 	Mapping->MapKey(LookAction, EKeys::Mouse2D);
 	UInputAction* JumpAction = Action(TEXT("IA_Jump"), EInputActionValueType::Boolean);
 	Mapping->MapKey(JumpAction, EKeys::SpaceBar);
+	UInputAction* SprintAction = Action(TEXT("IA_Sprint"), EInputActionValueType::Boolean);
+	Mapping->MapKey(SprintAction, EKeys::LeftShift);
+	UInputAction* SlideAction = Action(TEXT("IA_Slide"), EInputActionValueType::Boolean);
+	Mapping->MapKey(SlideAction, EKeys::LeftControl);
 	EIC->BindAction(MoveAction, ETriggerEvent::Triggered, this, &ThisClass::Move);
 	EIC->BindAction(LookAction, ETriggerEvent::Triggered, this, &ThisClass::Look);
 	EIC->BindAction(JumpAction, ETriggerEvent::Started, this, &ACharacter::Jump);
 	EIC->BindAction(JumpAction, ETriggerEvent::Completed, this, &ACharacter::StopJumping);
+	EIC->BindAction(SprintAction, ETriggerEvent::Started, this, &ThisClass::SprintPressed);
+	EIC->BindAction(SlideAction, ETriggerEvent::Started, this, &ThisClass::SlidePressed);
+	for (ETriggerEvent Event : {ETriggerEvent::Completed, ETriggerEvent::Canceled})
+	{
+		EIC->BindAction(SprintAction, Event, this, &ThisClass::SprintReleased);
+		EIC->BindAction(SlideAction, Event, this, &ThisClass::SlideReleased);
+	}
 	APlayerController* PC = CastChecked<APlayerController>(GetController());
 	PC->GetLocalPlayer()->GetSubsystem<UEnhancedInputLocalPlayerSubsystem>()->AddMappingContext(Mapping, 0);
 	PC->bShowMouseCursor = false;
@@ -109,3 +122,8 @@ void ANMCharacter::Look(const FInputActionValue& Value)
 	AddControllerYawInput(Axis.X * .12f);
 	AddControllerPitchInput(-Axis.Y * .12f);
 }
+
+void ANMCharacter::SprintPressed() { CastChecked<UNMCharacterMovementComponent>(GetCharacterMovement())->SetSprintIntent(true); }
+void ANMCharacter::SprintReleased() { CastChecked<UNMCharacterMovementComponent>(GetCharacterMovement())->SetSprintIntent(false); }
+void ANMCharacter::SlidePressed() { CastChecked<UNMCharacterMovementComponent>(GetCharacterMovement())->SetSlideIntent(true); }
+void ANMCharacter::SlideReleased() { CastChecked<UNMCharacterMovementComponent>(GetCharacterMovement())->SetSlideIntent(false); }
