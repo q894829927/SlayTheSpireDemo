@@ -27,7 +27,7 @@
 | --- | --- | --- | --- |
 | P0 | 专属角色／地图／输入／AnimBP／HUD，素材核查 | Listen Server + Client，Dedicated Server + 两客户端；根运动及骨骼更新探针；地图保存重载 | COMPLETE／VALIDATED |
 | P1 | 冲刺、滑铲、SavedMove、状态恢复 | 聚焦 Automation；平地、坡面、墙、低顶、落差；实际网络预测及校正后恢复 | COMPLETE／VALIDATED |
-| P2 | 服务端权威 Root Motion 攻击、命中、取消和中断 | 两种拓扑下三端动作与位移；攻击输入约束；一次攻击一次命中；结束／取消／受击／落地恢复 | 待实施 |
+| P2 | 服务端权威 Root Motion 攻击、命中、取消和中断 | 两种拓扑下动作与位移同步；攻击输入约束；一次攻击一次命中；结束／取消／受击／落地恢复 | COMPLETE／VALIDATED |
 | P3 | 网络回归、调试数据、Insights、录像和使用说明 | 下列网络条件及实际 RTT；校正统计；可回放证据和问题归因 | 待实施 |
 
 每批执行项目要求的工程生成、Editor 构建和必要聚焦测试，取得实际地图证据后更新本文并单独本地提交。有效证据复用，不 push。
@@ -71,3 +71,15 @@ P0 未增加 Automation：本批门槛为实际资源装配、原生移动通道
 - [动画编译](references/net-movement/p1/p1-animation.json)、[两个变更资产验证](references/net-movement/p1/p1-assets.json)通过。[三端姿态读数](references/net-movement/p1/p1-pose-verified.json)一致，头部离地约 78 cm；[拥有者画面](references/net-movement/p1/p1-fixed-pose_0.png)、[远端画面](references/net-movement/p1/p1-remote-pose_0.png)已观察。滑铲使用锁根的低姿态副本，动画不额外推动胶囊。
 
 本批修复两处实际问题：UE 的 IsWalking 会经虚函数把自定义贴地模式视作行走，改用明确的 MOVE_Walking 判断，避免滑铲重复加速；最初复用的 Dash 中段带有腾空与根偏移，改为独立锁根副本的起跳前姿态。移动预测和素材检查完成后，下一批实现服务端权威攻击。
+
+### P2（2026-11-16）
+
+验证版本：`f474c3fa` 加本批 CombatComponent、移动约束、输入、HUD 和测试。攻击通过所属角色的可靠 Server RPC 请求；服务端拒绝重复、空中和低顶无法站起的攻击。复制动作序号、开始时间、活动状态及结束原因，副本按服务端时钟启动 Montage。命中窗口为动作 1.00–1.45 秒，服务端在当帧骨骼刷新后对右手做半径 35 cm 的 Sweep，按目标与本次序号去重，每次扣 10 点生命值并施加离地反应。训练场生命值最低为 0，角色仍可继续练习。
+
+- [工程生成](references/net-movement/p2/p2-projectfiles-final.txt)与 [Editor 构建](references/net-movement/p2/p2-build-final.txt)通过，最终增量构建 10.36 秒。
+- [3 项聚焦 Automation](references/net-movement/p2/automation.json)通过：移动历史重放不覆盖战斗限制；滑铲转攻击、根运动期间移动／跳跃限制、正常结束和空中取消；低顶拒绝；实际手部 Sweep 伤害去重、打断、击飞及落地。新增无控制器目标在测试夹具中显式初始化 Walking 后通过。
+- [Dedicated Server + 两客户端](references/net-movement/p2/p2-dedicated.json)与 [Listen Server + Client](references/net-movement/p2/p2-listen.json)各 32 项通过，覆盖完整攻击、滑铲转攻击、蓄力取消、互相攻击导致的受击中断、平台边缘取消。双方最后静止样本也核对了各副本位置收敛。
+- [实际动作录像](references/net-movement/p2/p2-final-video.mp4)覆盖上述操作；[采集参数](references/net-movement/p2/p2-final-video.capture.json)记录原生 UE MCP Slate 画面约 7.9 fps，按真实采集时间编码。已观察蓄力、出拳突进、命中离地、取消和恢复；[突进帧](references/net-movement/p2/attack.png)、[命中帧](references/net-movement/p2/hit.png)。
+- 自动回归期间临时移除实体按键映射，仍由 Enhanced Input 注入动作，结束后恢复，避免当前窗口的额外按键干扰。播放设置和编辑器节流已恢复。
+
+普通结束和所有中断路径均释放移动限制；解除限制不主动写入 Walking，受击和落差形成的 Falling 由原生移动处理。攻击阶段保留最新 Sprint／Slide 输入意图，Root Motion 负责攻击位移。下一批完成分档延迟／丢包回归与实际 Insights 分析。

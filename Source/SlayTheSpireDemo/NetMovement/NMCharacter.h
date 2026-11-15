@@ -7,6 +7,7 @@
 class UCameraComponent;
 class UInputMappingContext;
 class USpringArmComponent;
+class UNMCombatComponent;
 struct FInputActionValue;
 
 UCLASS()
@@ -17,7 +18,9 @@ public:
 	ANMCharacter(const FObjectInitializer& ObjectInitializer = FObjectInitializer::Get());
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="NetMovement") TObjectPtr<USpringArmComponent> CameraBoom;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="NetMovement") TObjectPtr<UCameraComponent> Camera;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="NetMovement") TObjectPtr<UNMCombatComponent> Combat;
 protected:
+	virtual bool CanJumpInternal_Implementation() const override;
 	virtual void SetupPlayerInputComponent(UInputComponent* Input) override;
 	virtual void EndPlay(const EEndPlayReason::Type Reason) override;
 private:
@@ -27,5 +30,7 @@ private:
 	void SprintReleased();
 	void SlidePressed();
 	void SlideReleased();
+	void AttackPressed();
+	void CancelPressed();
 	UPROPERTY(Transient) TObjectPtr<UInputMappingContext> Mapping;
 };

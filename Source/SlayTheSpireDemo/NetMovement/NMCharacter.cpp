@@ -1,5 +1,6 @@
 #include "NMCharacter.h"
 #include "NMCharacterMovementComponent.h"
+#include "NMCombatComponent.h"
 #include "Animation/AnimInstance.h"
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -44,6 +45,7 @@ ANMCharacter::ANMCharacter(const FObjectInitializer& ObjectInitializer)
 	Camera = CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));
 	Camera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
 	Camera->FieldOfView = 85;
+	Combat = CreateDefaultSubobject<UNMCombatComponent>(TEXT("Combat"));
 }
 
 void ANMCharacter::SetupPlayerInputComponent(UInputComponent* Input)
@@ -75,12 +77,18 @@ void ANMCharacter::SetupPlayerInputComponent(UInputComponent* Input)
 	Mapping->MapKey(SprintAction, EKeys::LeftShift);
 	UInputAction* SlideAction = Action(TEXT("IA_Slide"), EInputActionValueType::Boolean);
 	Mapping->MapKey(SlideAction, EKeys::LeftControl);
+	UInputAction* AttackAction = Action(TEXT("IA_Attack"), EInputActionValueType::Boolean);
+	Mapping->MapKey(AttackAction, EKeys::LeftMouseButton);
+	UInputAction* CancelAction = Action(TEXT("IA_Cancel"), EInputActionValueType::Boolean);
+	Mapping->MapKey(CancelAction, EKeys::RightMouseButton);
 	EIC->BindAction(MoveAction, ETriggerEvent::Triggered, this, &ThisClass::Move);
 	EIC->BindAction(LookAction, ETriggerEvent::Triggered, this, &ThisClass::Look);
 	EIC->BindAction(JumpAction, ETriggerEvent::Started, this, &ACharacter::Jump);
 	EIC->BindAction(JumpAction, ETriggerEvent::Completed, this, &ACharacter::StopJumping);
 	EIC->BindAction(SprintAction, ETriggerEvent::Started, this, &ThisClass::SprintPressed);
 	EIC->BindAction(SlideAction, ETriggerEvent::Started, this, &ThisClass::SlidePressed);
+	EIC->BindAction(AttackAction, ETriggerEvent::Started, this, &ThisClass::AttackPressed);
+	EIC->BindAction(CancelAction, ETriggerEvent::Started, this, &ThisClass::CancelPressed);
 	for (ETriggerEvent Event : {ETriggerEvent::Completed, ETriggerEvent::Canceled})
 	{
 		EIC->BindAction(SprintAction, Event, this, &ThisClass::SprintReleased);
@@ -127,3 +135,11 @@ void ANMCharacter::SprintPressed() { CastChecked<UNMCharacterMovementComponent>(
 void ANMCharacter::SprintReleased() { CastChecked<UNMCharacterMovementComponent>(GetCharacterMovement())->SetSprintIntent(false); }
 void ANMCharacter::SlidePressed() { CastChecked<UNMCharacterMovementComponent>(GetCharacterMovement())->SetSlideIntent(true); }
 void ANMCharacter::SlideReleased() { CastChecked<UNMCharacterMovementComponent>(GetCharacterMovement())->SetSlideIntent(false); }
+
+bool ANMCharacter::CanJumpInternal_Implementation() const
+{
+	return !Combat->IsAttacking() && Super::CanJumpInternal_Implementation();
+}
+
+void ANMCharacter::AttackPressed() { Combat->RequestAttack(); }
+void ANMCharacter::CancelPressed() { Combat->RequestCancel(); }

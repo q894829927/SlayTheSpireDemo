@@ -1,6 +1,6 @@
 # Development Phases
 
-2026-11-16 **多人移动实验场 P0–P1 COMPLETE／VALIDATED**：独立双人训练场、冲刺、Custom Slide、SavedMove 和校正后恢复已实现。规定生成／构建、3 项聚焦 Automation、真实专用服务器双客户端无附加延迟／200 ms RTT 各 38 项检查、三端低姿态通过。P0 的 Listen 与 Dedicated 根运动支撑证据保持有效。用户已授权 P0–P3；下一批为服务端权威近战，随后完成网络回归与 Insights。见 [专项方案与证据](NetMovementDemo.md)。
+2026-11-16 **多人移动实验场 P0–P2 COMPLETE／VALIDATED**：独立双人训练场、冲刺／滑铲预测、服务端权威 Root Motion 攻击、手部 Sweep 命中去重、取消／受击恢复已实现。P2 构建、3 项聚焦 Automation、Listen 与 Dedicated 各 32 项检查、实际动作录像通过。既有 P0／P1 证据保持有效；用户授权的 P3 延迟／丢包矩阵与 Insights 分析待完成。见 [专项方案与证据](NetMovementDemo.md)。
 
 2026-11-14 **独立 FPS 首个可玩关卡 COMPLETE／VALIDATED**：新增 `L_FPS_CombatLab`，使用 Epic 现成 Manny、步枪与动作，跑通第一人称移动、跳跃、持枪、瞄准、连射和换弹。专属 C++ Gameplay、GameMode、输入与 HUD；构建、2 项 Automation、47 个资产验证、真实 MCP PIE 12 项检查及换弹录像通过。打开方式、素材边界和证据见 [FPS 首版](FPSFirstPlayable.md)。本批独立本地提交，不 push。
 

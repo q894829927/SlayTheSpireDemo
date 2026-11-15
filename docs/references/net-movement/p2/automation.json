@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "version": "f474c3fa + P2 工作区",
+  "saved_move_evidence": "首次运行通过；后续仅调整 HUD 和其他测试的夹具／断言",
+  "tests": [
+    {
+      "name": "SlayTheSpireDemo.NetMovement.SavedMoveIntentReplay",
+      "state": "Success",
+      "duration": 0.02859409898519516,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.NetMovement.CombatLifecycle",
+      "state": "Success",
+      "duration": 0.09782689809799194,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.NetMovement.ServerHitAndInterrupt",
+      "state": "Success",
+      "duration": 0.08965280652046204,
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}

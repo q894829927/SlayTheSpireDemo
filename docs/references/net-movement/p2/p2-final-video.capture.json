@@ -1,0 +1,7 @@
+{
+  "frames": 270,
+  "seconds": 33.9485906000009,
+  "actual_capture_fps": 7.923745735706415,
+  "source": "UE MCP Slate Screenshot；按实际采集时间编码，重复帧填充到 30fps，不生成中间动作",
+  "window": "window \"SlayTheSpireDemo Preview [NetMode: Client 1]  (64-bit/PC D3D SM6)\" [pos=0,0 size=646,520] [ref=w5]"
+}
