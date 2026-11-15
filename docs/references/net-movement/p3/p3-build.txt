@@ -1,0 +1,185 @@
+Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" SlayTheSpireDemoEditor Win64 Development -Project=E:\UE_DEMO\SlayTheSpireDemo\SlayTheSpireDemo.uproject -WaitMutex -FromMsBuild -2022 -architecture=x64
+Deprecated setting found in "C:\Users\zhang\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml":
+The setting "bAllowUBALocalExecutor" is deprecated. Support for this setting will be removed in a future version of Unreal Engine.
+Log file: C:\Users\zhang\AppData\Local\UnrealBuildTool\Log.txt
+Deprecated setting found in "C:\Users\zhang\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml":
+The setting "bAllowUBALocalExecutor" is deprecated. Support for this setting will be removed in a future version of Unreal Engine.
+Determining max actions to execute in parallel (24 physical cores, 32 logical cores)
+  Executing up to 24 processes, one per physical core
+  Requested 1.5 GB memory per action, 31.63 GB available: limiting max parallel actions to 21
+Using 'git status' to determine working set for adaptive non-unity build (E:\UE_DEMO\SlayTheSpireDemo).
+UbaSessionServer - Disable remote execution (remote sessions will finish current processes)
+Invalidating makefile for SlayTheSpireDemoEditor (source file added)
+UHT compiled-in object format Default
+Building SlayTheSpireDemoEditor...
+===== Toolchain Information =====
+Using ISPC compiler (E:\Unreal engine\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2)
+Using Visual Studio 2022 14.44.35222 toolchain (E:\VS2022\VC\Tools\MSVC\14.44.35207) and Windows 10.0.22621.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Adaptive Build] Excluded from SlayTheSpireDemoTests unity file: NMTraceReportCommandlet.cpp
+===== End Toolchain Information =====
+Using Unreal Build Accelerator local executor to run 148 action(s)
+  CPU 24 physical cores, 32 logical cores
+  Memory 31.63 GB physical, 37.43 GB/51.63 GB committed
+  UBA Storage capacity 40 GB
+[1/148] Compile [x64] AbilityDescriptionTests.cpp [NoUba]
+[2/148] Compile [x64] Module.SlayTheSpireDemo.3.cpp [NoUba]
+[3/148] Link [x64] UnrealEditor-SlayTheSpireDemo.lib [NoUba]
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ E:/UE_DEMO/SlayTheSpireDemo/Intermediate/Build/Win64/x64/UnrealEditor/Development/SlayTheSpireDemo/UnrealEditor-SlayTheSpireDemo.lib ﾺￍﾶￔￏ￳ E:/UE_DEMO/SlayTheSpireDemo/Intermediate/Build/Win64/x64/UnrealEditor/Development/SlayTheSpireDemo/UnrealEditor-SlayTheSpireDemo.exp
+[4/148] Link [x64] UnrealEditor-SlayTheSpireDemo.dll [NoUba]
+[5/148] Compile [x64] AutomaticCardDescriptionTests.cpp [NoUba]
+[6/148] Compile [x64] CFVCardMetadataContractTests.cpp [NoUba]
+[7/148] Compile [x64] CFVVisualResolverTests.cpp [NoUba]
+[8/148] Compile [x64] CFVCardWidgetStyleTests.cpp [NoUba]
+[9/148] Compile [x64] CardEffectBuildFailureTests.cpp [NoUba]
+[10/148] Compile [x64] CardExpansionWave1AExhaustFactTests.cpp [NoUba]
+[11/148] Compile [x64] CardExpansionWave1AExhaustWiringTests.cpp [NoUba]
+[12/148] Compile [x64] CardExpansionWave1BTargetedExhaustTests.cpp [NoUba]
+[13/148] Compile [x64] CardExpansionWave1CC0DescriptionTests.cpp [NoUba]
+[14/148] Compile [x64] CardExpansionWave1CC0FinalCoverageTests.cpp [NoUba]
+[15/148] Compile [x64] CardExpansionWave1CC0NativeMultiSelectionTests.cpp [NoUba]
+[16/148] Compile [x64] CardExpansionWave1CC0RandomSelectionTests.cpp [NoUba]
+[17/148] Compile [x64] CardExpansionWave1CC0PresentationTests.cpp [NoUba]
+[18/148] Compile [x64] CardExpansionWave1CC0SelectExhaustTests.cpp [NoUba]
+[19/148] Compile [x64] CardExpansionWave1CC1DrawPileTopTests.cpp [NoUba]
+[20/148] Compile [x64] CardExpansionWave1CPresentationTests.cpp [NoUba]
+[21/148] Compile [x64] CardExpansionWave1CC1InteractiveBoundaryTests.cpp [NoUba]
+[22/148] Compile [x64] CardExpansionWave1CSelectExhaustTests.cpp [NoUba]
+[23/148] Compile [x64] CardExpansionWave1CTestTypes.cpp [NoUba]
+[24/148] Compile [x64] CardExpansionWave1CSelectionPrimitiveTests.cpp [NoUba]
+[25/148] Compile [x64] CardExpansionWave1DEffectReuseTests.cpp [NoUba]
+[26/148] Compile [x64] CardExpansionWave1DReactionTestTypes.cpp [NoUba]
+[27/148] Compile [x64] CardExpansionWave1DPowerContentTests.cpp [NoUba]
+[28/148] Compile [x64] CardExpansionWave1DReactionTests.cpp [NoUba]
+[29/148] Compile [x64] CardSelectionInputRoutingTests.cpp [NoUba]
+[30/148] Compile [x64] CardSelectionPresentationTests.cpp [NoUba]
+[31/148] Compile [x64] CardSelectionPresentationTestTypes.cpp [NoUba]
+[32/148] Compile [x64] CardUpgradeFoundationTests.cpp [NoUba]
+[33/148] Compile [x64] FPSRifleTests.cpp [NoUba]
+[34/148] Compile [x64] G9QueuedCardPlayTests.cpp [NoUba]
+[35/148] Compile [x64] HandFanInteractionTests.cpp [NoUba]
+[36/148] Compile [x64] G9TurnEndDiscardTests.cpp [NoUba]
+[37/148] Compile [x64] InteriorExplorationTests.cpp [NoUba]
+[38/148] Compile [x64] InteriorPortalTests.cpp [NoUba]
+[39/148] Compile [x64] MVAnimBlueprintBuilder.cpp [NoUba]
+E:\UE_DEMO\SlayTheSpireDemo\Source\SlayTheSpireDemoTests\Private\MVAnimBlueprintBuilder.cpp(506,3): warning C4996: 'GetObjectsWithOuter': GetObjectsWithOuter with a boolean bIncludeNestedObjects has been deprecated - please use the EGetObjectsFlags enum instead - Please update your code to the new API before upgrading to the next release, otherwise your project will no longer compile.
+		GetObjectsWithOuter(Sequence, Objects, true);
+		^
+[40/148] Compile [x64] MetroidvaniaMeleeTests.cpp [NoUba]
+[41/148] Compile [x64] MetroidvaniaMannyTests.cpp [NoUba]
+[42/148] Compile [x64] MetroidvaniaMovementTests.cpp [NoUba]
+[43/148] Compile [x64] Module.SlayTheSpireDemoTests.gen.cpp [NoUba]
+[44/148] Compile [x64] NMTraceReportCommandlet.cpp [NoUba]
+[45/148] Compile [x64] NativeCardDragReleaseTests.cpp [NoUba]
+[46/148] Compile [x64] NativePointerCardTests.cpp [NoUba]
+[47/148] Compile [x64] NetMovementTests.cpp [NoUba]
+[48/148] Compile [x64] PerModuleInline.gen.cpp [NoUba]
+[49/148] Compile [x64] Phase5RegressionTests.cpp [NoUba]
+[50/148] Compile [x64] Phase6AExecutionOrderTests.cpp [NoUba]
+[51/148] Compile [x64] Phase6ARegressionTests.cpp [NoUba]
+[52/148] Compile [x64] Phase6ATestTypes.cpp [NoUba]
+[53/148] Compile [x64] Phase6BRegressionTests.cpp [NoUba]
+[54/148] Compile [x64] Phase6CRegressionTests.cpp [NoUba]
+[55/148] Compile [x64] Phase6UIA0RegressionTests.cpp [NoUba]
+[56/148] Compile [x64] Phase6UIA0ReviewRegressionTests.cpp [NoUba]
+[57/148] Compile [x64] Phase6UIA0TestTypes.cpp [NoUba]
+[58/148] Compile [x64] Phase6UIA1InteractionTests.cpp [NoUba]
+[59/148] Compile [x64] Phase6UIA1TerminalTests.cpp [NoUba]
+[60/148] Compile [x64] Phase6UIA1ViewModelTests.cpp [NoUba]
+[61/148] Compile [x64] Phase6UIA2AHardeningTests.cpp [NoUba]
+[62/148] Compile [x64] Phase6UIA2AInfrastructureTests.cpp [NoUba]
+[63/148] Compile [x64] Phase6UIA2APresenterTests.cpp [NoUba]
+[64/148] Compile [x64] Phase6UIA2ATestTypes.cpp [NoUba]
+[65/148] Compile [x64] Phase6UIA2BTests.cpp [NoUba]
+[66/148] Compile [x64] Phase6UIA2CCardZoneRichContinuityTests.cpp [NoUba]
+[67/148] Compile [x64] Phase6UIA2CTests.cpp [NoUba]
+[68/148] Compile [x64] Phase6UIA2D1Tests.cpp [NoUba]
+[69/148] Compile [x64] Phase6UIA2D2Tests.cpp [NoUba]
+[70/148] Compile [x64] Phase6UIA2D3Tests.cpp [NoUba]
+[71/148] Compile [x64] Phase6UIA2D4Tests.cpp [NoUba]
+[72/148] Compile [x64] Phase6UIA2D4TimeoutTest.cpp [NoUba]
+[73/148] Compile [x64] Phase6UIA2D5CardStatusIntegrationTest.cpp [NoUba]
+[74/148] Compile [x64] Phase6UIA2D5PlaybackAssertions.cpp [NoUba]
+[75/148] Compile [x64] Phase6UIA2D5StatusLifecycleTest.cpp [NoUba]
+[76/148] Compile [x64] Phase6UIA2D5TerminalDefeatTest.cpp [NoUba]
+[77/148] Compile [x64] Phase6UIA2D5TerminalResolutionFaultTest.cpp [NoUba]
+[78/148] Compile [x64] Phase6UIA2D5TerminalVictoryTest.cpp [NoUba]
+[79/148] Compile [x64] Phase6UIA2D5TestSupport.cpp [NoUba]
+[80/148] Compile [x64] Phase6UIA2D5TestTypes.cpp [NoUba]
+[81/148] Compile [x64] Phase6UIA2D5TurnCycleOrderingTest.cpp [NoUba]
+[82/148] Compile [x64] Phase6UIA2NFastInputTests.cpp [NoUba]
+[83/148] Compile [x64] Phase6UIA2NR10TestTypes.cpp [NoUba]
+[84/148] Compile [x64] Phase6UIA2NR10Tests.cpp [NoUba]
+[85/148] Compile [x64] Phase6UIA2NR13Tests.cpp [NoUba]
+[86/148] Compile [x64] Phase6UIA2NR3ReviewTests.cpp [NoUba]
+[87/148] Compile [x64] Phase6UIA2NR3TestTypes.cpp [NoUba]
+[88/148] Compile [x64] Phase6UIA2NR4TestTypes.cpp [NoUba]
+[89/148] Compile [x64] Phase6UIA2NR5TestTypes.cpp [NoUba]
+[90/148] Compile [x64] Phase6UIA2NR4Tests.cpp [NoUba]
+[91/148] Compile [x64] Phase6UIA2NR5Tests.cpp [NoUba]
+[92/148] Compile [x64] Phase6UIA2NR6TestTypes.cpp [NoUba]
+[93/148] Compile [x64] Phase6UIA2NR6Tests.cpp [NoUba]
+[94/148] Compile [x64] Phase6UIA2NR7TestTypes.cpp [NoUba]
+[95/148] Compile [x64] Phase6UIA2NR7Tests.cpp [NoUba]
+[96/148] Compile [x64] Phase6UIA2NR8SkipCleanupTests.cpp [NoUba]
+[97/148] Compile [x64] Phase6UIA2NR8TestTypes.cpp [NoUba]
+[98/148] Compile [x64] Phase6UIA2NR8Tests.cpp [NoUba]
+[99/148] Compile [x64] Phase6UIA2NR9TestTypes.cpp [NoUba]
+[100/148] Compile [x64] Phase6UIA2NR9Tests.cpp [NoUba]
+[101/148] Compile [x64] Phase6UIA2PresentationCardViewMapperTests.cpp [NoUba]
+[102/148] Compile [x64] Phase6UIA3CardPlayedRichHandoffTests.cpp [NoUba]
+[103/148] Compile [x64] Phase6UIA3ImmediatePreviewLegalityTests.cpp [NoUba]
+[104/148] Compile [x64] Phase6UIA3DynamicTextTests.cpp [NoUba]
+[105/148] Compile [x64] Phase6UIA3ImmediatePreviewQueryTests.cpp [NoUba]
+[106/148] Compile [x64] Phase6UIA3ImmediatePreviewTests.cpp [NoUba]
+[107/148] Compile [x64] Phase6UIA3NativePreviewIntegrationTests.cpp [NoUba]
+[108/148] Compile [x64] Phase6UIA3RichCardTextTests.cpp [NoUba]
+[109/148] Compile [x64] Phase6UIA3NativePreviewTestTypes.cpp [NoUba]
+[110/148] Compile [x64] Phase6UIA3ViewModelPreviewLifecycleTests.cpp [NoUba]
+[111/148] Compile [x64] Phase7BTriggerSourceTestTypes.cpp [NoUba]
+[112/148] Compile [x64] Phase7BTriggerSourceTests.cpp [NoUba]
+[113/148] Compile [x64] Phase7CEnergyAndSundialTests.cpp [NoUba]
+[114/148] Compile [x64] Phase7DRelicPresentationTests.cpp [NoUba]
+[115/148] Compile [x64] Phase7ERelicCompositionTests.cpp [NoUba]
+[116/148] Compile [x64] Phase7ERelicCounterFaultTests.cpp [NoUba]
+[117/148] Compile [x64] Phase7FCounterMetadataTests.cpp [NoUba]
+[118/148] Compile [x64] Phase7RelicRuntimeTests.cpp [NoUba]
+[119/148] Compile [x64] SelectionPresentationG0HUDTests.cpp [NoUba]
+[120/148] Compile [x64] SelectionPresentationG0LifecycleTests.cpp [NoUba]
+[121/148] Compile [x64] SelectionPresentationG0TestTypes.cpp [NoUba]
+[122/148] Compile [x64] SelectionPresentationG0Tests.cpp [NoUba]
+[123/148] Compile [x64] SelectionPresentationG1Tests.cpp [NoUba]
+[124/148] Compile [x64] SelectionPresentationG2Tests.cpp [NoUba]
+[125/148] Compile [x64] SelectionPresentationG3TestTypes.cpp [NoUba]
+[126/148] Compile [x64] SelectionPresentationG3Tests.cpp [NoUba]
+[127/148] Compile [x64] SelectionPresentationG4RollbackTests.cpp [NoUba]
+[128/148] Compile [x64] SelectionPresentationG6TestTypes.cpp [NoUba]
+[129/148] Compile [x64] SelectionPresentationG6Tests.cpp [NoUba]
+[130/148] Compile [x64] SelectionPresentationG8APreflightTests.cpp [NoUba]
+[131/148] Compile [x64] SelectionPresentationG8ATests.cpp [NoUba]
+[132/148] Compile [x64] SelectionPresentationG8BFastInputStaleTests.cpp [NoUba]
+[133/148] Compile [x64] SelectionPresentationG8BSwitchingTests.cpp [NoUba]
+[134/148] Compile [x64] SelectionPresentationG8BTests.cpp [NoUba]
+[135/148] Compile [x64] SelectionPresentationG8DTests.cpp [NoUba]
+[136/148] Compile [x64] SelectionPresentationG9ATests.cpp [NoUba]
+[137/148] Compile [x64] SelectionPresentationG9CCardReducerTests.cpp [NoUba]
+[138/148] Compile [x64] SelectionPresentationG9BTests.cpp [NoUba]
+[139/148] Compile [x64] SelectionPresentationG9CVisualTests.cpp [NoUba]
+[140/148] Compile [x64] SelectionPresentationG9D1Tests.cpp [NoUba]
+[141/148] Compile [x64] SelectionPresentationG9EIntegrationTests.cpp [NoUba]
+[142/148] Compile [x64] SelectionPresentationG9D2Tests.cpp [NoUba]
+[143/148] Compile [x64] SlayTheSpireDemoTests.cpp [NoUba]
+[144/148] Compile [x64] UnifiedCardSelectionBoundaryContractTests.cpp [NoUba]
+[145/148] Compile [x64] UnifiedCardSelectionTests.cpp [NoUba]
+[146/148] Link [x64] UnrealEditor-SlayTheSpireDemoTests.lib [NoUba]
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ E:/UE_DEMO/SlayTheSpireDemo/Intermediate/Build/Win64/x64/UnrealEditor/Development/SlayTheSpireDemoTests/UnrealEditor-SlayTheSpireDemoTests.lib ﾺￍﾶￔￏ￳ E:/UE_DEMO/SlayTheSpireDemo/Intermediate/Build/Win64/x64/UnrealEditor/Development/SlayTheSpireDemoTests/UnrealEditor-SlayTheSpireDemoTests.exp
+[147/148] Link [x64] UnrealEditor-SlayTheSpireDemoTests.dll [NoUba]
+[148/148] WriteMetadata SlayTheSpireDemoEditor.target [NoUba]
+
+Total time in Unreal Build Accelerator local executor: 338.38 seconds
+Output binary: E:\Unreal engine\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe
+
+Result: Succeeded
+Total execution time: 342.18 seconds
+Trace written to file C:\Users\zhang\AppData\Local\UnrealBuildTool\Trace.uba with size 57.4kb

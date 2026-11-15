@@ -20,6 +20,7 @@ public class SlayTheSpireDemoTests : ModuleRules
 			"Engine",
 			"InputCore",
 			"Json",
+			"TraceServices",
 			"UMG",
 			"UnrealEd",
 			"SlayTheSpireDemo"

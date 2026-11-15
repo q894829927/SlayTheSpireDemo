@@ -1,0 +1,3376 @@
+{
+	"source": "UE 5.8 TraceServices::INetProfilerProvider (Networking Insights)",
+	"trace": "E:/UE_DEMO/SlayTheSpireDemo/Saved/NetMovement/net-movement-aba375f6-20261116-011619.utrace",
+	"net_trace_version": 5,
+	"duration_seconds": 291.42599639999997,
+	"connections": [
+		{
+			"game_instance": 0,
+			"server": true,
+			"connection": 2,
+			"direction": "outgoing",
+			"packets": 1273,
+			"first_packet_seconds": 265.04180289999999,
+			"last_packet_seconds": 291.09909169999997,
+			"packet_bytes": 23813,
+			"content_bits": 185807,
+			"delivered": 1244,
+			"dropped": 29,
+			"unknown_delivery": 0,
+			"events": [
+				{
+					"name": "PacketHeaderAndInfo",
+					"level": 0,
+					"count": 1273,
+					"inclusive_bits": 117083,
+					"exclusive_bits": 117083,
+					"max_inclusive_bits": 92
+				},
+				{
+					"name": "Control",
+					"level": 0,
+					"count": 5,
+					"inclusive_bits": 1884,
+					"exclusive_bits": 1608,
+					"max_inclusive_bits": 974
+				},
+				{
+					"name": "BunchHeader",
+					"level": 1,
+					"count": 513,
+					"inclusive_bits": 14524,
+					"exclusive_bits": 14524,
+					"max_inclusive_bits": 60
+				},
+				{
+					"name": "Actor",
+					"level": 0,
+					"count": 508,
+					"inclusive_bits": 65567,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 1548
+				},
+				{
+					"name": "NetGUIDExportBuncheader",
+					"level": 1,
+					"count": 10,
+					"inclusive_bits": 330,
+					"exclusive_bits": 330,
+					"max_inclusive_bits": 33
+				},
+				{
+					"name": "PlayerController",
+					"level": 1,
+					"count": 16,
+					"inclusive_bits": 1517,
+					"exclusive_bits": 496,
+					"max_inclusive_bits": 496
+				},
+				{
+					"name": "Level",
+					"level": 1,
+					"count": 1,
+					"inclusive_bits": 968,
+					"exclusive_bits": 968,
+					"max_inclusive_bits": 968
+				},
+				{
+					"name": "NewActor",
+					"level": 1,
+					"count": 8,
+					"inclusive_bits": 408,
+					"exclusive_bits": 408,
+					"max_inclusive_bits": 144
+				},
+				{
+					"name": "ContentBlockHeader",
+					"level": 2,
+					"count": 506,
+					"inclusive_bits": 5242,
+					"exclusive_bits": 5242,
+					"max_inclusive_bits": 27
+				},
+				{
+					"name": "Properties",
+					"level": 2,
+					"count": 248,
+					"inclusive_bits": 20938,
+					"exclusive_bits": 248,
+					"max_inclusive_bits": 735
+				},
+				{
+					"name": "PropertyHandle",
+					"level": 3,
+					"count": 279,
+					"inclusive_bits": 2232,
+					"exclusive_bits": 2232,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "RemoteRole",
+					"level": 3,
+					"count": 14,
+					"inclusive_bits": 42,
+					"exclusive_bits": 42,
+					"max_inclusive_bits": 3
+				},
+				{
+					"name": "Role",
+					"level": 3,
+					"count": 14,
+					"inclusive_bits": 154,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 11
+				},
+				{
+					"name": "Shared",
+					"level": 4,
+					"count": 270,
+					"inclusive_bits": 18280,
+					"exclusive_bits": 18280,
+					"max_inclusive_bits": 440
+				},
+				{
+					"name": "PlayerState",
+					"level": 3,
+					"count": 3,
+					"inclusive_bits": 24,
+					"exclusive_bits": 24,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "SpawnLocation",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 200,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 200
+				},
+				{
+					"name": "Class",
+					"level": 1,
+					"count": 3,
+					"inclusive_bits": 848,
+					"exclusive_bits": 848,
+					"max_inclusive_bits": 456
+				},
+				{
+					"name": "ClientSetHUD",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 23,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 23
+				},
+				{
+					"name": "FieldHeader",
+					"level": 3,
+					"count": 256,
+					"inclusive_bits": 3660,
+					"exclusive_bits": 3660,
+					"max_inclusive_bits": 22
+				},
+				{
+					"name": "NewHUDClass",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 8,
+					"exclusive_bits": 8,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "ClientVoiceHandshakeComplete",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 15,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 15
+				},
+				{
+					"name": "ClientEnableNetworkVoice",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 16,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 16
+				},
+				{
+					"name": "bEnable",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 1,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 1
+				},
+				{
+					"name": "ClientCapBandwidth",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 48,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 48
+				},
+				{
+					"name": "Cap",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 32,
+					"exclusive_bits": 32,
+					"max_inclusive_bits": 32
+				},
+				{
+					"name": "ClientRestart",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 23,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 23
+				},
+				{
+					"name": "NewPawn",
+					"level": 3,
+					"count": 3,
+					"inclusive_bits": 24,
+					"exclusive_bits": 24,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "ClientSetViewTarget",
+					"level": 2,
+					"count": 4,
+					"inclusive_bits": 368,
+					"exclusive_bits": 8,
+					"max_inclusive_bits": 92
+				},
+				{
+					"name": "A",
+					"level": 3,
+					"count": 4,
+					"inclusive_bits": 32,
+					"exclusive_bits": 32,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "BlendTime",
+					"level": 3,
+					"count": 4,
+					"inclusive_bits": 128,
+					"exclusive_bits": 128,
+					"max_inclusive_bits": 32
+				},
+				{
+					"name": "BlendFunction",
+					"level": 3,
+					"count": 4,
+					"inclusive_bits": 12,
+					"exclusive_bits": 12,
+					"max_inclusive_bits": 3
+				},
+				{
+					"name": "BlendExp",
+					"level": 3,
+					"count": 4,
+					"inclusive_bits": 128,
+					"exclusive_bits": 128,
+					"max_inclusive_bits": 32
+				},
+				{
+					"name": "bLockOutgoing",
+					"level": 3,
+					"count": 4,
+					"inclusive_bits": 4,
+					"exclusive_bits": 4,
+					"max_inclusive_bits": 1
+				},
+				{
+					"name": "ClientSetCameraMode",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 32,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 32
+				},
+				{
+					"name": "NewCamMode",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 17,
+					"exclusive_bits": 17,
+					"max_inclusive_bits": 17
+				},
+				{
+					"name": "ClientSetRotation",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 20,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 20
+				},
+				{
+					"name": "NewRotation",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 3,
+					"exclusive_bits": 3,
+					"max_inclusive_bits": 3
+				},
+				{
+					"name": "bResetCamera",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 1,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 1
+				},
+				{
+					"name": "ClientRetryClientRestart",
+					"level": 2,
+					"count": 2,
+					"inclusive_bits": 46,
+					"exclusive_bits": 2,
+					"max_inclusive_bits": 23
+				},
+				{
+					"name": "NMCharacter",
+					"level": 1,
+					"count": 249,
+					"inclusive_bits": 21436,
+					"exclusive_bits": 528,
+					"max_inclusive_bits": 572
+				},
+				{
+					"name": "NMCombatComponent",
+					"level": 1,
+					"count": 8,
+					"inclusive_bits": 763,
+					"exclusive_bits": 304,
+					"max_inclusive_bits": 168
+				},
+				{
+					"name": "Owner",
+					"level": 3,
+					"count": 4,
+					"inclusive_bits": 32,
+					"exclusive_bits": 32,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "Instigator",
+					"level": 3,
+					"count": 2,
+					"inclusive_bits": 16,
+					"exclusive_bits": 16,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "Controller",
+					"level": 3,
+					"count": 2,
+					"inclusive_bits": 16,
+					"exclusive_bits": 16,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "GameStateBase",
+					"level": 1,
+					"count": 223,
+					"inclusive_bits": 20503,
+					"exclusive_bits": 280,
+					"max_inclusive_bits": 280
+				},
+				{
+					"name": "GameModeClass",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 8,
+					"exclusive_bits": 8,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "SpectatorClass",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 8,
+					"exclusive_bits": 8,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "bReplicatedHasBegunPlay",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 9,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 9
+				},
+				{
+					"name": "ReplicatedWorldTimeSecondsDouble",
+					"level": 3,
+					"count": 221,
+					"inclusive_bits": 15912,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 72
+				},
+				{
+					"name": "StaticMeshComponent",
+					"level": 1,
+					"count": 2,
+					"inclusive_bits": 992,
+					"exclusive_bits": 992,
+					"max_inclusive_bits": 496
+				},
+				{
+					"name": "ReplicatedMovement",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 78,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 78
+				},
+				{
+					"name": "BaseID",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 24,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 24
+				},
+				{
+					"name": "bServerHasBaseComponent",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 9,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 9
+				},
+				{
+					"name": "MovementBase",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 8,
+					"exclusive_bits": 8,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "PhysicsObjectOwner",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 8,
+					"exclusive_bits": 8,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "bProxyIsCharacterMovementActive",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 9,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 9
+				},
+				{
+					"name": "ReplicatedMovementMode",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 16,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 16
+				},
+				{
+					"name": "PlayerState",
+					"level": 1,
+					"count": 15,
+					"inclusive_bits": 2447,
+					"exclusive_bits": 528,
+					"max_inclusive_bits": 753
+				},
+				{
+					"name": "PlayerId",
+					"level": 3,
+					"count": 2,
+					"inclusive_bits": 80,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 40
+				},
+				{
+					"name": "UniqueId",
+					"level": 3,
+					"count": 2,
+					"inclusive_bits": 880,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 440
+				},
+				{
+					"name": "PlayerNamePrivate",
+					"level": 3,
+					"count": 2,
+					"inclusive_bits": 416,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 208
+				},
+				{
+					"name": "GameplayDebuggerCategoryReplicator",
+					"level": 1,
+					"count": 2,
+					"inclusive_bits": 777,
+					"exclusive_bits": 720,
+					"max_inclusive_bits": 720
+				},
+				{
+					"name": "OwnerPC",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 8,
+					"exclusive_bits": 8,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "WorldSettings",
+					"level": 1,
+					"count": 3,
+					"inclusive_bits": 330,
+					"exclusive_bits": 208,
+					"max_inclusive_bits": 208
+				},
+				{
+					"name": "WorldGravityZ",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 40,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 40
+				},
+				{
+					"name": "Pawn",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 8,
+					"exclusive_bits": 8,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "ClientMoveResponsePacked",
+					"level": 2,
+					"count": 243,
+					"inclusive_bits": 17938,
+					"exclusive_bits": 243,
+					"max_inclusive_bits": 554
+				},
+				{
+					"name": "PackedBits",
+					"level": 3,
+					"count": 243,
+					"inclusive_bits": 14221,
+					"exclusive_bits": 14221,
+					"max_inclusive_bits": 531
+				},
+				{
+					"name": "CompressedPing",
+					"level": 3,
+					"count": 10,
+					"inclusive_bits": 160,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 16
+				},
+				{
+					"name": "Sequence",
+					"level": 3,
+					"count": 2,
+					"inclusive_bits": 80,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 40
+				},
+				{
+					"name": "bActive",
+					"level": 3,
+					"count": 4,
+					"inclusive_bits": 36,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 9
+				},
+				{
+					"name": "ServerStartTime",
+					"level": 3,
+					"count": 2,
+					"inclusive_bits": 144,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 72
+				},
+				{
+					"name": "EndReason",
+					"level": 3,
+					"count": 3,
+					"inclusive_bits": 33,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 11
+				}
+			]
+		},
+		{
+			"game_instance": 0,
+			"server": true,
+			"connection": 2,
+			"direction": "incoming",
+			"packets": 1549,
+			"first_packet_seconds": 265.04199519999997,
+			"last_packet_seconds": 290.98186939999999,
+			"packet_bytes": 56597,
+			"content_bits": 449143,
+			"delivered": 1516,
+			"dropped": 33,
+			"unknown_delivery": 0,
+			"events": [
+				{
+					"name": "PacketHeaderAndInfo",
+					"level": 0,
+					"count": 1516,
+					"inclusive_bits": 139461,
+					"exclusive_bits": 139461,
+					"max_inclusive_bits": 92
+				},
+				{
+					"name": "Control",
+					"level": 0,
+					"count": 4,
+					"inclusive_bits": 1394,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 1086
+				},
+				{
+					"name": "BunchHeader",
+					"level": 1,
+					"count": 1701,
+					"inclusive_bits": 46170,
+					"exclusive_bits": 46170,
+					"max_inclusive_bits": 56
+				},
+				{
+					"name": "ControlChannel",
+					"level": 1,
+					"count": 4,
+					"inclusive_bits": 1176,
+					"exclusive_bits": 32,
+					"max_inclusive_bits": 1032
+				},
+				{
+					"name": "Hello",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 88,
+					"exclusive_bits": 88,
+					"max_inclusive_bits": 88
+				},
+				{
+					"name": "Login",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 1024,
+					"exclusive_bits": 1024,
+					"max_inclusive_bits": 1024
+				},
+				{
+					"name": "Netspeed",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 32,
+					"exclusive_bits": 32,
+					"max_inclusive_bits": 32
+				},
+				{
+					"name": "Actor",
+					"level": 0,
+					"count": 1697,
+					"inclusive_bits": 308288,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 426
+				},
+				{
+					"name": "PlayerController",
+					"level": 1,
+					"count": 220,
+					"inclusive_bits": 14920,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 238
+				},
+				{
+					"name": "ContentBlockHeader",
+					"level": 2,
+					"count": 1698,
+					"inclusive_bits": 23956,
+					"exclusive_bits": 23956,
+					"max_inclusive_bits": 18
+				},
+				{
+					"name": "ServerCheckClientPossessionReliable",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 15,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 15
+				},
+				{
+					"name": "FieldHeader",
+					"level": 3,
+					"count": 1698,
+					"inclusive_bits": 25927,
+					"exclusive_bits": 25927,
+					"max_inclusive_bits": 23
+				},
+				{
+					"name": "ServerVerifyViewTarget",
+					"level": 2,
+					"count": 2,
+					"inclusive_bits": 30,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 15
+				},
+				{
+					"name": "ServerShortTimeout",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 15,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 15
+				},
+				{
+					"name": "ServerSetSpectatorLocation",
+					"level": 2,
+					"count": 3,
+					"inclusive_bits": 660,
+					"exclusive_bits": 6,
+					"max_inclusive_bits": 220
+				},
+				{
+					"name": "NewLoc",
+					"level": 3,
+					"count": 3,
+					"inclusive_bits": 576,
+					"exclusive_bits": 576,
+					"max_inclusive_bits": 192
+				},
+				{
+					"name": "NewRot",
+					"level": 3,
+					"count": 3,
+					"inclusive_bits": 9,
+					"exclusive_bits": 9,
+					"max_inclusive_bits": 3
+				},
+				{
+					"name": "ServerAcknowledgePossession",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 24,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 24
+				},
+				{
+					"name": "P",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 8,
+					"exclusive_bits": 8,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "NMCharacter",
+					"level": 1,
+					"count": 1475,
+					"inclusive_bits": 247329,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 399
+				},
+				{
+					"name": "ServerMovePacked",
+					"level": 2,
+					"count": 1475,
+					"inclusive_bits": 225651,
+					"exclusive_bits": 1475,
+					"max_inclusive_bits": 381
+				},
+				{
+					"name": "PackedBits",
+					"level": 3,
+					"count": 1475,
+					"inclusive_bits": 201606,
+					"exclusive_bits": 201606,
+					"max_inclusive_bits": 358
+				},
+				{
+					"name": "ServerUpdateCamera",
+					"level": 2,
+					"count": 212,
+					"inclusive_bits": 11952,
+					"exclusive_bits": 424,
+					"max_inclusive_bits": 60
+				},
+				{
+					"name": "CamLoc",
+					"level": 3,
+					"count": 212,
+					"inclusive_bits": 8348,
+					"exclusive_bits": 8348,
+					"max_inclusive_bits": 43
+				},
+				{
+					"name": "NMCombatComponent",
+					"level": 1,
+					"count": 3,
+					"inclusive_bits": 87,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 29
+				},
+				{
+					"name": "ServerRequestAttack",
+					"level": 2,
+					"count": 2,
+					"inclusive_bits": 22,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 11
+				},
+				{
+					"name": "ServerRequestCancel",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 11,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 11
+				}
+			]
+		},
+		{
+			"game_instance": 0,
+			"server": true,
+			"connection": 3,
+			"direction": "outgoing",
+			"packets": 1320,
+			"first_packet_seconds": 265.04204290000001,
+			"last_packet_seconds": 291.09868890000001,
+			"packet_bytes": 27444,
+			"content_bits": 214723,
+			"delivered": 1285,
+			"dropped": 35,
+			"unknown_delivery": 0,
+			"events": [
+				{
+					"name": "PacketHeaderAndInfo",
+					"level": 0,
+					"count": 1320,
+					"inclusive_bits": 121407,
+					"exclusive_bits": 121407,
+					"max_inclusive_bits": 92
+				},
+				{
+					"name": "Control",
+					"level": 0,
+					"count": 5,
+					"inclusive_bits": 1884,
+					"exclusive_bits": 1608,
+					"max_inclusive_bits": 974
+				},
+				{
+					"name": "BunchHeader",
+					"level": 1,
+					"count": 672,
+					"inclusive_bits": 18847,
+					"exclusive_bits": 18847,
+					"max_inclusive_bits": 60
+				},
+				{
+					"name": "Actor",
+					"level": 0,
+					"count": 667,
+					"inclusive_bits": 90112,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 1548
+				},
+				{
+					"name": "NetGUIDExportBuncheader",
+					"level": 1,
+					"count": 15,
+					"inclusive_bits": 495,
+					"exclusive_bits": 495,
+					"max_inclusive_bits": 33
+				},
+				{
+					"name": "PlayerController",
+					"level": 1,
+					"count": 16,
+					"inclusive_bits": 1517,
+					"exclusive_bits": 496,
+					"max_inclusive_bits": 496
+				},
+				{
+					"name": "Level",
+					"level": 1,
+					"count": 1,
+					"inclusive_bits": 968,
+					"exclusive_bits": 968,
+					"max_inclusive_bits": 968
+				},
+				{
+					"name": "NewActor",
+					"level": 1,
+					"count": 8,
+					"inclusive_bits": 408,
+					"exclusive_bits": 408,
+					"max_inclusive_bits": 144
+				},
+				{
+					"name": "ContentBlockHeader",
+					"level": 2,
+					"count": 663,
+					"inclusive_bits": 7108,
+					"exclusive_bits": 7108,
+					"max_inclusive_bits": 27
+				},
+				{
+					"name": "Properties",
+					"level": 2,
+					"count": 409,
+					"inclusive_bits": 40891,
+					"exclusive_bits": 409,
+					"max_inclusive_bits": 735
+				},
+				{
+					"name": "PropertyHandle",
+					"level": 3,
+					"count": 462,
+					"inclusive_bits": 3696,
+					"exclusive_bits": 3696,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "RemoteRole",
+					"level": 3,
+					"count": 8,
+					"inclusive_bits": 24,
+					"exclusive_bits": 24,
+					"max_inclusive_bits": 3
+				},
+				{
+					"name": "Role",
+					"level": 3,
+					"count": 8,
+					"inclusive_bits": 88,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 11
+				},
+				{
+					"name": "Shared",
+					"level": 4,
+					"count": 502,
+					"inclusive_bits": 36402,
+					"exclusive_bits": 36402,
+					"max_inclusive_bits": 440
+				},
+				{
+					"name": "PlayerState",
+					"level": 3,
+					"count": 3,
+					"inclusive_bits": 24,
+					"exclusive_bits": 24,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "SpawnLocation",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 200,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 200
+				},
+				{
+					"name": "Class",
+					"level": 1,
+					"count": 3,
+					"inclusive_bits": 848,
+					"exclusive_bits": 848,
+					"max_inclusive_bits": 456
+				},
+				{
+					"name": "ClientSetHUD",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 23,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 23
+				},
+				{
+					"name": "FieldHeader",
+					"level": 3,
+					"count": 252,
+					"inclusive_bits": 3532,
+					"exclusive_bits": 3532,
+					"max_inclusive_bits": 15
+				},
+				{
+					"name": "NewHUDClass",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 8,
+					"exclusive_bits": 8,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "ClientVoiceHandshakeComplete",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 15,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 15
+				},
+				{
+					"name": "ClientEnableNetworkVoice",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 16,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 16
+				},
+				{
+					"name": "bEnable",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 1,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 1
+				},
+				{
+					"name": "ClientCapBandwidth",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 48,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 48
+				},
+				{
+					"name": "Cap",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 32,
+					"exclusive_bits": 32,
+					"max_inclusive_bits": 32
+				},
+				{
+					"name": "ClientRestart",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 23,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 23
+				},
+				{
+					"name": "NewPawn",
+					"level": 3,
+					"count": 3,
+					"inclusive_bits": 24,
+					"exclusive_bits": 24,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "ClientSetViewTarget",
+					"level": 2,
+					"count": 4,
+					"inclusive_bits": 368,
+					"exclusive_bits": 8,
+					"max_inclusive_bits": 92
+				},
+				{
+					"name": "A",
+					"level": 3,
+					"count": 4,
+					"inclusive_bits": 32,
+					"exclusive_bits": 32,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "BlendTime",
+					"level": 3,
+					"count": 4,
+					"inclusive_bits": 128,
+					"exclusive_bits": 128,
+					"max_inclusive_bits": 32
+				},
+				{
+					"name": "BlendFunction",
+					"level": 3,
+					"count": 4,
+					"inclusive_bits": 12,
+					"exclusive_bits": 12,
+					"max_inclusive_bits": 3
+				},
+				{
+					"name": "BlendExp",
+					"level": 3,
+					"count": 4,
+					"inclusive_bits": 128,
+					"exclusive_bits": 128,
+					"max_inclusive_bits": 32
+				},
+				{
+					"name": "bLockOutgoing",
+					"level": 3,
+					"count": 4,
+					"inclusive_bits": 4,
+					"exclusive_bits": 4,
+					"max_inclusive_bits": 1
+				},
+				{
+					"name": "ClientSetCameraMode",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 32,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 32
+				},
+				{
+					"name": "NewCamMode",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 17,
+					"exclusive_bits": 17,
+					"max_inclusive_bits": 17
+				},
+				{
+					"name": "ClientSetRotation",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 20,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 20
+				},
+				{
+					"name": "NewRotation",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 3,
+					"exclusive_bits": 3,
+					"max_inclusive_bits": 3
+				},
+				{
+					"name": "bResetCamera",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 1,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 1
+				},
+				{
+					"name": "ClientRetryClientRestart",
+					"level": 2,
+					"count": 2,
+					"inclusive_bits": 46,
+					"exclusive_bits": 2,
+					"max_inclusive_bits": 23
+				},
+				{
+					"name": "NMCharacter",
+					"level": 1,
+					"count": 404,
+					"inclusive_bits": 38671,
+					"exclusive_bits": 528,
+					"max_inclusive_bits": 398
+				},
+				{
+					"name": "NMCombatComponent",
+					"level": 1,
+					"count": 8,
+					"inclusive_bits": 763,
+					"exclusive_bits": 304,
+					"max_inclusive_bits": 168
+				},
+				{
+					"name": "Owner",
+					"level": 3,
+					"count": 4,
+					"inclusive_bits": 32,
+					"exclusive_bits": 32,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "Instigator",
+					"level": 3,
+					"count": 2,
+					"inclusive_bits": 16,
+					"exclusive_bits": 16,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "Controller",
+					"level": 3,
+					"count": 2,
+					"inclusive_bits": 16,
+					"exclusive_bits": 16,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "GameStateBase",
+					"level": 1,
+					"count": 222,
+					"inclusive_bits": 20462,
+					"exclusive_bits": 280,
+					"max_inclusive_bits": 280
+				},
+				{
+					"name": "GameModeClass",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 8,
+					"exclusive_bits": 8,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "SpectatorClass",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 8,
+					"exclusive_bits": 8,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "bReplicatedHasBegunPlay",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 9,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 9
+				},
+				{
+					"name": "ReplicatedWorldTimeSecondsDouble",
+					"level": 3,
+					"count": 221,
+					"inclusive_bits": 15912,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 72
+				},
+				{
+					"name": "StaticMeshComponent",
+					"level": 1,
+					"count": 6,
+					"inclusive_bits": 2976,
+					"exclusive_bits": 2976,
+					"max_inclusive_bits": 496
+				},
+				{
+					"name": "ReplicatedMovement",
+					"level": 3,
+					"count": 115,
+					"inclusive_bits": 13045,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 120
+				},
+				{
+					"name": "BaseID",
+					"level": 3,
+					"count": 11,
+					"inclusive_bits": 264,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 24
+				},
+				{
+					"name": "bServerHasBaseComponent",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 9,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 9
+				},
+				{
+					"name": "MovementBase",
+					"level": 3,
+					"count": 13,
+					"inclusive_bits": 104,
+					"exclusive_bits": 104,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "PhysicsObjectOwner",
+					"level": 3,
+					"count": 13,
+					"inclusive_bits": 104,
+					"exclusive_bits": 104,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "bProxyIsCharacterMovementActive",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 9,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 9
+				},
+				{
+					"name": "ReplicatedMovementMode",
+					"level": 3,
+					"count": 3,
+					"inclusive_bits": 48,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 16
+				},
+				{
+					"name": "GameplayDebuggerCategoryReplicator",
+					"level": 1,
+					"count": 2,
+					"inclusive_bits": 777,
+					"exclusive_bits": 720,
+					"max_inclusive_bits": 720
+				},
+				{
+					"name": "OwnerPC",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 8,
+					"exclusive_bits": 8,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "PlayerState",
+					"level": 1,
+					"count": 19,
+					"inclusive_bits": 2559,
+					"exclusive_bits": 528,
+					"max_inclusive_bits": 753
+				},
+				{
+					"name": "PlayerId",
+					"level": 3,
+					"count": 2,
+					"inclusive_bits": 80,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 40
+				},
+				{
+					"name": "UniqueId",
+					"level": 3,
+					"count": 2,
+					"inclusive_bits": 880,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 440
+				},
+				{
+					"name": "PlayerNamePrivate",
+					"level": 3,
+					"count": 2,
+					"inclusive_bits": 416,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 208
+				},
+				{
+					"name": "WorldSettings",
+					"level": 1,
+					"count": 2,
+					"inclusive_bits": 289,
+					"exclusive_bits": 208,
+					"max_inclusive_bits": 208
+				},
+				{
+					"name": "WorldGravityZ",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 40,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 40
+				},
+				{
+					"name": "Pawn",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 8,
+					"exclusive_bits": 8,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "ClientMoveResponsePacked",
+					"level": 2,
+					"count": 239,
+					"inclusive_bits": 13384,
+					"exclusive_bits": 239,
+					"max_inclusive_bits": 56
+				},
+				{
+					"name": "PackedBits",
+					"level": 3,
+					"count": 239,
+					"inclusive_bits": 9799,
+					"exclusive_bits": 9799,
+					"max_inclusive_bits": 41
+				},
+				{
+					"name": "CompressedPing",
+					"level": 3,
+					"count": 15,
+					"inclusive_bits": 240,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 16
+				},
+				{
+					"name": "bIsCrouched",
+					"level": 3,
+					"count": 2,
+					"inclusive_bits": 18,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 9
+				},
+				{
+					"name": "AnimMontage",
+					"level": 1,
+					"count": 1,
+					"inclusive_bits": 808,
+					"exclusive_bits": 808,
+					"max_inclusive_bits": 808
+				},
+				{
+					"name": "Animation",
+					"level": 3,
+					"count": 4,
+					"inclusive_bits": 32,
+					"exclusive_bits": 32,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "bIsActive",
+					"level": 3,
+					"count": 4,
+					"inclusive_bits": 36,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 9
+				},
+				{
+					"name": "Position",
+					"level": 3,
+					"count": 63,
+					"inclusive_bits": 2520,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 40
+				},
+				{
+					"name": "Location",
+					"level": 3,
+					"count": 19,
+					"inclusive_bits": 1368,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 72
+				},
+				{
+					"name": "Sequence",
+					"level": 3,
+					"count": 2,
+					"inclusive_bits": 80,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 40
+				},
+				{
+					"name": "bActive",
+					"level": 3,
+					"count": 4,
+					"inclusive_bits": 36,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 9
+				},
+				{
+					"name": "ServerStartTime",
+					"level": 3,
+					"count": 2,
+					"inclusive_bits": 144,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 72
+				},
+				{
+					"name": "LinearVelocity",
+					"level": 3,
+					"count": 18,
+					"inclusive_bits": 900,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 57
+				},
+				{
+					"name": "EndReason",
+					"level": 3,
+					"count": 3,
+					"inclusive_bits": 33,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 11
+				},
+				{
+					"name": "Rotation",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 27,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 27
+				}
+			]
+		},
+		{
+			"game_instance": 0,
+			"server": true,
+			"connection": 3,
+			"direction": "incoming",
+			"packets": 1549,
+			"first_packet_seconds": 265.04207479999997,
+			"last_packet_seconds": 290.98192940000001,
+			"packet_bytes": 47829,
+			"content_bits": 382400,
+			"delivered": 1506,
+			"dropped": 43,
+			"unknown_delivery": 0,
+			"events": [
+				{
+					"name": "PacketHeaderAndInfo",
+					"level": 0,
+					"count": 1506,
+					"inclusive_bits": 138541,
+					"exclusive_bits": 138541,
+					"max_inclusive_bits": 92
+				},
+				{
+					"name": "Control",
+					"level": 0,
+					"count": 4,
+					"inclusive_bits": 1394,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 1086
+				},
+				{
+					"name": "BunchHeader",
+					"level": 1,
+					"count": 1488,
+					"inclusive_bits": 40362,
+					"exclusive_bits": 40362,
+					"max_inclusive_bits": 56
+				},
+				{
+					"name": "ControlChannel",
+					"level": 1,
+					"count": 4,
+					"inclusive_bits": 1176,
+					"exclusive_bits": 32,
+					"max_inclusive_bits": 1032
+				},
+				{
+					"name": "Hello",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 88,
+					"exclusive_bits": 88,
+					"max_inclusive_bits": 88
+				},
+				{
+					"name": "Login",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 1024,
+					"exclusive_bits": 1024,
+					"max_inclusive_bits": 1024
+				},
+				{
+					"name": "Netspeed",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 32,
+					"exclusive_bits": 32,
+					"max_inclusive_bits": 32
+				},
+				{
+					"name": "Actor",
+					"level": 0,
+					"count": 1484,
+					"inclusive_bits": 242465,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 265
+				},
+				{
+					"name": "PlayerController",
+					"level": 1,
+					"count": 20,
+					"inclusive_bits": 1616,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 238
+				},
+				{
+					"name": "ContentBlockHeader",
+					"level": 2,
+					"count": 1485,
+					"inclusive_bits": 14874,
+					"exclusive_bits": 14874,
+					"max_inclusive_bits": 18
+				},
+				{
+					"name": "ServerCheckClientPossessionReliable",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 15,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 15
+				},
+				{
+					"name": "FieldHeader",
+					"level": 3,
+					"count": 1485,
+					"inclusive_bits": 20834,
+					"exclusive_bits": 20834,
+					"max_inclusive_bits": 23
+				},
+				{
+					"name": "ServerVerifyViewTarget",
+					"level": 2,
+					"count": 2,
+					"inclusive_bits": 30,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 15
+				},
+				{
+					"name": "ServerShortTimeout",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 15,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 15
+				},
+				{
+					"name": "ServerSetSpectatorLocation",
+					"level": 2,
+					"count": 3,
+					"inclusive_bits": 660,
+					"exclusive_bits": 6,
+					"max_inclusive_bits": 220
+				},
+				{
+					"name": "NewLoc",
+					"level": 3,
+					"count": 3,
+					"inclusive_bits": 576,
+					"exclusive_bits": 576,
+					"max_inclusive_bits": 192
+				},
+				{
+					"name": "NewRot",
+					"level": 3,
+					"count": 3,
+					"inclusive_bits": 9,
+					"exclusive_bits": 9,
+					"max_inclusive_bits": 3
+				},
+				{
+					"name": "ServerAcknowledgePossession",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 24,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 24
+				},
+				{
+					"name": "P",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 8,
+					"exclusive_bits": 8,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "NMCharacter",
+					"level": 1,
+					"count": 1465,
+					"inclusive_bits": 200705,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 137
+				},
+				{
+					"name": "ServerMovePacked",
+					"level": 2,
+					"count": 1465,
+					"inclusive_bits": 186055,
+					"exclusive_bits": 1465,
+					"max_inclusive_bits": 127
+				},
+				{
+					"name": "PackedBits",
+					"level": 3,
+					"count": 1465,
+					"inclusive_bits": 164080,
+					"exclusive_bits": 164080,
+					"max_inclusive_bits": 112
+				},
+				{
+					"name": "ServerUpdateCamera",
+					"level": 2,
+					"count": 12,
+					"inclusive_bits": 648,
+					"exclusive_bits": 24,
+					"max_inclusive_bits": 54
+				},
+				{
+					"name": "CamLoc",
+					"level": 3,
+					"count": 12,
+					"inclusive_bits": 444,
+					"exclusive_bits": 444,
+					"max_inclusive_bits": 37
+				}
+			]
+		},
+		{
+			"game_instance": 1,
+			"server": false,
+			"connection": 0,
+			"direction": "outgoing",
+			"packets": 1551,
+			"first_packet_seconds": 265.02915100000001,
+			"last_packet_seconds": 291.09737639999997,
+			"packet_bytes": 58631,
+			"content_bits": 461703,
+			"delivered": 1518,
+			"dropped": 33,
+			"unknown_delivery": 0,
+			"events": [
+				{
+					"name": "PacketHeaderAndInfo",
+					"level": 0,
+					"count": 1551,
+					"inclusive_bits": 142681,
+					"exclusive_bits": 142681,
+					"max_inclusive_bits": 92
+				},
+				{
+					"name": "Control",
+					"level": 0,
+					"count": 5,
+					"inclusive_bits": 1454,
+					"exclusive_bits": 1176,
+					"max_inclusive_bits": 1086
+				},
+				{
+					"name": "BunchHeader",
+					"level": 1,
+					"count": 1745,
+					"inclusive_bits": 47391,
+					"exclusive_bits": 47391,
+					"max_inclusive_bits": 60
+				},
+				{
+					"name": "Actor",
+					"level": 0,
+					"count": 1740,
+					"inclusive_bits": 316017,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 426
+				},
+				{
+					"name": "PlayerController",
+					"level": 1,
+					"count": 229,
+					"inclusive_bits": 15505,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 238
+				},
+				{
+					"name": "ContentBlockHeader",
+					"level": 2,
+					"count": 1741,
+					"inclusive_bits": 24586,
+					"exclusive_bits": 24586,
+					"max_inclusive_bits": 18
+				},
+				{
+					"name": "ServerCheckClientPossessionReliable",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 15,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 15
+				},
+				{
+					"name": "FieldHeader",
+					"level": 3,
+					"count": 1741,
+					"inclusive_bits": 26610,
+					"exclusive_bits": 26610,
+					"max_inclusive_bits": 23
+				},
+				{
+					"name": "ServerVerifyViewTarget",
+					"level": 2,
+					"count": 2,
+					"inclusive_bits": 30,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 15
+				},
+				{
+					"name": "ServerShortTimeout",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 15,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 15
+				},
+				{
+					"name": "ServerSetSpectatorLocation",
+					"level": 2,
+					"count": 3,
+					"inclusive_bits": 660,
+					"exclusive_bits": 6,
+					"max_inclusive_bits": 220
+				},
+				{
+					"name": "NewLoc",
+					"level": 3,
+					"count": 3,
+					"inclusive_bits": 576,
+					"exclusive_bits": 576,
+					"max_inclusive_bits": 192
+				},
+				{
+					"name": "NewRot",
+					"level": 3,
+					"count": 3,
+					"inclusive_bits": 9,
+					"exclusive_bits": 9,
+					"max_inclusive_bits": 3
+				},
+				{
+					"name": "ServerAcknowledgePossession",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 24,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 24
+				},
+				{
+					"name": "P",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 8,
+					"exclusive_bits": 8,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "NMCharacter",
+					"level": 1,
+					"count": 1512,
+					"inclusive_bits": 253399,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 399
+				},
+				{
+					"name": "ServerMovePacked",
+					"level": 2,
+					"count": 1509,
+					"inclusive_bits": 231094,
+					"exclusive_bits": 1509,
+					"max_inclusive_bits": 381
+				},
+				{
+					"name": "PackedBits",
+					"level": 3,
+					"count": 1509,
+					"inclusive_bits": 206467,
+					"exclusive_bits": 206467,
+					"max_inclusive_bits": 358
+				},
+				{
+					"name": "ServerUpdateCamera",
+					"level": 2,
+					"count": 221,
+					"inclusive_bits": 12447,
+					"exclusive_bits": 442,
+					"max_inclusive_bits": 60
+				},
+				{
+					"name": "CamLoc",
+					"level": 3,
+					"count": 221,
+					"inclusive_bits": 8690,
+					"exclusive_bits": 8690,
+					"max_inclusive_bits": 43
+				},
+				{
+					"name": "ServerRequestAttack",
+					"level": 2,
+					"count": 2,
+					"inclusive_bits": 22,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 11
+				},
+				{
+					"name": "ServerRequestCancel",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 11,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 11
+				}
+			]
+		},
+		{
+			"game_instance": 1,
+			"server": false,
+			"connection": 0,
+			"direction": "incoming",
+			"packets": 1271,
+			"first_packet_seconds": 265.04665649999998,
+			"last_packet_seconds": 290.98292959999998,
+			"packet_bytes": 23193,
+			"content_bits": 179746,
+			"delivered": 1242,
+			"dropped": 29,
+			"unknown_delivery": 0,
+			"events": [
+				{
+					"name": "PacketHeaderAndInfo",
+					"level": 0,
+					"count": 1242,
+					"inclusive_bits": 114242,
+					"exclusive_bits": 114242,
+					"max_inclusive_bits": 92
+				},
+				{
+					"name": "Control",
+					"level": 0,
+					"count": 2,
+					"inclusive_bits": 1140,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 974
+				},
+				{
+					"name": "BunchHeader",
+					"level": 1,
+					"count": 499,
+					"inclusive_bits": 14040,
+					"exclusive_bits": 14040,
+					"max_inclusive_bits": 54
+				},
+				{
+					"name": "ControlChannel",
+					"level": 1,
+					"count": 2,
+					"inclusive_bits": 1032,
+					"exclusive_bits": 16,
+					"max_inclusive_bits": 920
+				},
+				{
+					"name": "Challenge",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 104,
+					"exclusive_bits": 104,
+					"max_inclusive_bits": 104
+				},
+				{
+					"name": "Welcome",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 912,
+					"exclusive_bits": 912,
+					"max_inclusive_bits": 912
+				},
+				{
+					"name": "Actor",
+					"level": 0,
+					"count": 497,
+					"inclusive_bits": 64364,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 1548
+				},
+				{
+					"name": "NetGUIDExportBuncheader",
+					"level": 1,
+					"count": 10,
+					"inclusive_bits": 330,
+					"exclusive_bits": 330,
+					"max_inclusive_bits": 33
+				},
+				{
+					"name": "PlayerController",
+					"level": 1,
+					"count": 15,
+					"inclusive_bits": 1415,
+					"exclusive_bits": 496,
+					"max_inclusive_bits": 496
+				},
+				{
+					"name": "Level",
+					"level": 1,
+					"count": 1,
+					"inclusive_bits": 968,
+					"exclusive_bits": 968,
+					"max_inclusive_bits": 968
+				},
+				{
+					"name": "NewActor",
+					"level": 1,
+					"count": 8,
+					"inclusive_bits": 408,
+					"exclusive_bits": 408,
+					"max_inclusive_bits": 144
+				},
+				{
+					"name": "ContentBlockHeader",
+					"level": 2,
+					"count": 495,
+					"inclusive_bits": 5132,
+					"exclusive_bits": 5132,
+					"max_inclusive_bits": 27
+				},
+				{
+					"name": "Properties",
+					"level": 2,
+					"count": 243,
+					"inclusive_bits": 20533,
+					"exclusive_bits": 243,
+					"max_inclusive_bits": 735
+				},
+				{
+					"name": "PropertyHandle",
+					"level": 3,
+					"count": 539,
+					"inclusive_bits": 4312,
+					"exclusive_bits": 4312,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "RemoteRole",
+					"level": 3,
+					"count": 14,
+					"inclusive_bits": 42,
+					"exclusive_bits": 42,
+					"max_inclusive_bits": 3
+				},
+				{
+					"name": "Role",
+					"level": 3,
+					"count": 14,
+					"inclusive_bits": 42,
+					"exclusive_bits": 42,
+					"max_inclusive_bits": 3
+				},
+				{
+					"name": "PlayerState",
+					"level": 3,
+					"count": 3,
+					"inclusive_bits": 24,
+					"exclusive_bits": 24,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "SpawnLocation",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 192,
+					"exclusive_bits": 192,
+					"max_inclusive_bits": 192
+				},
+				{
+					"name": "Class",
+					"level": 1,
+					"count": 3,
+					"inclusive_bits": 848,
+					"exclusive_bits": 848,
+					"max_inclusive_bits": 456
+				},
+				{
+					"name": "ClientSetHUD",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 23,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 23
+				},
+				{
+					"name": "FieldHeader",
+					"level": 3,
+					"count": 250,
+					"inclusive_bits": 3576,
+					"exclusive_bits": 3576,
+					"max_inclusive_bits": 22
+				},
+				{
+					"name": "NewHUDClass",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 8,
+					"exclusive_bits": 8,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "ClientVoiceHandshakeComplete",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 15,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 15
+				},
+				{
+					"name": "ClientEnableNetworkVoice",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 16,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 16
+				},
+				{
+					"name": "bEnable",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 1,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 1
+				},
+				{
+					"name": "ClientCapBandwidth",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 48,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 48
+				},
+				{
+					"name": "Cap",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 32,
+					"exclusive_bits": 32,
+					"max_inclusive_bits": 32
+				},
+				{
+					"name": "ClientRestart",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 23,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 23
+				},
+				{
+					"name": "NewPawn",
+					"level": 3,
+					"count": 3,
+					"inclusive_bits": 24,
+					"exclusive_bits": 24,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "ClientSetViewTarget",
+					"level": 2,
+					"count": 3,
+					"inclusive_bits": 276,
+					"exclusive_bits": 6,
+					"max_inclusive_bits": 92
+				},
+				{
+					"name": "A",
+					"level": 3,
+					"count": 3,
+					"inclusive_bits": 24,
+					"exclusive_bits": 24,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "BlendTime",
+					"level": 3,
+					"count": 3,
+					"inclusive_bits": 96,
+					"exclusive_bits": 96,
+					"max_inclusive_bits": 32
+				},
+				{
+					"name": "BlendFunction",
+					"level": 3,
+					"count": 3,
+					"inclusive_bits": 9,
+					"exclusive_bits": 9,
+					"max_inclusive_bits": 3
+				},
+				{
+					"name": "BlendExp",
+					"level": 3,
+					"count": 3,
+					"inclusive_bits": 96,
+					"exclusive_bits": 96,
+					"max_inclusive_bits": 32
+				},
+				{
+					"name": "bLockOutgoing",
+					"level": 3,
+					"count": 3,
+					"inclusive_bits": 3,
+					"exclusive_bits": 3,
+					"max_inclusive_bits": 1
+				},
+				{
+					"name": "ClientSetCameraMode",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 32,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 32
+				},
+				{
+					"name": "NewCamMode",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 17,
+					"exclusive_bits": 17,
+					"max_inclusive_bits": 17
+				},
+				{
+					"name": "ClientSetRotation",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 20,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 20
+				},
+				{
+					"name": "NewRotation",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 3,
+					"exclusive_bits": 3,
+					"max_inclusive_bits": 3
+				},
+				{
+					"name": "bResetCamera",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 1,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 1
+				},
+				{
+					"name": "ClientRetryClientRestart",
+					"level": 2,
+					"count": 2,
+					"inclusive_bits": 46,
+					"exclusive_bits": 2,
+					"max_inclusive_bits": 23
+				},
+				{
+					"name": "NMCharacter",
+					"level": 1,
+					"count": 244,
+					"inclusive_bits": 21106,
+					"exclusive_bits": 528,
+					"max_inclusive_bits": 572
+				},
+				{
+					"name": "NMCombatComponent",
+					"level": 1,
+					"count": 8,
+					"inclusive_bits": 763,
+					"exclusive_bits": 304,
+					"max_inclusive_bits": 168
+				},
+				{
+					"name": "Owner",
+					"level": 3,
+					"count": 4,
+					"inclusive_bits": 32,
+					"exclusive_bits": 32,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "Instigator",
+					"level": 3,
+					"count": 2,
+					"inclusive_bits": 16,
+					"exclusive_bits": 16,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "Controller",
+					"level": 3,
+					"count": 2,
+					"inclusive_bits": 16,
+					"exclusive_bits": 16,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "GameStateBase",
+					"level": 1,
+					"count": 218,
+					"inclusive_bits": 20048,
+					"exclusive_bits": 280,
+					"max_inclusive_bits": 280
+				},
+				{
+					"name": "GameModeClass",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 8,
+					"exclusive_bits": 8,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "SpectatorClass",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 8,
+					"exclusive_bits": 8,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "bReplicatedHasBegunPlay",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 1,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 1
+				},
+				{
+					"name": "ReplicatedWorldTimeSecondsDouble",
+					"level": 3,
+					"count": 216,
+					"inclusive_bits": 13824,
+					"exclusive_bits": 13824,
+					"max_inclusive_bits": 64
+				},
+				{
+					"name": "StaticMeshComponent",
+					"level": 1,
+					"count": 2,
+					"inclusive_bits": 992,
+					"exclusive_bits": 992,
+					"max_inclusive_bits": 496
+				},
+				{
+					"name": "ReplicatedMovement",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 70,
+					"exclusive_bits": 70,
+					"max_inclusive_bits": 70
+				},
+				{
+					"name": "BaseID",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 16,
+					"exclusive_bits": 16,
+					"max_inclusive_bits": 16
+				},
+				{
+					"name": "bServerHasBaseComponent",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 1,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 1
+				},
+				{
+					"name": "MovementBase",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 8,
+					"exclusive_bits": 8,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "PhysicsObjectOwner",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 8,
+					"exclusive_bits": 8,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "bProxyIsCharacterMovementActive",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 1,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 1
+				},
+				{
+					"name": "ReplicatedMovementMode",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 8,
+					"exclusive_bits": 8,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "PlayerState",
+					"level": 1,
+					"count": 15,
+					"inclusive_bits": 2447,
+					"exclusive_bits": 528,
+					"max_inclusive_bits": 753
+				},
+				{
+					"name": "PlayerId",
+					"level": 3,
+					"count": 2,
+					"inclusive_bits": 64,
+					"exclusive_bits": 64,
+					"max_inclusive_bits": 32
+				},
+				{
+					"name": "UniqueId",
+					"level": 3,
+					"count": 2,
+					"inclusive_bits": 864,
+					"exclusive_bits": 864,
+					"max_inclusive_bits": 432
+				},
+				{
+					"name": "PlayerNamePrivate",
+					"level": 3,
+					"count": 2,
+					"inclusive_bits": 400,
+					"exclusive_bits": 400,
+					"max_inclusive_bits": 200
+				},
+				{
+					"name": "GameplayDebuggerCategoryReplicator",
+					"level": 1,
+					"count": 2,
+					"inclusive_bits": 777,
+					"exclusive_bits": 720,
+					"max_inclusive_bits": 720
+				},
+				{
+					"name": "OwnerPC",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 8,
+					"exclusive_bits": 8,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "WorldSettings",
+					"level": 1,
+					"count": 3,
+					"inclusive_bits": 330,
+					"exclusive_bits": 208,
+					"max_inclusive_bits": 208
+				},
+				{
+					"name": "WorldGravityZ",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 32,
+					"exclusive_bits": 32,
+					"max_inclusive_bits": 32
+				},
+				{
+					"name": "Pawn",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 8,
+					"exclusive_bits": 8,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "ClientMoveResponsePacked",
+					"level": 2,
+					"count": 238,
+					"inclusive_bits": 17658,
+					"exclusive_bits": 238,
+					"max_inclusive_bits": 554
+				},
+				{
+					"name": "PackedBits",
+					"level": 3,
+					"count": 238,
+					"inclusive_bits": 14016,
+					"exclusive_bits": 14016,
+					"max_inclusive_bits": 531
+				},
+				{
+					"name": "CompressedPing",
+					"level": 3,
+					"count": 10,
+					"inclusive_bits": 80,
+					"exclusive_bits": 80,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "Sequence",
+					"level": 3,
+					"count": 2,
+					"inclusive_bits": 64,
+					"exclusive_bits": 64,
+					"max_inclusive_bits": 32
+				},
+				{
+					"name": "bActive",
+					"level": 3,
+					"count": 4,
+					"inclusive_bits": 4,
+					"exclusive_bits": 4,
+					"max_inclusive_bits": 1
+				},
+				{
+					"name": "ServerStartTime",
+					"level": 3,
+					"count": 2,
+					"inclusive_bits": 128,
+					"exclusive_bits": 128,
+					"max_inclusive_bits": 64
+				},
+				{
+					"name": "EndReason",
+					"level": 3,
+					"count": 3,
+					"inclusive_bits": 9,
+					"exclusive_bits": 9,
+					"max_inclusive_bits": 3
+				}
+			]
+		},
+		{
+			"game_instance": 2,
+			"server": false,
+			"connection": 1,
+			"direction": "outgoing",
+			"packets": 1551,
+			"first_packet_seconds": 265.02985519999999,
+			"last_packet_seconds": 291.08684349999999,
+			"packet_bytes": 50754,
+			"content_bits": 395367,
+			"delivered": 1508,
+			"dropped": 43,
+			"unknown_delivery": 0,
+			"events": [
+				{
+					"name": "PacketHeaderAndInfo",
+					"level": 0,
+					"count": 1551,
+					"inclusive_bits": 142681,
+					"exclusive_bits": 142681,
+					"max_inclusive_bits": 92
+				},
+				{
+					"name": "Control",
+					"level": 0,
+					"count": 5,
+					"inclusive_bits": 1454,
+					"exclusive_bits": 1176,
+					"max_inclusive_bits": 1086
+				},
+				{
+					"name": "BunchHeader",
+					"level": 1,
+					"count": 1533,
+					"inclusive_bits": 41610,
+					"exclusive_bits": 41610,
+					"max_inclusive_bits": 60
+				},
+				{
+					"name": "Actor",
+					"level": 0,
+					"count": 1528,
+					"inclusive_bits": 249681,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 265
+				},
+				{
+					"name": "PlayerController",
+					"level": 1,
+					"count": 20,
+					"inclusive_bits": 1616,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 238
+				},
+				{
+					"name": "ContentBlockHeader",
+					"level": 2,
+					"count": 1529,
+					"inclusive_bits": 15314,
+					"exclusive_bits": 15314,
+					"max_inclusive_bits": 18
+				},
+				{
+					"name": "ServerCheckClientPossessionReliable",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 15,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 15
+				},
+				{
+					"name": "FieldHeader",
+					"level": 3,
+					"count": 1529,
+					"inclusive_bits": 21450,
+					"exclusive_bits": 21450,
+					"max_inclusive_bits": 23
+				},
+				{
+					"name": "ServerVerifyViewTarget",
+					"level": 2,
+					"count": 2,
+					"inclusive_bits": 30,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 15
+				},
+				{
+					"name": "ServerShortTimeout",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 15,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 15
+				},
+				{
+					"name": "ServerSetSpectatorLocation",
+					"level": 2,
+					"count": 3,
+					"inclusive_bits": 660,
+					"exclusive_bits": 6,
+					"max_inclusive_bits": 220
+				},
+				{
+					"name": "NewLoc",
+					"level": 3,
+					"count": 3,
+					"inclusive_bits": 576,
+					"exclusive_bits": 576,
+					"max_inclusive_bits": 192
+				},
+				{
+					"name": "NewRot",
+					"level": 3,
+					"count": 3,
+					"inclusive_bits": 9,
+					"exclusive_bits": 9,
+					"max_inclusive_bits": 3
+				},
+				{
+					"name": "ServerAcknowledgePossession",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 24,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 24
+				},
+				{
+					"name": "P",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 8,
+					"exclusive_bits": 8,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "NMCharacter",
+					"level": 1,
+					"count": 1509,
+					"inclusive_bits": 206733,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 137
+				},
+				{
+					"name": "ServerMovePacked",
+					"level": 2,
+					"count": 1509,
+					"inclusive_bits": 191643,
+					"exclusive_bits": 1509,
+					"max_inclusive_bits": 127
+				},
+				{
+					"name": "PackedBits",
+					"level": 3,
+					"count": 1509,
+					"inclusive_bits": 169008,
+					"exclusive_bits": 169008,
+					"max_inclusive_bits": 112
+				},
+				{
+					"name": "ServerUpdateCamera",
+					"level": 2,
+					"count": 12,
+					"inclusive_bits": 648,
+					"exclusive_bits": 24,
+					"max_inclusive_bits": 54
+				},
+				{
+					"name": "CamLoc",
+					"level": 3,
+					"count": 12,
+					"inclusive_bits": 444,
+					"exclusive_bits": 444,
+					"max_inclusive_bits": 37
+				}
+			]
+		},
+		{
+			"game_instance": 2,
+			"server": false,
+			"connection": 1,
+			"direction": "incoming",
+			"packets": 1318,
+			"first_packet_seconds": 265.0511808,
+			"last_packet_seconds": 290.98443800000001,
+			"packet_bytes": 26726,
+			"content_bits": 207925,
+			"delivered": 1283,
+			"dropped": 35,
+			"unknown_delivery": 0,
+			"events": [
+				{
+					"name": "PacketHeaderAndInfo",
+					"level": 0,
+					"count": 1283,
+					"inclusive_bits": 118014,
+					"exclusive_bits": 118014,
+					"max_inclusive_bits": 92
+				},
+				{
+					"name": "Control",
+					"level": 0,
+					"count": 2,
+					"inclusive_bits": 1140,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 974
+				},
+				{
+					"name": "BunchHeader",
+					"level": 1,
+					"count": 658,
+					"inclusive_bits": 18363,
+					"exclusive_bits": 18363,
+					"max_inclusive_bits": 54
+				},
+				{
+					"name": "ControlChannel",
+					"level": 1,
+					"count": 2,
+					"inclusive_bits": 1032,
+					"exclusive_bits": 16,
+					"max_inclusive_bits": 920
+				},
+				{
+					"name": "Challenge",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 104,
+					"exclusive_bits": 104,
+					"max_inclusive_bits": 104
+				},
+				{
+					"name": "Welcome",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 912,
+					"exclusive_bits": 912,
+					"max_inclusive_bits": 912
+				},
+				{
+					"name": "Actor",
+					"level": 0,
+					"count": 656,
+					"inclusive_bits": 88771,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 1548
+				},
+				{
+					"name": "NetGUIDExportBuncheader",
+					"level": 1,
+					"count": 15,
+					"inclusive_bits": 495,
+					"exclusive_bits": 495,
+					"max_inclusive_bits": 33
+				},
+				{
+					"name": "PlayerController",
+					"level": 1,
+					"count": 15,
+					"inclusive_bits": 1415,
+					"exclusive_bits": 496,
+					"max_inclusive_bits": 496
+				},
+				{
+					"name": "Level",
+					"level": 1,
+					"count": 1,
+					"inclusive_bits": 968,
+					"exclusive_bits": 968,
+					"max_inclusive_bits": 968
+				},
+				{
+					"name": "NewActor",
+					"level": 1,
+					"count": 8,
+					"inclusive_bits": 408,
+					"exclusive_bits": 408,
+					"max_inclusive_bits": 144
+				},
+				{
+					"name": "ContentBlockHeader",
+					"level": 2,
+					"count": 652,
+					"inclusive_bits": 6998,
+					"exclusive_bits": 6998,
+					"max_inclusive_bits": 27
+				},
+				{
+					"name": "Properties",
+					"level": 2,
+					"count": 401,
+					"inclusive_bits": 40180,
+					"exclusive_bits": 401,
+					"max_inclusive_bits": 735
+				},
+				{
+					"name": "PropertyHandle",
+					"level": 3,
+					"count": 948,
+					"inclusive_bits": 7584,
+					"exclusive_bits": 7584,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "RemoteRole",
+					"level": 3,
+					"count": 8,
+					"inclusive_bits": 24,
+					"exclusive_bits": 24,
+					"max_inclusive_bits": 3
+				},
+				{
+					"name": "Role",
+					"level": 3,
+					"count": 8,
+					"inclusive_bits": 24,
+					"exclusive_bits": 24,
+					"max_inclusive_bits": 3
+				},
+				{
+					"name": "PlayerState",
+					"level": 3,
+					"count": 3,
+					"inclusive_bits": 24,
+					"exclusive_bits": 24,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "SpawnLocation",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 192,
+					"exclusive_bits": 192,
+					"max_inclusive_bits": 192
+				},
+				{
+					"name": "Class",
+					"level": 1,
+					"count": 3,
+					"inclusive_bits": 848,
+					"exclusive_bits": 848,
+					"max_inclusive_bits": 456
+				},
+				{
+					"name": "ClientSetHUD",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 23,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 23
+				},
+				{
+					"name": "FieldHeader",
+					"level": 3,
+					"count": 249,
+					"inclusive_bits": 3490,
+					"exclusive_bits": 3490,
+					"max_inclusive_bits": 15
+				},
+				{
+					"name": "NewHUDClass",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 8,
+					"exclusive_bits": 8,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "ClientVoiceHandshakeComplete",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 15,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 15
+				},
+				{
+					"name": "ClientEnableNetworkVoice",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 16,
+					"exclusive_bits": 0,
+					"max_inclusive_bits": 16
+				},
+				{
+					"name": "bEnable",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 1,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 1
+				},
+				{
+					"name": "ClientCapBandwidth",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 48,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 48
+				},
+				{
+					"name": "Cap",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 32,
+					"exclusive_bits": 32,
+					"max_inclusive_bits": 32
+				},
+				{
+					"name": "ClientRestart",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 23,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 23
+				},
+				{
+					"name": "NewPawn",
+					"level": 3,
+					"count": 3,
+					"inclusive_bits": 24,
+					"exclusive_bits": 24,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "ClientSetViewTarget",
+					"level": 2,
+					"count": 3,
+					"inclusive_bits": 276,
+					"exclusive_bits": 6,
+					"max_inclusive_bits": 92
+				},
+				{
+					"name": "A",
+					"level": 3,
+					"count": 3,
+					"inclusive_bits": 24,
+					"exclusive_bits": 24,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "BlendTime",
+					"level": 3,
+					"count": 3,
+					"inclusive_bits": 96,
+					"exclusive_bits": 96,
+					"max_inclusive_bits": 32
+				},
+				{
+					"name": "BlendFunction",
+					"level": 3,
+					"count": 3,
+					"inclusive_bits": 9,
+					"exclusive_bits": 9,
+					"max_inclusive_bits": 3
+				},
+				{
+					"name": "BlendExp",
+					"level": 3,
+					"count": 3,
+					"inclusive_bits": 96,
+					"exclusive_bits": 96,
+					"max_inclusive_bits": 32
+				},
+				{
+					"name": "bLockOutgoing",
+					"level": 3,
+					"count": 3,
+					"inclusive_bits": 3,
+					"exclusive_bits": 3,
+					"max_inclusive_bits": 1
+				},
+				{
+					"name": "ClientSetCameraMode",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 32,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 32
+				},
+				{
+					"name": "NewCamMode",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 17,
+					"exclusive_bits": 17,
+					"max_inclusive_bits": 17
+				},
+				{
+					"name": "ClientSetRotation",
+					"level": 2,
+					"count": 1,
+					"inclusive_bits": 20,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 20
+				},
+				{
+					"name": "NewRotation",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 3,
+					"exclusive_bits": 3,
+					"max_inclusive_bits": 3
+				},
+				{
+					"name": "bResetCamera",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 1,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 1
+				},
+				{
+					"name": "ClientRetryClientRestart",
+					"level": 2,
+					"count": 2,
+					"inclusive_bits": 46,
+					"exclusive_bits": 2,
+					"max_inclusive_bits": 23
+				},
+				{
+					"name": "NMCharacter",
+					"level": 1,
+					"count": 400,
+					"inclusive_bits": 38294,
+					"exclusive_bits": 528,
+					"max_inclusive_bits": 398
+				},
+				{
+					"name": "NMCombatComponent",
+					"level": 1,
+					"count": 8,
+					"inclusive_bits": 763,
+					"exclusive_bits": 304,
+					"max_inclusive_bits": 168
+				},
+				{
+					"name": "Owner",
+					"level": 3,
+					"count": 4,
+					"inclusive_bits": 32,
+					"exclusive_bits": 32,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "Instigator",
+					"level": 3,
+					"count": 2,
+					"inclusive_bits": 16,
+					"exclusive_bits": 16,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "Controller",
+					"level": 3,
+					"count": 2,
+					"inclusive_bits": 16,
+					"exclusive_bits": 16,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "GameStateBase",
+					"level": 1,
+					"count": 216,
+					"inclusive_bits": 19916,
+					"exclusive_bits": 280,
+					"max_inclusive_bits": 280
+				},
+				{
+					"name": "GameModeClass",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 8,
+					"exclusive_bits": 8,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "SpectatorClass",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 8,
+					"exclusive_bits": 8,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "bReplicatedHasBegunPlay",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 1,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 1
+				},
+				{
+					"name": "ReplicatedWorldTimeSecondsDouble",
+					"level": 3,
+					"count": 215,
+					"inclusive_bits": 13760,
+					"exclusive_bits": 13760,
+					"max_inclusive_bits": 64
+				},
+				{
+					"name": "StaticMeshComponent",
+					"level": 1,
+					"count": 6,
+					"inclusive_bits": 2976,
+					"exclusive_bits": 2976,
+					"max_inclusive_bits": 496
+				},
+				{
+					"name": "ReplicatedMovement",
+					"level": 3,
+					"count": 113,
+					"inclusive_bits": 11934,
+					"exclusive_bits": 11934,
+					"max_inclusive_bits": 112
+				},
+				{
+					"name": "BaseID",
+					"level": 3,
+					"count": 11,
+					"inclusive_bits": 176,
+					"exclusive_bits": 176,
+					"max_inclusive_bits": 16
+				},
+				{
+					"name": "bServerHasBaseComponent",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 1,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 1
+				},
+				{
+					"name": "MovementBase",
+					"level": 3,
+					"count": 13,
+					"inclusive_bits": 104,
+					"exclusive_bits": 104,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "PhysicsObjectOwner",
+					"level": 3,
+					"count": 13,
+					"inclusive_bits": 104,
+					"exclusive_bits": 104,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "bProxyIsCharacterMovementActive",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 1,
+					"exclusive_bits": 1,
+					"max_inclusive_bits": 1
+				},
+				{
+					"name": "ReplicatedMovementMode",
+					"level": 3,
+					"count": 3,
+					"inclusive_bits": 24,
+					"exclusive_bits": 24,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "GameplayDebuggerCategoryReplicator",
+					"level": 1,
+					"count": 2,
+					"inclusive_bits": 777,
+					"exclusive_bits": 720,
+					"max_inclusive_bits": 720
+				},
+				{
+					"name": "OwnerPC",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 8,
+					"exclusive_bits": 8,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "PlayerState",
+					"level": 1,
+					"count": 19,
+					"inclusive_bits": 2559,
+					"exclusive_bits": 528,
+					"max_inclusive_bits": 753
+				},
+				{
+					"name": "PlayerId",
+					"level": 3,
+					"count": 2,
+					"inclusive_bits": 64,
+					"exclusive_bits": 64,
+					"max_inclusive_bits": 32
+				},
+				{
+					"name": "UniqueId",
+					"level": 3,
+					"count": 2,
+					"inclusive_bits": 864,
+					"exclusive_bits": 864,
+					"max_inclusive_bits": 432
+				},
+				{
+					"name": "PlayerNamePrivate",
+					"level": 3,
+					"count": 2,
+					"inclusive_bits": 400,
+					"exclusive_bits": 400,
+					"max_inclusive_bits": 200
+				},
+				{
+					"name": "WorldSettings",
+					"level": 1,
+					"count": 2,
+					"inclusive_bits": 289,
+					"exclusive_bits": 208,
+					"max_inclusive_bits": 208
+				},
+				{
+					"name": "WorldGravityZ",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 32,
+					"exclusive_bits": 32,
+					"max_inclusive_bits": 32
+				},
+				{
+					"name": "Pawn",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 8,
+					"exclusive_bits": 8,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "ClientMoveResponsePacked",
+					"level": 2,
+					"count": 237,
+					"inclusive_bits": 13272,
+					"exclusive_bits": 237,
+					"max_inclusive_bits": 56
+				},
+				{
+					"name": "PackedBits",
+					"level": 3,
+					"count": 237,
+					"inclusive_bits": 9717,
+					"exclusive_bits": 9717,
+					"max_inclusive_bits": 41
+				},
+				{
+					"name": "CompressedPing",
+					"level": 3,
+					"count": 15,
+					"inclusive_bits": 120,
+					"exclusive_bits": 120,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "bIsCrouched",
+					"level": 3,
+					"count": 2,
+					"inclusive_bits": 2,
+					"exclusive_bits": 2,
+					"max_inclusive_bits": 1
+				},
+				{
+					"name": "AnimMontage",
+					"level": 1,
+					"count": 1,
+					"inclusive_bits": 808,
+					"exclusive_bits": 808,
+					"max_inclusive_bits": 808
+				},
+				{
+					"name": "Animation",
+					"level": 3,
+					"count": 4,
+					"inclusive_bits": 32,
+					"exclusive_bits": 32,
+					"max_inclusive_bits": 8
+				},
+				{
+					"name": "bIsActive",
+					"level": 3,
+					"count": 4,
+					"inclusive_bits": 4,
+					"exclusive_bits": 4,
+					"max_inclusive_bits": 1
+				},
+				{
+					"name": "Position",
+					"level": 3,
+					"count": 63,
+					"inclusive_bits": 2016,
+					"exclusive_bits": 2016,
+					"max_inclusive_bits": 32
+				},
+				{
+					"name": "Location",
+					"level": 3,
+					"count": 19,
+					"inclusive_bits": 1216,
+					"exclusive_bits": 1216,
+					"max_inclusive_bits": 64
+				},
+				{
+					"name": "Sequence",
+					"level": 3,
+					"count": 2,
+					"inclusive_bits": 64,
+					"exclusive_bits": 64,
+					"max_inclusive_bits": 32
+				},
+				{
+					"name": "bActive",
+					"level": 3,
+					"count": 4,
+					"inclusive_bits": 4,
+					"exclusive_bits": 4,
+					"max_inclusive_bits": 1
+				},
+				{
+					"name": "ServerStartTime",
+					"level": 3,
+					"count": 2,
+					"inclusive_bits": 128,
+					"exclusive_bits": 128,
+					"max_inclusive_bits": 64
+				},
+				{
+					"name": "LinearVelocity",
+					"level": 3,
+					"count": 18,
+					"inclusive_bits": 756,
+					"exclusive_bits": 756,
+					"max_inclusive_bits": 49
+				},
+				{
+					"name": "EndReason",
+					"level": 3,
+					"count": 3,
+					"inclusive_bits": 9,
+					"exclusive_bits": 9,
+					"max_inclusive_bits": 3
+				},
+				{
+					"name": "Rotation",
+					"level": 3,
+					"count": 1,
+					"inclusive_bits": 19,
+					"exclusive_bits": 19,
+					"max_inclusive_bits": 19
+				}
+			]
+		}
+	]
+}

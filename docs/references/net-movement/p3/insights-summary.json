@@ -1,0 +1,73 @@
+{
+  "runtime_head": "aba375f6aadec2391dab28cee67a4fea0119d334",
+  "profile": {
+    "topology": "dedicated",
+    "rtt_ms": 200,
+    "loss_percent_per_end": 3
+  },
+  "analysis_range_seconds": [
+    265.029151,
+    291.0990917
+  ],
+  "analysis_duration_seconds": 26.06994069999996,
+  "outgoing_packet_bytes": 160642,
+  "outgoing_packets": 5695,
+  "delivery": {
+    "delivered": 5555,
+    "dropped": 140,
+    "unknown_delivery": 0
+  },
+  "cpu_csv_unit": "seconds; NM_ServerMeleeSweep covers the server attack tick including non-hit-window frames",
+  "cpu_scope_rows": [
+    {
+      "Name": "UCharacterMovementComponent_TickComponent",
+      "Count": "9266",
+      "C.Avg": "9266.000000",
+      "Incl": "0.343943",
+      "I.Min": "0.000001",
+      "I.Max": "0.000948",
+      "I.Avg": "0.000037",
+      "I.Med": "0.000030",
+      "Excl": "0.265277",
+      "E.Min": "0.000001",
+      "E.Max": "0.000736",
+      "E.Avg": "0.000029",
+      "E.Med": "0.000031"
+    },
+    {
+      "Name": "NM_PhysSlide",
+      "Count": "155",
+      "C.Avg": "155.000000",
+      "Incl": "0.005484",
+      "I.Min": "0.000005",
+      "I.Max": "0.000176",
+      "I.Avg": "0.000035",
+      "I.Med": "0.000022",
+      "Excl": "0.005405",
+      "E.Min": "0.000004",
+      "E.Max": "0.000176",
+      "E.Avg": "0.000035",
+      "E.Med": "0.000022"
+    },
+    {
+      "Name": "NM_ServerMeleeSweep",
+      "Count": "138",
+      "C.Avg": "138.000000",
+      "Incl": "0.000757",
+      "I.Min": "0.000003",
+      "I.Max": "0.000044",
+      "I.Avg": "0.000005",
+      "I.Med": "0.000004",
+      "Excl": "0.000757",
+      "E.Min": "0.000003",
+      "E.Max": "0.000044",
+      "E.Avg": "0.000005",
+      "E.Med": "0.000004"
+    }
+  ],
+  "notes": [
+    "CPU range excludes preceding in-memory trace cache.",
+    "Totals include connection setup and warmup. Outgoing directions are counted once.",
+    "Trace analyzer reports render-metadata/GPU warnings and four connection-missing warnings; see original logs."
+  ]
+}

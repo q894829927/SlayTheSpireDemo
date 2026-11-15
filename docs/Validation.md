@@ -1,5 +1,11 @@
 # Validation
 
+## 2026-11-16 多人移动实验场 P0–P3
+
+**COMPLETE／VALIDATED**。独立入口为 `/Game/SlayTheSpireDemo/NetMovement/Maps/L_NetMovementLab`。各批规定构建、移动预测与战斗聚焦 Automation、Listen／Dedicated 真实 PIE、动画与命中画面均取得证据。P3 使用 `aba375f6` 的 Runtime，通过两种拓扑 10 组延迟／丢包条件共 156 项检查，并完成 CPU／Networking Insights 分析和录像。
+
+基础条件下冲刺／滑铲阶段最大校正 1.91 cm。Listen 500 ms／10% 的攻击阶段出现 45.67 cm 校正，最终位置差 0.57 cm、状态恢复，满足该组最终恢复门槛。分批版本、原始记录、trace 分析限制和操作说明统一保存在 [NetMovement 专项验收](NetMovementDemo.md#实施证据)。验证范围为 UE 5.8 Editor／PIE；任务临时配置已恢复，任务编辑器退出，未执行打包版本验收。
+
 ## 2026-11-14 独立 FPS 首个可玩关卡
 
 基线 `1e2f542` 加本批 FPS 专属代码和资产。规定工程文件生成及 Development Editor 构建通过；聚焦 `SlayTheSpireDemo.FPS.Rifle` 2／2 成功，覆盖 30／60／120 FPS 的射速、弹药、换弹、空弹和命中／遮挡。47 个资产 `VALID`，零错误／警告，地图保存重载与 Map Check 通过。
