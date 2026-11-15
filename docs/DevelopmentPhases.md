@@ -1,5 +1,7 @@
 # Development Phases
 
+2026-11-16 **多人移动实验场 P0 COMPLETE／VALIDATED**：独立 `L_NetMovementLab`、Manny、Enhanced Input、相机和本地调试 HUD；规定生成／构建、58 个资产验证、Listen Server + Client、Dedicated Server + 两客户端通过。真实根运动 150 cm 与服务端骨骼更新已验证，修复多人退出输入子系统生命周期错误。用户已授权 P0–P3；下一批为冲刺／滑铲预测，正式攻击与网络回归待完成。见 [专项方案与证据](NetMovementDemo.md)。
+
 2026-11-14 **独立 FPS 首个可玩关卡 COMPLETE／VALIDATED**：新增 `L_FPS_CombatLab`，使用 Epic 现成 Manny、步枪与动作，跑通第一人称移动、跳跃、持枪、瞄准、连射和换弹。专属 C++ Gameplay、GameMode、输入与 HUD；构建、2 项 Automation、47 个资产验证、真实 MCP PIE 12 项检查及换弹录像通过。打开方式、素材边界和证据见 [FPS 首版](FPSFirstPlayable.md)。本批独立本地提交，不 push。
 
 2026-11-13 **Paper 2D 剑士试剑场已交付**。独立 `L_MV_Swordsman2DLab` 使用正交镜头、平面场景图和三组 Flipbook。已补足下劈与收势并加密待机呼吸帧，真实 PIE 确认扣血与后仰同帧。首版已核对平面移动、边界、跳跃和复位。打开方式与证据见 [试剑场](MetroidvaniaSwordsman2DPreview.md)。

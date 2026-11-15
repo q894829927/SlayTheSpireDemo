@@ -1,0 +1,35 @@
+Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" SlayTheSpireDemoEditor Win64 Development -Project=E:\UE_DEMO\SlayTheSpireDemo\SlayTheSpireDemo.uproject -WaitMutex -FromMsBuild -2022 -architecture=x64
+Deprecated setting found in "C:\Users\zhang\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml":
+The setting "bAllowUBALocalExecutor" is deprecated. Support for this setting will be removed in a future version of Unreal Engine.
+Log file: C:\Users\zhang\AppData\Local\UnrealBuildTool\Log.txt
+Deprecated setting found in "C:\Users\zhang\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml":
+The setting "bAllowUBALocalExecutor" is deprecated. Support for this setting will be removed in a future version of Unreal Engine.
+Determining max actions to execute in parallel (24 physical cores, 32 logical cores)
+  Executing up to 24 processes, one per physical core
+  Requested 1.5 GB memory per action, 31.63 GB available: limiting max parallel actions to 21
+Using 'git status' to determine working set for adaptive non-unity build (E:\UE_DEMO\SlayTheSpireDemo).
+UbaSessionServer - Disable remote execution (remote sessions will finish current processes)
+Building SlayTheSpireDemoEditor...
+===== Toolchain Information =====
+Using ISPC compiler (E:\Unreal engine\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2)
+Using Visual Studio 2022 14.44.35222 toolchain (E:\VS2022\VC\Tools\MSVC\14.44.35207) and Windows 10.0.22621.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Adaptive Build] Excluded from SlayTheSpireDemo unity file: NMCharacter.cpp, NMGameMode.cpp
+=================================
+Using Unreal Build Accelerator local executor to run 4 action(s)
+  CPU 24 physical cores, 32 logical cores
+  Memory 31.63 GB physical, 34.22 GB/51.63 GB committed
+  UBA Storage capacity 40 GB
+[1/4] Compile [x64] NMCharacter.cpp [NoUba]
+[2/4] Link [x64] UnrealEditor-SlayTheSpireDemo.lib [NoUba]
+  ￕ�ￔￚﾴﾴﾽﾨ﾿￢ E:/UE_DEMO/SlayTheSpireDemo/Intermediate/Build/Win64/x64/UnrealEditor/Development/SlayTheSpireDemo/UnrealEditor-SlayTheSpireDemo.lib ﾺￍﾶￔￏ￳ E:/UE_DEMO/SlayTheSpireDemo/Intermediate/Build/Win64/x64/UnrealEditor/Development/SlayTheSpireDemo/UnrealEditor-SlayTheSpireDemo.exp
+[3/4] Link [x64] UnrealEditor-SlayTheSpireDemo.dll [NoUba]
+[4/4] WriteMetadata SlayTheSpireDemoEditor.target [NoUba]
+
+Total time in Unreal Build Accelerator local executor: 7.54 seconds
+Output binary: E:\Unreal engine\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe
+
+Result: Succeeded
+Total execution time: 8.95 seconds
+Trace written to file C:\Users\zhang\AppData\Local\UnrealBuildTool\Trace.uba with size 4.2kb

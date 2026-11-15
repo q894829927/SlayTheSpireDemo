@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "server_hand": "<Struct 'Vector' (0x00000218D203F9E0) {x: 530.041126, y: -102.104825, z: 90.926654}>",
+  "hit": "<Struct 'HitResult' (0x00000218FC336400) {}>",
+  "scope": "服务端骨骼驱动的碰撞查询；正式攻击 Sweep 属于 P2"
+}

@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "map": "/Game/SlayTheSpireDemo/NetMovement/Maps/L_NetMovementLab",
+  "actors": 30,
+  "game_mode": "/Script/SlayTheSpireDemo.NMGameMode"
+}

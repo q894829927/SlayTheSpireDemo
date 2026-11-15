@@ -404,3 +404,18 @@ The native animation instance and HUD read Gameplay state. Reload completes on s
 independent of animation playback or callbacks. This separate single-player domain does not use
 the card action queue or platform combat objects. Template assets are copied and remapped into
 the FPS subtree; existing maps, defaults and other modes' assets retain their ownership.
+
+## 12. Independent Network Movement Lab
+
+The user authorized P0–P3 of [NetMovement](NetMovementDemo.md) on 2026-11-15.
+Its dedicated map selects NMGameMode and an independent third-person character.
+CharacterMovement owns movement, client prediction and server replay; CombatComponent
+owns server-authoritative attack identity, requests and hits. This real-time networked
+domain does not use the card action queue or platform/FPS gameplay objects.
+
+Movement intent travels through SavedMove compressed flags. Custom network move data
+is added only for actual movement simulation inputs not reconstructible from CMC data;
+attack identity belongs to combat. The initial combat version uses server-confirmed
+Montage root motion, not predicted combat. Animation feeds root motion to CMC and
+otherwise observes gameplay. Gameplay exits release input restrictions while preserving
+the actual grounded/falling state. The local debug HUD owns no replicated truth.
