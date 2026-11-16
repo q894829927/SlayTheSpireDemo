@@ -1,0 +1,53 @@
+{
+  "tests": [
+    {
+      "name": "SlayTheSpireDemo.NetMovement.RepeatedSlidePresentation",
+      "state": "Success",
+      "duration": 17.145708084106445,
+      "errors": [],
+      "warnings": [
+        "LogHttp: HTTP request timed out after 3.00 seconds URL=https://www.google.com/generate_204"
+      ]
+    },
+    {
+      "name": "SlayTheSpireDemo.NetMovement.SavedMoveIntentReplay",
+      "state": "Success",
+      "duration": 0.2680436074733734,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.NetMovement.SlideCollisionAndFalling",
+      "state": "Success",
+      "duration": 0.2317492961883545,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.NetMovement.SlideFromRestAndWalk",
+      "state": "Success",
+      "duration": 1.9398651123046875,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.NetMovement.SlideTransitionPlayback",
+      "state": "Success",
+      "duration": 0.6370686888694763,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.NetMovement.SprintSlideAndLowCeiling",
+      "state": "Success",
+      "duration": 0.5595127940177917,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "passed": 6,
+  "failed": 0,
+  "skipped": 0,
+  "total": 6,
+  "duration": 20.781946182250977
+}

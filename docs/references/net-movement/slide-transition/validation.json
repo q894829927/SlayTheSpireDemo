@@ -1,0 +1,834 @@
+{
+  "date": "2026-11-17",
+  "base_head": "4aab2fb5d7cbe6c5e6af60b335f59a4848843fe5",
+  "code_changes": [
+    "Source/SlayTheSpireDemo/NetMovement/NMAnimInstance.cpp",
+    "Source/SlayTheSpireDemoTests/Private/NetMovementTests.cpp"
+  ],
+  "asset_workspace": "验证使用用户已保存的 ABP_Unarmed 五个 FootOut_Learning/*_Manny 引用；本次未编辑或提交这些用户资产。",
+  "engine": "UE 5.8.4",
+  "build": {
+    "project_files": "Succeeded",
+    "editor": "Succeeded",
+    "editor_seconds": 33.44
+  },
+  "automation": {
+    "passed": 6,
+    "failed": 0,
+    "warning_count": 1,
+    "details": "automation.json"
+  },
+  "pie": {
+    "map": "/Game/SlayTheSpireDemo/NetMovement/Maps/L_NetMovementLab",
+    "mode": "Standalone floating PIE, rendered D3D SM6",
+    "input": "Enhanced Input 动作注入，未直接写角色位置或移动状态",
+    "recording": "FFmpeg Windows Graphics Capture, 1280 wide, 60 FPS max",
+    "observation": "已核对进入、滑行、站起／跑步退出及提前松键、低位重按和起身中重按的连续录制和连续帧。起身完成后步态恢复，脚步不再被站立尾段覆盖。",
+    "metrics": {
+      "before": {
+        "frame_count": 619,
+        "median_frame_seconds": 0.01689320057630539,
+        "entry_first_0_6_seconds": {
+          "hold_from_rest": {
+            "hand_l": {
+              "max_distance_cm_per_frame": 35.438,
+              "max_speed_cm_per_second": 2078.811
+            },
+            "hand_r": {
+              "max_distance_cm_per_frame": 36.025,
+              "max_speed_cm_per_second": 2113.23
+            },
+            "foot_l": {
+              "max_distance_cm_per_frame": 3.636,
+              "max_speed_cm_per_second": 190.624
+            },
+            "foot_r": {
+              "max_distance_cm_per_frame": 18.337,
+              "max_speed_cm_per_second": 1086.697
+            }
+          },
+          "slide_while_walking": {
+            "hand_l": {
+              "max_distance_cm_per_frame": 41.024,
+              "max_speed_cm_per_second": 1875.039
+            },
+            "hand_r": {
+              "max_distance_cm_per_frame": 41.533,
+              "max_speed_cm_per_second": 1898.316
+            },
+            "foot_l": {
+              "max_distance_cm_per_frame": 12.558,
+              "max_speed_cm_per_second": 888.837
+            },
+            "foot_r": {
+              "max_distance_cm_per_frame": 19.306,
+              "max_speed_cm_per_second": 1114.34
+            }
+          }
+        },
+        "transitions": [
+          {
+            "time": 0.03216,
+            "stage": "idle",
+            "phase": "<NMSlideAnimation.NONE: 0>",
+            "clip": null,
+            "montage_time": null,
+            "speed": 0.0,
+            "sliding": false,
+            "active": false
+          },
+          {
+            "time": 0.63331,
+            "stage": "hold_from_rest",
+            "phase": "<NMSlideAnimation.NONE: 0>",
+            "clip": null,
+            "montage_time": null,
+            "speed": 0.0,
+            "sliding": false,
+            "active": false
+          },
+          {
+            "time": 0.65,
+            "stage": "hold_from_rest",
+            "phase": "<NMSlideAnimation.ENTER: 1>",
+            "clip": "M_Relaxed_Slide_FootOut_Into_Sprint_Lfoot_Manny",
+            "montage_time": 0.0,
+            "speed": 843.25732421875,
+            "sliding": true,
+            "active": true
+          },
+          {
+            "time": 2.14071,
+            "stage": "hold_from_rest",
+            "phase": "<NMSlideAnimation.LOOP: 2>",
+            "clip": "M_Relaxed_Slide_FootOut_Loop_Manny",
+            "montage_time": 0.0,
+            "speed": 338.095458984375,
+            "sliding": true,
+            "active": true
+          },
+          {
+            "time": 2.69885,
+            "stage": "release",
+            "phase": "<NMSlideAnimation.LOOP: 2>",
+            "clip": "M_Relaxed_Slide_FootOut_Loop_Manny",
+            "montage_time": 0.5581364035606384,
+            "speed": 47.95311388258948,
+            "sliding": false,
+            "active": true
+          },
+          {
+            "time": 2.78578,
+            "stage": "release",
+            "phase": "<NMSlideAnimation.EXIT: 3>",
+            "clip": "M_Relaxed_Slide_FootOut_Out_Idle_Stand_Manny",
+            "montage_time": 0.0,
+            "speed": 0.0,
+            "sliding": false,
+            "active": true
+          },
+          {
+            "time": 2.96526,
+            "stage": "walk_during_exit",
+            "phase": "<NMSlideAnimation.EXIT: 3>",
+            "clip": "M_Relaxed_Slide_FootOut_Out_Idle_Stand_Manny",
+            "montage_time": 0.3589561879634857,
+            "speed": 0.0,
+            "sliding": false,
+            "active": true
+          },
+          {
+            "time": 4.52724,
+            "stage": "walk_during_exit",
+            "phase": "<NMSlideAnimation.EXIT: 3>",
+            "clip": null,
+            "montage_time": null,
+            "speed": 420.0,
+            "sliding": false,
+            "active": true
+          },
+          {
+            "time": 4.67852,
+            "stage": "walk_during_exit",
+            "phase": "<NMSlideAnimation.NONE: 0>",
+            "clip": null,
+            "montage_time": null,
+            "speed": 420.0,
+            "sliding": false,
+            "active": false
+          },
+          {
+            "time": 5.27911,
+            "stage": "rest",
+            "phase": "<NMSlideAnimation.NONE: 0>",
+            "clip": null,
+            "montage_time": null,
+            "speed": 420.0,
+            "sliding": false,
+            "active": false
+          },
+          {
+            "time": 5.99171,
+            "stage": "walk",
+            "phase": "<NMSlideAnimation.NONE: 0>",
+            "clip": null,
+            "montage_time": null,
+            "speed": 0.0,
+            "sliding": false,
+            "active": false
+          },
+          {
+            "time": 6.59806,
+            "stage": "slide_while_walking",
+            "phase": "<NMSlideAnimation.NONE: 0>",
+            "clip": null,
+            "montage_time": null,
+            "speed": 420.0,
+            "sliding": false,
+            "active": false
+          },
+          {
+            "time": 6.61535,
+            "stage": "slide_while_walking",
+            "phase": "<NMSlideAnimation.ENTER: 1>",
+            "clip": "M_Relaxed_Slide_FootOut_Into_Sprint_Lfoot_Manny",
+            "montage_time": 0.0,
+            "speed": 843.0162963867188,
+            "sliding": true,
+            "active": true
+          },
+          {
+            "time": 7.40126,
+            "stage": "release_while_walking",
+            "phase": "<NMSlideAnimation.ENTER: 1>",
+            "clip": "M_Relaxed_Slide_FootOut_Into_Sprint_Lfoot_Manny",
+            "montage_time": 3.5365967750549316,
+            "speed": 554.31396484375,
+            "sliding": true,
+            "active": true
+          },
+          {
+            "time": 7.52167,
+            "stage": "release_while_walking",
+            "phase": "<NMSlideAnimation.EXIT: 3>",
+            "clip": "M_Relaxed_Slide_FootOut_Out_Moving_Run_Manny",
+            "montage_time": 0.0,
+            "speed": 420.0,
+            "sliding": false,
+            "active": true
+          },
+          {
+            "time": 9.25696,
+            "stage": "release_while_walking",
+            "phase": "<NMSlideAnimation.EXIT: 3>",
+            "clip": null,
+            "montage_time": null,
+            "speed": 420.0,
+            "sliding": false,
+            "active": true
+          },
+          {
+            "time": 9.41131,
+            "stage": "release_while_walking",
+            "phase": "<NMSlideAnimation.NONE: 0>",
+            "clip": null,
+            "montage_time": null,
+            "speed": 420.0,
+            "sliding": false,
+            "active": false
+          },
+          {
+            "time": 9.80974,
+            "stage": "stop",
+            "phase": "<NMSlideAnimation.NONE: 0>",
+            "clip": null,
+            "montage_time": null,
+            "speed": 420.0,
+            "sliding": false,
+            "active": false
+          }
+        ],
+        "raw_trace": "E:\\UE_DEMO\\SlayTheSpireDemo\\Saved\\NetMovement\\SlideTransition\\before.json",
+        "video": "before.mp4",
+        "walk_input_to_slot_released_seconds": 1.71326,
+        "slide_from_rest_displacement_cm": 1008.534,
+        "final_state": {
+          "phase": "<NMSlideAnimation.NONE: 0>",
+          "active": false,
+          "sliding": false,
+          "crouched": false,
+          "speed": 0.0
+        }
+      },
+      "after": {
+        "frame_count": 641,
+        "median_frame_seconds": 0.016692399978637695,
+        "entry_first_0_6_seconds": {
+          "hold_from_rest": {
+            "hand_l": {
+              "max_distance_cm_per_frame": 13.266,
+              "max_speed_cm_per_second": 777.769
+            },
+            "hand_r": {
+              "max_distance_cm_per_frame": 9.458,
+              "max_speed_cm_per_second": 581.845
+            },
+            "foot_l": {
+              "max_distance_cm_per_frame": 3.27,
+              "max_speed_cm_per_second": 211.981
+            },
+            "foot_r": {
+              "max_distance_cm_per_frame": 4.626,
+              "max_speed_cm_per_second": 303.288
+            }
+          },
+          "slide_while_walking": {
+            "hand_l": {
+              "max_distance_cm_per_frame": 18.945,
+              "max_speed_cm_per_second": 1187.946
+            },
+            "hand_r": {
+              "max_distance_cm_per_frame": 16.479,
+              "max_speed_cm_per_second": 1184.098
+            },
+            "foot_l": {
+              "max_distance_cm_per_frame": 12.619,
+              "max_speed_cm_per_second": 766.493
+            },
+            "foot_r": {
+              "max_distance_cm_per_frame": 14.97,
+              "max_speed_cm_per_second": 1075.682
+            }
+          }
+        },
+        "transitions": [
+          {
+            "time": 0.02908,
+            "stage": "idle",
+            "phase": "<NMSlideAnimation.NONE: 0>",
+            "clip": null,
+            "montage_time": null,
+            "speed": 0.0,
+            "sliding": false,
+            "active": false
+          },
+          {
+            "time": 0.62007,
+            "stage": "hold_from_rest",
+            "phase": "<NMSlideAnimation.NONE: 0>",
+            "clip": null,
+            "montage_time": null,
+            "speed": 0.0,
+            "sliding": false,
+            "active": false
+          },
+          {
+            "time": 0.63674,
+            "stage": "hold_from_rest",
+            "phase": "<NMSlideAnimation.ENTER: 1>",
+            "clip": "M_Relaxed_Slide_FootOut_Into_Sprint_Lfoot_Manny",
+            "montage_time": 0.0,
+            "speed": 843.2666015625,
+            "sliding": true,
+            "active": true
+          },
+          {
+            "time": 1.68689,
+            "stage": "hold_from_rest",
+            "phase": "<NMSlideAnimation.LOOP: 2>",
+            "clip": "M_Relaxed_Slide_FootOut_Loop_Manny",
+            "montage_time": 0.0,
+            "speed": 469.0885009765625,
+            "sliding": true,
+            "active": true
+          },
+          {
+            "time": 2.67062,
+            "stage": "release",
+            "phase": "<NMSlideAnimation.LOOP: 2>",
+            "clip": "M_Relaxed_Slide_FootOut_Loop_Manny",
+            "montage_time": 0.9837282299995422,
+            "speed": 111.50674076218161,
+            "sliding": false,
+            "active": true
+          },
+          {
+            "time": 2.77062,
+            "stage": "release",
+            "phase": "<NMSlideAnimation.EXIT: 3>",
+            "clip": "M_Relaxed_Slide_FootOut_Out_Idle_Stand_Manny",
+            "montage_time": 0.0,
+            "speed": 0.0,
+            "sliding": false,
+            "active": true
+          },
+          {
+            "time": 2.92062,
+            "stage": "walk_during_exit",
+            "phase": "<NMSlideAnimation.EXIT: 3>",
+            "clip": "M_Relaxed_Slide_FootOut_Out_Idle_Stand_Manny",
+            "montage_time": 0.3000062108039856,
+            "speed": 0.0,
+            "sliding": false,
+            "active": true
+          },
+          {
+            "time": 3.3208,
+            "stage": "walk_during_exit",
+            "phase": "<NMSlideAnimation.EXIT: 3>",
+            "clip": null,
+            "montage_time": null,
+            "speed": 420.0,
+            "sliding": false,
+            "active": true
+          },
+          {
+            "time": 3.47081,
+            "stage": "walk_during_exit",
+            "phase": "<NMSlideAnimation.NONE: 0>",
+            "clip": null,
+            "montage_time": null,
+            "speed": 420.0,
+            "sliding": false,
+            "active": false
+          },
+          {
+            "time": 5.22112,
+            "stage": "rest",
+            "phase": "<NMSlideAnimation.NONE: 0>",
+            "clip": null,
+            "montage_time": null,
+            "speed": 420.0,
+            "sliding": false,
+            "active": false
+          },
+          {
+            "time": 5.92122,
+            "stage": "walk",
+            "phase": "<NMSlideAnimation.NONE: 0>",
+            "clip": null,
+            "montage_time": null,
+            "speed": 0.0,
+            "sliding": false,
+            "active": false
+          },
+          {
+            "time": 6.52123,
+            "stage": "slide_while_walking",
+            "phase": "<NMSlideAnimation.NONE: 0>",
+            "clip": null,
+            "montage_time": null,
+            "speed": 420.0,
+            "sliding": false,
+            "active": false
+          },
+          {
+            "time": 6.5379,
+            "stage": "slide_while_walking",
+            "phase": "<NMSlideAnimation.ENTER: 1>",
+            "clip": "M_Relaxed_Slide_FootOut_Into_Sprint_Lfoot_Manny",
+            "montage_time": 0.0,
+            "speed": 843.2666015625,
+            "sliding": true,
+            "active": true
+          },
+          {
+            "time": 7.32151,
+            "stage": "release_while_walking",
+            "phase": "<NMSlideAnimation.ENTER: 1>",
+            "clip": "M_Relaxed_Slide_FootOut_Into_Sprint_Lfoot_Manny",
+            "montage_time": 0.7836109399795532,
+            "speed": 555.3054809570312,
+            "sliding": true,
+            "active": true
+          },
+          {
+            "time": 7.45487,
+            "stage": "release_while_walking",
+            "phase": "<NMSlideAnimation.EXIT: 3>",
+            "clip": "M_Relaxed_Slide_FootOut_Out_Moving_Run_Manny",
+            "montage_time": 0.0,
+            "speed": 420.0,
+            "sliding": false,
+            "active": true
+          },
+          {
+            "time": 8.00524,
+            "stage": "release_while_walking",
+            "phase": "<NMSlideAnimation.EXIT: 3>",
+            "clip": null,
+            "montage_time": null,
+            "speed": 420.0,
+            "sliding": false,
+            "active": true
+          },
+          {
+            "time": 8.15525,
+            "stage": "release_while_walking",
+            "phase": "<NMSlideAnimation.NONE: 0>",
+            "clip": null,
+            "montage_time": null,
+            "speed": 420.0,
+            "sliding": false,
+            "active": false
+          },
+          {
+            "time": 9.72201,
+            "stage": "stop",
+            "phase": "<NMSlideAnimation.NONE: 0>",
+            "clip": null,
+            "montage_time": null,
+            "speed": 420.0,
+            "sliding": false,
+            "active": false
+          }
+        ],
+        "raw_trace": "E:\\UE_DEMO\\SlayTheSpireDemo\\Saved\\NetMovement\\SlideTransition\\after.json",
+        "video": "after.mp4",
+        "walk_input_to_slot_released_seconds": 0.55019,
+        "slide_from_rest_displacement_cm": 1007.409,
+        "final_state": {
+          "phase": "<NMSlideAnimation.NONE: 0>",
+          "active": false,
+          "sliding": false,
+          "crouched": false,
+          "speed": 0.0
+        }
+      },
+      "repeat": {
+        "frame_count": 561,
+        "median_frame_seconds": 0.016667000949382782,
+        "entry_first_0_6_seconds": {},
+        "transitions": [
+          {
+            "time": 0.02349,
+            "stage": "idle",
+            "phase": "<NMSlideAnimation.NONE: 0>",
+            "clip": null,
+            "montage_time": null,
+            "speed": 0.0,
+            "sliding": false,
+            "active": false
+          },
+          {
+            "time": 0.62364,
+            "stage": "early_press",
+            "phase": "<NMSlideAnimation.NONE: 0>",
+            "clip": null,
+            "montage_time": null,
+            "speed": 0.0,
+            "sliding": false,
+            "active": false
+          },
+          {
+            "time": 0.6403,
+            "stage": "early_press",
+            "phase": "<NMSlideAnimation.ENTER: 1>",
+            "clip": "M_Relaxed_Slide_FootOut_Into_Sprint_Lfoot_Manny",
+            "montage_time": 0.0,
+            "speed": 843.2664794921874,
+            "sliding": true,
+            "active": true
+          },
+          {
+            "time": 0.72364,
+            "stage": "early_release",
+            "phase": "<NMSlideAnimation.ENTER: 1>",
+            "clip": "M_Relaxed_Slide_FootOut_Into_Sprint_Lfoot_Manny",
+            "montage_time": 0.08333469927310944,
+            "speed": 810.0010986328125,
+            "sliding": true,
+            "active": true
+          },
+          {
+            "time": 0.85697,
+            "stage": "early_release",
+            "phase": "<NMSlideAnimation.ENTER: 1>",
+            "clip": null,
+            "montage_time": null,
+            "speed": 0.0,
+            "sliding": false,
+            "active": true
+          },
+          {
+            "time": 0.95697,
+            "stage": "early_release",
+            "phase": "<NMSlideAnimation.NONE: 0>",
+            "clip": null,
+            "montage_time": null,
+            "speed": 0.0,
+            "sliding": false,
+            "active": false
+          },
+          {
+            "time": 1.12387,
+            "stage": "full_press",
+            "phase": "<NMSlideAnimation.NONE: 0>",
+            "clip": null,
+            "montage_time": null,
+            "speed": 0.0,
+            "sliding": false,
+            "active": false
+          },
+          {
+            "time": 1.14053,
+            "stage": "full_press",
+            "phase": "<NMSlideAnimation.ENTER: 1>",
+            "clip": "M_Relaxed_Slide_FootOut_Into_Sprint_Lfoot_Manny",
+            "montage_time": 0.0,
+            "speed": 843.2664794921875,
+            "sliding": true,
+            "active": true
+          },
+          {
+            "time": 2.19076,
+            "stage": "full_press",
+            "phase": "<NMSlideAnimation.LOOP: 2>",
+            "clip": "M_Relaxed_Slide_FootOut_Loop_Manny",
+            "montage_time": 0.0,
+            "speed": 469.0662536621094,
+            "sliding": true,
+            "active": true
+          },
+          {
+            "time": 2.4241,
+            "stage": "exit_start",
+            "phase": "<NMSlideAnimation.LOOP: 2>",
+            "clip": "M_Relaxed_Slide_FootOut_Loop_Manny",
+            "montage_time": 0.23333708941936493,
+            "speed": 397.9970397949219,
+            "sliding": true,
+            "active": true
+          },
+          {
+            "time": 2.55743,
+            "stage": "exit_start",
+            "phase": "<NMSlideAnimation.EXIT: 3>",
+            "clip": "M_Relaxed_Slide_FootOut_Out_Idle_Stand_Manny",
+            "montage_time": 0.0,
+            "speed": 0.0,
+            "sliding": false,
+            "active": true
+          },
+          {
+            "time": 2.6741,
+            "stage": "low_repress",
+            "phase": "<NMSlideAnimation.EXIT: 3>",
+            "clip": "M_Relaxed_Slide_FootOut_Out_Idle_Stand_Manny",
+            "montage_time": 0.23333638906478882,
+            "speed": 0.0,
+            "sliding": false,
+            "active": true
+          },
+          {
+            "time": 2.69077,
+            "stage": "low_repress",
+            "phase": "<NMSlideAnimation.LOOP: 2>",
+            "clip": "M_Relaxed_Slide_FootOut_Loop_Manny",
+            "montage_time": 0.0,
+            "speed": 843.2664794921875,
+            "sliding": true,
+            "active": true
+          },
+          {
+            "time": 3.27429,
+            "stage": "rise",
+            "phase": "<NMSlideAnimation.LOOP: 2>",
+            "clip": "M_Relaxed_Slide_FootOut_Loop_Manny",
+            "montage_time": 0.5835259556770325,
+            "speed": 623.7557373046875,
+            "sliding": true,
+            "active": true
+          },
+          {
+            "time": 3.40767,
+            "stage": "rise",
+            "phase": "<NMSlideAnimation.EXIT: 3>",
+            "clip": "M_Relaxed_Slide_FootOut_Out_Idle_Stand_Manny",
+            "montage_time": 0.0,
+            "speed": 0.0,
+            "sliding": false,
+            "active": true
+          },
+          {
+            "time": 3.95774,
+            "stage": "rise",
+            "phase": "<NMSlideAnimation.EXIT: 3>",
+            "clip": null,
+            "montage_time": null,
+            "speed": 0.0,
+            "sliding": false,
+            "active": true
+          },
+          {
+            "time": 4.10774,
+            "stage": "rise",
+            "phase": "<NMSlideAnimation.NONE: 0>",
+            "clip": null,
+            "montage_time": null,
+            "speed": 0.0,
+            "sliding": false,
+            "active": false
+          },
+          {
+            "time": 4.17443,
+            "stage": "walk",
+            "phase": "<NMSlideAnimation.NONE: 0>",
+            "clip": null,
+            "montage_time": null,
+            "speed": 0.0,
+            "sliding": false,
+            "active": false
+          },
+          {
+            "time": 4.67446,
+            "stage": "walk_press",
+            "phase": "<NMSlideAnimation.NONE: 0>",
+            "clip": null,
+            "montage_time": null,
+            "speed": 420.0,
+            "sliding": false,
+            "active": false
+          },
+          {
+            "time": 4.69113,
+            "stage": "walk_press",
+            "phase": "<NMSlideAnimation.ENTER: 1>",
+            "clip": "M_Relaxed_Slide_FootOut_Into_Sprint_Lfoot_Manny",
+            "montage_time": 0.0,
+            "speed": 843.2666015625,
+            "sliding": true,
+            "active": true
+          },
+          {
+            "time": 5.57458,
+            "stage": "walk_release",
+            "phase": "<NMSlideAnimation.ENTER: 1>",
+            "clip": "M_Relaxed_Slide_FootOut_Into_Sprint_Lfoot_Manny",
+            "montage_time": 0.8834475874900818,
+            "speed": 522.3629150390625,
+            "sliding": true,
+            "active": true
+          },
+          {
+            "time": 5.70793,
+            "stage": "walk_release",
+            "phase": "<NMSlideAnimation.EXIT: 3>",
+            "clip": "M_Relaxed_Slide_FootOut_Out_Moving_Run_Manny",
+            "montage_time": 0.0,
+            "speed": 420.0,
+            "sliding": false,
+            "active": true
+          },
+          {
+            "time": 6.17461,
+            "stage": "rise_repress",
+            "phase": "<NMSlideAnimation.EXIT: 3>",
+            "clip": "M_Relaxed_Slide_FootOut_Out_Moving_Run_Manny",
+            "montage_time": 0.9333657622337341,
+            "speed": 420.0,
+            "sliding": false,
+            "active": true
+          },
+          {
+            "time": 6.19132,
+            "stage": "rise_repress",
+            "phase": "<NMSlideAnimation.ENTER: 1>",
+            "clip": "M_Relaxed_Slide_FootOut_Into_Sprint_Lfoot_Manny",
+            "montage_time": 0.0,
+            "speed": 843.2525634765625,
+            "sliding": true,
+            "active": true
+          },
+          {
+            "time": 7.24156,
+            "stage": "rise_repress",
+            "phase": "<NMSlideAnimation.LOOP: 2>",
+            "clip": "M_Relaxed_Slide_FootOut_Loop_Manny",
+            "montage_time": 0.0,
+            "speed": 469.04995727540427,
+            "sliding": true,
+            "active": true
+          },
+          {
+            "time": 7.37499,
+            "stage": "final_release",
+            "phase": "<NMSlideAnimation.LOOP: 2>",
+            "clip": "M_Relaxed_Slide_FootOut_Loop_Manny",
+            "montage_time": 0.13343170285224915,
+            "speed": 427.922607421875,
+            "sliding": true,
+            "active": true
+          },
+          {
+            "time": 7.50833,
+            "stage": "final_release",
+            "phase": "<NMSlideAnimation.EXIT: 3>",
+            "clip": "M_Relaxed_Slide_FootOut_Out_Moving_Run_Manny",
+            "montage_time": 0.0,
+            "speed": 420.0,
+            "sliding": false,
+            "active": true
+          },
+          {
+            "time": 8.05852,
+            "stage": "final_release",
+            "phase": "<NMSlideAnimation.EXIT: 3>",
+            "clip": null,
+            "montage_time": null,
+            "speed": 420.0,
+            "sliding": false,
+            "active": true
+          },
+          {
+            "time": 8.20852,
+            "stage": "final_release",
+            "phase": "<NMSlideAnimation.NONE: 0>",
+            "clip": null,
+            "montage_time": null,
+            "speed": 420.0,
+            "sliding": false,
+            "active": false
+          },
+          {
+            "time": 8.57522,
+            "stage": "stop",
+            "phase": "<NMSlideAnimation.NONE: 0>",
+            "clip": null,
+            "montage_time": null,
+            "speed": 420.0,
+            "sliding": false,
+            "active": false
+          }
+        ],
+        "raw_trace": "E:\\UE_DEMO\\SlayTheSpireDemo\\Saved\\NetMovement\\SlideTransition\\repeat.json",
+        "video": "repeat.mp4",
+        "final_state": {
+          "phase": "<NMSlideAnimation.NONE: 0>",
+          "active": false,
+          "sliding": false,
+          "crouched": false,
+          "speed": 0.0
+        }
+      }
+    }
+  },
+  "cleanup": {
+    "map": "/Game/SlayTheSpireDemo/NetMovement/Maps/UEDPIE_0_L_NetMovementLab.L_NetMovementLab",
+    "transition_callback_remaining": false,
+    "mapped_slide_keys": [
+      "<Struct 'Key' (0x00000218068382E0) {}>"
+    ],
+    "max_fps": 0.0,
+    "background_throttle": true,
+    "camera_control_rotation": true,
+    "camera_arm": 380.0,
+    "slide_active": false,
+    "crouched": false,
+    "speed": 0.0,
+    "dirty_content": [],
+    "dirty_maps": []
+  },
+  "pie_running_at_end": false,
+  "scope_limit": "本次验证单人动画播放及已有移动 Automation；未重跑联网矩阵，已知高延迟连按校正精度问题保持待处理。"
+}

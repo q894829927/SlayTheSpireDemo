@@ -5,6 +5,15 @@
 #include "Components/SkeletalMeshComponent.h"
 #include "GameFramework/Character.h"
 
+namespace
+{
+// The complete FootOut assets contain long sliding/idle tails. These are pose
+// handoff times in the source clips, not cropped assets or movement deadlines.
+constexpr float EnterToLoopTime = 1.05f;
+constexpr float EnterLoweringTime = .65f;
+constexpr float ExitToLocomotionTime = 1.1f;
+}
+
 void UNMAnimInstance::NativeInitializeAnimation()
 {
 	Super::NativeInitializeAnimation();
@@ -38,6 +47,12 @@ void UNMAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 	{
 		if (bPlaying) { Montage_Stop(.1f, ActiveSlideMontage); }
 	}
+	else if (bSliding && SlideAnimation == ENMSlideAnimation::Enter && bPlaying
+		&& Montage_GetPosition(ActiveSlideMontage) >= EnterToLoopTime)
+	{
+		// Hand off while Enter still has full weight, before its automatic fade.
+		PlaySlide(SlideLoop, ENMSlideAnimation::Loop, 1.f, MAX_int32);
+	}
 	else if (bSliding && (!bPlaying || SlideAnimation == ENMSlideAnimation::Exit))
 	{
 		// An interrupted exit may still be on the ground. Rejoin the slide pose
@@ -45,19 +60,21 @@ void UNMAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 		const bool bStillLowered = bSlideAnimationActive
 			&& GetSkelMeshComponent()->GetSocketTransform(TEXT("pelvis"), RTS_Component).GetLocation().Z < 60.f;
 		if (bStillLowered) { PlaySlide(SlideLoop, ENMSlideAnimation::Loop, 1.f, MAX_int32); }
-		else { PlaySlide(SlideEnter, ENMSlideAnimation::Enter, 4.5f); }
+		else { PlaySlide(SlideEnter, ENMSlideAnimation::Enter, 1.f); }
 	}
-	else if (bSliding && SlideAnimation == ENMSlideAnimation::Enter && ActiveSlideMontage
-		&& Montage_GetPosition(ActiveSlideMontage) >= ActiveSlideMontage->GetPlayLength() - .02f)
+	else if (!bSliding && SlideAnimation == ENMSlideAnimation::Exit && bPlaying
+		&& !bExitingCrouched && Montage_GetPosition(ActiveSlideMontage) >= ExitToLocomotionTime)
 	{
-		PlaySlide(SlideLoop, ENMSlideAnimation::Loop, 1.f, MAX_int32);
+		// Once upright, locomotion must reflect current movement immediately;
+		// the clip's idle/run tail must not hold a stationary pose over walking.
+		Montage_Stop(.15f, ActiveSlideMontage);
 	}
 	else if (!bSliding && bPlaying && SlideReleaseTime >= .12f
 		&& (SlideAnimation == ENMSlideAnimation::Enter || SlideAnimation == ENMSlideAnimation::Loop))
 	{
 		// Coalesce very short key-up gaps cosmetically; CMC still releases immediately.
 		if (SlideAnimation == ENMSlideAnimation::Enter && ActiveSlideMontage
-			&& Montage_GetPosition(ActiveSlideMontage) - SlideReleaseTime * Montage_GetPlayRate(ActiveSlideMontage) < .9f)
+			&& Montage_GetPosition(ActiveSlideMontage) - SlideReleaseTime * Montage_GetPlayRate(ActiveSlideMontage) < EnterLoweringTime)
 		{
 			// Released before the body lowered: blend directly back to locomotion.
 			Montage_Stop(.1f, ActiveSlideMontage);

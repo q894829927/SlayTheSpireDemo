@@ -163,6 +163,41 @@ bool FNMMovementRules::RunTest(const FString& Parameters)
 	return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNMSlideTransitionPlayback, "SlayTheSpireDemo.NetMovement.SlideTransitionPlayback",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FNMSlideTransitionPlayback::RunTest(const FString& Parameters)
+{
+	for (float FPS : {30.f, 60.f, 120.f})
+	{
+		FMovementLab Lab;
+		USkeletalMeshComponent* Mesh = Lab.Character->GetMesh();
+		Mesh->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
+		Lab.Advance(.2f, FPS);
+		auto* Anim = CastChecked<UNMAnimInstance>(Mesh->GetAnimInstance());
+		Lab.Movement->SetSlideIntent(true);
+		FVector PreviousHand = Mesh->GetSocketLocation(TEXT("hand_r")) - Mesh->GetSocketLocation(TEXT("root"));
+		float MaxHandSpeed = 0.f;
+		for (int32 Frame = 0; Frame < FMath::RoundToInt(1.2f * FPS); ++Frame)
+		{
+			Lab.Advance(1.f / FPS, FPS);
+			const FVector Hand = Mesh->GetSocketLocation(TEXT("hand_r")) - Mesh->GetSocketLocation(TEXT("root"));
+			MaxHandSpeed = FMath::Max(MaxHandSpeed, FVector::Distance(Hand, PreviousHand) * FPS);
+			PreviousHand = Hand;
+		}
+		TestTrue(TEXT("进入动作没有数倍加速造成的手部猛甩"), MaxHandSpeed < 1600.f);
+		TestTrue(TEXT("身体进入滑行姿势后接入循环，不等待素材长尾"), Anim->SlideAnimation == ENMSlideAnimation::Loop);
+		TestTrue(TEXT("进入循环时身体仍保持低位"),
+			(Mesh->GetSocketLocation(TEXT("pelvis")) - Mesh->GetSocketLocation(TEXT("root"))).Z < 30.f);
+		Lab.Movement->SetSlideIntent(false);
+		Lab.Advance(.3f, FPS);
+		TestTrue(TEXT("松开后先播放起身过程"), Anim->SlideAnimation == ENMSlideAnimation::Exit);
+		Lab.Advance(.6f, FPS, FVector::ForwardVector);
+		TestTrue(TEXT("起身期间重新移动会实际前进"), Lab.Movement->Velocity.Size2D() > 200.f);
+		TestFalse(TEXT("起身完成后释放 Slot，走路不再被站立尾段覆盖"), Anim->bSlideAnimationActive);
+	}
+	return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNMCollisionRules, "SlayTheSpireDemo.NetMovement.SlideCollisionAndFalling",
 	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FNMCollisionRules::RunTest(const FString& Parameters)

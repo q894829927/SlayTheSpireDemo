@@ -49,7 +49,19 @@ FootOut 临时重定向副本将 `Blend to Source` 中 `LeftLeg`／`RightLeg` �
 | AS_NMFootOut_ExitRun | Out_Moving_Run | 3.767 秒 | 接回移动 |
 | AS_NMFootOut_ExitCrouch | Out_Idle_Crouch | 7.500 秒 | 低顶内退出 |
 
-按用户要求保留全部帧，未截取片段。进入段播放倍率为 4.5，循环为 1，退出为 2；这样完整进入段连同原素材的滑行尾段可在当前滑铲时长内播放。使用现有 `DefaultSlot`，混入 0.10 秒、混出 0.15 秒。尚未俯身就松键时直接混回普通移动；离地与低顶解除时可中断对应动作，输入响应不等待动画结束。
+按用户要求保留全部动画帧和资产时长。进入段与循环按原速播放；进入段到源时间 1.05 秒、身体已经形成滑行姿势时衔接 Loop，避免为了赶完素材的滑行长尾而将跑步预备动作整体加速。退出段保持 2 倍速；站立／跑步退出到源时间 1.1 秒后，用 0.15 秒混回当前移动姿势，避免站起后的静止尾段继续覆盖走路。低顶蹲姿退出保持原流程。使用现有 `DefaultSlot`，混入 0.10 秒；进入段在开始俯身前松键直接混回普通移动，离地与低顶解除时可中断对应动作。动画衔接不驱动物理模式，CMC 与 SavedMove 保持独立。
+
+### 学习接入后的过渡修复
+
+2026-11-17，基线 `4aab2fb5` 加本批播放代码。用户已将 `ABP_Unarmed` 的五个引用换成自己导出的 `Characters/Manny/FootOut_Learning/M_Relaxed_Slide_FootOut_*_Manny`。验证使用这些已保存的工作区资产；本次只调整 C++ 播放时序，不覆盖或代为提交学习资产。
+
+单人真实 PIE 复现：原 4.5 倍速进入段在约 60 FPS 下出现约 41.5 cm 的手部单帧位移；退出中重新输入移动，角色已经以 420 cm/s 前进，但站立退出动画仍占据 Slot 约 1.7 秒。现已移除进入段的整体加速，并在滑行姿势形成／起身完成后主动衔接，不再依赖动画长尾或自动淡出触发下一阶段。进入、循环和退出的素材文件均不裁剪，网络移动逻辑不变。
+
+规定工程生成和 Development Editor 构建通过，`SlayTheSpireDemo.NetMovement` **6／6 通过**，0 错误；有 1 条无关的联网探测超时警告。新增 `SlideTransitionPlayback` 覆盖 30／60／120 FPS 的进入手部速度、滑行姿势衔接和退出期间恢复移动。
+
+原生 MCP 在真实 `L_NetMovementLab` 单人浮动 PIE 中通过 Enhanced Input 注入操作，并录制连续画面。修复前后帧间隔中位数分别约 16.89／16.69 ms：原地和走路起滑前 0.6 秒内的手部最大单帧位移由 41.53 cm 降至 18.95 cm；退出期间重新输入前进，到 Slot 完全释放的时间由 **1.713 秒降至 0.550 秒**，连续帧确认起身后步态恢复。原地滑铲实际位移 **1007.41 cm**。另检查提前松键、低位重按及起身中重按，最终速度归零、滑铲动画和蹲姿均解除。
+
+[验证数据及阶段记录](references/net-movement/slide-transition/validation.json)、[Automation 原始结果](references/net-movement/slide-transition/automation.json)、[修复前录像](references/net-movement/slide-transition/before.mp4)、[修复后录像](references/net-movement/slide-transition/after.mp4)及[中断／重按录像](references/net-movement/slide-transition/repeat.mp4)保留本批证据。完整逐帧数据位于 `Saved/NetMovement/SlideTransition/`。测试回调、输入映射、镜头、帧率与后台节流已恢复，PIE 已停止，编辑器留在实验场且无未保存资产。本批未重跑联网矩阵，已知高延迟连按校正精度问题保持待处理。
 
 五段动画关闭 Root Motion，并将根骨强制锁到零点。原素材进入／退出的首帧有数米根骨偏移，不能锁到首帧位置。全部胶囊位移由 CMC 负责，滑铲播放期间关闭脚部 IK，退出后恢复。原 `AS_NMSlidePose` 固定姿势已解除引用并通过 UE 删除。
 
