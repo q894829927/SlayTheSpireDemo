@@ -37,7 +37,7 @@ HUD 只显示移动信息。速度单位为 cm/s；模式 `1/0` 为 Walking，`3
 
 ## FootOut 素材与播放
 
-源工程为 `E:\UE_DEMO\游戏动画示例`，只使用 `/Game/Characters/UEFN_Mannequin/Animations/Slide/M_Relaxed_Slide_FootOut_*`。通过该工程原生 `RTG_UEFN_to_UE5_Mannequin` 的临时副本重定向到 Manny，再以原生 FBX 导出／导入绑定本 Demo 的 `SK_Mannequin`。源动画及原重定向资产未改动；临时副本未保存到源工程。
+现有五个运行时 `AS_NMFootOut_*` 资产来自 `E:\UE_DEMO\游戏动画示例` 的 `/Game/Characters/UEFN_Mannequin/Animations/Slide/M_Relaxed_Slide_FootOut_*`。上一批通过该工程原生 `RTG_UEFN_to_UE5_Mannequin` 的临时副本重定向到 Manny，再以原生 FBX 导出／导入绑定本 Demo 的 `SK_Mannequin`。该制作批次未改动源动画及原重定向资产；临时副本未保存到源工程。
 
 FootOut 临时重定向副本将 `Blend to Source` 中 `LeftLeg`／`RightLeg` 的 `TranslationPerAxisAlpha` 设为 `(0, 0, 1)`：水平脚位随 Manny 的比例重定向，只从源动画匹配接触高度。原配置将双脚拉向未缩放的源 XY，而 Root 链使用 `GloballyScaled`，长距离根轨迹会逐渐拉歪双腿。不要直接套用原配置导出整段 FootOut。
 
@@ -57,9 +57,19 @@ FootOut 临时重定向副本将 `Blend to Source` 中 `LeftLeg`／`RightLeg` �
 
 AnimBP 的固定蹲姿由 `bUseCrouchPose = bIsCrouched && !IsSliding()` 控制，供低顶内移动使用。滑铲胶囊虽变矮，进入段混入时仍以普通移动为底层姿势，避免先蹲下又被 Enter 拉回站姿。默认相机 SocketOffset 高度调整为 25 cm，使贴地滑行时双脚完整入镜。
 
-素材复现工具为 `tools/retarget_net_movement_footout.py`（源工程运行）、`tools/install_net_movement_footout.py`（Demo 工程运行）；导出的临时 FBX 位于 `Saved/NetMovement/FootOutSourceFBX/`。已导入资产只引用 Demo 的 Manny 骨架和引擎依赖。
+上述五个运行时资产的复现工具为 `tools/retarget_net_movement_footout.py`（源工程运行）、`tools/install_net_movement_footout.py`（Demo 工程运行）；导出的临时 FBX 位于 `Saved/NetMovement/FootOutSourceFBX/`。这五个 `AS_NMFootOut_*` 资产只引用 Demo 的 Manny 骨架和引擎依赖。
 
 全段检查使用 `tools/validate_net_movement_footout_pose.py`：在源工程重定向后运行一次，再在 Demo 导入后运行一次。对所有采样帧比较源脚位、原生重定向腿骨与导入腿骨，额外检查 Loop 首尾；不能用两秒左右的游戏滑铲代替完整 12.5 秒 Loop 检查。
+
+### 原始素材迁移（2026-11-17）
+
+用户改为在本项目内亲手学习重定向，并明确选择“原样保留通知，连同全部示例依赖一起迁移”。本批通过 UE 原生 `AssetTools.migrate_packages` 迁入 10 段候选动作及完整依赖，共 1,303 个资源包、1,447,955,820 字节；保持源目录结构，遇到目标已有同路径资源时跳过。迁移附带的其他动画、蓝图和音效属于源素材依赖，未接入当前 Demo 的游戏流程。
+
+原始动作位于 `/Game/Characters/UEFN_Mannequin/Animations/Slide/`，统一前缀为 `M_Relaxed_Slide_FootOut_`。本次选片后缀为：`Into_Lfoot`、`Into_Rfoot`、`Into_Sprint_Lfoot`、`Into_Sprint_Rfoot`、`Loop`、`Out_Idle_Stand`、`Out_Moving_Walk`、`Out_Moving_Run`、`Out_Moving_Sprint`、`Out_Idle_Crouch`。
+
+完整依赖需要启用 UE 内置 `Mover`、`MovieSceneAnimMixer`、`CurveExpression`、`DrawDebugLibrary` 插件，其余所需插件随依赖启用；音效通知使用的 Foley 标签保存在 `Config/Tags/FootOutSourceTags.ini`。保存并重开编辑器后，新插件配置生效。用户已迁入的 `RTG_FootOut_Learning` 和原有运行时动画、AnimBP、移动代码未在本批修改。
+
+迁移验证已完成：10 个目标动画文件与源文件逐字节一致，保留全部帧、曲线和通知；在本 Demo 的独立 UE 5.8 验证进程中加载 10 段动画及源／目标模型、IK Rig，核对帧数和时长一致，51 个通知实例的类均成功加载，最终进程退出码为 0、错误和警告均为 0。[验证记录](references/net-movement/footout-source-migration/validation.json)保留了资产路径和逐段结果。本批不含新的 Manny 重定向、动画接入或视觉／PIE 验收。
 
 ## 自动复现
 

@@ -1,0 +1,330 @@
+{
+  "date": "2026-11-17",
+  "engine": "5.8",
+  "scope": "原始 FootOut 素材及完整依赖迁移；未进行新的重定向或运行时接入",
+  "source_project": "E:\\UE_DEMO\\游戏动画示例",
+  "destination": "E:\\UE_DEMO\\SlayTheSpireDemo\\Content",
+  "migration_api": "AssetTools.migrate_packages; ignore_dependencies=False; asset_conflict=Skip",
+  "migration_package_count": 1303,
+  "migration_bytes": 1447955820,
+  "requested_animation_files_byte_identical_to_source": 10,
+  "project_plugins_added": [
+    "Mover",
+    "MovieSceneAnimMixer",
+    "CurveExpression",
+    "DrawDebugLibrary"
+  ],
+  "foley_tags_file": "Config/Tags/FootOutSourceTags.ini",
+  "validation": {
+    "exit_code": 0,
+    "errors": 0,
+    "warnings": 0,
+    "animation_count": 10,
+    "notify_instances_loaded": 51,
+    "support_asset_count": 4,
+    "visual_or_pie_check": false
+  },
+  "animations": [
+    {
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Slide/M_Relaxed_Slide_FootOut_Into_Lfoot",
+      "frames": 226,
+      "length": 7.5333333015441895,
+      "skeleton": "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin.SK_UEFN_Mannequin",
+      "notifies": [
+        {
+          "name": "PoseSearchExcludeFromDatabase",
+          "class": "/Script/PoseSearch.AnimNotifyState_PoseSearchExcludeFromDatabase"
+        },
+        {
+          "name": "PoseSearchExcludeFromDatabase",
+          "class": "/Script/PoseSearch.AnimNotifyState_PoseSearchExcludeFromDatabase"
+        }
+      ]
+    },
+    {
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Slide/M_Relaxed_Slide_FootOut_Into_Rfoot",
+      "frames": 227,
+      "length": 7.566666603088379,
+      "skeleton": "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin.SK_UEFN_Mannequin",
+      "notifies": [
+        {
+          "name": "PoseSearchExcludeFromDatabase",
+          "class": "/Script/PoseSearch.AnimNotifyState_PoseSearchExcludeFromDatabase"
+        },
+        {
+          "name": "BP_FoleyEvent_Scuff_L_C",
+          "class": "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Scuff_L.BP_AnimNotify_FoleyEvent_Scuff_L_C"
+        },
+        {
+          "name": "BP_FoleyEvent_Handplant_R_C",
+          "class": "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Handplant_R.BP_AnimNotify_FoleyEvent_Handplant_R_C"
+        },
+        {
+          "name": "PoseSearchExcludeFromDatabase",
+          "class": "/Script/PoseSearch.AnimNotifyState_PoseSearchExcludeFromDatabase"
+        }
+      ]
+    },
+    {
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Slide/M_Relaxed_Slide_FootOut_Into_Sprint_Lfoot",
+      "frames": 221,
+      "length": 7.366666793823242,
+      "skeleton": "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin.SK_UEFN_Mannequin",
+      "notifies": [
+        {
+          "name": "PoseSearchExcludeFromDatabase",
+          "class": "/Script/PoseSearch.AnimNotifyState_PoseSearchExcludeFromDatabase"
+        }
+      ]
+    },
+    {
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Slide/M_Relaxed_Slide_FootOut_Into_Sprint_Rfoot",
+      "frames": 221,
+      "length": 7.366666793823242,
+      "skeleton": "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin.SK_UEFN_Mannequin",
+      "notifies": [
+        {
+          "name": "PoseSearchExcludeFromDatabase",
+          "class": "/Script/PoseSearch.AnimNotifyState_PoseSearchExcludeFromDatabase"
+        }
+      ]
+    },
+    {
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Slide/M_Relaxed_Slide_FootOut_Loop",
+      "frames": 375,
+      "length": 12.5,
+      "skeleton": "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin.SK_UEFN_Mannequin",
+      "notifies": []
+    },
+    {
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Slide/M_Relaxed_Slide_FootOut_Out_Idle_Stand",
+      "frames": 113,
+      "length": 3.7666666507720947,
+      "skeleton": "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin.SK_UEFN_Mannequin",
+      "notifies": [
+        {
+          "name": "PoseSearchExcludeFromDatabase",
+          "class": "/Script/PoseSearch.AnimNotifyState_PoseSearchExcludeFromDatabase"
+        },
+        {
+          "name": "FoleyEvent: Walk",
+          "class": "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L.BP_AnimNotify_FoleyEvent_Walk_L_C"
+        },
+        {
+          "name": "PoseSearchBlockTransition",
+          "class": "/Script/PoseSearch.AnimNotifyState_PoseSearchBlockTransition"
+        },
+        {
+          "name": "BP_FoleyEvent_Handplant_R_C",
+          "class": "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Handplant_R.BP_AnimNotify_FoleyEvent_Handplant_R_C"
+        },
+        {
+          "name": "FoleyEvent: Walk",
+          "class": "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R.BP_AnimNotify_FoleyEvent_Walk_R_C"
+        }
+      ]
+    },
+    {
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Slide/M_Relaxed_Slide_FootOut_Out_Moving_Walk",
+      "frames": 145,
+      "length": 4.833333492279053,
+      "skeleton": "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin.SK_UEFN_Mannequin",
+      "notifies": [
+        {
+          "name": "PoseSearchExcludeFromDatabase",
+          "class": "/Script/PoseSearch.AnimNotifyState_PoseSearchExcludeFromDatabase"
+        },
+        {
+          "name": "PoseSearchBlockTransition",
+          "class": "/Script/PoseSearch.AnimNotifyState_PoseSearchBlockTransition"
+        },
+        {
+          "name": "BP_FoleyEvent_Handplant_R_C",
+          "class": "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Handplant_R.BP_AnimNotify_FoleyEvent_Handplant_R_C"
+        },
+        {
+          "name": "FoleyEvent: Walk",
+          "class": "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L.BP_AnimNotify_FoleyEvent_Walk_L_C"
+        },
+        {
+          "name": "FoleyEvent: Walk",
+          "class": "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R.BP_AnimNotify_FoleyEvent_Walk_R_C"
+        },
+        {
+          "name": "FoleyEvent: Walk",
+          "class": "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L.BP_AnimNotify_FoleyEvent_Walk_L_C"
+        },
+        {
+          "name": "FoleyEvent: Walk",
+          "class": "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R.BP_AnimNotify_FoleyEvent_Walk_R_C"
+        },
+        {
+          "name": "FoleyEvent: Walk",
+          "class": "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L.BP_AnimNotify_FoleyEvent_Walk_L_C"
+        },
+        {
+          "name": "FoleyEvent: Walk",
+          "class": "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R.BP_AnimNotify_FoleyEvent_Walk_R_C"
+        },
+        {
+          "name": "FoleyEvent: Walk",
+          "class": "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L.BP_AnimNotify_FoleyEvent_Walk_L_C"
+        },
+        {
+          "name": "FoleyEvent: Walk",
+          "class": "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R.BP_AnimNotify_FoleyEvent_Walk_R_C"
+        },
+        {
+          "name": "FoleyEvent: Walk",
+          "class": "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L.BP_AnimNotify_FoleyEvent_Walk_L_C"
+        }
+      ]
+    },
+    {
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Slide/M_Relaxed_Slide_FootOut_Out_Moving_Run",
+      "frames": 113,
+      "length": 3.7666666507720947,
+      "skeleton": "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin.SK_UEFN_Mannequin",
+      "notifies": [
+        {
+          "name": "PoseSearchExcludeFromDatabase",
+          "class": "/Script/PoseSearch.AnimNotifyState_PoseSearchExcludeFromDatabase"
+        },
+        {
+          "name": "PoseSearchBlockTransition",
+          "class": "/Script/PoseSearch.AnimNotifyState_PoseSearchBlockTransition"
+        },
+        {
+          "name": "BP_FoleyEvent_Handplant_R_C",
+          "class": "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Handplant_R.BP_AnimNotify_FoleyEvent_Handplant_R_C"
+        },
+        {
+          "name": "FoleyEvent: Run",
+          "class": "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L.BP_AnimNotify_FoleyEvent_Run_L_C"
+        },
+        {
+          "name": "BP_NotifyState_EarlyTransition_C",
+          "class": "/Game/Blueprints/AnimNotifies/BP_NotifyState_EarlyTransition.BP_NotifyState_EarlyTransition_C"
+        },
+        {
+          "name": "FoleyEvent: Run",
+          "class": "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R.BP_AnimNotify_FoleyEvent_Run_R_C"
+        },
+        {
+          "name": "FoleyEvent: Run",
+          "class": "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L.BP_AnimNotify_FoleyEvent_Run_L_C"
+        },
+        {
+          "name": "FoleyEvent: Run",
+          "class": "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R.BP_AnimNotify_FoleyEvent_Run_R_C"
+        },
+        {
+          "name": "FoleyEvent: Run",
+          "class": "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L.BP_AnimNotify_FoleyEvent_Run_L_C"
+        },
+        {
+          "name": "FoleyEvent: Run",
+          "class": "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R.BP_AnimNotify_FoleyEvent_Run_R_C"
+        },
+        {
+          "name": "FoleyEvent: Run",
+          "class": "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L.BP_AnimNotify_FoleyEvent_Run_L_C"
+        },
+        {
+          "name": "FoleyEvent: Run",
+          "class": "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R.BP_AnimNotify_FoleyEvent_Run_R_C"
+        },
+        {
+          "name": "FoleyEvent: Run",
+          "class": "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L.BP_AnimNotify_FoleyEvent_Run_L_C"
+        }
+      ]
+    },
+    {
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Slide/M_Relaxed_Slide_FootOut_Out_Moving_Sprint",
+      "frames": 85,
+      "length": 2.8333332538604736,
+      "skeleton": "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin.SK_UEFN_Mannequin",
+      "notifies": [
+        {
+          "name": "FoleyEvent: Run",
+          "class": "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L.BP_AnimNotify_FoleyEvent_Run_L_C"
+        },
+        {
+          "name": "FoleyEvent: Run",
+          "class": "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R.BP_AnimNotify_FoleyEvent_Run_R_C"
+        },
+        {
+          "name": "FoleyEvent: Run",
+          "class": "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L.BP_AnimNotify_FoleyEvent_Run_L_C"
+        },
+        {
+          "name": "FoleyEvent: Run",
+          "class": "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R.BP_AnimNotify_FoleyEvent_Run_R_C"
+        },
+        {
+          "name": "FoleyEvent: Run",
+          "class": "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L.BP_AnimNotify_FoleyEvent_Run_L_C"
+        },
+        {
+          "name": "FoleyEvent: Run",
+          "class": "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R.BP_AnimNotify_FoleyEvent_Run_R_C"
+        },
+        {
+          "name": "FoleyEvent: Run",
+          "class": "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L.BP_AnimNotify_FoleyEvent_Run_L_C"
+        },
+        {
+          "name": "FoleyEvent: Run",
+          "class": "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_R.BP_AnimNotify_FoleyEvent_Run_R_C"
+        },
+        {
+          "name": "FoleyEvent: Run",
+          "class": "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Run_L.BP_AnimNotify_FoleyEvent_Run_L_C"
+        }
+      ]
+    },
+    {
+      "package": "/Game/Characters/UEFN_Mannequin/Animations/Slide/M_Relaxed_Slide_FootOut_Out_Idle_Crouch",
+      "frames": 225,
+      "length": 7.5,
+      "skeleton": "/Game/Characters/UEFN_Mannequin/Meshes/SK_UEFN_Mannequin.SK_UEFN_Mannequin",
+      "notifies": [
+        {
+          "name": "PoseSearchExcludeFromDatabase",
+          "class": "/Script/PoseSearch.AnimNotifyState_PoseSearchExcludeFromDatabase"
+        },
+        {
+          "name": "PoseSearchBlockTransition",
+          "class": "/Script/PoseSearch.AnimNotifyState_PoseSearchBlockTransition"
+        },
+        {
+          "name": "FoleyEvent: Walk",
+          "class": "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_L.BP_AnimNotify_FoleyEvent_Walk_L_C"
+        },
+        {
+          "name": "FoleyEvent: Walk",
+          "class": "/Game/Blueprints/AnimNotifies/BP_AnimNotify_FoleyEvent_Walk_R.BP_AnimNotify_FoleyEvent_Walk_R_C"
+        }
+      ]
+    }
+  ],
+  "support_assets": [
+    {
+      "package": "/Game/Characters/UEFN_Mannequin/Meshes/SKM_UEFN_Mannequin",
+      "class": "SkeletalMesh"
+    },
+    {
+      "package": "/Game/Characters/UEFN_Mannequin/Rigs/IK_UEFN_Mannequin",
+      "class": "IKRigDefinition"
+    },
+    {
+      "package": "/Game/Characters/UE5_Mannequins/Rigs/IK_UE5_Mannequin_Retarget",
+      "class": "IKRigDefinition"
+    },
+    {
+      "package": "/Game/Characters/UE5_Mannequins/Meshes/SKM_Manny",
+      "class": "SkeletalMesh"
+    }
+  ]
+}
