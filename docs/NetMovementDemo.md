@@ -71,6 +71,16 @@ AnimBP 的固定蹲姿由 `bUseCrouchPose = bIsCrouched && !IsSliding()` 控制�
 
 迁移验证已完成：10 个目标动画文件与源文件逐字节一致，保留全部帧、曲线和通知；在本 Demo 的独立 UE 5.8 验证进程中加载 10 段动画及源／目标模型、IK Rig，核对帧数和时长一致，51 个通知实例的类均成功加载，最终进程退出码为 0、错误和警告均为 0。[验证记录](references/net-movement/footout-source-migration/validation.json)保留了资产路径和逐段结果。本批不含新的 Manny 重定向、动画接入或视觉／PIE 验收。
 
+### 迁移后的 PIE 崩溃修复（2026-11-17）
+
+启用 `MovieSceneAnimMixer` 后，原有 `ABP_Unarmed` 的 Slot 节点在 PIE 首帧进入插件的姿势计算，但旧蓝图没有 `FAnimSubsystem_SequencerMixer`，触发 `AnimInstance.h:937` 的断言。崩溃包中的 `AnimationContext.txt` 确认对象为本 Demo 的 `SKM_Manny_Simple`／`ABP_Unarmed_C_0`。前一批素材加载验证未覆盖这一运行时兼容问题。
+
+刷新 `/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/Unarmed/ABP_Unarmed` 的编译扩展并重新编译、保存，使其包含 `AnimBlueprintExtension_SequencerMixerTarget` 及对应的实例子系统数据。刷新通过 UE 的属性变更通知触发，编译前恢复原属性值；动画图节点保持不变。
+
+冷启动复验进一步发现，`ANMCharacter` 的默认对象构造时直接加载 AnimBP，早于 `MovieSceneAnimMixer`／`MovieSceneAnimMixerEditor` 模块加载，日志报告 `Unknown structure`，随后 PIE 仍会断言。角色现在用 `UPROPERTY` 软类引用保留资产依赖，在 `PostInitializeComponents` 中加载并设置动画类，避开模块初始化阶段。保留已迁入的原始动画、通知及插件依赖；未修改重定向器、滑铲物理参数或引擎源码。
+
+验证通过：按项目命令重新生成工程并完成 Editor 构建；新启动的完整编辑器直接加载保存后的资源，未再次手动编译蓝图，原生 MCP 启动 `L_NetMovementLab` 的单人 PIE。9 秒回归通过 Enhanced Input 动作注入覆盖走路、滑铲进入／循环／退出及恢复站立，滑铲阶段位移 1,010.38 cm；实际画面确认正确 Manny 已显示并移动。启动日志未再出现缺失结构、动画子系统断言；现有 `SlayTheSpireDemo.NetMovement` 5 项 Automation 全部通过，0 错误、0 警告。[验证记录](references/net-movement/mixer-startup-fix/validation.json)包含测试配置、动画阶段和逐项结果。本次只验收启动兼容与既有移动回归，不更新高延迟位置修正门槛或用户对滑铲观感的验收状态。
+
 ## 自动复现
 
 构建按根 `AGENTS.md` 的工程生成与 Editor 构建命令执行。任务编辑器可加载 Python 邮箱，由原生 UE MCP 控制 PIE：

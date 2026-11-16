@@ -1,0 +1,195 @@
+{
+  "date": "2026-11-17",
+  "base_commit": "b84372f770cedb59419ffbed44e13aab44ca47b7",
+  "scope": "修复原始 FootOut 依赖迁移后，L_NetMovementLab 启动 PIE 的动画子系统崩溃",
+  "changes": [
+    "NMCharacter 通过软类引用在 PostInitializeComponents 中加载 AnimBP",
+    "刷新 ABP_Unarmed 编译扩展并重新编译保存"
+  ],
+  "existing_map_changes": "使用用户已保存、原本未提交的 L_NetMovementLab 地图；本次未修改或保存地图",
+  "build": {
+    "project_generation": "通过",
+    "editor_build": "通过",
+    "log": "Saved/NetMovement/MixerCrashFix/build.log"
+  },
+  "blueprint_compile": {
+    "asset": "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/Unarmed/ABP_Unarmed",
+    "compile_status": "<BlueprintStatus.BS_UP_TO_DATE: 3>",
+    "mixer_extension_serialized_before": false,
+    "mixer_extension_serialized_after": true,
+    "anim_graph_nodes_unchanged": true,
+    "anim_graph_nodes": [
+      "AnimGraphNode_BlendListByBool:AnimGraphNode_BlendListByBool_1",
+      "AnimGraphNode_ControlRig:AnimGraphNode_ControlRig_0",
+      "AnimGraphNode_Root:AnimGraphNode_Root_0",
+      "AnimGraphNode_SaveCachedPose:AnimGraphNode_SaveCachedPose_0",
+      "AnimGraphNode_SequenceEvaluator:AnimGraphNode_SequenceEvaluator_1",
+      "AnimGraphNode_Slot:AnimGraphNode_Slot_0",
+      "AnimGraphNode_StateMachine:AnimGraphNode_StateMachine_0",
+      "AnimGraphNode_StateMachine:AnimGraphNode_StateMachine_1",
+      "K2Node_CallFunction:K2Node_CallFunction_0",
+      "K2Node_CallFunction:K2Node_CallFunction_1",
+      "K2Node_CallFunction:K2Node_CallFunction_2",
+      "K2Node_CommutativeAssociativeBinaryOperator:K2Node_CommutativeAssociativeBinaryOperator_0",
+      "K2Node_CommutativeAssociativeBinaryOperator:K2Node_CommutativeAssociativeBinaryOperator_1",
+      "K2Node_VariableGet:K2Node_VariableGet_0",
+      "K2Node_VariableGet:K2Node_VariableGet_1",
+      "K2Node_VariableGet:K2Node_VariableGet_2",
+      "K2Node_VariableGet:K2Node_VariableGet_3"
+    ],
+    "saved_packages": [
+      "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/Unarmed/ABP_Unarmed"
+    ]
+  },
+  "pie_configuration": {
+    "PlayNetMode": "PIE_Standalone",
+    "PlayNumberOfClients": 1,
+    "RunUnderOneProcess": true,
+    "bLaunchSeparateServer": false,
+    "NewWindowWidth": 1280,
+    "NewWindowHeight": 720
+  },
+  "cold_pie": {
+    "passed": true,
+    "error": null,
+    "world": "/Game/SlayTheSpireDemo/NetMovement/Maps/UEDPIE_0_L_NetMovementLab.L_NetMovementLab",
+    "anim_class": "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/Unarmed/ABP_Unarmed.ABP_Unarmed_C",
+    "method": "原生 UE MCP 启动真实 PIE；Enhanced Input 注入移动和滑铲动作；未直接写入角色位置或移动状态",
+    "duration_seconds": 9.019732795655727,
+    "phases": [
+      "<NMSlideAnimation.ENTER: 1>",
+      "<NMSlideAnimation.EXIT: 3>",
+      "<NMSlideAnimation.LOOP: 2>",
+      "<NMSlideAnimation.NONE: 0>"
+    ],
+    "slide_distance_cm": 1010.3771682864003,
+    "manual_recompile_in_cold_session": false
+  },
+  "phase_samples": [
+    {
+      "time": 2.333,
+      "stage": "slide",
+      "phase": "<NMSlideAnimation.ENTER: 1>",
+      "position": [
+        565.2688258323744,
+        -130.0,
+        50.22128772735596
+      ],
+      "speed": 805.5808715820312,
+      "movement_mode": "<MovementMode.MOVE_CUSTOM: 6>",
+      "custom_mode": 1
+    },
+    {
+      "time": 4.428,
+      "stage": "slide",
+      "phase": "<NMSlideAnimation.EXIT: 3>",
+      "position": [
+        1484.0614678604118,
+        -130.0,
+        94.15099501609802
+      ],
+      "speed": 0.0,
+      "movement_mode": "<MovementMode.MOVE_WALKING: 1>",
+      "custom_mode": 0
+    },
+    {
+      "time": 3.794,
+      "stage": "slide",
+      "phase": "<NMSlideAnimation.LOOP: 2>",
+      "position": [
+        1361.715074534357,
+        -130.0,
+        50.14999556541443
+      ],
+      "speed": 320.1705322265625,
+      "movement_mode": "<MovementMode.MOVE_CUSTOM: 6>",
+      "custom_mode": 1
+    },
+    {
+      "time": 0.034,
+      "stage": "idle",
+      "phase": "<NMSlideAnimation.NONE: 0>",
+      "position": [
+        0.0,
+        -130.0,
+        95.0
+      ],
+      "speed": 0.0,
+      "movement_mode": "<MovementMode.MOVE_WALKING: 1>",
+      "custom_mode": 0
+    }
+  ],
+  "final_sample": {
+    "time": 8.989,
+    "stage": "recover",
+    "phase": "<NMSlideAnimation.NONE: 0>",
+    "position": [
+      1484.0614678604118,
+      -130.0,
+      94.15099501609802
+    ],
+    "speed": 0.0,
+    "movement_mode": "<MovementMode.MOVE_WALKING: 1>",
+    "custom_mode": 0
+  },
+  "visual_observation": "原生 MCP 截图显示正确 Manny 在实验地图中移动；连续动画阶段由 PIE 状态采样核对",
+  "automation": {
+    "tests": [
+      {
+        "name": "SlayTheSpireDemo.NetMovement.RepeatedSlidePresentation",
+        "state": "Success",
+        "duration": 1.0813411474227905,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "name": "SlayTheSpireDemo.NetMovement.SavedMoveIntentReplay",
+        "state": "Success",
+        "duration": 0.05193540081381798,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "name": "SlayTheSpireDemo.NetMovement.SlideCollisionAndFalling",
+        "state": "Success",
+        "duration": 0.264213889837265,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "name": "SlayTheSpireDemo.NetMovement.SlideFromRestAndWalk",
+        "state": "Success",
+        "duration": 1.7473253011703491,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "name": "SlayTheSpireDemo.NetMovement.SprintSlideAndLowCeiling",
+        "state": "Success",
+        "duration": 0.4076142907142639,
+        "errors": [],
+        "warnings": []
+      }
+    ],
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "total": 5,
+    "duration": 3.5524301528930664
+  },
+  "startup_errors": {
+    "unknown_structure": 0,
+    "missing_script_package": 0,
+    "subsystem_assert": 0
+  },
+  "local_evidence": [
+    "Saved/NetMovement/MixerCrashFix/final-cold-editor.log",
+    "Saved/NetMovement/MixerCrashFix/cold-pie-result.json",
+    "Saved/NetMovement/MixerCrashFix/cold-pie-image_0.png"
+  ],
+  "not_revalidated": [
+    "高延迟位置修正门槛",
+    "用户对完整滑铲动作观感的验收",
+    "打包运行"
+  ]
+}

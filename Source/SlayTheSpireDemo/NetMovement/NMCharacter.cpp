@@ -33,7 +33,8 @@ ANMCharacter::ANMCharacter(const FObjectInitializer& ObjectInitializer)
 	GetMesh()->SetRelativeRotation(FRotator(0, -90, 0));
 	GetMesh()->SetCollisionProfileName(TEXT("NoCollision"));
 	GetMesh()->SetSkeletalMesh(LoadObject<USkeletalMesh>(nullptr, TEXT("/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Meshes/SKM_Manny_Simple")));
-	GetMesh()->SetAnimInstanceClass(LoadClass<UAnimInstance>(nullptr, TEXT("/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/Unarmed/ABP_Unarmed.ABP_Unarmed_C")));
+	// Keep a cook-visible reference without loading the AnimBP before its plugin modules.
+	MovementAnimClass = TSoftClassPtr<UAnimInstance>(FSoftObjectPath(TEXT("/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/Unarmed/ABP_Unarmed.ABP_Unarmed_C")));
 	CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
 	// ACharacter already compensates the mesh component when resizing its capsule.
 	// Follow that stable origin instead of the capsule center that jumps on crouch.
@@ -45,6 +46,12 @@ ANMCharacter::ANMCharacter(const FObjectInitializer& ObjectInitializer)
 	Camera = CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));
 	Camera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
 	Camera->FieldOfView = 85;
+}
+
+void ANMCharacter::PostInitializeComponents()
+{
+	Super::PostInitializeComponents();
+	GetMesh()->SetAnimInstanceClass(MovementAnimClass.LoadSynchronous());
 }
 
 void ANMCharacter::SetupPlayerInputComponent(UInputComponent* Input)

@@ -5,6 +5,7 @@
 #include "NMCharacter.generated.h"
 
 class UCameraComponent;
+class UAnimInstance;
 class UInputMappingContext;
 class USpringArmComponent;
 struct FInputActionValue;
@@ -18,6 +19,7 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="NetMovement") TObjectPtr<USpringArmComponent> CameraBoom;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="NetMovement") TObjectPtr<UCameraComponent> Camera;
 protected:
+	virtual void PostInitializeComponents() override;
 	virtual void SetupPlayerInputComponent(UInputComponent* Input) override;
 	virtual void EndPlay(const EEndPlayReason::Type Reason) override;
 private:
@@ -27,5 +29,6 @@ private:
 	void SprintReleased();
 	void SlidePressed();
 	void SlideReleased();
+	UPROPERTY() TSoftClassPtr<UAnimInstance> MovementAnimClass;
 	UPROPERTY(Transient) TObjectPtr<UInputMappingContext> Mapping;
 };
