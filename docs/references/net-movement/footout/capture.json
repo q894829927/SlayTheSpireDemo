@@ -1,0 +1,48 @@
+{
+  "rest": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "width": 1930,
+        "height": 1140,
+        "avg_frame_rate": "692/13",
+        "nb_frames": "692"
+      }
+    ],
+    "format": {
+      "duration": "13.000000"
+    }
+  },
+  "full": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "width": 1930,
+        "height": 1140,
+        "avg_frame_rate": "41400/779",
+        "nb_frames": "690"
+      }
+    ],
+    "format": {
+      "duration": "12.983333"
+    }
+  },
+  "hold": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "width": 1930,
+        "height": 1140,
+        "avg_frame_rate": "690/13",
+        "nb_frames": "690"
+      }
+    ],
+    "format": {
+      "duration": "13.000000"
+    }
+  },
+  "source": "Windows Graphics Capture 捕获实际 PIE 窗口；原始连续画面，没有生成插值动作帧"
+}

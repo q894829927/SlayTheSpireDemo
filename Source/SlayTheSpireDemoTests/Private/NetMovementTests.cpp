@@ -120,6 +120,36 @@ bool FNMCollisionRules::RunTest(const FString& Parameters)
 	return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNMSlideEntryRules, "SlayTheSpireDemo.NetMovement.SlideFromRestAndWalk",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FNMSlideEntryRules::RunTest(const FString& Parameters)
+{
+	for (float FPS : {30.f, 60.f, 120.f})
+	{
+		for (bool bWalking : {false, true})
+		{
+			FMovementLab Lab;
+			if (bWalking) { Lab.Advance(1.f, FPS, FVector::ForwardVector); }
+			const FVector Start = Lab.Character->GetActorLocation();
+			Lab.Movement->SetSlideIntent(true);
+			Lab.Advance(.1f, FPS);
+			TestTrue(TEXT("原地或走路按 Ctrl 直接进入 Custom Slide"), Lab.Movement->IsSliding());
+			Lab.Advance(.9f, FPS);
+			TestTrue(TEXT("没有方向键也发生至少 5 米真实位移"), Lab.Character->GetActorLocation().X - Start.X > 500.f);
+			Lab.Advance(3.f, FPS);
+			TestFalse(TEXT("长按不会在减速结束后再次起滑"), Lab.Movement->IsSliding());
+			TestFalse(TEXT("普通地面滑铲结束后恢复站姿"), Lab.Character->bIsCrouched);
+			TestTrue(TEXT("长按不会持续增加速度"), Lab.Movement->Velocity.Size2D() < 1.f);
+			Lab.Movement->SetSlideIntent(false);
+			Lab.Advance(.1f, FPS);
+			Lab.Movement->SetSlideIntent(true);
+			Lab.Advance(.1f, FPS);
+			TestTrue(TEXT("松开再按可以再次滑铲"), Lab.Movement->IsSliding());
+		}
+	}
+	return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNMSavedMoveRules, "SlayTheSpireDemo.NetMovement.SavedMoveIntentReplay",
 	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FNMSavedMoveRules::RunTest(const FString& Parameters)
@@ -127,9 +157,19 @@ bool FNMSavedMoveRules::RunTest(const FString& Parameters)
 	FMovementLab Lab;
 	FNetworkPredictionData_Client_NM ClientData(*Lab.Movement);
 	FSavedMovePtr Saved = ClientData.AllocateNewMove();
+	FSavedMovePtr AckedIdle = ClientData.AllocateNewMove();
+	AckedIdle->SetMoveFor(Lab.Character, 1.f/60, FVector::ZeroVector, ClientData);
+	AckedIdle->PostUpdate(Lab.Character, FSavedMove_Character::PostUpdate_Record);
+	FSavedMovePtr BeforeSlide = ClientData.AllocateNewMove();
+	BeforeSlide->SetMoveFor(Lab.Character, 1.f/60, FVector::ZeroVector, ClientData);
+	BeforeSlide->PostUpdate(Lab.Character, FSavedMove_Character::PostUpdate_Record);
+	TestFalse(TEXT("普通静止帧不作为重要移动重复发送"), BeforeSlide->IsImportantMove(AckedIdle));
+	ClientData.SavedMoves.Add(BeforeSlide);
 	Lab.Movement->SetSprintIntent(true);
 	Lab.Movement->SetSlideIntent(true);
 	Saved->SetMoveFor(Lab.Character,1.f/60,FVector::ForwardVector,ClientData);
+	TestTrue(TEXT("起滑前一帧参与旧移动重发，保留丢包后的输入起点"), BeforeSlide->IsImportantMove(AckedIdle));
+	TestTrue(TEXT("起滑输入边界禁用原生移动合并"), Saved->bForceNoCombine && BeforeSlide->bForceNoCombine);
 	Lab.Movement->SetSprintIntent(false);
 	Lab.Movement->SetSlideIntent(false);
 	Lab.Movement->UpdateFromCompressedFlags(Saved->GetCompressedFlags());
@@ -144,6 +184,18 @@ bool FNMSavedMoveRules::RunTest(const FString& Parameters)
 	Saved->PrepMoveFor(Lab.Character);
 	TestTrue(TEXT("校正后重放恢复原输入"),Lab.Movement->bWantsToSprint && Lab.Movement->bWantsToSlide);
 	TestTrue(TEXT("重放输入不会覆盖权威空中模式"),Lab.Movement->IsFalling());
+	Lab.Movement->SetMovementMode(MOVE_Walking);
+	Lab.Advance(.1f);
+	FSavedMovePtr Held = ClientData.AllocateNewMove();
+	Held->SetMoveFor(Lab.Character, 1.f/60, FVector::ZeroVector, ClientData);
+	TestFalse(TEXT("首次按下与长按移动不能合并，以保留单次起滑冲量"), Saved->CanCombineWith(Held, Lab.Character, .125f));
+	Lab.Movement->SetSlideIntent(false);
+	Lab.Advance(.1f);
+	Lab.Movement->SetMovementMode(MOVE_Walking);
+	Lab.Movement->Velocity = FVector::ZeroVector;
+	Held->PrepMoveFor(Lab.Character);
+	Lab.Advance(.1f);
+	TestFalse(TEXT("重放已消费的长按不会重新施加起滑冲量"), Lab.Movement->IsSliding());
 	Saved->Clear();
 	TestEqual(TEXT("回收移动清空自定义标志"),uint8(Saved->GetCompressedFlags() & (FSavedMove_Character::FLAG_Custom_0|FSavedMove_Character::FLAG_Custom_1)),uint8(0));
 	return true;

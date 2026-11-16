@@ -1,0 +1,63 @@
+{
+  "native_parent": true,
+  "clips": {
+    "Enter": "<Object '/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/Slide/AS_NMFootOut_Enter.AS_NMFootOut_Enter' (0x0000020B82A54600) Class 'AnimSequence'>",
+    "Loop": "<Object '/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/Slide/AS_NMFootOut_Loop.AS_NMFootOut_Loop' (0x0000020B926C3F00) Class 'AnimSequence'>",
+    "ExitStand": "<Object '/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/Slide/AS_NMFootOut_ExitStand.AS_NMFootOut_ExitStand' (0x0000020C024FCB00) Class 'AnimSequence'>",
+    "ExitRun": "<Object '/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/Slide/AS_NMFootOut_ExitRun.AS_NMFootOut_ExitRun' (0x0000020C02636200) Class 'AnimSequence'>",
+    "ExitCrouch": "<Object '/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/Slide/AS_NMFootOut_ExitCrouch.AS_NMFootOut_ExitCrouch' (0x0000020C0225F500) Class 'AnimSequence'>"
+  },
+  "dirty": [],
+  "dependencies": {
+    "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/Slide/AS_NMFootOut_Enter": [
+      "/Script/MovieScene",
+      "/Script/AnimationModifiers",
+      "/ACLPlugin/ACLAnimBoneCompressionSettings",
+      "/ACLPlugin/ACLAnimCurveCompressionSettings",
+      "/Engine/Animation/DefaultVariableFrameStrippingSettings",
+      "/Script/ControlRig",
+      "/Script/AnimationData",
+      "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Meshes/SK_Mannequin"
+    ],
+    "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/Slide/AS_NMFootOut_Loop": [
+      "/Script/MovieScene",
+      "/Script/AnimationModifiers",
+      "/ACLPlugin/ACLAnimBoneCompressionSettings",
+      "/ACLPlugin/ACLAnimCurveCompressionSettings",
+      "/Engine/Animation/DefaultVariableFrameStrippingSettings",
+      "/Script/ControlRig",
+      "/Script/AnimationData",
+      "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Meshes/SK_Mannequin"
+    ],
+    "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/Slide/AS_NMFootOut_ExitStand": [
+      "/Script/MovieScene",
+      "/Script/AnimationModifiers",
+      "/ACLPlugin/ACLAnimBoneCompressionSettings",
+      "/ACLPlugin/ACLAnimCurveCompressionSettings",
+      "/Engine/Animation/DefaultVariableFrameStrippingSettings",
+      "/Script/ControlRig",
+      "/Script/AnimationData",
+      "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Meshes/SK_Mannequin"
+    ],
+    "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/Slide/AS_NMFootOut_ExitRun": [
+      "/Script/MovieScene",
+      "/Script/AnimationModifiers",
+      "/ACLPlugin/ACLAnimBoneCompressionSettings",
+      "/ACLPlugin/ACLAnimCurveCompressionSettings",
+      "/Engine/Animation/DefaultVariableFrameStrippingSettings",
+      "/Script/ControlRig",
+      "/Script/AnimationData",
+      "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Meshes/SK_Mannequin"
+    ],
+    "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/Slide/AS_NMFootOut_ExitCrouch": [
+      "/Script/MovieScene",
+      "/Script/AnimationModifiers",
+      "/ACLPlugin/ACLAnimBoneCompressionSettings",
+      "/ACLPlugin/ACLAnimCurveCompressionSettings",
+      "/Engine/Animation/DefaultVariableFrameStrippingSettings",
+      "/Script/ControlRig",
+      "/Script/AnimationData",
+      "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Meshes/SK_Mannequin"
+    ]
+  }
+}

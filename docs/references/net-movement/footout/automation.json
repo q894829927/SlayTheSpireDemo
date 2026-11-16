@@ -1,0 +1,37 @@
+{
+  "tests": [
+    {
+      "name": "SlayTheSpireDemo.NetMovement.SavedMoveIntentReplay",
+      "state": "Success",
+      "duration": 0.03127950057387352,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.NetMovement.SlideCollisionAndFalling",
+      "state": "Success",
+      "duration": 0.07190869748592377,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.NetMovement.SlideFromRestAndWalk",
+      "state": "Success",
+      "duration": 0.6326165795326233,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "SlayTheSpireDemo.NetMovement.SprintSlideAndLowCeiling",
+      "state": "Success",
+      "duration": 0.18099680542945862,
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "passed": 4,
+  "failed": 0,
+  "skipped": 0,
+  "total": 4,
+  "duration": 0.9168015718460083
+}

@@ -1,0 +1,714 @@
+{
+  "passed": true,
+  "error": null,
+  "checks": [
+    {
+      "检查": "按 Ctrl 后胶囊发生真实前移",
+      "通过": true
+    },
+    {
+      "检查": "按 Ctrl 进入真实滑铲并播放 FootOut 进入段",
+      "通过": true
+    },
+    {
+      "检查": "尚未俯身便松键时直接混合回普通动画",
+      "通过": true
+    },
+    {
+      "检查": "退出完成后恢复普通移动动画",
+      "通过": true
+    },
+    {
+      "检查": "空间允许时恢复站姿",
+      "通过": true
+    },
+    {
+      "检查": "动画未产生第二套 Root Motion 位移",
+      "通过": true
+    },
+    {
+      "检查": "全程网格根骨贴合胶囊，未偏离到镜头之外",
+      "通过": true
+    }
+  ],
+  "samples": [
+    {
+      "time": 2.4491127021610737,
+      "stage": "准备",
+      "phase": "<NMSlideAnimation.NONE: 0>",
+      "active": false,
+      "sliding": false,
+      "clip": null,
+      "falling": false,
+      "crouched": false,
+      "speed": 0.0,
+      "position": [
+        0.0,
+        -130.0,
+        95.0
+      ],
+      "root_motion": false,
+      "root_offset_cm": 0.0,
+      "head_z": 159.7619332214108,
+      "montage_time": 0,
+      "pelvis_height": 90.84693145751953
+    },
+    {
+      "time": 2.499114502221346,
+      "stage": "准备",
+      "phase": "<NMSlideAnimation.NONE: 0>",
+      "active": false,
+      "sliding": false,
+      "clip": null,
+      "falling": false,
+      "crouched": false,
+      "speed": 0.0,
+      "position": [
+        0.0,
+        -130.0,
+        95.0
+      ],
+      "root_motion": false,
+      "root_offset_cm": 0.0,
+      "head_z": 159.7481859026512,
+      "montage_time": 0,
+      "pelvis_height": 90.83776092529297
+    },
+    {
+      "time": 2.549115002155304,
+      "stage": "准备",
+      "phase": "<NMSlideAnimation.NONE: 0>",
+      "active": false,
+      "sliding": false,
+      "clip": null,
+      "falling": false,
+      "crouched": false,
+      "speed": 0.0,
+      "position": [
+        0.0,
+        -130.0,
+        95.0
+      ],
+      "root_motion": false,
+      "root_offset_cm": 0.0,
+      "head_z": 159.73550900206226,
+      "montage_time": 0,
+      "pelvis_height": 90.82714080810547
+    },
+    {
+      "time": 2.599115401506424,
+      "stage": "准备",
+      "phase": "<NMSlideAnimation.NONE: 0>",
+      "active": false,
+      "sliding": false,
+      "clip": null,
+      "falling": false,
+      "crouched": false,
+      "speed": 0.0,
+      "position": [
+        0.0,
+        -130.0,
+        95.0
+      ],
+      "root_motion": false,
+      "root_offset_cm": 0.0,
+      "head_z": 159.70932882378014,
+      "montage_time": 0,
+      "pelvis_height": 90.814697265625
+    },
+    {
+      "time": 2.649115901440382,
+      "stage": "准备",
+      "phase": "<NMSlideAnimation.NONE: 0>",
+      "active": false,
+      "sliding": false,
+      "clip": null,
+      "falling": false,
+      "crouched": false,
+      "speed": 0.0,
+      "position": [
+        0.0,
+        -130.0,
+        95.0
+      ],
+      "root_motion": false,
+      "root_offset_cm": 0.0,
+      "head_z": 159.68313829302178,
+      "montage_time": 0,
+      "pelvis_height": 90.80023956298828
+    },
+    {
+      "time": 2.69911640137434,
+      "stage": "准备",
+      "phase": "<NMSlideAnimation.NONE: 0>",
+      "active": false,
+      "sliding": false,
+      "clip": null,
+      "falling": false,
+      "crouched": false,
+      "speed": 0.0,
+      "position": [
+        0.0,
+        -130.0,
+        95.0
+      ],
+      "root_motion": false,
+      "root_offset_cm": 0.0,
+      "head_z": 159.65252837182723,
+      "montage_time": 0,
+      "pelvis_height": 90.78533935546875
+    },
+    {
+      "time": 2.74911680072546,
+      "stage": "准备",
+      "phase": "<NMSlideAnimation.NONE: 0>",
+      "active": false,
+      "sliding": false,
+      "clip": null,
+      "falling": false,
+      "crouched": false,
+      "speed": 0.0,
+      "position": [
+        0.0,
+        -130.0,
+        95.0
+      ],
+      "root_motion": false,
+      "root_offset_cm": 0.0,
+      "head_z": 159.6205923967386,
+      "montage_time": 0,
+      "pelvis_height": 90.76898956298828
+    },
+    {
+      "time": 2.7991175018250942,
+      "stage": "准备",
+      "phase": "<NMSlideAnimation.NONE: 0>",
+      "active": false,
+      "sliding": false,
+      "clip": null,
+      "falling": false,
+      "crouched": false,
+      "speed": 0.0,
+      "position": [
+        0.0,
+        -130.0,
+        95.0
+      ],
+      "root_motion": false,
+      "root_offset_cm": 0.0,
+      "head_z": 159.5983599948192,
+      "montage_time": 0,
+      "pelvis_height": 90.7580795288086
+    },
+    {
+      "time": 2.849117901176214,
+      "stage": "准备",
+      "phase": "<NMSlideAnimation.NONE: 0>",
+      "active": false,
+      "sliding": false,
+      "clip": null,
+      "falling": false,
+      "crouched": false,
+      "speed": 0.0,
+      "position": [
+        0.0,
+        -130.0,
+        95.0
+      ],
+      "root_motion": false,
+      "root_offset_cm": 0.0,
+      "head_z": 159.58079179732647,
+      "montage_time": 0,
+      "pelvis_height": 90.75140380859375
+    },
+    {
+      "time": 2.8991185016930103,
+      "stage": "准备",
+      "phase": "<NMSlideAnimation.NONE: 0>",
+      "active": false,
+      "sliding": false,
+      "clip": null,
+      "falling": false,
+      "crouched": false,
+      "speed": 0.0,
+      "position": [
+        0.0,
+        -130.0,
+        95.0
+      ],
+      "root_motion": false,
+      "root_offset_cm": 0.0,
+      "head_z": 159.56336670733288,
+      "montage_time": 0,
+      "pelvis_height": 90.74553680419922
+    },
+    {
+      "time": 2.9491188004612923,
+      "stage": "滑铲",
+      "phase": "<NMSlideAnimation.NONE: 0>",
+      "active": false,
+      "sliding": false,
+      "clip": null,
+      "falling": false,
+      "crouched": false,
+      "speed": 0.0,
+      "position": [
+        0.0,
+        -130.0,
+        95.0
+      ],
+      "root_motion": false,
+      "root_offset_cm": 0.0,
+      "head_z": 159.5590885824714,
+      "montage_time": 0,
+      "pelvis_height": 90.7425308227539
+    },
+    {
+      "time": 2.999119099229574,
+      "stage": "滑铲",
+      "phase": "<NMSlideAnimation.ENTER: 1>",
+      "active": true,
+      "sliding": true,
+      "clip": "AS_NMFootOut_Enter",
+      "falling": false,
+      "crouched": true,
+      "speed": 829.880615234375,
+      "position": [
+        41.82870758012518,
+        -130.0,
+        50.149998903274536
+      ],
+      "root_motion": false,
+      "root_offset_cm": 0.0,
+      "head_z": 138.90401881008373,
+      "montage_time": 0.15000119805335999,
+      "pelvis_height": 72.74331625208592
+    },
+    {
+      "time": 3.0491198003292084,
+      "stage": "停止",
+      "phase": "<NMSlideAnimation.ENTER: 1>",
+      "active": true,
+      "sliding": true,
+      "clip": "AS_NMFootOut_Enter",
+      "falling": false,
+      "crouched": true,
+      "speed": 810.00146484375,
+      "position": [
+        82.65978751080024,
+        -130.0,
+        50.149998903274536
+      ],
+      "root_motion": false,
+      "root_offset_cm": 0.0,
+      "head_z": 145.25047598432238,
+      "montage_time": 0.375004380941391,
+      "pelvis_height": 82.90988351487113
+    },
+    {
+      "time": 3.0991203002631664,
+      "stage": "停止",
+      "phase": "<NMSlideAnimation.NONE: 0>",
+      "active": false,
+      "sliding": false,
+      "clip": null,
+      "falling": false,
+      "crouched": false,
+      "speed": 241.9159501529517,
+      "position": [
+        102.29688041438467,
+        -130.0,
+        94.15099835395813
+      ],
+      "root_motion": false,
+      "root_offset_cm": 0.0,
+      "head_z": 140.23911561459784,
+      "montage_time": 0,
+      "pelvis_height": 77.43401269724873
+    },
+    {
+      "time": 3.1491206996142864,
+      "stage": "停止",
+      "phase": "<NMSlideAnimation.NONE: 0>",
+      "active": false,
+      "sliding": false,
+      "clip": null,
+      "falling": false,
+      "crouched": false,
+      "speed": 17.882619167553102,
+      "position": [
+        106.16499839771346,
+        -130.0,
+        94.15099835395813
+      ],
+      "root_motion": false,
+      "root_offset_cm": 0.0,
+      "head_z": 153.05417941204738,
+      "montage_time": 0,
+      "pelvis_height": 85.11790244643652
+    },
+    {
+      "time": 3.1991213001310825,
+      "stage": "停止",
+      "phase": "<NMSlideAnimation.NONE: 0>",
+      "active": false,
+      "sliding": false,
+      "clip": null,
+      "falling": false,
+      "crouched": false,
+      "speed": 0.0,
+      "position": [
+        106.16499839771346,
+        -130.0,
+        94.15099835395813
+      ],
+      "root_motion": false,
+      "root_offset_cm": 0.0,
+      "head_z": 159.90142189377826,
+      "montage_time": 0,
+      "pelvis_height": 91.79038453102112
+    },
+    {
+      "time": 3.2491218000650406,
+      "stage": "停止",
+      "phase": "<NMSlideAnimation.NONE: 0>",
+      "active": false,
+      "sliding": false,
+      "clip": null,
+      "falling": false,
+      "crouched": false,
+      "speed": 0.0,
+      "position": [
+        106.16499839771346,
+        -130.0,
+        94.15099835395813
+      ],
+      "root_motion": false,
+      "root_offset_cm": 0.0,
+      "head_z": 159.85422181176529,
+      "montage_time": 0,
+      "pelvis_height": 91.7310254573822
+    },
+    {
+      "time": 3.2991225011646748,
+      "stage": "停止",
+      "phase": "<NMSlideAnimation.NONE: 0>",
+      "active": false,
+      "sliding": false,
+      "clip": null,
+      "falling": false,
+      "crouched": false,
+      "speed": 0.0,
+      "position": [
+        106.16499839771346,
+        -130.0,
+        94.15099835395813
+      ],
+      "root_motion": false,
+      "root_offset_cm": 0.0,
+      "head_z": 159.84772010367928,
+      "montage_time": 0,
+      "pelvis_height": 91.7107744216919
+    },
+    {
+      "time": 3.349123101681471,
+      "stage": "停止",
+      "phase": "<NMSlideAnimation.NONE: 0>",
+      "active": false,
+      "sliding": false,
+      "clip": null,
+      "falling": false,
+      "crouched": false,
+      "speed": 0.0,
+      "position": [
+        106.16499839771346,
+        -130.0,
+        94.15099835395813
+      ],
+      "root_motion": false,
+      "root_offset_cm": 0.0,
+      "head_z": 159.8589904012573,
+      "montage_time": 0,
+      "pelvis_height": 91.708749294281
+    },
+    {
+      "time": 3.399123702198267,
+      "stage": "停止",
+      "phase": "<NMSlideAnimation.NONE: 0>",
+      "active": false,
+      "sliding": false,
+      "clip": null,
+      "falling": false,
+      "crouched": false,
+      "speed": 0.0,
+      "position": [
+        106.16499839771346,
+        -130.0,
+        94.15099835395813
+      ],
+      "root_motion": false,
+      "root_offset_cm": 0.0,
+      "head_z": 159.8716794061544,
+      "montage_time": 0,
+      "pelvis_height": 91.71284031867981
+    },
+    {
+      "time": 3.449141200631857,
+      "stage": "停止",
+      "phase": "<NMSlideAnimation.NONE: 0>",
+      "active": false,
+      "sliding": false,
+      "clip": null,
+      "falling": false,
+      "crouched": false,
+      "speed": 0.0,
+      "position": [
+        106.16499839771346,
+        -130.0,
+        94.15099835395813
+      ],
+      "root_motion": false,
+      "root_offset_cm": 0.0,
+      "head_z": 159.89051637462094,
+      "montage_time": 0,
+      "pelvis_height": 91.72219014167786
+    },
+    {
+      "time": 3.499168399721384,
+      "stage": "停止",
+      "phase": "<NMSlideAnimation.NONE: 0>",
+      "active": false,
+      "sliding": false,
+      "clip": null,
+      "falling": false,
+      "crouched": false,
+      "speed": 0.0,
+      "position": [
+        106.16499839771346,
+        -130.0,
+        94.15099835395813
+      ],
+      "root_motion": false,
+      "root_offset_cm": 0.0,
+      "head_z": 159.9051137068388,
+      "montage_time": 0,
+      "pelvis_height": 91.73062109947205
+    },
+    {
+      "time": 3.5491686016321182,
+      "stage": "停止",
+      "phase": "<NMSlideAnimation.NONE: 0>",
+      "active": false,
+      "sliding": false,
+      "clip": null,
+      "falling": false,
+      "crouched": false,
+      "speed": 0.0,
+      "position": [
+        106.16499839771346,
+        -130.0,
+        94.15099835395813
+      ],
+      "root_motion": false,
+      "root_offset_cm": 0.0,
+      "head_z": 159.92140016077636,
+      "montage_time": 0,
+      "pelvis_height": 91.74215054512024
+    },
+    {
+      "time": 3.5991691015660763,
+      "stage": "停止",
+      "phase": "<NMSlideAnimation.NONE: 0>",
+      "active": false,
+      "sliding": false,
+      "clip": null,
+      "falling": false,
+      "crouched": false,
+      "speed": 0.0,
+      "position": [
+        106.16499839771346,
+        -130.0,
+        94.15099835395813
+      ],
+      "root_motion": false,
+      "root_offset_cm": 0.0,
+      "head_z": 159.9345034846009,
+      "montage_time": 0,
+      "pelvis_height": 91.75024628639221
+    },
+    {
+      "time": 3.6492146998643875,
+      "stage": "停止",
+      "phase": "<NMSlideAnimation.NONE: 0>",
+      "active": false,
+      "sliding": false,
+      "clip": null,
+      "falling": false,
+      "crouched": false,
+      "speed": 0.0,
+      "position": [
+        106.16499839771346,
+        -130.0,
+        94.15099835395813
+      ],
+      "root_motion": false,
+      "root_offset_cm": 0.0,
+      "head_z": 159.94297023478816,
+      "montage_time": 0,
+      "pelvis_height": 91.75710558891296
+    },
+    {
+      "time": 3.699389301240444,
+      "stage": "停止",
+      "phase": "<NMSlideAnimation.NONE: 0>",
+      "active": false,
+      "sliding": false,
+      "clip": null,
+      "falling": false,
+      "crouched": false,
+      "speed": 0.0,
+      "position": [
+        106.16499839771346,
+        -130.0,
+        94.15099835395813
+      ],
+      "root_motion": false,
+      "root_offset_cm": 0.0,
+      "head_z": 159.94981928370117,
+      "montage_time": 0,
+      "pelvis_height": 91.76188921928406
+    },
+    {
+      "time": 3.7493898011744022,
+      "stage": "停止",
+      "phase": "<NMSlideAnimation.NONE: 0>",
+      "active": false,
+      "sliding": false,
+      "clip": null,
+      "falling": false,
+      "crouched": false,
+      "speed": 0.0,
+      "position": [
+        106.16499839771346,
+        -130.0,
+        94.15099835395813
+      ],
+      "root_motion": false,
+      "root_offset_cm": 0.0,
+      "head_z": 159.95569841489262,
+      "montage_time": 0,
+      "pelvis_height": 91.76666522026062
+    },
+    {
+      "time": 3.7993903011083603,
+      "stage": "停止",
+      "phase": "<NMSlideAnimation.NONE: 0>",
+      "active": false,
+      "sliding": false,
+      "clip": null,
+      "falling": false,
+      "crouched": false,
+      "speed": 0.0,
+      "position": [
+        106.16499839771346,
+        -130.0,
+        94.15099835395813
+      ],
+      "root_motion": false,
+      "root_offset_cm": 0.0,
+      "head_z": 159.9635769235904,
+      "montage_time": 0,
+      "pelvis_height": 91.77368426322937
+    },
+    {
+      "time": 3.849391099065542,
+      "stage": "停止",
+      "phase": "<NMSlideAnimation.NONE: 0>",
+      "active": false,
+      "sliding": false,
+      "clip": null,
+      "falling": false,
+      "crouched": false,
+      "speed": 0.0,
+      "position": [
+        106.16499839771346,
+        -130.0,
+        94.15099835395813
+      ],
+      "root_motion": false,
+      "root_offset_cm": 0.0,
+      "head_z": 159.97949933721304,
+      "montage_time": 0,
+      "pelvis_height": 91.78524279594421
+    },
+    {
+      "time": 3.8993915989995003,
+      "stage": "停止",
+      "phase": "<NMSlideAnimation.NONE: 0>",
+      "active": false,
+      "sliding": false,
+      "clip": null,
+      "falling": false,
+      "crouched": false,
+      "speed": 0.0,
+      "position": [
+        106.16499839771346,
+        -130.0,
+        94.15099835395813
+      ],
+      "root_motion": false,
+      "root_offset_cm": 0.0,
+      "head_z": 160.002852749519,
+      "montage_time": 0,
+      "pelvis_height": 91.80270648002625
+    },
+    {
+      "time": 3.9493938013911247,
+      "stage": "停止",
+      "phase": "<NMSlideAnimation.NONE: 0>",
+      "active": false,
+      "sliding": false,
+      "clip": null,
+      "falling": false,
+      "crouched": false,
+      "speed": 0.0,
+      "position": [
+        106.16499839771346,
+        -130.0,
+        94.15099835395813
+      ],
+      "root_motion": false,
+      "root_offset_cm": 0.0,
+      "head_z": 160.02131363691495,
+      "montage_time": 0,
+      "pelvis_height": 91.8170268535614
+    },
+    {
+      "time": 3.9993942007422447,
+      "stage": "停止",
+      "phase": "<NMSlideAnimation.NONE: 0>",
+      "active": false,
+      "sliding": false,
+      "clip": null,
+      "falling": false,
+      "crouched": false,
+      "speed": 0.0,
+      "position": [
+        106.16499839771346,
+        -130.0,
+        94.15099835395813
+      ],
+      "root_motion": false,
+      "root_offset_cm": 0.0,
+      "head_z": 160.04338049074408,
+      "montage_time": 0,
+      "pelvis_height": 91.8357264995575
+    }
+  ],
+  "input": "Enhanced Input",
+  "scenario": "early",
+  "action_transform_writes": 0,
+  "initial_fixture_position": null,
+  "slide_distance_cm": 82.42917715532502,
+  "map": "/Game/SlayTheSpireDemo/NetMovement/Maps/UEDPIE_0_L_NetMovementLab.L_NetMovementLab"
+}

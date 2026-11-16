@@ -1,0 +1,11 @@
+{
+  "restored": true,
+  "settings": {
+    "PlayNetMode": "PIE_Standalone",
+    "PlayNumberOfClients": 1,
+    "RunUnderOneProcess": true,
+    "bLaunchSeparateServer": false,
+    "NewWindowWidth": 1280,
+    "NewWindowHeight": 720
+  }
+}

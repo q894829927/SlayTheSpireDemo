@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "map": "/Game/SlayTheSpireDemo/NetMovement/Maps/L_NetMovementLab.L_NetMovementLab",
+  "old_pose_exists": false,
+  "dirty_content": [],
+  "callbacks": [],
+  "max_fps": 0.0,
+  "throttle_restored": true,
+  "clips": {
+    "Enter": {
+      "seconds": 7.366666793823242,
+      "frames": 221,
+      "root_lock": "<RootMotionRootLock.ZERO: 2>",
+      "root_motion": false,
+      "max_locked_root_cm": 0.0
+    },
+    "Loop": {
+      "seconds": 12.5,
+      "frames": 375,
+      "root_lock": "<RootMotionRootLock.ZERO: 2>",
+      "root_motion": false,
+      "max_locked_root_cm": 0.0
+    },
+    "ExitStand": {
+      "seconds": 3.7666666507720947,
+      "frames": 113,
+      "root_lock": "<RootMotionRootLock.ZERO: 2>",
+      "root_motion": false,
+      "max_locked_root_cm": 0.0
+    },
+    "ExitRun": {
+      "seconds": 3.7666666507720947,
+      "frames": 113,
+      "root_lock": "<RootMotionRootLock.ZERO: 2>",
+      "root_motion": false,
+      "max_locked_root_cm": 0.0
+    },
+    "ExitCrouch": {
+      "seconds": 7.5,
+      "frames": 225,
+      "root_lock": "<RootMotionRootLock.ZERO: 2>",
+      "root_motion": false,
+      "max_locked_root_cm": 0.0
+    }
+  }
+}

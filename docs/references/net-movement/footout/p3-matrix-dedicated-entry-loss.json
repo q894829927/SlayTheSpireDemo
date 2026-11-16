@@ -1,0 +1,19 @@
+[
+  {
+    "scope": "movement-only",
+    "passed": true,
+    "topology": "dedicated",
+    "profile": {
+      "rtt": 200,
+      "loss": 3,
+      "head": "6890aa3eede9e1249c7abf8861f92fb035f216db",
+      "drop_entry": true
+    },
+    "correction_count": 0,
+    "max_correction_cm": 0.0,
+    "fps": 59.75854758110145,
+    "max_saved_moves": 24,
+    "final_position_error_cm": 0.08486581440381338,
+    "rtt_ms_mean": 234.09390429792734
+  }
+]

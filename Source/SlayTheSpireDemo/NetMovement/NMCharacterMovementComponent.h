@@ -23,7 +23,7 @@ public:
 	UPROPERTY(BlueprintReadOnly, Transient, Category="NetMovement") bool bWantsToSprint = false;
 	UPROPERTY(BlueprintReadOnly, Transient, Category="NetMovement") bool bWantsToSlide = false;
 	UPROPERTY(EditDefaultsOnly, Category="NetMovement") float SprintSpeed = 750;
-	UPROPERTY(EditDefaultsOnly, Category="NetMovement") float SlideEntrySpeed = 500;
+	UPROPERTY(EditDefaultsOnly, Category="NetMovement") float SlideEntrySpeed = 750;
 	UPROPERTY(EditDefaultsOnly, Category="NetMovement") float SlideExitSpeed = 200;
 	UPROPERTY(EditDefaultsOnly, Category="NetMovement") float SlideEntryBoost = 100;
 	UPROPERTY(EditDefaultsOnly, Category="NetMovement") float SlideFriction = .12f;
@@ -41,6 +41,9 @@ protected:
 	virtual void OnClientCorrectionReceived(FNetworkPredictionData_Client_Character& ClientData, float TimeStamp,
 		FVector NewLocation, FVector NewVelocity, FMovementBaseInterfaceData* NewBase, FName NewBaseBoneName,
 		bool bHasBase, bool bBaseRelativePosition, uint8 ServerMovementMode, FVector ServerGravityDirection) override;
+private:
+	friend class FSavedMove_NM;
+	bool bSlidePressedLastMove = false;
 };
 
 /** Client history. Only the intent flags are restored; authoritative corrections keep their state. */
@@ -50,8 +53,11 @@ public:
 	using Super = FSavedMove_Character;
 	bool bSavedSprint = false;
 	bool bSavedSlide = false;
+	bool bSavedSlidePressedLastMove = false;
+	bool bPrecedesSlideInput = false;
 	virtual void Clear() override;
 	virtual uint8 GetCompressedFlags() const override;
+	virtual bool IsImportantMove(const FSavedMovePtr& LastAckedMove) const override;
 	virtual bool CanCombineWith(const FSavedMovePtr& NewMove, ACharacter* Character, float MaxDelta) const override;
 	virtual void SetMoveFor(ACharacter* Character, float InDeltaTime, const FVector& NewAccel, FNetworkPredictionData_Client_Character& ClientData) override;
 	virtual void PrepMoveFor(ACharacter* Character) override;

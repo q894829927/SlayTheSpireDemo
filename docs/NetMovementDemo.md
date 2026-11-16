@@ -4,15 +4,15 @@
 
 2026-11-16 用户要求“收回范围”。当前 Demo 限定为第三人称角色移动、冲刺、滑铲、客户端预测与服务端重演，以及对应的网络调试和回归。移除攻击／取消输入、战斗组件、生命值、命中、伤害、击飞、战斗移动锁及专用攻击素材。原 P2 战斗计划撤回，原 P0–P3 整体完成状态不再适用。
 
-本批开始于 `7119239e`，运行验证时 HEAD 为 `fd4b431a` 加本批范围清理。期间另一批提交只新增 Lyra 素材，未改动本 Demo 或 C++。代码位于 `Source/SlayTheSpireDemo/NetMovement/`，资源位于 `/Game/SlayTheSpireDemo/NetMovement/`，专属地图使用 NMGameMode。卡牌、平台、FPS 等其他模式不属于此次修改。
+FootOut 批次基线为 `6890aa3e`。代码位于 `Source/SlayTheSpireDemo/NetMovement/`，资源位于 `/Game/SlayTheSpireDemo/NetMovement/`，专属地图使用 NMGameMode。此次只修改滑铲及其验证，卡牌、平台、FPS 等其他模式不属于此次修改。
 
-**滑铲表现待修复**：当前动画是固定低姿态，用户已指出动作不像滑铲且截图中没有位移；截图 HUD 为速度 0、Walking、Slide 意图开启和蹲姿。已有速度门槛使低速 Ctrl 进入蹲姿，达到速度后才进入 Custom Slide。数值与网络检查不能代替动作表现验收。本次范围清理不修订该动作；“滑铲改翻滚”尚未确定，也未实施。
+滑铲已替换为 Game Animation Sample 的 FootOut，使用 Manny 重定向后的完整进入、循环与退出动画。用户确认“只有下蹲”的操作是原地或普通走路时按 Ctrl：旧实现要求 500 cm/s，普通走路上限仅 420 cm/s。本批取消这个触发门槛，地面按 Ctrl 直接进入有实际位移的 Custom Slide。
 
 ## 打开与操作
 
 1. 使用 UE 5.8 打开本工程，打开 `/Game/SlayTheSpireDemo/NetMovement/Maps/L_NetMovementLab`。
 2. 播放高级设置选择 **2 个玩家**、**单进程运行**、**新编辑器窗口**。`Play As Client` 创建专用服务器与两个客户端；`Play As Listen Server` 创建主机玩家与一个客户端。
-3. 点击玩家窗口获取输入。WASD 移动，鼠标转向，Space 跳跃；按住 Shift 冲刺，达到 500 cm/s 后按住 Ctrl 滑铲，松开退出。低速 Ctrl 仍为蹲姿；低顶内松开后等空间允许再起身。
+3. 点击玩家窗口获取输入。WASD 移动，鼠标转向，Space 跳跃，按住 Shift 冲刺。原地、走路或冲刺时按住 Ctrl 均可滑铲；原地沿角色朝向起滑，移动中沿现有移动方向起滑。松开 Ctrl 提前退出，或减速至阈值自动退出；长按不会重复起滑，需松开再按。低顶内保持蹲姿，离开后自动站起。
 4. 中央直道用于观察移动；侧面有坡道、平台、台阶、低顶与墙体。Shift+F1 释放鼠标，Esc 结束 PIE。
 
 HUD 只显示移动信息。速度单位为 cm/s；模式 `1/0` 为 Walking，`3/0` 为 Falling，`6/1` 为 Slide。SavedMoves 为拥有者待确认的移动历史。校正距离比较同一移动时间戳的位置；重新开始 PIE 会清零本局统计。
@@ -24,11 +24,34 @@ HUD 只显示移动信息。速度单位为 cm/s；模式 `1/0` 为 Walking，`3
 | [NMCharacter](../Source/SlayTheSpireDemo/NetMovement/NMCharacter.cpp) | 角色、相机与移动输入 |
 | [NMCharacterMovementComponent](../Source/SlayTheSpireDemo/NetMovement/NMCharacterMovementComponent.cpp) | Walking 冲刺、Custom Slide、摩擦／减速、碰撞与状态恢复 |
 | [SavedMove 与预测数据](../Source/SlayTheSpireDemo/NetMovement/NMCharacterMovementComponent.h) | 压缩输入标志、合并边界、校正后的输入重放 |
+| [NMAnimInstance](../Source/SlayTheSpireDemo/NetMovement/NMAnimInstance.cpp) | 从真实移动状态播放 FootOut，处理正常退出、低顶与离地中断 |
 | [NMGameMode／HUD](../Source/SlayTheSpireDemo/NetMovement/NMGameMode.cpp) | 专属出生配置与本地调试信息 |
 
-输入意图 → SavedMove `FLAG_Custom_0/1` → CMC 移动包 → 服务端 `UpdateFromCompressedFlags` → 相同移动逻辑。校正后 `PrepMoveFor` 恢复历史输入；不以动画回调驱动移动模式。额外 NetworkMoveData 仅在出现原生数据不能重建的模拟输入时引入。
+输入意图 → SavedMove `FLAG_Custom_0/1` → CMC 移动包 → 服务端 `UpdateFromCompressedFlags` → 相同移动逻辑。SavedMove 同时保存上一移动帧的滑铲按键状态，禁止首次按下与持续按住合并，校正后恢复按键历史，避免重演时再次加速。输入边界帧使用原生 `bForceNoCombine`，其前一帧列为重要旧移动参与重发，使起滑首包丢失时仍保留输入切换前的时间戳。这些状态由已有输入序列重建，不增加自定义网络载荷；不以动画回调驱动移动模式。
+
+输入驱动的进入／退出只在拥有者预测与服务端执行。Simulated Proxy 使用复制来的移动模式、蹲姿与速度，不用自身空输入退出滑铲，也不自行执行速度阈值退出。这修复了旁观客户端收到 Slide 模式后立即将其改回 Walking、漏播 FootOut 的旧问题。
 
 冲刺上限为 750 cm/s，正常行走为 420 cm/s；滑铲使用自定义贴地模式，复用原生扫掠、坡面、台阶及离地处理。退出自定义模式时保留真实 Falling，低顶内不能强制站起。动画与 HUD 读取移动状态。
+
+每次地面新按下 Ctrl，将水平速度提高至至少 750 cm/s，再施加一次 100 cm/s 起滑增量。摩擦与减速保持原配置，约两秒减速至 200 cm/s 后退出。自然结束时立即尝试恢复胶囊高度，使退出动画读取到真实的低顶检测结果。碰墙、松键和离地均可提前结束滑行。
+
+## FootOut 素材与播放
+
+源工程为 `E:\UE_DEMO\游戏动画示例`，只使用 `/Game/Characters/UEFN_Mannequin/Animations/Slide/M_Relaxed_Slide_FootOut_*`。通过该工程原生 `RTG_UEFN_to_UE5_Mannequin` 重定向到 Manny，再以原生 FBX 导出／导入绑定本 Demo 的 `SK_Mannequin`。源动画未改动；临时重定向副本未保存到源工程。
+
+| Demo 动画（`Characters/Manny/Anims/Slide/`） | 原始后缀 | 完整时长 | 用途 |
+| --- | --- | ---: | --- |
+| AS_NMFootOut_Enter | Into_Sprint_Lfoot | 7.367 秒 | 进入滑铲 |
+| AS_NMFootOut_Loop | Loop | 12.500 秒 | 持续滑行 |
+| AS_NMFootOut_ExitStand | Out_Idle_Stand | 3.767 秒 | 停止后站起 |
+| AS_NMFootOut_ExitRun | Out_Moving_Run | 3.767 秒 | 接回移动 |
+| AS_NMFootOut_ExitCrouch | Out_Idle_Crouch | 7.500 秒 | 低顶内退出 |
+
+按用户要求保留全部帧，未截取片段。进入段播放倍率为 4.5，循环为 1，退出为 2；这样完整进入段连同原素材的滑行尾段可在当前滑铲时长内播放。使用现有 `DefaultSlot`，混入 0.10 秒、混出 0.15 秒。尚未俯身就松键时直接混回普通移动；离地与低顶解除时可中断对应动作，输入响应不等待动画结束。
+
+五段动画关闭 Root Motion，并将根骨强制锁到零点。原素材进入／退出的首帧有数米根骨偏移，不能锁到首帧位置。全部胶囊位移由 CMC 负责，滑铲播放期间关闭脚部 IK，退出后恢复。原 `AS_NMSlidePose` 固定姿势已解除引用并通过 UE 删除。
+
+素材复现工具为 `tools/retarget_net_movement_footout.py`（源工程运行）、`tools/install_net_movement_footout.py`（Demo 工程运行）；导出的临时 FBX 位于 `Saved/NetMovement/FootOutSourceFBX/`。已导入资产只引用 Demo 的 Manny 骨架和引擎依赖。
 
 ## 自动复现
 
@@ -43,9 +66,35 @@ HUD 只显示移动信息。速度单位为 cm/s；模式 `1/0` 为 Walking，`3
 py -X utf8 tools/run_net_movement_matrix.py --topology both --profiles 200:3
 ```
 
-回归脚本从正常出生点注入 Enhanced Input，依次执行冲刺、滑铲、松键、再次冲刺和停止；全程不改写角色位置。报告标记 `scope: movement-only`，保存实际 RTT、位置、速度、校正与状态收敛结果。每端出包延迟为目标 RTT/2、出包丢包率为配置值，结束后恢复临时设置。
+回归脚本从正常出生点注入 Enhanced Input，依次执行原地滑铲与持续按住、冲刺滑铲、松键、再次冲刺和停止；全程不改写角色位置。同时检查拥有者与可视远端副本的 FootOut 三阶段。报告标记 `scope: movement-only`，保存实际 RTT、位置、速度、校正与状态收敛结果。每端出包延迟为目标 RTT/2、出包丢包率为配置值，结束后恢复临时设置和帧率上限。
+
+单人动画回归在新的 Standalone PIE 中设置 `unreal.nm_footout_scenario` 为 `rest/walk/hold/early/ceiling/fall/full` 之一，然后运行 `tools/validate_net_movement_footout.py`。除低顶／平台用例的初始场景摆放外，所有测量区间只通过 Enhanced Input 产生移动。`full` 临时使用侧后方镜头，其余用例使用玩家默认镜头。
 
 默认网络矩阵仍支持 0／100／200 ms、200 ms + 3% 丢包及 500 ms + 10% 丢包。基础组检查移动阶段最大校正小于 10 cm；边界组只检查最终恢复。`--trace` 可采集 Dedicated 200:3 的 CPU／网络 trace。已有 `NMTraceReportCommandlet` 保留为 Editor-only 分析工具，使用 `-run=NMTraceReport -InputTrace=完整路径 -Output=输出路径`。原始历史 trace 包含已撤回的战斗流程，不作为当前版本的性能测量。
+
+`--drop-entry` 使用 CMC 的原生测试开关，定向丢弃起滑首包及其后约 50 ms 移动包，复现输入边界丢失的问题；单独输出 `*-entry-loss.json`，结束时恢复开关。常规矩阵不启用此项。
+
+## FootOut 实施验收
+
+验证版本为 `6890aa3e` 加本批滑铲代码、Manny 动画及测试。验证地图为 `/Game/SlayTheSpireDemo/NetMovement/Maps/L_NetMovementLab`，使用 UE 5.8 原生 MCP 启动真实浮动 PIE，通过 Enhanced Input 操作。
+
+- 规定[工程生成](references/net-movement/footout/projectfiles.txt)与 [Development Editor 构建](references/net-movement/footout/build.txt)通过；最终增量构建 6.65 秒。[移动 Automation](references/net-movement/footout/automation.json) **4／4 通过**，零错误／警告，覆盖 30／60／120 FPS 的起滑、减速、低顶、碰撞、离地与 SavedMove 重放。
+- [资产装配](references/net-movement/footout/assets.json)、[引用检查](references/net-movement/footout/dependencies.json)通过；五段保留完整帧数与时长，绑定自有 Manny 骨架，未引入 Sample Gameplay。[旧固定姿势](references/net-movement/footout/old-pose-delete.json)已经原生删除。
+- Standalone PIE 七个场景共 **59 项通过**：[原地](references/net-movement/footout/pie-rest.json)、[普通走路](references/net-movement/footout/pie-walk.json)、[持续按住](references/net-movement/footout/pie-hold.json)、[提前松键](references/net-movement/footout/pie-early.json)、[低顶](references/net-movement/footout/pie-ceiling.json)、[离地](references/net-movement/footout/pie-fall.json)、[冲刺后接回跑步](references/net-movement/footout/pie-full.json)。原地滑铲实际前移 **987.40 cm**，走路起滑 **994.36 cm**；长按自然结束后站起，未重复起滑。
+- 已观察覆盖进入、滑行、站起／接回移动的连续画面：[默认镜头原地起滑](references/net-movement/footout/rest.mp4)、[完整滑铲接回跑步](references/net-movement/footout/full.mp4)、[持续按住自然结束](references/net-movement/footout/hold.mp4)。[录制参数](references/net-movement/footout/capture.json)保留实际帧率；画面来自真实 PIE 窗口。全程胶囊真实移动，网格根骨未脱离胶囊，未叠加 Root Motion。
+
+Dedicated 与 Listen 各验证无附加延迟及目标 RTT 200 ms／每端出包 3% 丢包，共 **4 组、60 项通过**。逐个 PIE 世界核对拥有者与可视远端副本均播放 Enter／Loop／Exit，整段测量不写角色位置。结果见[网络汇总](references/net-movement/footout/p3-matrix-both.json)：
+
+| 拓扑 | 目标 RTT／出包丢包 | 实测平均 RTT（ms） | 校正次数 | 最大校正（cm） | 最终位置差（cm） |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [Dedicated](references/net-movement/footout/p3-dedicated-0-0.json) | 0／0% | 15.19 | 0 | 0 | 0.005 |
+| [Dedicated](references/net-movement/footout/p3-dedicated-200-3.json) | 200／3% | 238.95 | 0 | 0 | 0.859 |
+| [Listen](references/net-movement/footout/p3-listen-0-0.json) | 0／0% | 15.38 | 0 | 0 | 0.004 |
+| [Listen](references/net-movement/footout/p3-listen-200-3.json) | 200／3% | 237.17 | 3 | 1.785 | 0.372 |
+
+网络补验修复了远端副本自行退出滑铲，以及起滑前时间戳丢失引发约 14 cm 校正的问题。增加的[起滑定向丢包场景](references/net-movement/footout/p3-dedicated-200-3-entry-loss.json)在 200 ms／3% 基础上强制丢弃起滑时约 50 ms 移动包，**15 项通过**；[引擎日志](references/net-movement/footout/entry-loss-log.txt)确认实际丢弃 ServerMove，零校正，最终位置差 0.085 cm。原地滑行约 10.11 米，双方完整播放三阶段。
+
+最终[原生重载检查](references/net-movement/footout/native-check.json)确认 AnimBP 正常、完整序列根骨锁零、旧姿势不存在、无未保存资产或遗留测试回调；[播放设置](references/net-movement/footout/play-settings.json)、帧率上限与后台节流已恢复，PIE 已停止，编辑器保留在实验场。此次完成滑铲范围的 Editor／PIE 验证，不延用旧战斗 P0–P3 的整体完成结论。
 
 ## 本次范围收回验收
 
@@ -54,7 +103,7 @@ py -X utf8 tools/run_net_movement_matrix.py --topology both --profiles 200:3
 - Dedicated 与 Listen 各执行一次目标 RTT 200 ms／每端 3% 丢包的移动回归；观察当前 HUD 已去除攻击、血量和鼠标攻击提示。
 - 已知固定姿态问题保持待修复，不以本次清理验收签收滑铲手感。
 
-**范围清理已完成，滑铲动作表现仍待修复。**
+**该批只完成范围清理；当时的固定滑铲姿态待修复，后续 FootOut 替换见本文顶部。**
 
 - [工程生成](references/net-movement/scope-reduction/scope-projectfiles.txt)与 [Editor 构建](references/net-movement/scope-reduction/scope-build.txt)通过；[移动 Automation](references/net-movement/scope-reduction/automation.json) **3／3 通过**，零错误／警告。
 - 五个攻击专用资产已清除；UE 引用核对、删除后注册表扫描均完成，现有资产对它们的引用为零，移动 AnimBP 为 `BS_UP_TO_DATE`。[资产记录](references/net-movement/scope-reduction/assets.json)保留 UE 删除接口未清除磁盘文件及后续定向清理的实际过程。

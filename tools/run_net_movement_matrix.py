@@ -47,7 +47,9 @@ async def main(args):
                     await call(config,'SetSectionProperties',{**scope,'propertiesJson':json.dumps(settings)})
                     for value in args.profiles.split(','):
                         rtt,loss=map(int,value.split(':')); profile={'rtt':rtt,'loss':loss,'head':head}
-                        report_path=SAVED/f'p3-{topology}-{rtt}-{loss}.json'
+                        if args.drop_entry:profile['drop_entry']=True
+                        suffix='-entry-loss' if args.drop_entry else ''
+                        report_path=SAVED/f'p3-{topology}-{rtt}-{loss}{suffix}.json'
                         before=report_path.stat().st_mtime_ns if report_path.exists() else 0
                         trace=None
                         if args.trace and topology=='dedicated' and (rtt,loss)==(200,3):
@@ -75,8 +77,9 @@ async def main(args):
                                 (SAVED/'p3-trace.json').write_text(json.dumps({'trace':str(trace),'profile':profile,'head':head},indent=2),encoding='utf-8')
             finally:
                 await call(config,'SetSectionProperties',{**scope,'propertiesJson':json.dumps(original)})
-                await ue("w=u.get_editor_subsystem(u.UnrealEditorSubsystem).get_editor_world()\nu.SystemLibrary.execute_console_command(w,'NetEmulation.Off')\nu.get_default_object(u.load_class(None,'/Script/UnrealEd.EditorPerformanceSettings')).set_editor_property('bThrottleCPUWhenNotForeground',u.nm_saved_throttle)\nresult=True")
-                (SAVED/f'p3-matrix-{args.topology}.json').write_text(json.dumps(summaries,ensure_ascii=False,indent=2),encoding='utf-8')
+                await ue("w=u.get_editor_subsystem(u.UnrealEditorSubsystem).get_editor_world()\nu.SystemLibrary.execute_console_command(w,'NetEmulation.Off')\nu.SystemLibrary.execute_console_command(w,f't.MaxFPS {u.nm_saved_maxfps}')\nu.get_default_object(u.load_class(None,'/Script/UnrealEd.EditorPerformanceSettings')).set_editor_property('bThrottleCPUWhenNotForeground',u.nm_saved_throttle)\nresult=True")
+                suffix='-entry-loss' if args.drop_entry else ''
+                (SAVED/f'p3-matrix-{args.topology}{suffix}.json').write_text(json.dumps(summaries,ensure_ascii=False,indent=2),encoding='utf-8')
 
 
 if __name__=='__main__':
@@ -84,4 +87,5 @@ if __name__=='__main__':
     parser.add_argument('--topology',choices=['dedicated','listen','both'],default='both')
     parser.add_argument('--profiles',default='0:0,100:0,200:0,200:3,500:10')
     parser.add_argument('--trace',action='store_true',help='采集专用服务器 200ms / 3%% 丢包的 CPU 与网络 trace')
+    parser.add_argument('--drop-entry',action='store_true',help='定向丢弃起滑首包及其后 50ms 移动包，验证输入边界重发')
     asyncio.run(main(parser.parse_args()))

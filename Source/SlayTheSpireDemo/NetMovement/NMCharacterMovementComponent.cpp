@@ -37,18 +37,32 @@ bool UNMCharacterMovementComponent::IsMovingOnGround() const
 
 void UNMCharacterMovementComponent::UpdateCharacterStateBeforeMovement(float DeltaSeconds)
 {
+	// Remote copies have no local input history. Keep their replicated mode and
+	// crouch state instead of treating their empty intent as a slide release.
+	if (CharacterOwner->GetLocalRole() == ROLE_SimulatedProxy)
+	{
+		Super::UpdateCharacterStateBeforeMovement(DeltaSeconds);
+		return;
+	}
+	const bool bSlidePressed = bWantsToSlide && !bSlidePressedLastMove;
+	bSlidePressedLastMove = bWantsToSlide;
 	if (IsSliding() && (!bWantsToSlide || HasAnimRootMotion()))
 	{
 		SetMovementMode(CurrentFloor.IsWalkableFloor() ? MOVE_Walking : MOVE_Falling);
 	}
-	else if (MovementMode == MOVE_Walking && bWantsToSlide && !HasAnimRootMotion() && Velocity.SizeSquared2D() >= FMath::Square(SlideEntrySpeed))
+	else if (MovementMode == MOVE_Walking && bSlidePressed && !HasAnimRootMotion())
 	{
-		// The boost is an input-driven transition, never a replicated-mode callback.
-		Velocity += Velocity.GetSafeNormal2D() * SlideEntryBoost;
+		// Start from rest/walking too. Direction uses CMC's existing simulated data;
+		// only a new press gets the impulse, never a held key or replicated mode.
+		FVector Direction = Velocity.GetSafeNormal2D();
+		if (Direction.IsNearlyZero()) { Direction = Acceleration.GetSafeNormal2D(); }
+		if (Direction.IsNearlyZero()) { Direction = CharacterOwner->GetActorForwardVector().GetSafeNormal2D(); }
+		Velocity = Direction * (FMath::Max(Velocity.Size2D(), SlideEntrySpeed) + SlideEntryBoost);
 		SetMovementMode(MOVE_Custom, SlideMode);
 	}
-	// Holding Ctrl below the slide threshold remains crouched; it cannot repeatedly boost.
-	bWantsToCrouch = bWantsToSlide && IsMovingOnGround() && !HasAnimRootMotion();
+	// Crouch is the slide's collision shape. Failed uncrouch under a ceiling is
+	// handled by CMC and retried when there is room, independently of the key.
+	bWantsToCrouch = IsSliding();
 	Super::UpdateCharacterStateBeforeMovement(DeltaSeconds);
 }
 
@@ -70,15 +84,21 @@ void UNMCharacterMovementComponent::PhysCustom(float DeltaTime, int32 Iterations
 	TRACE_CPUPROFILER_EVENT_SCOPE(NM_PhysSlide);
 	// Reuse CMC's swept floor movement, steps, ramps, substeps and falling transition.
 	PhysWalking(DeltaTime, Iterations);
-	if (IsSliding() && Velocity.SizeSquared2D() < FMath::Square(SlideExitSpeed))
+	if (IsSliding() && CharacterOwner->GetLocalRole() != ROLE_SimulatedProxy
+		&& Velocity.SizeSquared2D() < FMath::Square(SlideExitSpeed))
 	{
 		SetMovementMode(MOVE_Walking);
+		bWantsToCrouch = false;
+		// Resolve the exit shape now, so animation observes the actual ceiling
+		// result instead of the preceding slide's crouch state for one frame.
+		UnCrouch(false);
 	}
 }
 
 void UNMCharacterMovementComponent::CalcVelocity(float DeltaTime, float Friction, bool bFluid, float BrakingDeceleration)
 {
 	if (!IsSliding()) { Super::CalcVelocity(DeltaTime, Friction, bFluid, BrakingDeceleration); return; }
+	if (CharacterOwner->GetLocalRole() == ROLE_SimulatedProxy) { return; }
 	const FVector InputAcceleration = Acceleration;
 	Acceleration = FVector::ZeroVector;
 	Super::CalcVelocity(DeltaTime, SlideFriction, false, SlideDeceleration);
@@ -134,7 +154,7 @@ void UNMCharacterMovementComponent::OnClientCorrectionReceived(FNetworkPredictio
 void FSavedMove_NM::Clear()
 {
 	Super::Clear();
-	bSavedSprint = bSavedSlide = false;
+	bSavedSprint = bSavedSlide = bSavedSlidePressedLastMove = bPrecedesSlideInput = false;
 }
 
 uint8 FSavedMove_NM::GetCompressedFlags() const
@@ -145,7 +165,14 @@ uint8 FSavedMove_NM::GetCompressedFlags() const
 bool FSavedMove_NM::CanCombineWith(const FSavedMovePtr& NewMove, ACharacter* Character, float MaxDelta) const
 {
 	const FSavedMove_NM& Other = static_cast<const FSavedMove_NM&>(*NewMove);
-	return bSavedSprint == Other.bSavedSprint && bSavedSlide == Other.bSavedSlide && Super::CanCombineWith(NewMove, Character, MaxDelta);
+	return bSavedSprint == Other.bSavedSprint && bSavedSlide == Other.bSavedSlide
+		&& bSavedSlidePressedLastMove == Other.bSavedSlidePressedLastMove
+		&& Super::CanCombineWith(NewMove, Character, MaxDelta);
+}
+
+bool FSavedMove_NM::IsImportantMove(const FSavedMovePtr& LastAckedMove) const
+{
+	return bPrecedesSlideInput || Super::IsImportantMove(LastAckedMove);
 }
 
 void FSavedMove_NM::SetMoveFor(ACharacter* Character, float InDeltaTime, const FVector& NewAccel, FNetworkPredictionData_Client_Character& ClientData)
@@ -154,6 +181,19 @@ void FSavedMove_NM::SetMoveFor(ACharacter* Character, float InDeltaTime, const F
 	const auto* Movement = CastChecked<UNMCharacterMovementComponent>(Character->GetCharacterMovement());
 	bSavedSprint = Movement->bWantsToSprint;
 	bSavedSlide = Movement->bWantsToSlide;
+	bSavedSlidePressedLastMove = Movement->bSlidePressedLastMove;
+	if (bSavedSlide != bSavedSlidePressedLastMove)
+	{
+		bForceNoCombine = true;
+		// If the first slide packet is lost, resend the preceding timestamp too.
+		// Otherwise the server applies the impulse to the missing idle interval.
+		if (!ClientData.SavedMoves.IsEmpty())
+		{
+			auto& Previous = static_cast<FSavedMove_NM&>(*ClientData.SavedMoves.Last());
+			Previous.bPrecedesSlideInput = true;
+			Previous.bForceNoCombine = true;
+		}
+	}
 }
 
 void FSavedMove_NM::PrepMoveFor(ACharacter* Character)
@@ -162,4 +202,5 @@ void FSavedMove_NM::PrepMoveFor(ACharacter* Character)
 	auto* Movement = CastChecked<UNMCharacterMovementComponent>(Character->GetCharacterMovement());
 	Movement->SetSprintIntent(bSavedSprint);
 	Movement->SetSlideIntent(bSavedSlide);
+	Movement->bSlidePressedLastMove = bSavedSlidePressedLastMove;
 }

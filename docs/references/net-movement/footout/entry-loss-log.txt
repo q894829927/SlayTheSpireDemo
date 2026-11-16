@@ -1,0 +1,11 @@
+[2026.11.16-08.24.13:397][176]p.NetForceClientServerMoveLossDuration = "0"
+[2026.11.16-08.24.13:398][176]p.NetForceClientServerMoveLossPercent = "1"
+[2026.11.16-08.24.13:401][177]LogNetPlayerMovement: Drop ServerMove, 0.00 time remains
+[2026.11.16-08.24.13:402][177]LogNetPlayerMovement: Drop ServerMove, 0.00 time remains
+[2026.11.16-08.24.13:417][178]LogNetPlayerMovement: Drop ServerMove, 0.00 time remains
+[2026.11.16-08.24.13:418][178]LogNetPlayerMovement: Drop ServerMove, 0.00 time remains
+[2026.11.16-08.24.13:435][179]LogNetPlayerMovement: Drop ServerMove, 0.00 time remains
+[2026.11.16-08.24.13:437][179]LogNetPlayerMovement: Drop ServerMove, 0.00 time remains
+[2026.11.16-08.24.13:444][179]p.NetForceClientServerMoveLossPercent = "0"
+[2026.11.16-08.24.25:204][882]p.NetForceClientServerMoveLossPercent = "0"
+[2026.11.16-08.24.25:204][882]p.NetForceClientServerMoveLossDuration = "0"
