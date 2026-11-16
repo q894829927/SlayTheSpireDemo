@@ -1,0 +1,25 @@
+{
+  "map": "/Game/SlayTheSpireDemo/NetMovement/Maps/L_NetMovementLab.L_NetMovementLab",
+  "pie_running": false,
+  "dirty_content": [],
+  "dirty_maps": [],
+  "test_callbacks": [],
+  "fps": 0.0,
+  "background_throttle": true,
+  "blueprint_status": "<BlueprintStatus.BS_UP_TO_DATE: 3>",
+  "play_settings": {
+    "PlayNetMode": "PIE_Standalone",
+    "PlayNumberOfClients": 1,
+    "RunUnderOneProcess": true,
+    "bLaunchSeparateServer": false,
+    "NewWindowWidth": 1280,
+    "NewWindowHeight": 720
+  },
+  "handoff": {
+    "editor_process": 17044,
+    "normal_startup": true,
+    "map_tab": "L_NetMovementLab",
+    "all_saved": true,
+    "pie_running": false
+  }
+}

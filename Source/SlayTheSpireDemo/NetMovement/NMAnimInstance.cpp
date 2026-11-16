@@ -2,12 +2,14 @@
 #include "NMCharacterMovementComponent.h"
 #include "Animation/AnimMontage.h"
 #include "Animation/AnimSequence.h"
+#include "Components/SkeletalMeshComponent.h"
 #include "GameFramework/Character.h"
 
 void UNMAnimInstance::NativeInitializeAnimation()
 {
 	Super::NativeInitializeAnimation();
-	bWasSliding = bExitingCrouched = bSlideAnimationActive = false;
+	bExitingCrouched = bSlideAnimationActive = bUseCrouchPose = false;
+	SlideReleaseTime = 0;
 	SlideAnimation = ENMSlideAnimation::None;
 	ActiveSlideMontage = nullptr;
 }
@@ -25,21 +27,37 @@ void UNMAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 	const auto* Movement = Character ? Cast<UNMCharacterMovementComponent>(Character->GetCharacterMovement()) : nullptr;
 	if (!Movement) { return; }
 	const bool bSliding = Movement->IsSliding();
-	if (bSliding && !bWasSliding)
+	// Slide uses a crouched collision capsule, but its base pose must stay in
+	// locomotion while Enter blends in. The fixed crouch pose otherwise dips
+	// the body before Enter pulls it upright again in the next few frames.
+	bUseCrouchPose = Character->bIsCrouched && !bSliding;
+	SlideReleaseTime = bSliding ? 0.f : SlideReleaseTime + DeltaSeconds;
+	const bool bPlaying = ActiveSlideMontage && Montage_IsPlaying(ActiveSlideMontage);
+	if (Movement->IsFalling()
+		|| (SlideAnimation == ENMSlideAnimation::Exit && bExitingCrouched && !Character->bIsCrouched && !bSliding))
 	{
-		// Keep the complete captured sequence, including its settled slide tail.
-		PlaySlide(SlideEnter, ENMSlideAnimation::Enter, 4.5f);
+		if (bPlaying) { Montage_Stop(.1f, ActiveSlideMontage); }
+	}
+	else if (bSliding && (!bPlaying || SlideAnimation == ENMSlideAnimation::Exit))
+	{
+		// An interrupted exit may still be on the ground. Rejoin the slide pose
+		// instead of replaying the standing first frame of Enter on every press.
+		const bool bStillLowered = bSlideAnimationActive
+			&& GetSkelMeshComponent()->GetSocketTransform(TEXT("pelvis"), RTS_Component).GetLocation().Z < 60.f;
+		if (bStillLowered) { PlaySlide(SlideLoop, ENMSlideAnimation::Loop, 1.f, MAX_int32); }
+		else { PlaySlide(SlideEnter, ENMSlideAnimation::Enter, 4.5f); }
 	}
 	else if (bSliding && SlideAnimation == ENMSlideAnimation::Enter && ActiveSlideMontage
-		&& (!Montage_IsPlaying(ActiveSlideMontage)
-			|| Montage_GetPosition(ActiveSlideMontage) >= ActiveSlideMontage->GetPlayLength() - .02f))
+		&& Montage_GetPosition(ActiveSlideMontage) >= ActiveSlideMontage->GetPlayLength() - .02f)
 	{
 		PlaySlide(SlideLoop, ENMSlideAnimation::Loop, 1.f, MAX_int32);
 	}
-	else if (!bSliding && bWasSliding && !Movement->IsFalling())
+	else if (!bSliding && bPlaying && SlideReleaseTime >= .12f
+		&& (SlideAnimation == ENMSlideAnimation::Enter || SlideAnimation == ENMSlideAnimation::Loop))
 	{
+		// Coalesce very short key-up gaps cosmetically; CMC still releases immediately.
 		if (SlideAnimation == ENMSlideAnimation::Enter && ActiveSlideMontage
-			&& Montage_GetPosition(ActiveSlideMontage) < .9f)
+			&& Montage_GetPosition(ActiveSlideMontage) - SlideReleaseTime * Montage_GetPlayRate(ActiveSlideMontage) < .9f)
 		{
 			// Released before the body lowered: blend directly back to locomotion.
 			Montage_Stop(.1f, ActiveSlideMontage);
@@ -53,14 +71,9 @@ void UNMAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 			PlaySlide(Exit, ENMSlideAnimation::Exit, 2.f);
 		}
 	}
-	// Falling must show the airborne pose; a low-ceiling exit must not keep the
-	// character visually crouched once CMC has successfully stood up.
-	if (ActiveSlideMontage && Montage_IsPlaying(ActiveSlideMontage) && (Movement->IsFalling()
-		|| (SlideAnimation == ENMSlideAnimation::Exit && bExitingCrouched && !Character->bIsCrouched)))
-	{
-		Montage_Stop(.1f, ActiveSlideMontage);
-	}
-	bWasSliding = bSliding;
-	bSlideAnimationActive = ActiveSlideMontage && Montage_IsActive(ActiveSlideMontage);
+	// IsActive becomes false at the START of blend-out. Keep foot IK disabled
+	// until the outgoing pose has actually lost its weight.
+	const FAnimMontageInstance* Instance = ActiveSlideMontage ? GetInstanceForMontage(ActiveSlideMontage) : nullptr;
+	bSlideAnimationActive = Instance && (Instance->IsActive() || Instance->GetWeight() > ZERO_ANIMWEIGHT_THRESH);
 	if (!bSlideAnimationActive) { SlideAnimation = ENMSlideAnimation::None; }
 }

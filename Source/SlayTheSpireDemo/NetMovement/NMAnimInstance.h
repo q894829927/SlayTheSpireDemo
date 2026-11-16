@@ -24,9 +24,10 @@ public:
 	UPROPERTY(EditDefaultsOnly, Category="Slide") TObjectPtr<UAnimSequence> SlideExitCrouch;
 	UPROPERTY(BlueprintReadOnly, Transient, Category="Slide") ENMSlideAnimation SlideAnimation = ENMSlideAnimation::None;
 	UPROPERTY(BlueprintReadOnly, Transient, Category="Slide") bool bSlideAnimationActive = false;
+	UPROPERTY(BlueprintReadOnly, Transient, Category="Slide") bool bUseCrouchPose = false;
 private:
 	void PlaySlide(UAnimSequence* Sequence, ENMSlideAnimation Phase, float Rate, int32 Loops = 1);
 	UPROPERTY(Transient) TObjectPtr<UAnimMontage> ActiveSlideMontage;
-	bool bWasSliding = false;
+	float SlideReleaseTime = 0;
 	bool bExitingCrouched = false;
 };

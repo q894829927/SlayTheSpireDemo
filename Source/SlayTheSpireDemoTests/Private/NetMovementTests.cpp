@@ -2,8 +2,12 @@
 #if WITH_DEV_AUTOMATION_TESTS
 #include "NetMovement/NMCharacter.h"
 #include "NetMovement/NMCharacterMovementComponent.h"
+#include "NetMovement/NMAnimInstance.h"
+#include "Animation/AnimMontage.h"
 #include "Components/BoxComponent.h"
 #include "Components/CapsuleComponent.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "GameFramework/SpringArmComponent.h"
 #include "Engine/Engine.h"
 #include "Engine/World.h"
 #include "GameFramework/WorldSettings.h"
@@ -61,6 +65,67 @@ struct FMovementLab
 		}
 	}
 };
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNMRepeatedSlide, "SlayTheSpireDemo.NetMovement.RepeatedSlidePresentation",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FNMRepeatedSlide::RunTest(const FString& Parameters)
+{
+	for (float FPS : {30.f, 60.f, 120.f})
+	{
+		FMovementLab Lab;
+		Lab.Character->GetMesh()->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
+		auto* Anim = CastChecked<UNMAnimInstance>(Lab.Character->GetMesh()->GetAnimInstance());
+		const float CameraHeight = Lab.Character->CameraBoom->GetComponentLocation().Z;
+		const FVector CameraMount = Lab.Character->CameraBoom->GetRelativeLocation();
+		Lab.Movement->SetSlideIntent(true);
+		float LowestPelvis = 100.f;
+		float MaxEntryRebound = 0.f;
+		for (int32 Frame = 0; Frame < FMath::CeilToInt(.15f * FPS); ++Frame)
+		{
+			Lab.Advance(1.f / FPS, FPS);
+			const float Height = (Lab.Character->GetMesh()->GetSocketLocation(TEXT("pelvis"))
+				- Lab.Character->GetMesh()->GetSocketLocation(TEXT("root"))).Z;
+			LowestPelvis = FMath::Min(LowestPelvis, Height);
+			MaxEntryRebound = FMath::Max(MaxEntryRebound, Height - LowestPelvis);
+		}
+		TestTrue(TEXT("首次按下不先蹲下又弹回站姿"), MaxEntryRebound < 5.f);
+		Lab.Advance(.15f, FPS);
+		const UAnimMontage* Entry = Anim->GetCurrentActiveMontage();
+		TestNotNull(TEXT("首次滑铲播放进入动画"), Entry);
+		for (int32 Press = 0; Press < 4; ++Press)
+		{
+			Lab.Movement->SetSlideIntent(false);
+			Lab.Advance(.05f, FPS);
+			TestFalse(TEXT("短暂松键立即结束实际滑铲位移模式"), Lab.Movement->IsSliding());
+			Lab.Movement->SetSlideIntent(true);
+			Lab.Advance(.1f, FPS);
+			TestTrue(TEXT("连按可再次产生真实滑铲"), Lab.Movement->IsSliding());
+			TestTrue(TEXT("短松键连按接续同一个进入动作"), Anim->GetCurrentActiveMontage() == Entry);
+			TestTrue(TEXT("胶囊缩放不使镜头支点跳动"), FMath::Abs(Lab.Character->CameraBoom->GetComponentLocation().Z - CameraHeight) < 2.f);
+		}
+		Lab.Movement->SetSlideIntent(false);
+		Lab.Advance(.2f, FPS);
+		TestTrue(TEXT("停止连按后进入退出动作"), Anim->SlideAnimation == ENMSlideAnimation::Exit);
+		Lab.Movement->SetSlideIntent(true);
+		Lab.Advance(.1f, FPS);
+		TestTrue(TEXT("尚未站起时重按接入滑行姿势"), Anim->SlideAnimation == ENMSlideAnimation::Loop);
+		Lab.Movement->SetSlideIntent(false);
+		Lab.Advance(3.f, FPS);
+		TestFalse(TEXT("最终松键后清除滑铲动画"), Anim->bSlideAnimationActive);
+		TestFalse(TEXT("最终松键后恢复站姿胶囊"), Lab.Character->bIsCrouched);
+		TestTrue(TEXT("多次切换后镜头支点没有累积偏移"), Lab.Character->CameraBoom->GetRelativeLocation().Equals(CameraMount));
+		Lab.Movement->SetSlideIntent(true);
+		Lab.Advance(.1f, FPS);
+		TestTrue(TEXT("站起后再次按键正常播放完整进入段"), Anim->SlideAnimation == ENMSlideAnimation::Enter);
+		Lab.Movement->SetSlideIntent(false);
+		Lab.Advance(.15f, FPS);
+		TestNull(TEXT("极早松键直接混回普通移动，无多余退出动作"), Anim->GetCurrentActiveMontage());
+		TestTrue(TEXT("混出姿势仍有权重时保持脚部 IK 禁用"), Anim->bSlideAnimationActive);
+		Lab.Advance(.3f, FPS);
+		TestFalse(TEXT("混出结束后恢复脚部 IK 条件"), Anim->bSlideAnimationActive);
+	}
+	return true;
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNMMovementRules, "SlayTheSpireDemo.NetMovement.SprintSlideAndLowCeiling",

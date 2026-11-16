@@ -1,0 +1,72 @@
+{
+  "baseline": "62440cef0b0d0e6388a32a25ac9190f064016f38",
+  "cases": [
+    {
+      "case": "fast",
+      "passed": true,
+      "checks": 10,
+      "entry_rebound_cm": 1.794280855699526,
+      "camera_max_step_cm": 0.8500010967254639
+    },
+    {
+      "case": "exit",
+      "passed": true,
+      "checks": 10,
+      "entry_rebound_cm": 1.8176501000916687,
+      "camera_max_step_cm": 0.8500010967254639
+    },
+    {
+      "case": "walk",
+      "passed": true,
+      "checks": 10,
+      "entry_rebound_cm": 2.16559896597947,
+      "camera_max_step_cm": 0.8500010967254639
+    }
+  ],
+  "before_camera_max_step_cm": 44.850001096725464,
+  "before_entry_rebound_cm": 16.254084678207306,
+  "network": {
+    "animation_checks": 11,
+    "animation_passed": true,
+    "rtt_mean_ms": 243.88538739965597,
+    "max_correction_cm": 25.782791137695312,
+    "precision_under_10cm": false
+  },
+  "captures": {
+    "before.mp4": {
+      "width": 1930,
+      "height": 1140,
+      "avg_frame_rate": "15360/781",
+      "duration": "12.950000",
+      "nb_frames": "256"
+    },
+    "ceiling.mp4": {
+      "width": 1930,
+      "height": 1140,
+      "avg_frame_rate": "41400/779",
+      "duration": "12.983333",
+      "nb_frames": "690"
+    },
+    "exit.mp4": {
+      "width": 1280,
+      "height": 756,
+      "avg_frame_rate": "57360/1081",
+      "duration": "18.000000",
+      "nb_frames": "956"
+    },
+    "fast.mp4": {
+      "width": 1280,
+      "height": 756,
+      "avg_frame_rate": "953/18",
+      "duration": "18.000000",
+      "nb_frames": "953"
+    },
+    "walk.mp4": {
+      "width": 1280,
+      "height": 756,
+      "avg_frame_rate": "57180/1079",
+      "duration": "17.983333",
+      "nb_frames": "953"
+    }
+  }
+}

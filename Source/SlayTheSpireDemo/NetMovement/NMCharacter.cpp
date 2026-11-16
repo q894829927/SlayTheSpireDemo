@@ -35,9 +35,12 @@ ANMCharacter::ANMCharacter(const FObjectInitializer& ObjectInitializer)
 	GetMesh()->SetSkeletalMesh(LoadObject<USkeletalMesh>(nullptr, TEXT("/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Meshes/SKM_Manny_Simple")));
 	GetMesh()->SetAnimInstanceClass(LoadClass<UAnimInstance>(nullptr, TEXT("/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/Unarmed/ABP_Unarmed.ABP_Unarmed_C")));
 	CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
-	CameraBoom->SetupAttachment(GetRootComponent());
+	// ACharacter already compensates the mesh component when resizing its capsule.
+	// Follow that stable origin instead of the capsule center that jumps on crouch.
+	CameraBoom->SetupAttachment(GetMesh());
+	CameraBoom->SetRelativeLocation(FVector(0, 0, 92));
 	CameraBoom->TargetArmLength = 380;
-	CameraBoom->SocketOffset = FVector(0, 45, 65);
+	CameraBoom->SocketOffset = FVector(0, 45, 25);
 	CameraBoom->bUsePawnControlRotation = true;
 	Camera = CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));
 	Camera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);

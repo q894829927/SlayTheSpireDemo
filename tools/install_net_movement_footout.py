@@ -82,6 +82,17 @@ connect(active, 'bSlideAnimationActive', inverse, 'A')
 connect(inverse, 'ReturnValue', both, 'B')
 connect(both, 'ReturnValue', rig, 'ShouldDoIKTrace')
 
+# A crouched slide capsule must not insert the fixed crouch pose underneath
+# Enter's blend-in. Keep that fallback only for actual low-ceiling locomotion.
+crouch_pose = next((n for n in nodes if n.find_output_pin('bUseCrouchPose').is_valid()), None)
+if crouch_pose is None:
+    crouch_pose = editor.add_get_member_variable_node('bUseCrouchPose', '/Script/SlayTheSpireDemo.NMAnimInstance')
+    crouch_pose.set_node_pos(u.IntPoint(-300, 450))
+blend = next(n for n in nodes if n.get_class().get_name() == 'AnimGraphNode_BlendListByBool')
+raw_crouch = next(n for n in nodes if n.find_output_pin('NM_Crouched').is_valid())
+raw_crouch.find_output_pin('NM_Crouched').break_single_pin_link(blend.find_input_pin('bActiveValue'))
+connect(crouch_pose, 'bUseCrouchPose', blend, 'bActiveValue')
+
 bt.compile_blueprint(bp, True)
 assert bp.get_editor_property('status') == u.BlueprintStatus.BS_UP_TO_DATE
 assert not editor.list_nodes_with_errors()

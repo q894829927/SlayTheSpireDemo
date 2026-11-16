@@ -1,23 +1,21 @@
-# Checkpoint — 卡名描边统一已完成
+# Checkpoint — 首次进入与连续 Ctrl 动画修复已完成
 
-日期：2026-11-13。分支：`main`。
-本批验收基线 HEAD：`d71502d`，加本批 Native 卡名描边与阴影配置。
-本记录与实现同批提交；交付提交可用 `git log -1 --format=%H -- docs/CardUIAuthoringWorkflow.md` 定位。
+日期：2026-11-16。本批基线 HEAD：`62440cef`。
+本文件与实现同批提交；交付提交可用 `git log -1 --format=%H -- Source/SlayTheSpireDemo/NetMovement/NMAnimInstance.cpp` 定位。
 
 ## 已完成
 
-- 卡名统一为深灰 `#595959` 描边，宽度 1；黑色阴影不透明度 25%、偏移 `(1, 1)`。前批已对齐的字体、10.5 字号、普通白色和升级绿色保持。
-- Blueprint 编译、保存、资产包重载、资产验证通过；MCP 生产地图九种普通卡面和三档升级代表通过。两张升级代表出牌后能量 28、手牌 7、敌人 141／150、力量 3，操作恢复。临时配置已恢复，PIE／observer 已结束，用户编辑器保持打开，见 [Validation](Validation.md)。
-- [卡名制作规范](CardUIAuthoringWorkflow.md#卡名字体与颜色)与专门设计文档已同步。本批没有 C++ 改动，复用前批相关测试证据。
-- 前批 `ef739dc` 已完成 Red 九种样式、编辑器校验与 18 组生产映射测试；构建、CFV 5／5、14 个资产验证及 MCP PIE 证据继续有效，见[工作流记录](references/card-ui-workflow/README.md)。
-- 岿然不动内容批已提交 `f3125e2`；Wave 1D 保持 **COMPLETE／VALIDATED／SEALED**，封板提交 `b79a60f`，历史证据继续有效。
+- 仅修滑铲。分离进入动画与固定蹲姿，接续短松键和退出重入，保持 IK 禁用直到蒙太奇混出结束。
+- 镜头跟随 Mesh 组件已有的蹲姿高度补偿，调整取景确保双脚可见。五段完整 FootOut、CMC 与 SavedMove 未改。
+- 规定工程生成／Editor 构建通过。移动 Automation 5／5，含 30／60／120 FPS 的首次进入与重复输入；原生 AnimBP 编译保存通过。
+- MCP 单人七场景 62 项通过；连续录像与进入逐帧画面已核对。首次进入反弹 16.25 cm → 1.79–2.17 cm，镜头最大单帧变化 44.85 cm → 0.85 cm。
+- Dedicated 双客户端 200 ms／3% 丢包条件下，动画与最终恢复 11 项通过。具体证据见 `docs/NetMovementDemo.md` 和 `docs/references/net-movement/footout-repeat-input/`。
+- 任务 PIE／输入回调已结束，单人、单进程、1280×720、帧率上限 0、后台节流 true 已恢复。任务编辑器已退出，使用正常启动参数重新打开实验场供用户继续操作。
 
-## 下一步
+## 未解决事项
 
-本轮统一卡名样式与截图任务已完成；以后新增卡牌按统一流程执行。未启动新的卡牌机制或内容批，不 push。
-Sentinel、Card Trigger Source、完整整牌批次验证未在本批展开；Metroidvania 攻击保持 `USER_DEFERRED`。
+新增高延迟丢包连按样本实际平均 RTT 243.89 ms、最大位置校正 25.78 cm，未达到基础矩阵的 10 cm 精度门槛。这项联网移动精度问题仍待处理，不能标记联网整体封板。本批完成的是动作混合与镜头问题，未修改网络移动模拟。
 
 ## 工作区保护
 
-保留并排除本批开始前已有修改：`Config/DefaultEditor.ini`、`Content/SlayTheSpireDemo/Maps/L_Battle_RuinedCitadel.umap`、`Content/SlayTheSpireDemo/UI/Widgets/WBP_BattleHUD_Native.uasset`、`tools/build_cat_b_blockout.py`、`tools/cat_b_head.py`、`Content/SlayTheSpireDemo/Metroidvania/Characters/CatB/Source/CatB_M1_Blockout_v2.blend`、`docs/references/metroidvania/cat-b/m1-revision2/`。
-本批原窗口截图及 MCP 结果在 `Saved/CardTitleOutline/`，牌型截图及汇总数据在 `docs/references/card-title-outline/`；前批字体／颜色来源证据在 `docs/references/card-title-style/`，工作流证据在 `docs/references/card-ui-workflow/`。Saved、Binaries、Intermediate、解决方案不提交。
+保留且不提交已有 `Config/DefaultEditor.ini`、`L_Battle_RuinedCitadel.umap`、Swordsman Arena／Frames／Textures、`WBP_BattleHUD_Native.uasset`、`Content/SlayTheSpireDemo/Animations/nailong/`、`tools/build_cat_b_blockout.py`、`tools/cat_b_head.py`、CatB blend 源文件及 `docs/references/metroidvania/cat-b/m1-revision2/`。Saved／Binaries／Intermediate／解决方案不提交；不 push。

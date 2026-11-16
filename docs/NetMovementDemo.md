@@ -53,6 +53,10 @@ FootOut 临时重定向副本将 `Blend to Source` 中 `LeftLeg`／`RightLeg` �
 
 五段动画关闭 Root Motion，并将根骨强制锁到零点。原素材进入／退出的首帧有数米根骨偏移，不能锁到首帧位置。全部胶囊位移由 CMC 负责，滑铲播放期间关闭脚部 IK，退出后恢复。原 `AS_NMSlidePose` 固定姿势已解除引用并通过 UE 删除。
 
+连续按 Ctrl 的动画切换保留 0.12 秒短松键窗口，窗口内重新按下会接续正在播放的进入／滑行段；CMC 的松键退出仍然立即执行。退出时若 Manny 的骨盆仍低于 60 cm，再次滑铲接回 Loop，避免强行回到 Enter 的站姿首帧；已站起则正常播放 Enter。脚部 IK 要等待蒙太奇混出权重归零再恢复。相机支点跟随 Mesh 组件，利用 ACharacter 已有的蹲姿高度补偿，避免胶囊中心缩放引起约 44 cm 镜头跳动。
+
+AnimBP 的固定蹲姿由 `bUseCrouchPose = bIsCrouched && !IsSliding()` 控制，供低顶内移动使用。滑铲胶囊虽变矮，进入段混入时仍以普通移动为底层姿势，避免先蹲下又被 Enter 拉回站姿。默认相机 SocketOffset 高度调整为 25 cm，使贴地滑行时双脚完整入镜。
+
 素材复现工具为 `tools/retarget_net_movement_footout.py`（源工程运行）、`tools/install_net_movement_footout.py`（Demo 工程运行）；导出的临时 FBX 位于 `Saved/NetMovement/FootOutSourceFBX/`。已导入资产只引用 Demo 的 Manny 骨架和引擎依赖。
 
 全段检查使用 `tools/validate_net_movement_footout_pose.py`：在源工程重定向后运行一次，再在 Demo 导入后运行一次。对所有采样帧比较源脚位、原生重定向腿骨与导入腿骨，额外检查 Loop 首尾；不能用两秒左右的游戏滑铲代替完整 12.5 秒 Loop 检查。
@@ -74,11 +78,23 @@ py -X utf8 tools/run_net_movement_matrix.py --topology both --profiles 200:3
 
 单人动画回归在新的 Standalone PIE 中设置 `unreal.nm_footout_scenario` 为 `rest/walk/hold/early/ceiling/fall/full` 之一，然后运行 `tools/validate_net_movement_footout.py`。除低顶／平台用例的初始场景摆放外，所有测量区间只通过 Enhanced Input 产生移动。`full` 临时使用侧后方镜头，其余用例使用玩家默认镜头。
 
+连续按键回归设置 `unreal.nm_repeat_case` 为 `fast/exit/walk`，然后运行 `tools/validate_net_movement_repeat_input.py`。各场景连续按键十次，检查短松键接续、退出中重新起滑、真实位移、镜头高度及释放后的恢复，再播放一次正常滑铲；结合连续录像检查动作过渡。
+
 默认网络矩阵仍支持 0／100／200 ms、200 ms + 3% 丢包及 500 ms + 10% 丢包。基础组检查移动阶段最大校正小于 10 cm；边界组只检查最终恢复。`--trace` 可采集 Dedicated 200:3 的 CPU／网络 trace。已有 `NMTraceReportCommandlet` 保留为 Editor-only 分析工具，使用 `-run=NMTraceReport -InputTrace=完整路径 -Output=输出路径`。原始历史 trace 包含已撤回的战斗流程，不作为当前版本的性能测量。
 
 `--drop-entry` 使用 CMC 的原生测试开关，定向丢弃起滑首包及其后约 50 ms 移动包，复现输入边界丢失的问题；单独输出 `*-entry-loss.json`，结束时恢复开关。常规矩阵不启用此项。
 
 ## FootOut 实施验收
+
+### 首次进入与连续 Ctrl 修复
+
+基线 `62440cef` 加本批改动。复现了三个问题：短松键导致 Enter／Exit 反复重建；胶囊缩放导致镜头单次跳变 44.85 cm；首次进入时固定蹲姿混入，骨盆在前 0.15 秒内下降后反弹 16.25 cm。本批只修改滑铲表现、对应 AnimBP 与验证工具，五段完整动画、CMC 和 SavedMove 保持。
+
+- 规定工程生成与 Editor 构建通过；移动 Automation **5／5**、零错误／警告。新增用例覆盖 30／60／120 FPS 的首次进入、短松键接续、退出重入、IK 混出条件和相机高度。
+- 原生 MCP Standalone PIE：快速连按、退出中连按、移动中连按各十次，共 **30 项通过**；提前松键、正常进出、低顶和离地共 **32 项通过**。进入段反弹降至 **1.79–2.17 cm**，镜头单帧变化最大 **0.85 cm**（地面贴合），每轮连按只启动一次 Enter，最终恢复站姿。连续录像及进入逐帧画面已核对，双脚完整入镜。
+- Dedicated 双客户端、目标 RTT 200 ms／每端出包丢包 3%：拥有者和远端动画、最终恢复 **11 项通过**，实际平均 RTT **243.89 ms**。此新增连按样本最大位置校正 **25.78 cm**，**未达到基础矩阵的 10 cm 精度门槛**；该联网精度问题仍待处理，不能将本条记为联网整体通过。本批没有修改移动预测逻辑。
+
+原始数据、构建记录、状态恢复与录像保存在 [本批证据](references/net-movement/footout-repeat-input/summary.json)。主要录像：[首次进入与快速连按](references/net-movement/footout-repeat-input/fast.mp4)、[退出中连按](references/net-movement/footout-repeat-input/exit.mp4)、[移动中连按](references/net-movement/footout-repeat-input/walk.mp4)、[低顶恢复](references/net-movement/footout-repeat-input/ceiling.mp4)。测试结束后恢复单人／单进程／1280×720、帧率上限 0 和后台节流，清理临时输入与测试回调。
 
 ### 全段重定向修复
 

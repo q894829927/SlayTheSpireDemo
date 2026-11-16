@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "error": null,
+  "checks": [
+    {
+      "检查": "按 Ctrl 后胶囊发生真实前移",
+      "通过": true
+    },
+    {
+      "检查": "按 Ctrl 进入真实滑铲并播放 FootOut 进入段",
+      "通过": true
+    },
+    {
+      "检查": "尚未俯身便松键时直接混合回普通动画",
+      "通过": true
+    },
+    {
+      "检查": "退出完成后恢复普通移动动画",
+      "通过": true
+    },
+    {
+      "检查": "空间允许时恢复站姿",
+      "通过": true
+    },
+    {
+      "检查": "动画未产生第二套 Root Motion 位移",
+      "通过": true
+    },
+    {
+      "检查": "全程网格根骨贴合胶囊，未偏离到镜头之外",
+      "通过": true
+    }
+  ],
+  "input": "Enhanced Input",
+  "scenario": "early",
+  "action_transform_writes": 0,
+  "initial_fixture_position": null,
+  "slide_distance_cm": 82.42945016351251,
+  "map": "/Game/SlayTheSpireDemo/NetMovement/Maps/UEDPIE_0_L_NetMovementLab.L_NetMovementLab",
+  "samples": [
+    {"time":2.4353256076574326,"stage":"准备","phase":"<NMSlideAnimation.NONE: 0>","active":false,"sliding":false,"clip":null,"falling":false,"crouched":false,"speed":0.0,"position":[0.0,130.0,95.0],"root_motion":false,"root_offset_cm":0.0,"head_z":159.7664389386743,"montage_time":0,"pelvis_height":90.84935760498047},
+    {"time":2.4867419078946114,"stage":"准备","phase":"<NMSlideAnimation.NONE: 0>","active":false,"sliding":false,"clip":null,"falling":false,"crouched":false,"speed":0.0,"position":[0.0,130.0,95.0],"root_motion":false,"root_offset_cm":0.0,"head_z":159.75123025524613,"montage_time":0,"pelvis_height":90.84007263183594},
+    {"time":2.5367427095770836,"stage":"准备","phase":"<NMSlideAnimation.NONE: 0>","active":false,"sliding":false,"clip":null,"falling":false,"crouched":false,"speed":0.0,"position":[0.0,130.0,95.0],"root_motion":false,"root_offset_cm":0.0,"head_z":159.74183031285654,"montage_time":0,"pelvis_height":90.82987213134766},
+    {"time":2.5867436081171036,"stage":"准备","phase":"<NMSlideAnimation.NONE: 0>","active":false,"sliding":false,"clip":null,"falling":false,"crouched":false,"speed":0.0,"position":[0.0,130.0,95.0],"root_motion":false,"root_offset_cm":0.0,"head_z":159.7158950131562,"montage_time":0,"pelvis_height":90.81796264648438},
+    {"time":2.6367441080510616,"stage":"准备","phase":"<NMSlideAnimation.NONE: 0>","active":false,"sliding":false,"clip":null,"falling":false,"crouched":false,"speed":0.0,"position":[0.0,130.0,95.0],"root_motion":false,"root_offset_cm":0.0,"head_z":159.6912956765213,"montage_time":0,"pelvis_height":90.80419158935547},
+    {"time":2.6867447085678577,"stage":"准备","phase":"<NMSlideAnimation.NONE: 0>","active":false,"sliding":false,"clip":null,"falling":false,"crouched":false,"speed":0.0,"position":[0.0,130.0,95.0],"root_motion":false,"root_offset_cm":0.0,"head_z":159.6597745133865,"montage_time":0,"pelvis_height":90.78887939453125},
+    {"time":2.736745208501816,"stage":"准备","phase":"<NMSlideAnimation.NONE: 0>","active":false,"sliding":false,"clip":null,"falling":false,"crouched":false,"speed":0.0,"position":[0.0,130.0,95.0],"root_motion":false,"root_offset_cm":0.0,"head_z":159.6286692852403,"montage_time":0,"pelvis_height":90.77239990234375},
+    {"time":2.786746010184288,"stage":"准备","phase":"<NMSlideAnimation.NONE: 0>","active":false,"sliding":false,"clip":null,"falling":false,"crouched":false,"speed":0.0,"position":[0.0,130.0,95.0],"root_motion":false,"root_offset_cm":0.0,"head_z":159.60245439674642,"montage_time":0,"pelvis_height":90.76039123535156},
+    {"time":2.83674630895257,"stage":"准备","phase":"<NMSlideAnimation.NONE: 0>","active":false,"sliding":false,"clip":null,"falling":false,"crouched":false,"speed":0.0,"position":[0.0,130.0,95.0],"root_motion":false,"root_offset_cm":0.0,"head_z":159.58455817751835,"montage_time":0,"pelvis_height":90.75276947021484},
+    {"time":2.886746808886528,"stage":"准备","phase":"<NMSlideAnimation.NONE: 0>","active":false,"sliding":false,"clip":null,"falling":false,"crouched":false,"speed":0.0,"position":[0.0,130.0,95.0],"root_motion":false,"root_offset_cm":0.0,"head_z":159.56797105465253,"montage_time":0,"pelvis_height":90.74703216552734},
+    {"time":2.936747707426548,"stage":"滑铲","phase":"<NMSlideAnimation.NONE: 0>","active":false,"sliding":false,"clip":null,"falling":false,"crouched":false,"speed":0.0,"position":[0.0,130.0,95.0],"root_motion":false,"root_offset_cm":0.0,"head_z":159.56265024471855,"montage_time":0,"pelvis_height":90.74307250976562},
+    {"time":2.986748408526182,"stage":"滑铲","phase":"<NMSlideAnimation.ENTER: 1>","active":true,"sliding":true,"clip":"AS_NMFootOut_Enter","falling":false,"crouched":true,"speed":829.8804321289062,"position":[41.82903907359423,130.0,50.149998903274536],"root_motion":false,"root_offset_cm":0.0,"head_z":158.19994548270716,"montage_time":0.1500021070241928,"pelvis_height":91.08222464493247},
+    {"time":3.0367489084601402,"stage":"停止","phase":"<NMSlideAnimation.ENTER: 1>","active":true,"sliding":true,"clip":"AS_NMFootOut_Enter","falling":false,"crouched":true,"speed":810.0014038085938,"position":[82.65994893892116,130.0,50.149998903274536],"root_motion":false,"root_offset_cm":0.0,"head_z":149.23475829140966,"montage_time":0.3750043511390686,"pelvis_height":86.57740570643773},
+    {"time":3.0867496095597744,"stage":"停止","phase":"<NMSlideAnimation.ENTER: 1>","active":true,"sliding":false,"clip":"AS_NMFootOut_Enter","falling":false,"crouched":false,"speed":241.91430249318893,"position":[102.29706354239758,130.0,94.15099835395813],"root_motion":false,"root_offset_cm":0.0,"head_z":147.40368100481152,"montage_time":0.6000075340270996,"pelvis_height":86.31596088409424},
+    {"time":3.1367504075169563,"stage":"停止","phase":"<NMSlideAnimation.ENTER: 1>","active":true,"sliding":false,"clip":"AS_NMFootOut_Enter","falling":false,"crouched":false,"speed":17.880700670505906,"position":[106.16510879079742,130.0,94.15099835395813],"root_motion":false,"root_offset_cm":0.0,"head_z":112.25276922611265,"montage_time":0.825011134147644,"pelvis_height":47.43737430870533},
+    {"time":3.1867589093744755,"stage":"停止","phase":"<NMSlideAnimation.ENTER: 1>","active":true,"sliding":false,"clip":null,"falling":false,"crouched":false,"speed":0.0,"position":[106.16510879079742,130.0,94.15099835395813],"root_motion":false,"root_offset_cm":0.0,"head_z":79.4420473042075,"montage_time":0,"pelvis_height":19.9672691591868},
+    {"time":3.2367597073316574,"stage":"停止","phase":"<NMSlideAnimation.ENTER: 1>","active":true,"sliding":false,"clip":null,"falling":false,"crouched":false,"speed":0.0,"position":[106.16510879079742,130.0,94.15099835395813],"root_motion":false,"root_offset_cm":0.0,"head_z":141.25487490021573,"montage_time":0,"pelvis_height":73.57076088983331},
+    {"time":3.2867602072656155,"stage":"停止","phase":"<NMSlideAnimation.NONE: 0>","active":false,"sliding":false,"clip":null,"falling":false,"crouched":false,"speed":0.0,"position":[106.16510879079742,130.0,94.15099835395813],"root_motion":false,"root_offset_cm":0.0,"head_z":160.9763885375901,"montage_time":0,"pelvis_height":92.86845922470093},
+    {"time":3.336773209273815,"stage":"停止","phase":"<NMSlideAnimation.NONE: 0>","active":false,"sliding":false,"clip":null,"falling":false,"crouched":false,"speed":0.0,"position":[106.16510879079742,130.0,94.15099835395813],"root_motion":false,"root_offset_cm":0.0,"head_z":160.30041359769479,"montage_time":0,"pelvis_height":92.18288135528564},
+    {"time":3.3867739103734493,"stage":"停止","phase":"<NMSlideAnimation.NONE: 0>","active":false,"sliding":false,"clip":null,"falling":false,"crouched":false,"speed":0.0,"position":[106.16510879079742,130.0,94.15099835395813],"root_motion":false,"root_offset_cm":0.0,"head_z":160.03351368561704,"montage_time":0,"pelvis_height":91.90060710906982},
+    {"time":3.4367748089134693,"stage":"停止","phase":"<NMSlideAnimation.NONE: 0>","active":false,"sliding":false,"clip":null,"falling":false,"crouched":false,"speed":0.0,"position":[106.16510879079742,130.0,94.15099835395813],"root_motion":false,"root_offset_cm":0.0,"head_z":159.9325380122463,"montage_time":0,"pelvis_height":91.78569912910461},
+    {"time":3.487171307206154,"stage":"停止","phase":"<NMSlideAnimation.NONE: 0>","active":false,"sliding":false,"clip":null,"falling":false,"crouched":false,"speed":0.0,"position":[106.16510879079742,130.0,94.15099835395813],"root_motion":false,"root_offset_cm":0.0,"head_z":159.90058257307507,"montage_time":0,"pelvis_height":91.74427914619446},
+    {"time":3.537171609699726,"stage":"停止","phase":"<NMSlideAnimation.NONE: 0>","active":false,"sliding":false,"clip":null,"falling":false,"crouched":false,"speed":0.0,"position":[106.16510879079742,130.0,94.15099835395813],"root_motion":false,"root_offset_cm":0.0,"head_z":159.89835437717988,"montage_time":0,"pelvis_height":91.73274827003479},
+    {"time":3.5872452072799206,"stage":"停止","phase":"<NMSlideAnimation.NONE: 0>","active":false,"sliding":false,"clip":null,"falling":false,"crouched":false,"speed":0.0,"position":[106.16510879079742,130.0,94.15099835395813],"root_motion":false,"root_offset_cm":0.0,"head_z":159.90681052936588,"montage_time":0,"pelvis_height":91.73396682739258},
+    {"time":3.637246109545231,"stage":"停止","phase":"<NMSlideAnimation.NONE: 0>","active":false,"sliding":false,"clip":null,"falling":false,"crouched":false,"speed":0.0,"position":[106.16510879079742,130.0,94.15099835395813],"root_motion":false,"root_offset_cm":0.0,"head_z":159.9197893446996,"montage_time":0,"pelvis_height":91.74201703071594},
+    {"time":3.687246710062027,"stage":"停止","phase":"<NMSlideAnimation.NONE: 0>","active":false,"sliding":false,"clip":null,"falling":false,"crouched":false,"speed":0.0,"position":[106.16510879079742,130.0,94.15099835395813],"root_motion":false,"root_offset_cm":0.0,"head_z":159.93120142508698,"montage_time":0,"pelvis_height":91.74864172935486},
+    {"time":3.737247306853533,"stage":"停止","phase":"<NMSlideAnimation.NONE: 0>","active":false,"sliding":false,"clip":null,"falling":false,"crouched":false,"speed":0.0,"position":[106.16510879079742,130.0,94.15099835395813],"root_motion":false,"root_offset_cm":0.0,"head_z":159.94181942353336,"montage_time":0,"pelvis_height":91.75617527961731},
+    {"time":3.787247806787491,"stage":"停止","phase":"<NMSlideAnimation.NONE: 0>","active":false,"sliding":false,"clip":null,"falling":false,"crouched":false,"speed":0.0,"position":[106.16510879079742,130.0,94.15099835395813],"root_motion":false,"root_offset_cm":0.0,"head_z":159.9475156628658,"montage_time":0,"pelvis_height":91.76047682762146},
+    {"time":3.837248709052801,"stage":"停止","phase":"<NMSlideAnimation.NONE: 0>","active":false,"sliding":false,"clip":null,"falling":false,"crouched":false,"speed":0.0,"position":[106.16510879079742,130.0,94.15099835395813],"root_motion":false,"root_offset_cm":0.0,"head_z":159.95376954688237,"montage_time":0,"pelvis_height":91.76530528068542},
+    {"time":3.8872493095695972,"stage":"停止","phase":"<NMSlideAnimation.NONE: 0>","active":false,"sliding":false,"clip":null,"falling":false,"crouched":false,"speed":0.0,"position":[106.16510879079742,130.0,94.15099835395813],"root_motion":false,"root_offset_cm":0.0,"head_z":159.96068644265776,"montage_time":0,"pelvis_height":91.77094531059265},
+    {"time":3.937249407172203,"stage":"停止","phase":"<NMSlideAnimation.NONE: 0>","active":false,"sliding":false,"clip":null,"falling":false,"crouched":false,"speed":0.0,"position":[106.16510879079742,130.0,94.15099835395813],"root_motion":false,"root_offset_cm":0.0,"head_z":159.97457301460247,"montage_time":0,"pelvis_height":91.78180193901062},
+    {"time":3.987250007688999,"stage":"停止","phase":"<NMSlideAnimation.NONE: 0>","active":false,"sliding":false,"clip":null,"falling":false,"crouched":false,"speed":0.0,"position":[106.16510879079742,130.0,94.15099835395813],"root_motion":false,"root_offset_cm":0.0,"head_z":159.9938611978774,"montage_time":0,"pelvis_height":91.79586291313171}
+  ]
+}
