@@ -16,19 +16,16 @@ def on_copy(success, objects):
     completed.update(success=success, count=len(objects))
 callback = u.AdvancedCopyCompletedEvent()
 callback.bind_callable(on_copy)
-tools.begin_advanced_copy_packages([source + '/' + name for name in ('Meshes', 'Anims', 'Materials', 'Rigs', 'Textures')], target, callback)
+packages=[str(data.package_name) for data in registry.get_assets_by_path(source, recursive=True)
+          if '/Attack/' not in str(data.package_name)]
+tools.begin_advanced_copy_packages(packages, target, callback)
 assert completed.get('success'), completed
 assets, redirects = [], {}
-for data in registry.get_assets_by_path(source, recursive=True):
-    old = str(data.package_name)
+for old in packages:
     asset = u.load_asset(target + old[len(source):])
     assert asset, old
     assets.append(asset)
     redirects[u.SoftObjectPath(old + '.' + old.rsplit('/', 1)[1])] = u.SoftObjectPath(asset.get_path_name())
-for name in ('Attack_01', 'Attack_02', 'Attack_03', 'ChargedAttack'):
-    # The distributed clips retain editor-only links to authoring sequences not shipped by Epic.
-    path = '/Game/Characters/Mannequins/Animations/EditableAnimations/LS_' + name
-    redirects[u.SoftObjectPath(path + '.LS_' + name)] = u.SoftObjectPath()
 tools.rename_referencing_soft_object_paths([a.get_outer() for a in assets], redirects)
 assert u.EditorAssetLibrary.save_loaded_assets(assets, only_if_is_dirty=False)
 registry.scan_paths_synchronous([target], force_rescan=True)

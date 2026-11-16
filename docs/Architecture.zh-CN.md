@@ -320,11 +320,10 @@ BattleEvent、Status 或历史 Presentation 播放协议。P1 能力开关仅用
 
 ## 独立多人移动实验场
 
-用户于 2026-11-15 授权 [NetMovement 的 P0–P3](NetMovementDemo.md)。专属地图选择
-NMGameMode 和第三人称角色。CharacterMovement 拥有移动、客户端预测与服务端重演；
-CombatComponent 拥有服务端权威攻击、动作身份与命中。本领域独立于卡牌、平台和 FPS 玩法。
+用户于 2026-11-16 将 [NetMovement](NetMovementDemo.md) 收回到角色移动与网络预测。
+专属地图选择 NMGameMode 和独立第三人称角色。CharacterMovement 拥有移动、客户端预测与
+服务端重演。该 Demo 已移除攻击、血量、伤害和受击反应，其他玩法保持各自原有范围。
 
 移动意图使用 SavedMove 压缩标志；仅实际移动模拟输入无法由已有 CMC 数据重建时，
-才扩展网络移动数据。攻击序号属于战斗组件。首版攻击由服务端确认后执行 Montage
-根运动，未实现战斗预测。根运动交给 CMC，其他动画与本地调试 HUD 读取 Gameplay。
-动作退出释放输入限制，并根据真实地面／空中状态恢复移动。
+才扩展网络移动数据。动画与本地调试 HUD 读取移动状态；退出自定义模式时保留真实的
+地面／空中状态。本领域不使用卡牌队列或平台／FPS Gameplay 对象，HUD 不拥有复制状态。

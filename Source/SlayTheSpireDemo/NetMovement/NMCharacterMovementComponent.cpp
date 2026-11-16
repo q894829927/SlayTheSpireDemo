@@ -20,30 +20,14 @@ bool UNMCharacterMovementComponent::IsSliding() const
 
 bool UNMCharacterMovementComponent::IsSprinting() const
 {
-	return bWantsToSprint && MovementMode == MOVE_Walking && !IsCrouching() && !bCombatMovementLocked && !HasAnimRootMotion();
+	return bWantsToSprint && MovementMode == MOVE_Walking && !IsCrouching() && !HasAnimRootMotion();
 }
 
 float UNMCharacterMovementComponent::GetMaxSpeed() const
 {
-	if (bCombatMovementLocked) { return 0; }
 	if (IsSliding()) { return SprintSpeed + SlideEntryBoost; }
 	if (IsSprinting()) { return SprintSpeed; }
 	return Super::GetMaxSpeed();
-}
-
-float UNMCharacterMovementComponent::GetMaxAcceleration() const
-{
-	return bCombatMovementLocked ? 0.f : Super::GetMaxAcceleration();
-}
-
-void UNMCharacterMovementComponent::SetCombatMovementLocked(bool bLocked)
-{
-	bCombatMovementLocked = bLocked;
-	if (bLocked && IsSliding())
-	{
-		SetMovementMode(CurrentFloor.IsWalkableFloor() ? MOVE_Walking : MOVE_Falling);
-	}
-	// Unlock never forces Walking: hit launches and ledges retain their real mode.
 }
 
 bool UNMCharacterMovementComponent::IsMovingOnGround() const
@@ -53,20 +37,18 @@ bool UNMCharacterMovementComponent::IsMovingOnGround() const
 
 void UNMCharacterMovementComponent::UpdateCharacterStateBeforeMovement(float DeltaSeconds)
 {
-	const bool bBlockSlide = bCombatMovementLocked || HasAnimRootMotion();
-	if (bCombatMovementLocked) { Acceleration = FVector::ZeroVector; }
-	if (IsSliding() && (!bWantsToSlide || bBlockSlide))
+	if (IsSliding() && (!bWantsToSlide || HasAnimRootMotion()))
 	{
 		SetMovementMode(CurrentFloor.IsWalkableFloor() ? MOVE_Walking : MOVE_Falling);
 	}
-	else if (MovementMode == MOVE_Walking && bWantsToSlide && !bBlockSlide && Velocity.SizeSquared2D() >= FMath::Square(SlideEntrySpeed))
+	else if (MovementMode == MOVE_Walking && bWantsToSlide && !HasAnimRootMotion() && Velocity.SizeSquared2D() >= FMath::Square(SlideEntrySpeed))
 	{
 		// The boost is an input-driven transition, never a replicated-mode callback.
 		Velocity += Velocity.GetSafeNormal2D() * SlideEntryBoost;
 		SetMovementMode(MOVE_Custom, SlideMode);
 	}
 	// Holding Ctrl below the slide threshold remains crouched; it cannot repeatedly boost.
-	bWantsToCrouch = bWantsToSlide && IsMovingOnGround() && !bBlockSlide;
+	bWantsToCrouch = bWantsToSlide && IsMovingOnGround() && !HasAnimRootMotion();
 	Super::UpdateCharacterStateBeforeMovement(DeltaSeconds);
 }
 
@@ -108,7 +90,6 @@ void UNMCharacterMovementComponent::CalcVelocity(float DeltaTime, float Friction
 
 FRotator UNMCharacterMovementComponent::ComputeOrientToMovementRotation(const FRotator& CurrentRotation, float DeltaTime, FRotator& DeltaRotation) const
 {
-	if (bCombatMovementLocked) { return CurrentRotation; }
 	return IsSliding() && !Velocity.IsNearlyZero() ? Velocity.Rotation() : Super::ComputeOrientToMovementRotation(CurrentRotation, DeltaTime, DeltaRotation);
 }
 

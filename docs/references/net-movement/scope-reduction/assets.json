@@ -1,0 +1,69 @@
+{
+  "before": {
+    "map": "/Game/SlayTheSpireDemo/NetMovement/Maps/L_NetMovementLab.L_NetMovementLab",
+    "combat_class_present": false,
+    "dirty_maps": [],
+    "dirty_content": [],
+    "assets": [
+      {
+        "path": "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/AM_NMLunge",
+        "exists": true,
+        "referencers": []
+      },
+      {
+        "path": "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/Unarmed/Attack/MM_Attack_01",
+        "exists": true,
+        "referencers": []
+      },
+      {
+        "path": "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/Unarmed/Attack/MM_Attack_02",
+        "exists": true,
+        "referencers": []
+      },
+      {
+        "path": "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/Unarmed/Attack/MM_Attack_03",
+        "exists": true,
+        "referencers": []
+      },
+      {
+        "path": "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/Unarmed/Attack/MM_ChargedAttack",
+        "exists": true,
+        "referencers": [
+          "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/AM_NMLunge"
+        ]
+      }
+    ]
+  },
+  "after": {
+    "passed": true,
+    "map": "/Game/SlayTheSpireDemo/NetMovement/Maps/L_NetMovementLab.L_NetMovementLab",
+    "combat_class_present": false,
+    "removed_assets": [
+      {
+        "path": "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/AM_NMLunge",
+        "exists": false
+      },
+      {
+        "path": "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/Unarmed/Attack/MM_Attack_01",
+        "exists": false
+      },
+      {
+        "path": "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/Unarmed/Attack/MM_Attack_02",
+        "exists": false
+      },
+      {
+        "path": "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/Unarmed/Attack/MM_Attack_03",
+        "exists": false
+      },
+      {
+        "path": "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/Unarmed/Attack/MM_ChargedAttack",
+        "exists": false
+      }
+    ],
+    "remaining_references": [],
+    "anim_blueprint_status": "<BlueprintStatus.BS_UP_TO_DATE: 3>",
+    "dirty_maps": [],
+    "dirty_content": []
+  },
+  "清理方式": "先核对引用并通过 UE MCP 删除资产对象；UE 返回成功但五个包文件仍存在，GC 后定向移除这五个残留文件，重新扫描注册表并确认资产不存在、引用为零、移动 AnimBP 正常。"
+}

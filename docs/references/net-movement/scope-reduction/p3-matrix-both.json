@@ -1,0 +1,34 @@
+[
+  {
+    "scope": "movement-only",
+    "passed": true,
+    "topology": "dedicated",
+    "profile": {
+      "rtt": 200,
+      "loss": 3,
+      "head": "fd4b431a0a67adf65eb80edadcafae4cf50b468a"
+    },
+    "correction_count": 0,
+    "max_correction_cm": 0.0,
+    "fps": 23.07474092292596,
+    "max_saved_moves": 12,
+    "final_position_error_cm": 1.219719802285238,
+    "rtt_ms_mean": 303.7336508540784
+  },
+  {
+    "scope": "movement-only",
+    "passed": true,
+    "topology": "listen",
+    "profile": {
+      "rtt": 200,
+      "loss": 3,
+      "head": "fd4b431a0a67adf65eb80edadcafae4cf50b468a"
+    },
+    "correction_count": 4,
+    "max_correction_cm": 20.349882125854492,
+    "fps": 29.565003989841834,
+    "max_saved_moves": 16,
+    "final_position_error_cm": 0.0,
+    "rtt_ms_mean": 281.27724754204183
+  }
+]

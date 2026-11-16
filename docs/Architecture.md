@@ -407,15 +407,14 @@ the FPS subtree; existing maps, defaults and other modes' assets retain their ow
 
 ## 12. Independent Network Movement Lab
 
-The user authorized P0–P3 of [NetMovement](NetMovementDemo.md) on 2026-11-15.
-Its dedicated map selects NMGameMode and an independent third-person character.
-CharacterMovement owns movement, client prediction and server replay; CombatComponent
-owns server-authoritative attack identity, requests and hits. This real-time networked
-domain does not use the card action queue or platform/FPS gameplay objects.
+The user narrowed [NetMovement](NetMovementDemo.md) to character movement and
+network prediction on 2026-11-16. Its dedicated map selects NMGameMode and an
+independent third-person character. CharacterMovement owns movement, client
+prediction and server replay. Attacks, health, damage and hit reactions have
+been removed from this demo. Other gameplay modes retain their existing scope.
 
-Movement intent travels through SavedMove compressed flags. Custom network move data
-is added only for actual movement simulation inputs not reconstructible from CMC data;
-attack identity belongs to combat. The initial combat version uses server-confirmed
-Montage root motion, not predicted combat. Animation feeds root motion to CMC and
-otherwise observes gameplay. Gameplay exits release input restrictions while preserving
-the actual grounded/falling state. The local debug HUD owns no replicated truth.
+Movement intent travels through SavedMove compressed flags. Custom network move
+data is added only for actual simulation inputs not reconstructible from CMC data.
+Animation and HUD observe movement. Leaving custom movement preserves the actual
+grounded/falling state. This domain does not use the card action queue or the
+platform/FPS gameplay objects. The local debug HUD owns no replicated truth.

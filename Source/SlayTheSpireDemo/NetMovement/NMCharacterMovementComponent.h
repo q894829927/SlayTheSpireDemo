@@ -13,18 +13,15 @@ public:
 	UNMCharacterMovementComponent();
 	void SetSprintIntent(bool bPressed) { bWantsToSprint = bPressed; }
 	void SetSlideIntent(bool bPressed) { bWantsToSlide = bPressed; }
-	void SetCombatMovementLocked(bool bLocked);
 	UFUNCTION(BlueprintPure, Category="NetMovement") bool IsSliding() const;
 	UFUNCTION(BlueprintPure, Category="NetMovement") bool IsSprinting() const;
 	UFUNCTION(BlueprintPure, Category="NetMovement") int32 GetSavedMoveCount() const;
 	virtual float GetMaxSpeed() const override;
-	virtual float GetMaxAcceleration() const override;
 	virtual bool IsMovingOnGround() const override;
 	virtual FNetworkPredictionData_Client* GetPredictionData_Client() const override;
 	virtual void UpdateFromCompressedFlags(uint8 Flags) override;
 	UPROPERTY(BlueprintReadOnly, Transient, Category="NetMovement") bool bWantsToSprint = false;
 	UPROPERTY(BlueprintReadOnly, Transient, Category="NetMovement") bool bWantsToSlide = false;
-	UPROPERTY(BlueprintReadOnly, Transient, Category="NetMovement") bool bCombatMovementLocked = false;
 	UPROPERTY(EditDefaultsOnly, Category="NetMovement") float SprintSpeed = 750;
 	UPROPERTY(EditDefaultsOnly, Category="NetMovement") float SlideEntrySpeed = 500;
 	UPROPERTY(EditDefaultsOnly, Category="NetMovement") float SlideExitSpeed = 200;

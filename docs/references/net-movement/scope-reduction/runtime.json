@@ -1,0 +1,57 @@
+{
+  "worlds": [
+    "/Game/SlayTheSpireDemo/NetMovement/Maps/UEDPIE_0_L_NetMovementLab.L_NetMovementLab"
+  ],
+  "combat_class_present": false,
+  "players": [
+    {
+      "pawn": "/Game/SlayTheSpireDemo/NetMovement/Maps/UEDPIE_0_L_NetMovementLab.L_NetMovementLab:PersistentLevel.NMCharacter_0",
+      "components": [
+        "CapsuleComponent",
+        "ArrowComponent",
+        "NMCharacterMovementComponent",
+        "SkeletalMeshComponent",
+        "SpringArmComponent",
+        "CameraComponent",
+        "CameraProxyMeshComponent",
+        "DrawFrustumComponent",
+        "EnhancedInputComponent"
+      ],
+      "mappings": [
+        {
+          "action": "IA_Move",
+          "key": "D"
+        },
+        {
+          "action": "IA_Move",
+          "key": "A"
+        },
+        {
+          "action": "IA_Move",
+          "key": "W"
+        },
+        {
+          "action": "IA_Move",
+          "key": "S"
+        },
+        {
+          "action": "IA_Look",
+          "key": "Mouse2D"
+        },
+        {
+          "action": "IA_Jump",
+          "key": "SpaceBar"
+        },
+        {
+          "action": "IA_Sprint",
+          "key": "LeftShift"
+        },
+        {
+          "action": "IA_Slide",
+          "key": "LeftControl"
+        }
+      ]
+    }
+  ],
+  "passed": true
+}

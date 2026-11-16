@@ -1,8 +1,16 @@
 # Validation
 
-## 2026-11-16 多人移动实验场 P0–P3
+## 2026-11-16 多人移动实验场收回范围
 
-**COMPLETE／VALIDATED**。独立入口为 `/Game/SlayTheSpireDemo/NetMovement/Maps/L_NetMovementLab`。各批规定构建、移动预测与战斗聚焦 Automation、Listen／Dedicated 真实 PIE、动画与命中画面均取得证据。P3 使用 `aba375f6` 的 Runtime，通过两种拓扑 10 组延迟／丢包条件共 156 项检查，并完成 CPU／Networking Insights 分析和录像。
+基线 `7119239e`；PIE 验证时为 `fd4b431a` 加本批变更，期间新增 Lyra 素材不影响本 Demo。已移除攻击／取消输入、战斗组件、血量、命中、伤害、击飞、移动锁及五个攻击专用资产，同步退役战斗测试和脚本。
+
+规定工程生成及 Editor 构建通过，移动 Automation **3／3** 通过。真实 MCP PIE 核对输入、组件和 HUD；Dedicated／Listen 在目标 RTT 200 ms、每端出包 3% 丢包条件下共 **22 项**通过。最终副本位置差为 1.22／0.00 cm；本轮帧率为 23.07／29.57 FPS，Listen 最后松键阶段最大校正 20.35 cm 后收敛。五个资产不存在、残留引用为零、移动 AnimBP 正常。原始证据和具体通过范围见 [当前专项验收](NetMovementDemo.md#本次范围收回验收)。
+
+范围清理完成；用户否定的固定滑铲姿态仍待修复，不沿用原 P0–P3 整体完成结论。临时设置已恢复，PIE 已停止，编辑器保持打开。
+
+## 2026-11-16 多人移动实验场 P0–P3（旧范围）
+
+历史技术验证记录；后续用户撤回战斗范围并否定固定滑铲姿态，不能沿用整体完成或动作表现通过的结论。独立入口为 `/Game/SlayTheSpireDemo/NetMovement/Maps/L_NetMovementLab`。各批规定构建、移动预测与战斗聚焦 Automation、Listen／Dedicated 真实 PIE、动画与命中画面均取得证据。P3 使用 `aba375f6` 的 Runtime，通过两种拓扑 10 组延迟／丢包条件共 156 项检查，并完成 CPU／Networking Insights 分析和录像。
 
 基础条件下冲刺／滑铲阶段最大校正 1.91 cm。Listen 500 ms／10% 的攻击阶段出现 45.67 cm 校正，最终位置差 0.57 cm、状态恢复，满足该组最终恢复门槛。分批版本、原始记录、trace 分析限制和操作说明统一保存在 [NetMovement 专项验收](NetMovementDemo.md#实施证据)。验证范围为 UE 5.8 Editor／PIE；任务临时配置已恢复，任务编辑器退出，未执行打包版本验收。
 

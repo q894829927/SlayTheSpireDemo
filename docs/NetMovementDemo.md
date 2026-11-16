@@ -1,116 +1,73 @@
-# 多人移动与近战实验场
+# 多人移动实验场
 
-## 授权与范围
+## 当前范围
 
-2026-11-15 用户授权修订方案并完成 P0–P3。基线为 `53ae6d3`；原有卡牌、剑士和 CatB 工作区修改不属于本任务。
+2026-11-16 用户要求“收回范围”。当前 Demo 限定为第三人称角色移动、冲刺、滑铲、客户端预测与服务端重演，以及对应的网络调试和回归。移除攻击／取消输入、战斗组件、生命值、命中、伤害、击飞、战斗移动锁及专用攻击素材。原 P2 战斗计划撤回，原 P0–P3 整体完成状态不再适用。
 
-在现有 UE 5.8 Runtime 模块新增独立 `NetMovement/`，资源归入 `/Game/SlayTheSpireDemo/NetMovement/`，入口为 `Maps/L_NetMovementLab`，由地图覆盖专属 GameMode。保持现有默认入口。角色、移动、战斗均属于独立实时联机领域，不使用卡牌 BattleActionQueue。
+本批开始于 `7119239e`，运行验证时 HEAD 为 `fd4b431a` 加本批范围清理。期间另一批提交只新增 Lyra 素材，未改动本 Demo 或 C++。代码位于 `Source/SlayTheSpireDemo/NetMovement/`，资源位于 `/Game/SlayTheSpireDemo/NetMovement/`，专属地图使用 NMGameMode。卡牌、平台、FPS 等其他模式不属于此次修改。
 
-首版交付第三人称双人训练场、加速跑、滑铲、一次 Root Motion 近战、受击中断、网络调试和可复现验证。攻击采用服务端确认后执行；攻击预测、GAS、连招和完整动作游戏不在首版范围。
+**滑铲表现待修复**：当前动画是固定低姿态，用户已指出动作不像滑铲且截图中没有位移；截图 HUD 为速度 0、Walking、Slide 意图开启和蹲姿。已有速度门槛使低速 Ctrl 进入蹲姿，达到速度后才进入 Custom Slide。数值与网络检查不能代替动作表现验收。本次范围清理不修订该动作；“滑铲改翻滚”尚未确定，也未实施。
 
 ## 打开与操作
 
 1. 使用 UE 5.8 打开本工程，打开 `/Game/SlayTheSpireDemo/NetMovement/Maps/L_NetMovementLab`。
-2. 在播放高级设置中选择 **2 个玩家**、**单进程运行**、**新编辑器窗口**。`Play As Client` 创建专用服务器与两个客户端；`Play As Listen Server` 创建主机玩家与一个客户端。
-3. 点击玩家窗口获取输入。WASD 移动，鼠标转向，Space 跳跃，按住 Shift 冲刺；达到速度后按住 Ctrl 滑铲，松开退出。低速按住 Ctrl 为蹲姿，低顶内松开也会等离开遮挡后起身。
-4. 靠近并朝向另一角色，左键发动蓄力突进，右键取消。命中会扣除目标生命值、打断攻击并使其离地；可在目标玩家窗口查看生命值和受击次数。攻击等服务端确认后起手，延迟会影响起手时刻。
-5. 用中央直道观察预测，用侧面的坡道／平台、台阶、低顶通道和墙体检查边界。Shift+F1 释放鼠标，Esc 结束 PIE。
+2. 播放高级设置选择 **2 个玩家**、**单进程运行**、**新编辑器窗口**。`Play As Client` 创建专用服务器与两个客户端；`Play As Listen Server` 创建主机玩家与一个客户端。
+3. 点击玩家窗口获取输入。WASD 移动，鼠标转向，Space 跳跃；按住 Shift 冲刺，达到 500 cm/s 后按住 Ctrl 滑铲，松开退出。低速 Ctrl 仍为蹲姿；低顶内松开后等空间允许再起身。
+4. 中央直道用于观察移动；侧面有坡道、平台、台阶、低顶与墙体。Shift+F1 释放鼠标，Esc 结束 PIE。
 
-速度单位为 cm/s；HUD 模式 `1/0` 为 Walking，`3/0` 为 Falling，`6/1` 为 Slide。SavedMoves 为拥有者待确认的移动历史；校正距离比较同一移动时间戳的位置，不是网络平滑时网格到胶囊的距离。重新开始 PIE 会清零本局统计。
+HUD 只显示移动信息。速度单位为 cm/s；模式 `1/0` 为 Walking，`3/0` 为 Falling，`6/1` 为 Slide。SavedMoves 为拥有者待确认的移动历史。校正距离比较同一移动时间戳的位置；重新开始 PIE 会清零本局统计。
 
-## 代码入口
+## 实现与边界
 
-| 文件 | 关键职责 |
+| 文件 | 职责 |
 | --- | --- |
-| [NMCharacter](../Source/SlayTheSpireDemo/NetMovement/NMCharacter.cpp) | 角色组件、相机、Enhanced Input；攻击时拒绝跳跃 |
-| [NMCharacterMovementComponent](../Source/SlayTheSpireDemo/NetMovement/NMCharacterMovementComponent.cpp) | Walking 冲刺、Custom Slide、碰撞与地面处理、校正埋点 |
-| [SavedMove 与客户端预测数据](../Source/SlayTheSpireDemo/NetMovement/NMCharacterMovementComponent.h) | 自定义移动历史、压缩标志、合并边界和重放 |
-| [NMCombatComponent](../Source/SlayTheSpireDemo/NetMovement/NMCombatComponent.cpp) | 服务端攻击验证、复制动作状态、Montage、手部命中去重与中断 |
-| [NMGameMode／HUD](../Source/SlayTheSpireDemo/NetMovement/NMGameMode.cpp) | 专属出生配置与本地调试数据 |
+| [NMCharacter](../Source/SlayTheSpireDemo/NetMovement/NMCharacter.cpp) | 角色、相机与移动输入 |
+| [NMCharacterMovementComponent](../Source/SlayTheSpireDemo/NetMovement/NMCharacterMovementComponent.cpp) | Walking 冲刺、Custom Slide、摩擦／减速、碰撞与状态恢复 |
+| [SavedMove 与预测数据](../Source/SlayTheSpireDemo/NetMovement/NMCharacterMovementComponent.h) | 压缩输入标志、合并边界、校正后的输入重放 |
+| [NMGameMode／HUD](../Source/SlayTheSpireDemo/NetMovement/NMGameMode.cpp) | 专属出生配置与本地调试信息 |
 
-移动数据流为：输入意图 → SavedMove 的 `FLAG_Custom_0/1` → CMC 移动包 → 服务端 `UpdateFromCompressedFlags` → 同一物理逻辑。发生校正后，`PrepMoveFor` 恢复历史输入，保留服务端给出的移动状态和已确认战斗限制。远端动画从速度、贴地／蹲姿及复制的攻击状态取值。
+输入意图 → SavedMove `FLAG_Custom_0/1` → CMC 移动包 → 服务端 `UpdateFromCompressedFlags` → 相同移动逻辑。校正后 `PrepMoveFor` 恢复历史输入；不以动画回调驱动移动模式。额外 NetworkMoveData 仅在出现原生数据不能重建的模拟输入时引入。
 
-## 自动复现入口
+冲刺上限为 750 cm/s，正常行走为 420 cm/s；滑铲使用自定义贴地模式，复用原生扫掠、坡面、台阶及离地处理。退出自定义模式时保留真实 Falling，低顶内不能强制站起。动画与 HUD 读取移动状态。
 
-以下命令在工程根目录运行。构建采用根 `AGENTS.md` 的 UE 5.8 工程生成及 Editor 构建命令。自动取证工具使用本机已有 Python 的 `mcp`／`httpx` 与 ffmpeg；游戏运行本身使用 UE 5.8。
+## 自动复现
 
-任务编辑器启动时加载 Python 邮箱，再由原生 UE MCP 启停 PIE：
+构建按根 `AGENTS.md` 的工程生成与 Editor 构建命令执行。任务编辑器可加载 Python 邮箱，由原生 UE MCP 控制 PIE：
 
 ```powershell
 & 'E:\Unreal engine\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe' `
   'E:\UE_DEMO\SlayTheSpireDemo\SlayTheSpireDemo.uproject' `
   /Game/SlayTheSpireDemo/NetMovement/Maps/L_NetMovementLab `
   '-ExecutePythonScript=E:\UE_DEMO\SlayTheSpireDemo\tools\net_movement_editor.py' -NoLiveCoding
+
+py -X utf8 tools/run_net_movement_matrix.py --topology both --profiles 200:3
 ```
 
-编辑器就绪且没有正在运行的 PIE 时，执行：
+回归脚本从正常出生点注入 Enhanced Input，依次执行冲刺、滑铲、松键、再次冲刺和停止；全程不改写角色位置。报告标记 `scope: movement-only`，保存实际 RTT、位置、速度、校正与状态收敛结果。每端出包延迟为目标 RTT/2、出包丢包率为配置值，结束后恢复临时设置。
 
-```powershell
-py -X utf8 tools/run_net_movement_matrix.py --topology both --trace
-```
+默认网络矩阵仍支持 0／100／200 ms、200 ms + 3% 丢包及 500 ms + 10% 丢包。基础组检查移动阶段最大校正小于 10 cm；边界组只检查最终恢复。`--trace` 可采集 Dedicated 200:3 的 CPU／网络 trace。已有 `NMTraceReportCommandlet` 保留为 Editor-only 分析工具，使用 `-run=NMTraceReport -InputTrace=完整路径 -Output=输出路径`。原始历史 trace 包含已撤回的战斗流程，不作为当前版本的性能测量。
 
-脚本逐个启动独立 PIE 会话，从正常出生开始注入玩家输入，检查结束后恢复播放设置、实体按键和后台节流。`--profiles 200:3` 可只跑目标 RTT 200 ms／每个方向 3% 出包丢包；实际 RTT、校正、帧率和逐帧采样写入 `Saved/NetMovement/p3-*.json`。`--trace` 对 Dedicated 的 200:3 组采集 `cpu,frame,net,bookmark`，路径记在 `p3-trace.json`。
+## 本次范围收回验收
 
-实际动作取证通过 [record_net_movement.py](../tools/record_net_movement.py) 读取指定 PIE 窗口的原生 Slate 渲染画面；`--script` 在首帧之后立即启动验证脚本，避免录制与操作错位。录像保存真实采集时间，不补造动作帧。
+- 按规定生成工程并构建，运行 `SlayTheSpireDemo.NetMovement` 三项移动 Automation。
+- 原生 UE 核对攻击素材引用并删除；重载移动 AnimBP／地图，检查角色组件及输入映射已无攻击。
+- Dedicated 与 Listen 各执行一次目标 RTT 200 ms／每端 3% 丢包的移动回归；观察当前 HUD 已去除攻击、血量和鼠标攻击提示。
+- 已知固定姿态问题保持待修复，不以本次清理验收签收滑铲手感。
 
-Networking Insights 数据导出使用 Editor-only 的 [NMTraceReportCommandlet](../Source/SlayTheSpireDemoTests/Private/NMTraceReportCommandlet.cpp)，直接读取引擎 `INetProfilerProvider` 的包、交付状态与分层事件聚合，不进入 Runtime 模块。指定已完成的 trace 后运行：
+**范围清理已完成，滑铲动作表现仍待修复。**
 
-```powershell
-& 'E:\Unreal engine\UE_5.8\Engine\Binaries\Win64\UnrealEditor-Cmd.exe' `
-  'E:\UE_DEMO\SlayTheSpireDemo\SlayTheSpireDemo.uproject' `
-  -run=NMTraceReport '-InputTrace=完整的.utrace路径' '-Output=输出.json路径' -unattended -nullrhi
-```
+- [工程生成](references/net-movement/scope-reduction/scope-projectfiles.txt)与 [Editor 构建](references/net-movement/scope-reduction/scope-build.txt)通过；[移动 Automation](references/net-movement/scope-reduction/automation.json) **3／3 通过**，零错误／警告。
+- 五个攻击专用资产已清除；UE 引用核对、删除后注册表扫描均完成，现有资产对它们的引用为零，移动 AnimBP 为 `BS_UP_TO_DATE`。[资产记录](references/net-movement/scope-reduction/assets.json)保留 UE 删除接口未清除磁盘文件及后续定向清理的实际过程。
+- 原生 UE MCP 在真实地图启动 PIE，核对 [角色组件与输入映射](references/net-movement/scope-reduction/runtime.json)已无战斗组件／攻击输入；[实际 HUD](references/net-movement/scope-reduction/hud.png)已去除攻击、生命值和鼠标攻击提示。
+- 目标 RTT 200 ms、每端出包 3% 丢包：[Dedicated](references/net-movement/scope-reduction/p3-dedicated-200-3.json)与 [Listen](references/net-movement/scope-reduction/p3-listen-200-3.json)各 **11 项通过**，包含滑铲实际位移超过 200 cm、减速、站起、再次冲刺和最终位置收敛。最终副本位置差分别为 **1.22／0.00 cm**。
+- 本轮实测平均 RTT 为 **303.73／281.28 ms**，游戏帧率为 **23.07／29.57 FPS**。Listen 在最后松键期间出现 **20.35 cm** 校正，随后收敛；本轮通过范围清理与功能恢复门槛，不签收“无回弹”或 60 FPS 性能。[汇总](references/net-movement/scope-reduction/p3-matrix-both.json)。
 
-CPU 统计由 UnrealInsights.exe 的 `TimingInsights.ExportTimerStatistics` 导出。先从网络报告的 `first_packet_seconds`／`last_packet_seconds` 取得本次连接的时间范围，再指定 `-startTime`／`-endTime`，排除 Trace.File 带入的历史内存缓存。本次归档的导出命令为：
-
-```powershell
-$nmTracePath = '完整的.utrace路径'
-$nmInsightsArgs = @(
-  ('-OpenTraceFile="' + $nmTracePath + '"'), '-AutoQuit', '-NoUI',
-  '-ExecOnAnalysisCompleteCmd="TimingInsights.ExportTimerStatistics E:/UE_DEMO/SlayTheSpireDemo/Saved/NetMovement/p3-cpu-bounded.csv -startTime=265.029151 -endTime=291.0990917"')
-Start-Process -FilePath 'E:\Unreal engine\UE_5.8\Engine\Binaries\Win64\UnrealInsights.exe' `
-  -ArgumentList $nmInsightsArgs -WindowStyle Hidden -Wait
-```
-
-重新录制后应使用新报告的时间范围。CSV 时间单位为秒。原始 `.utrace` 也可直接在 Unreal Insights 中打开，选择 Timing Insights 或 Networking Insights 查看。事件的 Inclusive Bits 含子事件，不能跨层相加作为总包大小；总网络流量以 Packet Bytes 为准。模拟丢包配置、已确认丢包和仍未知的交付状态分别记录。
-
-## 修订后的技术契约
-
-- 输入：WASD 移动、鼠标转向、Space 跳跃、按住 Shift 冲刺、Ctrl 滑铲、左键攻击、右键取消自身攻击。
-- 冲刺沿用 Walking，由可预测的输入意图调整速度；滑铲使用 Custom Movement Mode，处理摩擦、坡面、碰撞、低顶和离地。
-- `UNMCharacterMovementComponent` 拥有移动模式。输入意图与战斗状态分别保存，不合并成万能状态枚举。
-- `FSavedMove_NM` 保存移动输入并支持校正后重放；自定义压缩标志传递冲刺／滑铲意图，跨意图变化不合并。仅存在无法从已有移动数据重建的模拟参数时，才扩展 NetworkMoveData 和 New／Pending／Old Container。
-- 攻击序号、攻击请求和去重命中集合属于 `UNMCombatComponent`。服务端验证请求、执行命中和中断，复制可恢复的动作状态；动画启动不能只依赖一次临时广播。
-- Root Motion 使用 Montages Only；攻击起止与输入限制仍须与 CMC 的实际模拟一致。首版接受服务端确认带来的启动延迟，记录实际表现，不声称实现攻击预测回滚。
-- 攻击前退出滑铲；正常结束、取消、受击中断都解除动作限制，保留真实 Falling，地面时按最新输入恢复 Walking／Sprint。低顶下保持蹲姿直到可以站起。
-- GameMode 管理服务端出生与规则；本地 HUD 读取当前客户端状态。首版复用标准 GameState 的服务端时间，不为本地调试新增共享 GameState 子类。
-- 专用服务器上按实际需求推进骨骼姿态和根运动。P0 先验证根位移、手部 Socket 更新及碰撞查询；P2 再验证正式攻击同步和命中。
-- 使用已安装 Epic 模板资源的独立副本。缺少动作时先核实素材和实际根轨迹，不用虚构的动画或工具成功返回作为验收依据。
-
-## 批次与门槛
-
-| 批次 | 交付 | 必须取得的证据 | 状态 |
-| --- | --- | --- | --- |
-| P0 | 专属角色／地图／输入／AnimBP／HUD，素材核查 | Listen Server + Client，Dedicated Server + 两客户端；根运动及骨骼更新探针；地图保存重载 | COMPLETE／VALIDATED |
-| P1 | 冲刺、滑铲、SavedMove、状态恢复 | 聚焦 Automation；平地、坡面、墙、低顶、落差；实际网络预测及校正后恢复 | COMPLETE／VALIDATED |
-| P2 | 服务端权威 Root Motion 攻击、命中、取消和中断 | 两种拓扑下动作与位移同步；攻击输入约束；一次攻击一次命中；结束／取消／受击／落地恢复 | COMPLETE／VALIDATED |
-| P3 | 网络回归、调试数据、Insights、录像和使用说明 | 下列网络条件及实际 RTT；校正统计；可回放证据和问题归因 | COMPLETE／VALIDATED |
-
-每批执行项目要求的工程生成、Editor 构建和必要聚焦测试，取得实际地图证据后更新本文并单独本地提交。有效证据复用，不 push。
-
-## 验证设计
-
-基础网络条件：无附加延迟、目标 RTT 100 ms、200 ms、200 ms + 3% 丢包。另做 500 ms + 10% 丢包边界检查，要求最终恢复、无永久状态残留；边界条件不按低延迟手感验收。记录模拟施加方向、实际 RTT、帧率和测试版本。
-
-调试面板显示角色网络身份、速度、加速度、MovementMode／CustomMovementMode、冲刺／滑铲意图、客户端待确认 SavedMove 数、校正次数／距离、Root Motion 和攻击序号。仅本地拥有者展示其预测历史。校正埋点与网格平滑分开；距离测量必须对应同一移动时间戳，不能将正常历史回退距离误计为预测误差。
-
-固定操作：前进→冲刺→滑铲→松键→攻击→取消，另覆盖坡面、撞墙、低顶、离地和被另一玩家攻击。检查真实客户端输入、服务端结果和远端表现；自动化测试不能替代三端可见结果。
-
-Unreal Insights 检查移动计算耗时；Networking Insights 检查移动 RPC／属性的数据量和收发。网络模拟配置、实际 RTT 与客户端校正统计共同记录，不把采集 trace 等同于完成分析。
-
-PIE 优先通过现有 UE MCP 控制、注入输入并取证。仅工具无法完成的具体门槛按 `ValidationExecutionPolicy.md` 提交中文 `USER ACTION REQUIRED`；未验证项不得记为完成。
+临时输入、播放设置和后台节流均已恢复，PIE 已停止；编辑器保持打开，当前地图及内容没有未保存改动。历史 Root Motion 战斗用例已退役，现行网络回归只操作移动。
 
 ## 实施证据
+
+以下 P0–P3 为 **2026-11-16 收回范围之前的历史记录**。旧战斗用例、录像和 trace 留作版本历史；当前行为以上方范围和本次验收为准。历史截图与姿态读数不证明滑铲动作达到用户要求。
+
 
 ### P0（2026-11-16）
 
@@ -199,4 +156,4 @@ P0 未增加 Automation：本批门槛为实际资源装配、原生移动通道
 
 [网络条件下的实际录像](references/net-movement/p3/p3-network-demo.mp4)已观察滑铲、站起、完整攻击、取消和恢复；[滑铲帧](references/net-movement/p3/slide.png)显示自定义模式、输入意图及 RTT。[采集参数](references/net-movement/p3/p3-network-demo.capture.json)为 165 帧、28.89 秒，原生 Slate 采集约 5.68 fps，按实际时间编码。同步截图会占用编辑器执行时间，该录像轮游戏约 28 FPS、最大校正 14.79 cm，其 [独立回归记录](references/net-movement/p3/p3-dedicated-200-3-video.json)通过，未混入上述 60 FPS 矩阵。
 
-功能展示另见 P2 的双人命中／中断录像。输入映射、播放配置、后台节流已恢复，任务编辑器已退出。P0–P3 交付门槛完成，验证范围为 UE 5.8 Editor／PIE；尚未执行打包版本验收。
+功能展示另见 P2 的双人命中／中断录像。输入映射、播放配置、后台节流已恢复，任务编辑器已退出。该轮记录曾将 P0–P3 标为完成；后续用户否定滑铲动作表现，且已撤回战斗范围。上述记录仅保留旧版本的技术验证事实，不能代表当前功能范围或滑铲体验已通过。验证范围为 UE 5.8 Editor／PIE，未执行打包版本验收。

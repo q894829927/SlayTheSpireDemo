@@ -62,7 +62,7 @@ async def main(args):
                                 assert time.monotonic()<deadline,'PIE 回归没有在 70 秒内完成'
                                 await asyncio.sleep(.5)
                             report=json.loads(report_path.read_text(encoding='utf-8'))
-                            summary={k:report[k] for k in ('passed','topology','profile','correction_count','max_correction_cm','fps','max_saved_moves','final_position_error_cm')}
+                            summary={k:report[k] for k in ('scope','passed','topology','profile','correction_count','max_correction_cm','fps','max_saved_moves','final_position_error_cm')}
                             summary['rtt_ms_mean']=sum(s['rtt_ms'] for s in report['samples'])/max(1,len(report['samples']))
                             summaries.append(summary)
                             print(json.dumps(summary,ensure_ascii=False),flush=True)

@@ -14,7 +14,7 @@ if __name__ == '__main__':
         {'Name': name, 'Enabled': True} for name in ('PythonScriptPlugin', 'EditorScriptingUtilities')]}
     (STAGE / 'NetMovementAssetProject.uproject').write_text(json.dumps(project, indent=2), encoding='utf-8')
     assets = {TEMPLATE / (name + '.uasset') for name in ASSETS}
-    assets.update((TEMPLATE / 'Anims/Unarmed').rglob('*.uasset'))
+    assets.update(p for p in (TEMPLATE / 'Anims/Unarmed').rglob('*.uasset') if 'Attack' not in p.parts)
     assets.update((TEMPLATE / 'Rigs').rglob('*.uasset'))
     for source in sorted(assets):
         target = STAGE / 'Content/Characters/Mannequins' / source.relative_to(TEMPLATE)
