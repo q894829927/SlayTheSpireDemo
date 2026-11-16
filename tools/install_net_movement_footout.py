@@ -17,25 +17,24 @@ clips = {}
 for name in ['Enter', 'Loop', 'ExitStand', 'ExitRun', 'ExitCrouch']:
     asset_name = 'AS_NMFootOut_' + name
     path = ROOT + '/Anims/Slide/' + asset_name
-    clip = u.load_asset(path) if u.EditorAssetLibrary.does_asset_exist(path) else None
-    if not clip:
-        task = u.AssetImportTask()
-        task.filename = str(SOURCE / (asset_name + '.fbx'))
-        task.destination_path = ROOT + '/Anims/Slide'
-        task.destination_name = asset_name
-        task.automated = True
-        task.factory = u.FbxFactory()
-        options = u.FbxImportUI()
-        options.automated_import_should_detect_type = False
-        options.mesh_type_to_import = u.FBXImportType.FBXIT_ANIMATION
-        options.import_mesh = False
-        options.import_animations = True
-        options.import_materials = options.import_textures = False
-        options.skeleton = skeleton
-        options.anim_sequence_import_data.set_editor_property('import_custom_attribute', False)
-        task.options = options
-        asset_tools.import_asset_tasks([task])
-        clip = u.load_asset(path)
+    task = u.AssetImportTask()
+    task.filename = str(SOURCE / (asset_name + '.fbx'))
+    task.destination_path = ROOT + '/Anims/Slide'
+    task.destination_name = asset_name
+    task.automated = True
+    task.replace_existing = task.replace_existing_settings = True
+    task.factory = u.FbxFactory()
+    options = u.FbxImportUI()
+    options.automated_import_should_detect_type = False
+    options.mesh_type_to_import = u.FBXImportType.FBXIT_ANIMATION
+    options.import_mesh = False
+    options.import_animations = True
+    options.import_materials = options.import_textures = False
+    options.skeleton = skeleton
+    options.anim_sequence_import_data.set_editor_property('import_custom_attribute', False)
+    task.options = options
+    asset_tools.import_asset_tasks([task])
+    clip = u.load_asset(path)
     assert clip and clip.get_skeleton() == skeleton, path
     clip.set_editor_property('enable_root_motion', False)
     clip.set_editor_property('force_root_lock', True)

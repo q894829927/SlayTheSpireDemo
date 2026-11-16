@@ -18,3 +18,7 @@ or sprinting; it must not fall back to stationary crouching. A held input must
 not repeatedly apply the entry impulse. Validate actual animation and capsule
 displacement in PIE; numeric/replication checks alone do not establish visual quality.
 Root validation and commit policies apply.
+
+FootOut retargeting must preserve the scaled target's horizontal foot positions;
+copy only source foot height in Blend to Source. Validate entire clips, including
+the Loop tail and seam, rather than relying on the short gameplay slide alone.

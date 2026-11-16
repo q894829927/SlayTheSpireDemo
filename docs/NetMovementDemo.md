@@ -37,7 +37,9 @@ HUD 只显示移动信息。速度单位为 cm/s；模式 `1/0` 为 Walking，`3
 
 ## FootOut 素材与播放
 
-源工程为 `E:\UE_DEMO\游戏动画示例`，只使用 `/Game/Characters/UEFN_Mannequin/Animations/Slide/M_Relaxed_Slide_FootOut_*`。通过该工程原生 `RTG_UEFN_to_UE5_Mannequin` 重定向到 Manny，再以原生 FBX 导出／导入绑定本 Demo 的 `SK_Mannequin`。源动画未改动；临时重定向副本未保存到源工程。
+源工程为 `E:\UE_DEMO\游戏动画示例`，只使用 `/Game/Characters/UEFN_Mannequin/Animations/Slide/M_Relaxed_Slide_FootOut_*`。通过该工程原生 `RTG_UEFN_to_UE5_Mannequin` 的临时副本重定向到 Manny，再以原生 FBX 导出／导入绑定本 Demo 的 `SK_Mannequin`。源动画及原重定向资产未改动；临时副本未保存到源工程。
+
+FootOut 临时重定向副本将 `Blend to Source` 中 `LeftLeg`／`RightLeg` 的 `TranslationPerAxisAlpha` 设为 `(0, 0, 1)`：水平脚位随 Manny 的比例重定向，只从源动画匹配接触高度。原配置将双脚拉向未缩放的源 XY，而 Root 链使用 `GloballyScaled`，长距离根轨迹会逐渐拉歪双腿。不要直接套用原配置导出整段 FootOut。
 
 | Demo 动画（`Characters/Manny/Anims/Slide/`） | 原始后缀 | 完整时长 | 用途 |
 | --- | --- | ---: | --- |
@@ -52,6 +54,8 @@ HUD 只显示移动信息。速度单位为 cm/s；模式 `1/0` 为 Walking，`3
 五段动画关闭 Root Motion，并将根骨强制锁到零点。原素材进入／退出的首帧有数米根骨偏移，不能锁到首帧位置。全部胶囊位移由 CMC 负责，滑铲播放期间关闭脚部 IK，退出后恢复。原 `AS_NMSlidePose` 固定姿势已解除引用并通过 UE 删除。
 
 素材复现工具为 `tools/retarget_net_movement_footout.py`（源工程运行）、`tools/install_net_movement_footout.py`（Demo 工程运行）；导出的临时 FBX 位于 `Saved/NetMovement/FootOutSourceFBX/`。已导入资产只引用 Demo 的 Manny 骨架和引擎依赖。
+
+全段检查使用 `tools/validate_net_movement_footout_pose.py`：在源工程重定向后运行一次，再在 Demo 导入后运行一次。对所有采样帧比较源脚位、原生重定向腿骨与导入腿骨，额外检查 Loop 首尾；不能用两秒左右的游戏滑铲代替完整 12.5 秒 Loop 检查。
 
 ## 自动复现
 
@@ -75,6 +79,20 @@ py -X utf8 tools/run_net_movement_matrix.py --topology both --profiles 200:3
 `--drop-entry` 使用 CMC 的原生测试开关，定向丢弃起滑首包及其后约 50 ms 移动包，复现输入边界丢失的问题；单独输出 `*-entry-loss.json`，结束时恢复开关。常规矩阵不启用此项。
 
 ## FootOut 实施验收
+
+### 全段重定向修复
+
+基线 `2984c52b`。用户指出 Loop 约 12.1 秒处扭腿；该缺陷撤回上一批“完整动画外观通过”的结论。原素材姿势正常，FBX 前的原生重定向结果已变形：源根轨迹 Y 为 4356 cm，Manny 根轨迹为 4499.967 cm，但双脚仍追随源 XY，差值约 143.97 cm。[根轨迹](references/net-movement/footout-retarget-fix/root-comparison.json)、[同一时刻的腿骨对比](references/net-movement/footout-retarget-fix/diagnosis-12-1.json)及[原配置](references/net-movement/footout-retarget-fix/retarget-ops.json)记录了这个不一致。
+
+已按上述脚位设置重新导出、导入五段完整动画。[全帧检查](references/net-movement/footout-retarget-fix/full-pose-validation.json) **16 项通过**，覆盖五段共 **1052 个采样时刻**：帧数／时长与源文件一致，腿骨导入误差最大约 0.00014 cm，双脚相对源根骨的水平偏差最大 4.802 cm，Loop 首尾腿骨位置差最大 1.946 cm。
+
+已观察完整 12.5 秒、1 倍速的 [Loop 连续播放](references/net-movement/footout-retarget-fix/loop-full-playback.mp4)与 [12.1 秒修复后画面](references/net-movement/footout-retarget-fix/loop-12-1.png)；该录像单独预览动画姿势，[采集记录](references/net-movement/footout-retarget-fix/capture.json)说明了截图对应时刻。另在真实实验场通过 Enhanced Input 复验[原地起滑](references/net-movement/footout-retarget-fix/pie-rest.json)、[接回跑步](references/net-movement/footout-retarget-fix/pie-full.json)、[低顶退出](references/net-movement/footout-retarget-fix/pie-ceiling.json)，共 **27 项通过**；原地位移 988.78 cm，新的[正常滑铲录像](references/net-movement/footout-retarget-fix/gameplay.mp4)覆盖进入、位移、退出和恢复。
+
+本批只更新滑铲动画数据、制作／验证脚本与相关文档；C++、动画播放时序和移动网络逻辑未变，复用此前有效的构建、移动 Automation 与联网证据。AnimBP 编译正常，临时预览地图和测试回调已清理，帧率与节流恢复；[最终编辑器状态](references/net-movement/footout-retarget-fix/final-state.json)无未保存资产。测试编辑器关闭，用户自行打开的编辑器保留，重新打开工程可载入新动画。
+
+### 首次接入记录
+
+以下保留首次接入的移动与短时播放证据；其动画外观检查未覆盖长循环末段，完整姿势结果以上方修复批次为准。
 
 验证版本为 `6890aa3e` 加本批滑铲代码、Manny 动画及测试。验证地图为 `/Game/SlayTheSpireDemo/NetMovement/Maps/L_NetMovementLab`，使用 UE 5.8 原生 MCP 启动真实浮动 PIE，通过 Enhanced Input 操作。
 

@@ -1,0 +1,90 @@
+[
+  {
+    "index": 0,
+    "name": "Pelvis Motion",
+    "enabled": true,
+    "controller": "IKRetargetPelvisMotionController",
+    "methods": [
+      "get_settings",
+      "set_settings"
+    ],
+    "settings": "(SourcePelvisBone=(BoneName=\"pelvis\"),TargetPelvisBone=(BoneName=\"pelvis\"),BlendToAbsoluteOffset=(X=0.000000,Y=0.000000,Z=0.000000),FloorConstraintWeight=0.000000,SourceCrotchOffset=0.000000,TargetCrotchOffset=0.000000,bUseGroundFalloff=False,GroundFalloffHeightPercent=0.900000,RotationAlpha=1.000000,RotationOffsetLocal=(Pitch=0.000000,Yaw=0.000000,Roll=0.000000),RotationOffsetGlobal=(Pitch=0.000000,Yaw=0.000000,Roll=0.000000),TranslationAlpha=1.000000,TranslationOffsetLocal=(X=0.000000,Y=0.000000,Z=0.000000),TranslationOffsetGlobal=(X=0.000000,Y=0.000000,Z=-1.000000),BlendToSourceTranslation=0.000000,BlendToSourceTranslationWeights=(X=1.000000,Y=1.000000,Z=1.000000),ScaleHorizontal=1.000000,ScaleVertical=1.000000,AffectIKHorizontal=1.000000,AffectIKVertical=1.000000,DebugDrawSize=5.000000,DebugDrawThickness=5.000000,bEnabled=True,LODThreshold=-1,bDebugDraw=True)"
+  },
+  {
+    "index": 1,
+    "name": "Retarget FK Chains",
+    "enabled": true,
+    "controller": "IKRetargetFKChainsController",
+    "methods": [
+      "get_settings",
+      "set_settings"
+    ],
+    "settings": "(IKRigAsset=\"/Script/IKRig.IKRigDefinition'/Game/Characters/UE5_Mannequins/Rigs/IK_UE5_Mannequin_Retarget.IK_UE5_Mannequin_Retarget'\",ChainsToRetarget=((TargetChainName=\"Root\",TranslationMode=GloballyScaled),(TargetChainName=\"Spine\"),(TargetChainName=\"Neck\"),(TargetChainName=\"Head\"),(TargetChainName=\"LeftClavicle\",RotationMode=OneToOne),(TargetChainName=\"LeftArm\"),(TargetChainName=\"LeftIndexMetacarpal\"),(TargetChainName=\"LeftIndex\"),(TargetChainName=\"LeftMiddleMetacarpal\"),(TargetChainName=\"LeftMiddle\"),(TargetChainName=\"LeftThumb\"),(TargetChainName=\"LeftPinkyMetacarpal\"),(TargetChainName=\"LeftPinky\"),(TargetChainName=\"LeftRingMetacarpal\"),(TargetChainName=\"LeftRing\"),(TargetChainName=\"RightClavicle\",RotationMode=OneToOne),(TargetChainName=\"RightArm\"),(TargetChainName=\"RightPinkyMetacarpal\"),(TargetChainName=\"RightPinky\"),(TargetChainName=\"RightRingMetacarpal\"),(TargetChainName=\"RightRing\"),(TargetChainName=\"RightMiddleMetacarpal\"),(TargetChainName=\"RightMiddle\"),(TargetChainName=\"RightIndexMetacarpal\"),(TargetChainName=\"RightIndex\"),(TargetChainName=\"RightThumb\"),(TargetChainName=\"RightLeg\"),(TargetChainName=\"RightToe\"),(TargetChainName=\"LeftLeg\"),(TargetChainName=\"LeftToe\")),bDrawChainLines=True,bDrawSingleBoneChains=True,ChainDrawThickness=5.000000,ChainDrawSize=1.000000,ChainMapping=(ChainMap=((TargetChainName=\"Root\",SourceChainName=\"Root\"),(TargetChainName=\"Spine\",SourceChainName=\"Spine\"),(TargetChainName=\"Neck\",SourceChainName=\"Neck\"),(TargetChainName=\"Head\",SourceChainName=\"Head\"),(TargetChainName=\"LeftClavicle\",SourceChainName=\"LeftClavicle\"),(TargetChainName=\"LeftArm\",SourceChainName=\"LeftArm\"),(TargetChainName=\"LeftIndexMetacarpal\",SourceChainName=\"LeftIndexMetacarpal\"),(TargetChainName=\"LeftIndex\",SourceChainName=\"LeftIndex\"),(TargetChainName=\"LeftMiddleMetacarpal\",SourceChainName=\"LeftMiddleMetacarpal\"),(TargetChainName=\"LeftMiddle\",SourceChainName=\"LeftMiddle\"),(TargetChainName=\"LeftThumb\",SourceChainName=\"LeftThumb\"),(TargetChainName=\"LeftPinkyMetacarpal\",SourceChainName=\"LeftPinkyMetacarpal\"),(TargetChainName=\"LeftPinky\",SourceChainName=\"LeftPinky\"),(TargetChainName=\"LeftRingMetacarpal\",SourceChainName=\"LeftRingMetacarpal\"),(TargetChainName=\"LeftRing\",SourceChainName=\"LeftRing\"),(TargetChainName=\"RightClavicle\",SourceChainName=\"RightClavicle\"),(TargetChainName=\"RightArm\",SourceChainName=\"RightArm\"),(TargetChainName=\"RightPinkyMetacarpal\",SourceChainName=\"RightPinkyMetacarpal\"),(TargetChainName=\"RightPinky\",SourceChainName=\"RightPinky\"),(TargetChainName=\"RightRingMetacarpal\",SourceChainName=\"RightRingMetacarpal\"),(TargetChainName=\"RightRing\",SourceChainName=\"RightRing\"),(TargetChainName=\"RightMiddleMetacarpal\",SourceChainName=\"RightMiddleMetacarpal\"),(TargetChainName=\"RightMiddle\",SourceChainName=\"RightMiddle\"),(TargetChainName=\"RightIndexMetacarpal\",SourceChainName=\"RightIndexMetacarpal\"),(TargetChainName=\"RightIndex\",SourceChainName=\"RightIndex\"),(TargetChainName=\"RightThumb\",SourceChainName=\"RightThumb\"),(TargetChainName=\"RightLeg\",SourceChainName=\"RightLeg\"),(TargetChainName=\"RightToe\",SourceChainName=\"RightToe\"),(TargetChainName=\"LeftLeg\",SourceChainName=\"LeftLeg\"),(TargetChainName=\"LeftToe\",SourceChainName=\"LeftToe\")),SourceIKRig=\"/Script/IKRig.IKRigDefinition'/Game/Characters/UEFN_Mannequin/Rigs/IK_UEFN_Mannequin.IK_UEFN_Mannequin'\",TargetIKRig=\"/Script/IKRig.IKRigDefinition'/Game/Characters/UE5_Mannequins/Rigs/IK_UE5_Mannequin_Retarget.IK_UE5_Mannequin_Retarget'\"),bEnabled=True,LODThreshold=-1,bDebugDraw=True)"
+  },
+  {
+    "index": 2,
+    "name": "Blend to Source",
+    "enabled": true,
+    "controller": "IKRetargetBlendToSourceController",
+    "methods": [
+      "get_settings",
+      "set_settings"
+    ],
+    "settings": "(Chains=((TargetChainName=\"LeftLeg\",BlendToSource=1.000000,ApplyPelvisOffset=1.000000),(TargetChainName=\"LeftArm\",ApplyPelvisOffset=1.000000),(TargetChainName=\"RightLeg\",BlendToSource=1.000000,ApplyPelvisOffset=1.000000),(TargetChainName=\"RightArm\",ApplyPelvisOffset=1.000000)),Alpha=1.000000,DebugDrawSize=5.000000,bEnabled=True,LODThreshold=-1,bDebugDraw=True)"
+  },
+  {
+    "index": 3,
+    "name": "Offset Goals",
+    "enabled": true,
+    "controller": "IKRetargetOffsetGoalsController",
+    "methods": [
+      "get_settings",
+      "set_settings"
+    ],
+    "settings": "(Chains=((TargetChainName=\"LeftLeg\"),(TargetChainName=\"LeftArm\"),(TargetChainName=\"RightLeg\"),(TargetChainName=\"RightArm\")),Alpha=1.000000,TranslationAlpha=1.000000,RotationAlpha=1.000000,bEnabled=True,LODThreshold=-1,bDebugDraw=True)"
+  },
+  {
+    "index": 4,
+    "name": "Speed Plant IK Goals",
+    "enabled": true,
+    "controller": "IKRetargetSpeedPlantingController",
+    "methods": [
+      "get_settings",
+      "set_settings"
+    ],
+    "settings": "(ChainsToSpeedPlant=((TargetChainName=\"LeftLeg\"),(TargetChainName=\"LeftArm\"),(TargetChainName=\"RightLeg\"),(TargetChainName=\"RightArm\")),Alpha=1.000000,SpeedThreshold=15.000000,BlendMethod=Spring,MaxBlendSpeed=900.000000,TimeToMaxSpeed=0.200000,ArrivalSpeedGain=10.000000,SpringStrength=2.516461,Stiffness=250.000000,DebugDrawSize=5.000000,bEnabled=True,LODThreshold=-1,bDebugDraw=True)"
+  },
+  {
+    "index": 5,
+    "name": "Run IK Rig",
+    "enabled": true,
+    "controller": "IKRetargetRunIKRigController",
+    "methods": [
+      "get_settings",
+      "set_settings"
+    ],
+    "settings": "(Chains=((TargetChainName=\"LeftLeg\"),(TargetChainName=\"LeftArm\"),(TargetChainName=\"RightLeg\"),(TargetChainName=\"RightArm\")),IKRigAsset=\"/Script/IKRig.IKRigDefinition'/Game/Characters/UE5_Mannequins/Rigs/IK_UE5_Mannequin_Retarget.IK_UE5_Mannequin_Retarget'\",bDrawGoals=True,bDrawGoalBoneLocations=True,GoalDrawSize=5.000000,GoalDrawThickness=1.000000,bEnabled=True,LODThreshold=-1,bDebugDraw=True)"
+  },
+  {
+    "index": 6,
+    "name": "Pole Vector Alignment",
+    "enabled": false,
+    "controller": "IKRetargetAlignPoleVectorController",
+    "methods": [
+      "get_settings",
+      "set_settings"
+    ],
+    "settings": "(IKRigAsset=\"/Script/IKRig.IKRigDefinition'/Game/Characters/UE5_Mannequins/Rigs/IK_UE5_Mannequin_Retarget.IK_UE5_Mannequin_Retarget'\",ChainsToAlign=((TargetChainName=\"RightLeg\",bEnabled=True),(TargetChainName=\"LeftLeg\",bEnabled=True),(TargetChainName=\"root\"),(TargetChainName=\"Spine\"),(TargetChainName=\"Neck\"),(TargetChainName=\"head\"),(TargetChainName=\"LeftClavicle\"),(TargetChainName=\"LeftArm\"),(TargetChainName=\"LeftThumb\"),(TargetChainName=\"LeftIndex\"),(TargetChainName=\"LeftMiddle\"),(TargetChainName=\"LeftRing\"),(TargetChainName=\"LeftPinky\"),(TargetChainName=\"LeftIndexMetacarpal\"),(TargetChainName=\"LeftMiddleMetacarpal\"),(TargetChainName=\"LeftRingMetacarpal\"),(TargetChainName=\"LeftPinkyMetacarpal\"),(TargetChainName=\"RightClavicle\"),(TargetChainName=\"RightArm\"),(TargetChainName=\"RightThumb\"),(TargetChainName=\"RightIndex\"),(TargetChainName=\"RightMiddle\"),(TargetChainName=\"RightRing\"),(TargetChainName=\"RightPinky\"),(TargetChainName=\"RightIndexMetacarpal\"),(TargetChainName=\"RightMiddleMetacarpal\"),(TargetChainName=\"RightRingMetacarpal\"),(TargetChainName=\"RightPinkyMetacarpal\"),(TargetChainName=\"LeftToe\"),(TargetChainName=\"RightToe\")),Alpha=1.000000,bEnabled=False,LODThreshold=-1,bDebugDraw=True)"
+  },
+  {
+    "index": 7,
+    "name": "Remap Curves",
+    "enabled": true,
+    "controller": "IKRetargetCurveRemapController",
+    "methods": [
+      "get_settings",
+      "set_settings"
+    ],
+    "settings": "(bCopyAllSourceCurves=True,bRemapCurves=True,CurvesToRemap=,bEnabled=True,LODThreshold=-1,bDebugDraw=True)"
+  }
+]

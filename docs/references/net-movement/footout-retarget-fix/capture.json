@@ -1,0 +1,34 @@
+{
+  "loop-full-playback": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "width": 1930,
+        "height": 1140,
+        "avg_frame_rate": "883/17",
+        "nb_frames": "883"
+      }
+    ],
+    "format": {
+      "duration": "17.000000"
+    }
+  },
+  "gameplay": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "width": 1930,
+        "height": 1140,
+        "avg_frame_rate": "41400/779",
+        "nb_frames": "690"
+      }
+    ],
+    "format": {
+      "duration": "12.983333"
+    }
+  },
+  "source": "Windows Graphics Capture 实际 PIE 画面；Loop 为单独动作预览，gameplay 为正常输入的实际滑铲。",
+  "loop-12-1.png": "从 Loop 录像第 14 秒提取；此时动画冻结在 12.1 秒。"
+}

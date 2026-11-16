@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "map": "/Game/SlayTheSpireDemo/NetMovement/Maps/L_NetMovementLab.L_NetMovementLab",
+  "animation_blueprint": "<BlueprintStatus.BS_UP_TO_DATE: 3>",
+  "dirty_content": [],
+  "dirty_maps": [],
+  "callbacks": [],
+  "max_fps": 0.0,
+  "throttle_restored": true
+}

@@ -1,0 +1,41 @@
+{
+  "roots_at_12_1": {
+    "source": {
+      "p": [
+        0.0,
+        4356.0,
+        0.0
+      ],
+      "q": [
+        0.0,
+        -0.0,
+        0.0,
+        1.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "fixed": {
+      "p": [
+        0.0,
+        4499.96728515625,
+        0.0
+      ],
+      "q": [
+        0.0,
+        -0.0,
+        0.0,
+        1.0
+      ],
+      "s": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "settings": "(Chains=((TargetChainName=\"LeftLeg\",BlendToSource=1.000000,TranslationPerAxisAlpha=(X=0.000000,Y=0.000000,Z=1.000000),ApplyPelvisOffset=1.000000),(TargetChainName=\"LeftArm\",ApplyPelvisOffset=1.000000),(TargetChainName=\"RightLeg\",BlendToSource=1.000000,TranslationPerAxisAlpha=(X=0.000000,Y=0.000000,Z=1.000000),ApplyPelvisOffset=1.000000),(TargetChainName=\"RightArm\",ApplyPelvisOffset=1.000000)),Alpha=1.000000,DebugDrawSize=5.000000,bEnabled=True,LODThreshold=-1,bDebugDraw=True)"
+}

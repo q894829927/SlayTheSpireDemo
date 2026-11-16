@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "blueprint": "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/Unarmed/ABP_Unarmed.ABP_Unarmed",
+  "uncropped": true,
+  "clips": {
+    "Enter": {
+      "asset": "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/Slide/AS_NMFootOut_Enter.AS_NMFootOut_Enter",
+      "seconds": 7.366666793823242,
+      "skeleton": "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Meshes/SK_Mannequin.SK_Mannequin",
+      "root_motion": false
+    },
+    "Loop": {
+      "asset": "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/Slide/AS_NMFootOut_Loop.AS_NMFootOut_Loop",
+      "seconds": 12.5,
+      "skeleton": "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Meshes/SK_Mannequin.SK_Mannequin",
+      "root_motion": false
+    },
+    "ExitStand": {
+      "asset": "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/Slide/AS_NMFootOut_ExitStand.AS_NMFootOut_ExitStand",
+      "seconds": 3.7666666507720947,
+      "skeleton": "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Meshes/SK_Mannequin.SK_Mannequin",
+      "root_motion": false
+    },
+    "ExitRun": {
+      "asset": "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/Slide/AS_NMFootOut_ExitRun.AS_NMFootOut_ExitRun",
+      "seconds": 3.7666666507720947,
+      "skeleton": "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Meshes/SK_Mannequin.SK_Mannequin",
+      "root_motion": false
+    },
+    "ExitCrouch": {
+      "asset": "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/Slide/AS_NMFootOut_ExitCrouch.AS_NMFootOut_ExitCrouch",
+      "seconds": 7.5,
+      "skeleton": "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Meshes/SK_Mannequin.SK_Mannequin",
+      "root_motion": false
+    }
+  }
+}

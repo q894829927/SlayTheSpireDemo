@@ -21,7 +21,22 @@ CLIPS = {
 inputs = u.IKRetargetBatchOperationInputs()
 inputs.source_mesh = u.load_asset(SOURCE + '/Meshes/SKM_UEFN_Mannequin')
 inputs.target_mesh = u.load_asset(TARGET + '/Meshes/SKM_Manny_Simple')
-inputs.ik_retarget_asset = u.load_asset(TARGET + '/Rigs/RTG_UEFN_to_UE5_Mannequin')
+inputs.ik_retarget_asset = u.AssetToolsHelpers.get_asset_tools().duplicate_asset(
+    'RTG_FootOut', '/Game/__NMFootOutTransfer',
+    u.load_asset(TARGET + '/Rigs/RTG_UEFN_to_UE5_Mannequin'))
+# Root translation is scaled for Manny. Copying the source feet's unscaled XY
+# would pull the legs backwards as root travel accumulates. Keep retargeted XY
+# and use only source height for contact; change only this unsaved FootOut copy.
+controller = u.IKRetargeterController.get_controller(inputs.ik_retarget_asset)
+blend = controller.get_op_controller(controller.get_index_of_op_by_name('Blend to Source'))
+settings = blend.get_settings()
+chains = list(settings.chains)
+for i, chain in enumerate(chains):
+    if str(chain.target_chain_name) in ['LeftLeg', 'RightLeg']:
+        chain.translation_per_axis_alpha = u.Vector(0, 0, 1)
+        chains[i] = chain
+settings.chains = chains
+blend.set_settings(settings)
 inputs.assets_to_retarget = [u.EditorAssetLibrary.find_asset_data(
     SOURCE + '/Animations/Slide/M_Relaxed_Slide_FootOut_' + name) for name in CLIPS.values()]
 inputs.target_path = '/Game/__NMFootOutTransfer'
@@ -59,6 +74,7 @@ for data in copies:
             bones[bone] = [round(v.x, 2), round(v.y, 2), round(v.z, 2)]
         samples.append({'seconds': seconds, 'bones': bones})
     report.append({'name': key, 'source': SOURCE + '/Animations/Slide/M_Relaxed_Slide_FootOut_' + CLIPS[key], 'length': length,
+                   'foot_blend_to_source_axes': [0, 0, 1],
                    'skeleton': clip.get_skeleton().get_path_name(), 'samples': samples})
 (OUT / 'retarget.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
 u.nm_footout_copies = copies
