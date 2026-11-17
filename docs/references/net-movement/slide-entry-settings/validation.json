@@ -1,0 +1,70 @@
+{
+  "baseline_commit": "9e98379a",
+  "scope": "仅进入起播位置、混入时长及受其影响的短按取消；编辑器资产配置由用户操作",
+  "editor_build": "通过",
+  "automation": {
+    "tests": [
+      {
+        "name": "SlayTheSpireDemo.NetMovement.RepeatedSlidePresentation",
+        "state": "Success",
+        "duration": 0.8304656744003296,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "name": "SlayTheSpireDemo.NetMovement.SavedMoveIntentReplay",
+        "state": "Success",
+        "duration": 0.033530302345752716,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "name": "SlayTheSpireDemo.NetMovement.SlideCollisionAndFalling",
+        "state": "Success",
+        "duration": 0.11904780566692352,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "name": "SlayTheSpireDemo.NetMovement.SlideFromRestAndWalk",
+        "state": "Success",
+        "duration": 1.190759539604187,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "name": "SlayTheSpireDemo.NetMovement.SlideTransitionPlayback",
+        "state": "Success",
+        "duration": 1.07239830493927,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "name": "SlayTheSpireDemo.NetMovement.SprintSlideAndLowCeiling",
+        "state": "Success",
+        "duration": 0.29054951667785645,
+        "errors": [],
+        "warnings": []
+      }
+    ],
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "total": 6,
+    "duration": 3.5367510318756104
+  },
+  "pie": {
+    "map": "/Game/SlayTheSpireDemo/NetMovement/Maps/UEDPIE_0_L_NetMovementLab.L_NetMovementLab",
+    "mode": "单人 Standalone 浮动 PIE",
+    "clip": "M_Relaxed_Slide_FootOut_Into_Sprint_Lfoot_Manny",
+    "entry_source_time": 0.8999999761581421,
+    "entry_to_loop_seconds": 0.80021,
+    "rest_slide_displacement_cm": 1009.23,
+    "final_slide_animation_active": false,
+    "trace_error": null,
+    "capture": "Saved/NetMovement/SlideEntrySettings/entry.mp4",
+    "observation": "已观察进入段连续采样画面，角色下沉并保持滑行姿势；最终观感由用户反馈"
+  },
+  "cleanup": "已停止 PIE；输入映射、镜头、帧率和后台节流恢复；无未保存资产",
+  "user_editor_step": "ABP_Unarmed → Class Defaults → Slide Enter Start Time=0.9、Slide Enter Blend In Time=0.3；由用户调节、编译并保存动画蓝图"
+}

@@ -18,6 +18,12 @@ public:
 	virtual void NativeInitializeAnimation() override;
 	virtual void NativeUpdateAnimation(float DeltaSeconds) override;
 	UPROPERTY(EditDefaultsOnly, Category="Slide") TObjectPtr<UAnimSequence> SlideEnter;
+	/** Source clip time at which Enter begins, before the 1.7 s Loop handoff. */
+	UPROPERTY(EditDefaultsOnly, Category="Slide", meta=(ClampMin="0.0", Units="s"))
+	float SlideEnterStartTime = .9f;
+	/** Time spent blending the current pose into Enter. */
+	UPROPERTY(EditDefaultsOnly, Category="Slide", meta=(ClampMin="0.0", Units="s"))
+	float SlideEnterBlendInTime = .3f;
 	UPROPERTY(EditDefaultsOnly, Category="Slide") TObjectPtr<UAnimSequence> SlideLoop;
 	UPROPERTY(EditDefaultsOnly, Category="Slide") TObjectPtr<UAnimSequence> SlideExitStand;
 	UPROPERTY(EditDefaultsOnly, Category="Slide") TObjectPtr<UAnimSequence> SlideExitRun;

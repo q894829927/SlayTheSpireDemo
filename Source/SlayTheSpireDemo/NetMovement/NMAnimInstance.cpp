@@ -26,7 +26,11 @@ void UNMAnimInstance::NativeInitializeAnimation()
 
 void UNMAnimInstance::PlaySlide(UAnimSequence* Sequence, ENMSlideAnimation Phase, float Rate, int32 Loops)
 {
-	ActiveSlideMontage = PlaySlotAnimationAsDynamicMontage(Sequence, TEXT("DefaultSlot"), .2f, .15f, Rate, Loops);
+	const bool bEntering = Phase == ENMSlideAnimation::Enter;
+	const float StartTime = bEntering ? SlideEnterStartTime : 0.f;
+	const float BlendInTime = bEntering ? SlideEnterBlendInTime : .2f;
+	ActiveSlideMontage = PlaySlotAnimationAsDynamicMontage(
+		Sequence, TEXT("DefaultSlot"), BlendInTime, .15f, Rate, Loops, -1.f, StartTime);
 	SlideAnimation = ActiveSlideMontage ? Phase : ENMSlideAnimation::None;
 }
 
@@ -74,10 +78,14 @@ void UNMAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 		&& (SlideAnimation == ENMSlideAnimation::Enter || SlideAnimation == ENMSlideAnimation::Loop))
 	{
 		// Coalesce very short key-up gaps cosmetically; CMC still releases immediately.
+		// Starting part-way through the clip must not make a tap look like a fully
+		// established slide: allow direct cancellation until Enter has blended in.
+		const float EnterCancelTime = FMath::Max(EnterLoweringTime,
+			SlideEnterStartTime + SlideEnterBlendInTime * Montage_GetPlayRate(ActiveSlideMontage));
 		if (SlideAnimation == ENMSlideAnimation::Enter && ActiveSlideMontage
-			&& Montage_GetPosition(ActiveSlideMontage) - SlideReleaseTime * Montage_GetPlayRate(ActiveSlideMontage) < EnterLoweringTime)
+			&& Montage_GetPosition(ActiveSlideMontage) - SlideReleaseTime * Montage_GetPlayRate(ActiveSlideMontage) < EnterCancelTime)
 		{
-			// Released before the body lowered: blend directly back to locomotion.
+			// Released before lowering or completing blend-in: return to locomotion.
 			Montage_Stop(.1f, ActiveSlideMontage);
 		}
 		else

@@ -95,13 +95,17 @@ bool FNMRepeatedSlide::RunTest(const FString& Parameters)
 		TestNotNull(TEXT("首次滑铲播放进入动画"), Entry);
 		for (int32 Press = 0; Press < 4; ++Press)
 		{
+			const UAnimMontage* BeforeRelease = Anim->GetCurrentActiveMontage();
+			const ENMSlideAnimation PreviousPhase = Anim->SlideAnimation;
 			Lab.Movement->SetSlideIntent(false);
 			Lab.Advance(.05f, FPS);
 			TestFalse(TEXT("短暂松键立即结束实际滑铲位移模式"), Lab.Movement->IsSliding());
 			Lab.Movement->SetSlideIntent(true);
 			Lab.Advance(.1f, FPS);
 			TestTrue(TEXT("连按可再次产生真实滑铲"), Lab.Movement->IsSliding());
-			TestTrue(TEXT("短松键连按接续同一个进入动作"), Anim->GetCurrentActiveMontage() == Entry);
+			TestTrue(TEXT("短松键连按接续当前动作，或正常从进入衔接循环"),
+				Anim->GetCurrentActiveMontage() == BeforeRelease
+				|| (PreviousPhase == ENMSlideAnimation::Enter && Anim->SlideAnimation == ENMSlideAnimation::Loop));
 			TestTrue(TEXT("胶囊缩放不使镜头支点跳动"), FMath::Abs(Lab.Character->CameraBoom->GetComponentLocation().Z - CameraHeight) < 2.f);
 		}
 		Lab.Movement->SetSlideIntent(false);
@@ -117,7 +121,7 @@ bool FNMRepeatedSlide::RunTest(const FString& Parameters)
 		TestTrue(TEXT("多次切换后镜头支点没有累积偏移"), Lab.Character->CameraBoom->GetRelativeLocation().Equals(CameraMount));
 		Lab.Movement->SetSlideIntent(true);
 		Lab.Advance(.1f, FPS);
-		TestTrue(TEXT("站起后再次按键正常播放完整进入段"), Anim->SlideAnimation == ENMSlideAnimation::Enter);
+		TestTrue(TEXT("站起后再次按键正常播放进入段"), Anim->SlideAnimation == ENMSlideAnimation::Enter);
 		Lab.Movement->SetSlideIntent(false);
 		Lab.Advance(.15f, FPS);
 		TestNull(TEXT("极早松键直接混回普通移动，无多余退出动作"), Anim->GetCurrentActiveMontage());
@@ -167,39 +171,58 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNMSlideTransitionPlayback, "SlayTheSpireDemo.N
 	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 bool FNMSlideTransitionPlayback::RunTest(const FString& Parameters)
 {
-	for (float FPS : {30.f, 60.f, 120.f})
+	for (float StartTime : {0.f, .9f})
 	{
-		FMovementLab Lab;
-		USkeletalMeshComponent* Mesh = Lab.Character->GetMesh();
-		Mesh->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
-		Lab.Advance(.2f, FPS);
-		auto* Anim = CastChecked<UNMAnimInstance>(Mesh->GetAnimInstance());
-		Lab.Movement->SetSlideIntent(true);
-		FVector PreviousHand = Mesh->GetSocketLocation(TEXT("hand_r")) - Mesh->GetSocketLocation(TEXT("root"));
-		float MaxHandSpeed = 0.f;
-		float MaxLoopHandoffHandSpeed = 0.f;
-		for (int32 Frame = 0; Frame < FMath::RoundToInt(2.f * FPS); ++Frame)
+		for (float FPS : {30.f, 60.f, 120.f})
 		{
-			Lab.Advance(1.f / FPS, FPS);
-			const FVector Hand = Mesh->GetSocketLocation(TEXT("hand_r")) - Mesh->GetSocketLocation(TEXT("root"));
-			MaxHandSpeed = FMath::Max(MaxHandSpeed, FVector::Distance(Hand, PreviousHand) * FPS);
-			if (Anim->SlideAnimation == ENMSlideAnimation::Loop)
+			FMovementLab Lab;
+			USkeletalMeshComponent* Mesh = Lab.Character->GetMesh();
+			Mesh->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
+			Lab.Advance(.2f, FPS);
+			auto* Anim = CastChecked<UNMAnimInstance>(Mesh->GetAnimInstance());
+			Anim->SlideEnterStartTime = StartTime;
+			Anim->SlideEnterBlendInTime = StartTime > 0.f ? .3f : .2f;
+			Lab.Movement->SetSlideIntent(true);
+			FVector PreviousHand = Mesh->GetSocketLocation(TEXT("hand_r")) - Mesh->GetSocketLocation(TEXT("root"));
+			float MaxHandSpeed = 0.f;
+			float MaxLoopHandoffHandSpeed = 0.f;
+			float LoopStartTime = -1.f;
+			for (int32 Frame = 0; Frame < FMath::RoundToInt(2.f * FPS); ++Frame)
 			{
-				MaxLoopHandoffHandSpeed = FMath::Max(MaxLoopHandoffHandSpeed, FVector::Distance(Hand, PreviousHand) * FPS);
+				Lab.Advance(1.f / FPS, FPS);
+				if (Frame == 0)
+				{
+					const UAnimMontage* Enter = Anim->GetCurrentActiveMontage();
+					if (TestNotNull(TEXT("起滑时创建进入蒙太奇"), Enter))
+					{
+						TestTrue(TEXT("进入段从配置的源时间起播"),
+							FMath::IsNearlyEqual(Anim->Montage_GetPosition(Enter), StartTime, 2.f / FPS));
+						TestEqual(TEXT("进入蒙太奇使用配置的混入时长"), Enter->BlendIn.GetBlendTime(), Anim->SlideEnterBlendInTime);
+					}
+				}
+				const FVector Hand = Mesh->GetSocketLocation(TEXT("hand_r")) - Mesh->GetSocketLocation(TEXT("root"));
+				MaxHandSpeed = FMath::Max(MaxHandSpeed, FVector::Distance(Hand, PreviousHand) * FPS);
+				if (Anim->SlideAnimation == ENMSlideAnimation::Loop)
+				{
+					if (LoopStartTime < 0.f) { LoopStartTime = (Frame + 1) / FPS; }
+					MaxLoopHandoffHandSpeed = FMath::Max(MaxLoopHandoffHandSpeed, FVector::Distance(Hand, PreviousHand) * FPS);
+				}
+				PreviousHand = Hand;
 			}
-			PreviousHand = Hand;
+			TestTrue(TEXT("进入动作没有数倍加速造成的手部猛甩"), MaxHandSpeed < 1600.f);
+			TestTrue(TEXT("手脚收稳后接入循环，不等待素材长尾"), Anim->SlideAnimation == ENMSlideAnimation::Loop);
+			TestTrue(TEXT("循环仍在源时间 1.7 秒衔接，起播偏移不会重复等待"),
+				FMath::IsNearlyEqual(LoopStartTime, 1.7f - StartTime, 2.f / FPS));
+			TestTrue(TEXT("进入段衔接循环时撑地手不突然猛甩"), MaxLoopHandoffHandSpeed < 250.f);
+			TestTrue(TEXT("进入循环时身体仍保持低位"),
+				(Mesh->GetSocketLocation(TEXT("pelvis")) - Mesh->GetSocketLocation(TEXT("root"))).Z < 30.f);
+			Lab.Movement->SetSlideIntent(false);
+			Lab.Advance(.3f, FPS);
+			TestTrue(TEXT("松开后先播放起身过程"), Anim->SlideAnimation == ENMSlideAnimation::Exit);
+			Lab.Advance(1.1f, FPS, FVector::ForwardVector);
+			TestTrue(TEXT("起身期间重新移动会实际前进"), Lab.Movement->Velocity.Size2D() > 200.f);
+			TestFalse(TEXT("起身完成后释放 Slot，走路不再被站立尾段覆盖"), Anim->bSlideAnimationActive);
 		}
-		TestTrue(TEXT("进入动作没有数倍加速造成的手部猛甩"), MaxHandSpeed < 1600.f);
-		TestTrue(TEXT("手脚收稳后接入循环，不等待素材长尾"), Anim->SlideAnimation == ENMSlideAnimation::Loop);
-		TestTrue(TEXT("进入段衔接循环时撑地手不突然猛甩"), MaxLoopHandoffHandSpeed < 250.f);
-		TestTrue(TEXT("进入循环时身体仍保持低位"),
-			(Mesh->GetSocketLocation(TEXT("pelvis")) - Mesh->GetSocketLocation(TEXT("root"))).Z < 30.f);
-		Lab.Movement->SetSlideIntent(false);
-		Lab.Advance(.3f, FPS);
-		TestTrue(TEXT("松开后先播放起身过程"), Anim->SlideAnimation == ENMSlideAnimation::Exit);
-		Lab.Advance(1.1f, FPS, FVector::ForwardVector);
-		TestTrue(TEXT("起身期间重新移动会实际前进"), Lab.Movement->Velocity.Size2D() > 200.f);
-		TestFalse(TEXT("起身完成后释放 Slot，走路不再被站立尾段覆盖"), Anim->bSlideAnimationActive);
 	}
 	return true;
 }
