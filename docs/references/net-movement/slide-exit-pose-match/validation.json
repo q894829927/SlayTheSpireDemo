@@ -1,0 +1,115 @@
+{
+  "date": "2026-11-18",
+  "baseline": "d0b11cf289ee17aaafb5865a00afe0d4292172dd",
+  "scope": "仅滑铲退出姿势匹配和混合；用户负责编辑器资产配置",
+  "project_generation": "通过",
+  "editor_build": "通过；首次测试夹具 API 编译错误已修正",
+  "automation": {
+    "tests": [
+      {
+        "name": "SlayTheSpireDemo.NetMovement.RepeatedSlidePresentation",
+        "state": "Success",
+        "duration": 8.433405876159668,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "name": "SlayTheSpireDemo.NetMovement.SavedMoveIntentReplay",
+        "state": "Success",
+        "duration": 0.13092060387134552,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "name": "SlayTheSpireDemo.NetMovement.SlideCollisionAndFalling",
+        "state": "Success",
+        "duration": 0.12006190419197083,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "name": "SlayTheSpireDemo.NetMovement.SlideExitPoseMatch",
+        "state": "Success",
+        "duration": 0.47551921010017395,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "name": "SlayTheSpireDemo.NetMovement.SlideFromRestAndWalk",
+        "state": "Success",
+        "duration": 1.0878747701644897,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "name": "SlayTheSpireDemo.NetMovement.SlideTransitionPlayback",
+        "state": "Success",
+        "duration": 1.007748007774353,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "name": "SlayTheSpireDemo.NetMovement.SprintSlideAndLowCeiling",
+        "state": "Success",
+        "duration": 0.2923167943954468,
+        "errors": [],
+        "warnings": []
+      }
+    ],
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "total": 7,
+    "duration": 11.547845840454102
+  },
+  "pose_match_fixture": {
+    "type": "临时 AnimBP、Pose History、Manny 姿势数据库；未保存用户资产",
+    "stand_start_seconds": 0.26666667,
+    "run_start_seconds": 0.2,
+    "stand_blend_seconds": 0.5,
+    "run_blend_seconds": 0.2,
+    "curve": "QuadraticInOut",
+    "continuous_playback_and_return_to_locomotion": "通过"
+  },
+  "pie": {
+    "map": "/Game/SlayTheSpireDemo/NetMovement/Maps/UEDPIE_0_L_NetMovementLab.L_NetMovementLab",
+    "mode": "单人、浮动窗口、1280x720",
+    "input": "Enhanced Input 注入：行走、滑铲、松键继续前进、停止",
+    "frames": 288,
+    "median_frame_interval_seconds": 0.016645798459649086,
+    "slide_displacement_cm": 816.2417,
+    "last": {
+      "active": false,
+      "sliding": false,
+      "crouched": false,
+      "speed": 0.0
+    },
+    "trace_error": null,
+    "production_pose_match_configured": false,
+    "actual_exit_start_seconds": 0.15,
+    "visual_evidence": "录制连续画面并检查退出采样帧；生产姿势匹配与主观流畅度待资产配置后验证"
+  },
+  "cleanup": {
+    "pie_stopped": true,
+    "callback_removed": true,
+    "fps_restored": 0,
+    "background_throttle_restored": true,
+    "dirty_content": [],
+    "dirty_maps": []
+  },
+  "artifacts": {
+    "generation": "Saved/NetMovement/SourceExitStudy/project-files.log",
+    "build": "Saved/NetMovement/SourceExitStudy/build.log",
+    "initial_failed_build": "Saved/NetMovement/SourceExitStudy/build-initial.log",
+    "editor": "Saved/NetMovement/SourceExitStudy/editor.log",
+    "automation": "Saved/NetMovement/SourceExitStudy/automation.json",
+    "frames": "Saved/NetMovement/SourceExitStudy/map-smoke.json",
+    "video": "Saved/NetMovement/SourceExitStudy/map-smoke.mp4",
+    "image": "Saved/NetMovement/SourceExitStudy/map-smoke-frames.png"
+  },
+  "pending": [
+    "用户按接入文档配置 Pose History、Manny 数据库与 Blend Profile",
+    "配置后由 agent 通过 MCP 验证实际姿势匹配 PIE，再由用户评价起身观感"
+  ],
+  "network_matrix": "本批未重跑；旧高延迟连按校正精度问题仍待处理"
+}

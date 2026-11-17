@@ -4,6 +4,17 @@
 #include "NetMovement/NMCharacterMovementComponent.h"
 #include "NetMovement/NMAnimInstance.h"
 #include "Animation/AnimMontage.h"
+#include "Animation/AnimBlueprint.h"
+#include "Animation/AnimSequence.h"
+#include "AnimGraphNode_Root.h"
+#include "AnimGraphNode_PoseSearchHistoryCollector.h"
+#include "Kismet2/KismetEditorUtilities.h"
+#include "PoseSearch/PoseSearchDatabase.h"
+#include "PoseSearch/PoseSearchDerivedData.h"
+#include "PoseSearch/PoseSearchFeatureChannel_Pose.h"
+#include "PoseSearch/PoseSearchSchema.h"
+#include "UObject/StrongObjectPtr.h"
+#include "UObject/UnrealType.h"
 #include "Components/BoxComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -184,6 +195,8 @@ bool FNMSlideTransitionPlayback::RunTest(const FString& Parameters)
 			Anim->SlideEnterBlendInTime = StartTime > 0.f ? .3f : .2f;
 			Anim->SlideExitStartTime = StartTime > 0.f ? .15f : 0.f;
 			Anim->SlideExitBlendInTime = StartTime > 0.f ? .3f : .2f;
+			// This case covers the manual setup while the user builds the databases.
+			Anim->SlideExitStandDatabase = nullptr;
 			Lab.Movement->SetSlideIntent(true);
 			FVector PreviousHand = Mesh->GetSocketLocation(TEXT("hand_r")) - Mesh->GetSocketLocation(TEXT("root"));
 			float MaxHandSpeed = 0.f;
@@ -250,6 +263,122 @@ bool FNMSlideTransitionPlayback::RunTest(const FString& Parameters)
 			TestTrue(TEXT("起身期间重新移动会实际前进"), Lab.Movement->Velocity.Size2D() > 200.f);
 			TestFalse(TEXT("起身完成后释放 Slot，走路不再被站立尾段覆盖"), Anim->bSlideAnimationActive);
 		}
+	}
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNMSlideExitPoseMatch, "SlayTheSpireDemo.NetMovement.SlideExitPoseMatch",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FNMSlideExitPoseMatch::RunTest(const FString& Parameters)
+{
+	// Compile a transient copy: the user's AnimGraph and assets are never saved or edited.
+	auto* Source = LoadObject<UAnimBlueprint>(nullptr, TEXT("/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Anims/Unarmed/ABP_Unarmed"));
+	TStrongObjectPtr<UAnimBlueprint> Blueprint(DuplicateObject<UAnimBlueprint>(Source, GetTransientPackage(),
+		MakeUniqueObjectName(GetTransientPackage(), UAnimBlueprint::StaticClass(), TEXT("NM_PoseMatchTest"))));
+	UEdGraph* Graph = nullptr;
+	for (UEdGraph* Candidate : Blueprint->FunctionGraphs)
+	{
+		if (Candidate->GetFName() == TEXT("AnimGraph")) { Graph = Candidate; break; }
+	}
+	if (!TestNotNull(TEXT("找到 Manny 动画图的测试副本"), Graph)) { return false; }
+	UAnimGraphNode_Root* Root = nullptr;
+	UAnimGraphNode_PoseSearchHistoryCollector* History = nullptr;
+	for (UEdGraphNode* Node : Graph->Nodes)
+	{
+		if (auto* Candidate = Cast<UAnimGraphNode_Root>(Node)) { Root = Candidate; }
+		if (auto* Candidate = Cast<UAnimGraphNode_PoseSearchHistoryCollector>(Node);
+			Candidate && Candidate->GetTag() == TEXT("SlidePoseHistory")) { History = Candidate; }
+	}
+	if (!TestNotNull(TEXT("找到最终姿势输出"), Root)) { return false; }
+	if (!History)
+	{
+		FGraphNodeCreator<UAnimGraphNode_PoseSearchHistoryCollector> Creator(*Graph);
+		History = Creator.CreateNode();
+		History->SetTag(TEXT("SlidePoseHistory"));
+		Creator.Finalize();
+		UEdGraphPin* OutputInput = Root->FindPinChecked(TEXT("Result"));
+		UEdGraphPin* PreviousOutput = OutputInput->LinkedTo[0];
+		OutputInput->BreakAllPinLinks();
+		PreviousOutput->MakeLinkTo(History->FindPinChecked(TEXT("Source")));
+		History->FindPinChecked(TEXT("Pose"))->MakeLinkTo(OutputInput);
+	}
+	auto* NodeProperty = FindFProperty<FStructProperty>(History->GetClass(), TEXT("Node"));
+	if (!TestNotNull(TEXT("找到 Pose History 节点设置"), NodeProperty)) { return false; }
+	auto& HistorySettings = *NodeProperty->ContainerPtrToValuePtr<FAnimNode_PoseSearchHistoryCollector>(History);
+	HistorySettings.SamplingInterval = 0.f;
+	HistorySettings.CollectedBones.Reset();
+	for (FName Bone : {FName("foot_l"), FName("foot_r"), FName("pelvis"), FName("spine_05")})
+	{
+		HistorySettings.CollectedBones.Emplace(Bone);
+	}
+	FKismetEditorUtilities::CompileBlueprint(Blueprint.Get());
+	if (!TestTrue(TEXT("带 Pose History 的临时动画图编译成功"), Blueprint->Status != BS_Error)) { return false; }
+
+	for (bool bMoving : {false, true})
+	{
+		FMovementLab Lab;
+		USkeletalMeshComponent* Mesh = Lab.Character->GetMesh();
+		Mesh->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
+		Mesh->SetAnimInstanceClass(Blueprint->GeneratedClass);
+		auto* Anim = CastChecked<UNMAnimInstance>(Mesh->GetAnimInstance());
+		UAnimSequence* Clip = bMoving ? Anim->SlideExitRun : Anim->SlideExitStand;
+		const FFloatInterval EntryRange = bMoving ? FFloatInterval(.18f, .40f) : FFloatInterval(.25f, .64f);
+		TStrongObjectPtr<UPoseSearchDatabase> Database(NewObject<UPoseSearchDatabase>());
+		auto* Schema = NewObject<UPoseSearchSchema>(Database.Get());
+		Schema->AddSkeleton(Clip->GetSkeleton());
+		auto* Pose = NewObject<UPoseSearchFeatureChannel_Pose>(Schema);
+		Pose->InputQueryPose = EInputQueryPose::UseCharacterPose;
+		Pose->SampledBones.Reset();
+		for (FName Bone : {FName("foot_l"), FName("foot_r"), FName("pelvis"), FName("spine_05")})
+		{
+			auto& Sample = Pose->SampledBones.AddDefaulted_GetRef();
+			Sample.Reference.BoneName = Bone;
+			Sample.Flags = int32(EPoseSearchBoneFlags::Position);
+			Sample.Weight = (Bone == TEXT("pelvis") || Bone == TEXT("spine_05")) ? 2.f : 1.f;
+		}
+		Schema->AddChannel(Pose);
+		Schema->PostEditChange();
+		Database->Schema = Schema;
+		Database->PoseSearchMode = EPoseSearchMode::BruteForce;
+		FPoseSearchDatabaseAnimationAsset Entry;
+		Entry.AnimAsset = Clip;
+		Entry.SamplingRange = EntryRange;
+		Database->AddAnimationAsset(Entry);
+		using namespace UE::PoseSearch;
+		if (!TestTrue(TEXT("退出动画姿势索引构建成功"),
+			FAsyncPoseSearchDatabasesManagement::RequestAsyncBuildIndex(Database.Get(),
+				ERequestAsyncBuildFlag::NewRequest | ERequestAsyncBuildFlag::WaitForCompletion) == EAsyncBuildIndexResult::Success))
+		{
+			return false;
+		}
+		Anim->SlideExitStandDatabase = bMoving ? nullptr : Database.Get();
+		Anim->SlideExitRunDatabase = bMoving ? Database.Get() : nullptr;
+		Anim->SlideExitStartTime = 0.f; // Outside both ranges: a manual fallback must fail this test.
+		Anim->SlideExitBlendInTime = .5f;
+		Anim->SlideExitRunBlendInTime = .2f;
+		const FVector Input = bMoving ? FVector::ForwardVector : FVector::ZeroVector;
+		Lab.Advance(.3f, 60.f, Input);
+		Lab.Movement->SetSlideIntent(true);
+		Lab.Advance(1.4f, 60.f, Input);
+		Lab.Movement->SetSlideIntent(false);
+		for (int32 Frame = 0; Frame < 20 && Anim->SlideAnimation != ENMSlideAnimation::Exit; ++Frame)
+		{
+			Lab.Advance(1.f / 60.f, 60.f, Input);
+		}
+		const UAnimMontage* Exit = Anim->GetCurrentActiveMontage();
+		if (!TestNotNull(TEXT("姿势匹配后创建退出蒙太奇"), Exit)) { return false; }
+		const float Position = Anim->Montage_GetPosition(Exit);
+		TestTrue(TEXT("查询选中允许区间内的帧，没有使用手动起播时间"),
+			Position >= EntryRange.Min && Position <= EntryRange.Max + 1.f / 60.f);
+		TestTrue(TEXT("选择的素材与站立／跑动出口一致"), Exit->SlotAnimTracks[0].AnimTrack.AnimSegments[0].GetAnimReference() == Clip);
+		TestEqual(TEXT("退出使用示例的二次缓入缓出曲线"), Exit->BlendIn.GetBlendOption(), EAlphaBlendOption::QuadraticInOut);
+		TestEqual(TEXT("站立与跑动分别使用 0.5／0.2 秒混入"), Exit->BlendIn.GetBlendTime(), bMoving ? .2f : .5f);
+		Lab.Advance(.15f, 60.f, Input);
+		TestTrue(TEXT("选帧后连续播放，不逐帧重选而抖动"),
+			FMath::IsNearlyEqual(Anim->Montage_GetPosition(Exit) - Position, .15f, .02f));
+		Lab.Advance(1.4f, 60.f, Input);
+		TestFalse(TEXT("匹配退出完成后归还行走动画"), Anim->bSlideAnimationActive);
+		AddInfo(FString::Printf(TEXT("%s 起播 %.3f s，混入 %.2f s"), bMoving ? TEXT("跑动") : TEXT("站立"), Position, Exit->BlendIn.GetBlendTime()));
 	}
 	return true;
 }

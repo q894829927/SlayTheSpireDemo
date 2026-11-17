@@ -1,0 +1,145 @@
+{
+  "project": "E:/UE_DEMO/游戏动画示例/游戏动画示例.uproject",
+  "read_only": true,
+  "engine": "5.8.4",
+  "chooser": "/Game/Characters/UEFN_Mannequin/Animations/ExperimentalStateMachineData/CHT_MoverCharacterAnimations_PoseMatch",
+  "stand": {
+    "table": "Idle Transitions.Stand Mode Transitions",
+    "row_zero_based": 9,
+    "blend_time": 0.5
+  },
+  "run": {
+    "table": "Locomotion Transitions.Run F Mode Transitions",
+    "row_zero_based": 12,
+    "blend_time": 0.2
+  },
+  "crouch": {
+    "table": "Idle Transitions.Crouch Mode Transitions",
+    "row_zero_based": 0,
+    "blend_time": 0.5
+  },
+  "curve": "QuadraticInOut",
+  "profile": "FastFeet_FastRoot",
+  "profile_mode": "TimeFactor",
+  "root_scale": 0.5,
+  "legs_and_foot_ik_scale": 0.75,
+  "start_time": "PoseSearchColumn writes BestSearchResult.GetAssetTime() into chooser output StartTime",
+  "notifies": {
+    "/Game/Characters/UEFN_Mannequin/Animations/Slide/M_Relaxed_Slide_FootOut_Out_Idle_Crouch": [
+      {
+        "notify": "PoseSearchExcludeFromDatabase",
+        "start": 0.0,
+        "duration": 0.055199
+      },
+      {
+        "notify": "PoseSearchBlockTransition",
+        "start": 0.29199,
+        "duration": 7.20801
+      },
+      {
+        "notify": "FoleyEvent: Walk",
+        "start": 0.600577,
+        "duration": 0.0
+      },
+      {
+        "notify": "FoleyEvent: Walk",
+        "start": 0.994462,
+        "duration": 0.0
+      }
+    ],
+    "/Game/Characters/UEFN_Mannequin/Animations/Slide/M_Relaxed_Slide_FootOut_Out_Idle_Stand": [
+      {
+        "notify": "PoseSearchExcludeFromDatabase",
+        "start": 0.0,
+        "duration": 0.243051
+      },
+      {
+        "notify": "FoleyEvent: Walk",
+        "start": 0.564219,
+        "duration": 0.0
+      },
+      {
+        "notify": "PoseSearchBlockTransition",
+        "start": 0.642995,
+        "duration": 3.123671
+      },
+      {
+        "notify": "BP_FoleyEvent_Handplant_R_C",
+        "start": 0.645021,
+        "duration": 0.0
+      },
+      {
+        "notify": "FoleyEvent: Walk",
+        "start": 1.091418,
+        "duration": 0.0
+      }
+    ],
+    "/Game/Characters/UEFN_Mannequin/Animations/Slide/M_Relaxed_Slide_FootOut_Out_Moving_Run": [
+      {
+        "notify": "PoseSearchExcludeFromDatabase",
+        "start": 0.0,
+        "duration": 0.174393
+      },
+      {
+        "notify": "PoseSearchBlockTransition",
+        "start": 0.411184,
+        "duration": 3.355483
+      },
+      {
+        "notify": "BP_FoleyEvent_Handplant_R_C",
+        "start": 0.45385,
+        "duration": 0.0
+      },
+      {
+        "notify": "FoleyEvent: Run",
+        "start": 0.478595,
+        "duration": 0.0
+      },
+      {
+        "notify": "BP_NotifyState_EarlyTransition_C",
+        "start": 0.852469,
+        "duration": 2.914198
+      },
+      {
+        "notify": "FoleyEvent: Run",
+        "start": 1.208087,
+        "duration": 0.0
+      },
+      {
+        "notify": "FoleyEvent: Run",
+        "start": 1.494437,
+        "duration": 0.0
+      },
+      {
+        "notify": "FoleyEvent: Run",
+        "start": 1.877527,
+        "duration": 0.0
+      },
+      {
+        "notify": "FoleyEvent: Run",
+        "start": 2.221921,
+        "duration": 0.0
+      },
+      {
+        "notify": "FoleyEvent: Run",
+        "start": 2.593403,
+        "duration": 0.0
+      },
+      {
+        "notify": "FoleyEvent: Run",
+        "start": 2.945536,
+        "duration": 0.0
+      },
+      {
+        "notify": "FoleyEvent: Run",
+        "start": 3.305408,
+        "duration": 0.0
+      },
+      {
+        "notify": "FoleyEvent: Run",
+        "start": 3.661411,
+        "duration": 0.0
+      }
+    ]
+  }
+}

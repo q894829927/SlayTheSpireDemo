@@ -8,6 +8,8 @@ FootOut 批次基线为 `6890aa3e`。代码位于 `Source/SlayTheSpireDemo/NetMo
 
 滑铲已替换为 Game Animation Sample 的 FootOut，使用 Manny 重定向后的完整进入、循环与退出动画。用户确认“只有下蹲”的操作是原地或普通走路时按 Ctrl：旧实现要求 500 cm/s，普通走路上限仅 420 cm/s。本批取消这个触发门槛，地面按 Ctrl 直接进入有实际位移的 Custom Slide。
 
+2026-11-18 已完成[退出姿势匹配的 C++ 接入](NetMovementSlidePoseMatch.md)：只读核对游戏动画示例的 Chooser、Pose Search 与骨骼混合配置后，经用户确认启用 Pose Search。规定工程生成与 Editor 构建成功，移动 Automation **7／7 通过，0 错误、0 警告**。实际地图通过现有配置的移动／退出检查；动画图、Manny 数据库和 Blend Profile 由用户分步配置，生产资产的姿势匹配和最终观感仍待验。
+
 ## 打开与操作
 
 1. 使用 UE 5.8 打开本工程，打开 `/Game/SlayTheSpireDemo/NetMovement/Maps/L_NetMovementLab`。
@@ -49,9 +51,13 @@ FootOut 临时重定向副本将 `Blend to Source` 中 `LeftLeg`／`RightLeg` �
 | AS_NMFootOut_ExitRun | Out_Moving_Run | 3.767 秒 | 接回移动 |
 | AS_NMFootOut_ExitCrouch | Out_Idle_Crouch | 7.500 秒 | 低顶内退出 |
 
-按用户要求保留全部动画帧和资产时长。进入、循环及退出均按原速播放；进入段可在 `ABP_Unarmed` 的 Class Defaults → Slide 中配置 `Slide Enter Start Time`（默认源时间 0.9 秒）及 `Slide Enter Blend In Time`（默认 0.3 秒）。这两个参数只影响进入段，运行时通过动态 Montage 播放，不裁剪资产。进入段仍到源时间 1.7 秒、手脚收稳后衔接 Loop，因此默认进入播放约 0.8 秒。站立／跑步退出使用 `Slide Exit Start Time`（默认 0.15 秒）和 `Slide Exit Blend In Time`（默认 0.3 秒），减少开头撑地手抬起又落回的准备动作；到源时间 1.1 秒后，用 0.15 秒混回当前移动姿势，避免站起后的静止尾段继续覆盖走路。低顶使用蹲姿退出，空间恢复后可中断对应动作。使用现有 `DefaultSlot`，循环／蹲姿退出仍从第 0 秒开始、混入 0.20 秒；进入段在开始俯身或完成混入前松键直接混回普通移动，离地时中断滑铲。动画衔接不驱动物理模式，CMC 与 SavedMove 保持独立。
+按用户要求保留全部动画帧和资产时长。进入、循环及退出均按原速播放；进入段可在 `ABP_Unarmed` 的 Class Defaults → Slide 中配置 `Slide Enter Start Time`（默认源时间 0.9 秒）及 `Slide Enter Blend In Time`（默认 0.3 秒）。进入段仍到源时间 1.7 秒、手脚收稳后衔接 Loop，因此默认进入播放约 0.8 秒。循环从第 0 秒开始，混入 0.2 秒。
+
+退出在绑定数据库后由 Pose Match 选择起播点；尚未配置时，站立／跑步继续使用 `Slide Exit Start Time`（默认 0.15 秒），蹲姿从第 0 秒开始。站立／蹲姿使用 `Slide Exit Blend In Time`（默认 0.5 秒），跑步使用 `Slide Exit Run Blend In Time`（默认 0.2 秒），采用 `QuadraticInOut` 与本 Manny 骨骼上配置的 `FastFeet_FastRoot`。站立／跑步到源时间 1.1 秒后，用 0.15 秒混回当前移动姿势，避免静止尾段覆盖行走；低顶使用蹲姿退出，空间恢复后可中断。使用现有 `DefaultSlot`；进入段在开始俯身或完成混入前松键直接混回普通移动，离地时中断滑铲。动画衔接不驱动物理模式，CMC 与 SavedMove 保持独立。
 
 ### 滑行接起身的衔接
+
+以下保留手动起播版本的验证记录。当前退出参数及姿势匹配接入状态以上方说明和专门接入文档为准。
 
 用户确认不流畅发生于“刚松开 Ctrl、开始起身”。基线 `8d92e806` 的实际 PIE 中，站立退出开始后撑地手从约 4.7 cm 抬到约 16 cm，又在约 0.2 秒时回落到约 7 cm，随后才继续起身；同阶段 Root 高度稳定，未发现胶囊恢复造成的根位置跳变。原退出素材包含这次抬手／重新撑地的准备动作。代码将站立／跑步退出的起播位置和混入时长独立开放给编辑器调整，默认 0.15／0.3 秒；低顶蹲姿退出、已有进入参数和起身后的交接点保持原设置。
 

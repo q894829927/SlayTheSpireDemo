@@ -17,6 +17,10 @@
 	],
 	"Plugins": [
 		{
+			"Name": "PoseSearch",
+			"Enabled": true
+		},
+		{
 			"Name": "PCG",
 			"Enabled": true
 		},

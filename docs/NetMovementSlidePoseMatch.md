@@ -1,0 +1,51 @@
+# FootOut 退出姿势匹配
+
+范围：只调整滑铲退出的选帧与混合。用户于 2026-11-18 确认接入 UE 自带 Pose Search；C++ 和编译由 agent 完成，编辑器资产由用户配置。CharacterMovement 继续负责位移、碰撞和网络预测。
+
+## 从游戏动画示例确认的行为
+
+只读检查 `E:/UE_DEMO/游戏动画示例` 中的 `SandboxCharacter_Mover_ABP`、`CHT_MoverCharacterAnimations_PoseMatch`、FootOut 通知和源骨骼 Blend Profile，保存了[源配置摘录](references/net-movement/slide-exit-pose-match/sample-settings.json)。这里参考的是示例的 **State Controller → Chooser Pose Match → Blend Stack** 路径；示例还有另一条 Motion Matching 图，不能把两条路径的参数混为一谈。
+
+1. Chooser 根据当前状态选择退出动作；Pose Search 列读取 Pose History，输出匹配帧的时间。Chooser 输出结构里的 `StartTime=0` 是初值，不代表退出总从第 0 秒开始。
+2. 站立和蹲姿退出混入 **0.5 秒**，跑动退出 **0.2 秒**；曲线均为 `QuadraticInOut`。
+3. `FastFeet_FastRoot` 是 **Time Factor** Blend Profile：root 为 0.5，双腿和脚部 IK 为 0.75，其余骨骼为 1。不同骨骼可以用不同时间接近目标姿势。
+4. `PoseSearchExcludeFromDatabase` 排除不用于搜索的帧；`PoseSearchBlockTransition` 阻止把对应帧选为新的进入点，不是禁止离开当前动画。源站立退出可进入区间约为 0.243–0.643 秒，跑动约为 0.174–0.411 秒，蹲姿约为 0.055–0.292 秒。
+
+## Demo 接法
+
+退出时只查询一次相应数据库，用返回的 `SelectedTime` 播放完整 Manny 动画，再正常往后播放。不会每帧重新跳转。现有 DefaultSlot、进入／循环切换、退出归还行走的逻辑继续使用。
+
+数据库未绑定时仍使用 `Slide Exit Start Time` 的手动路径，方便分步配置。绑定数据库后，找不到 Pose History、没有有效候选或选到错误素材会在 Output Log 报错／警告，并明确说明使用手动起播时间；这种结果不算姿势匹配通过。
+
+本 Demo 每个出口只配置一段动画，先使用姿势通道选取起播帧。站立匹配参考源 `PSS_SM_CMC_Idles` 的骨骼位置与权重；跑动也使用这一小型姿势查询。示例跑动 Schema 还包含轨迹，当前不复制它的整套运动预测与多动作选择图。
+
+## 编辑器操作顺序及原因
+
+以下均在 Demo 内操作；保留用户导出的五段完整动画和通知。
+
+1. 打开 `ABP_Unarmed` 的顶层 AnimGraph。在最后的姿势处理节点与 `Output Pose` 之间插入 **Pose History**，让全部最终姿势经过它。选中节点，在 Details 中将 **Tag** 设为 `SlidePoseHistory`。C++ 按此名称寻找历史节点；放在最终输出前，是为了查询实际显示的姿势。
+2. Pose Count 设为 **2**，Sampling Interval 为 **0**；Collected Bones 加入 `foot_l`、`foot_r`、`pelvis`、`spine_05`。它记录每帧姿势，供松开 Ctrl 时查询。Compile、Save。
+3. 在 `Content/SlayTheSpireDemo/NetMovement/Characters/Manny/FootOut_Learning` 新建 Pose Search Schema，命名 `PSS_NM_SlideExit`。Skeleton 选择该目录所用 Manny 的 `SK_Mannequin`，Sample Rate 为 **30**。必须使用 Demo 自有骨骼，不能保留源 UEFN 骨骼。
+4. Schema 的 Channels 只保留一个 **Pose Channel**，Input Query Pose 设为 **Use Character Pose**。Sampled Bones 配置四项：`foot_l`、`foot_r` 的 Weight 为 **1**，`pelvis`、`spine_05` 为 **2**；每项 Flags 只选 **Position**。这组数据比较双脚、骨盆和上身位置；本步骤不需要 Trajectory Channel。
+5. 新建三个 Pose Search Database：`PSD_NM_SlideExitStand`、`PSD_NM_SlideExitRun`、`PSD_NM_SlideExitCrouch`。Schema 都指向上一步；Pose Search Mode 选 **Brute Force**，每个数据库仅加入对应的 Manny 退出动画，Mirror Option 为 **Unmirrored Only**。
+6. 数据库中这条动画的 Sampling Range 分别设为：Stand **0.25–0.64**、Run **0.18–0.40**、Crouch **0.06–0.29** 秒。它只限制可选起播点，不裁剪动画；播放仍会继续到区间之外。范围依据源通知向内取整，避免选到素材前导或后续已经起身的帧。保存并等待索引完成。
+7. 打开 Demo Manny 的 Skeleton，创建名为 `FastFeet_FastRoot` 的 **Blend Profile (Time)**。root 设为 **0.5**；左右 thigh、calf、foot、ball、thigh_twist_01、calf_twist_01、calf_twist_02，以及 `ik_foot_root`、`ik_foot_l`、`ik_foot_r` 设为 **0.75**；其余保持 **1**。这是源配置的骨骼列表，不能把 root 的 0.5 递归应用到整个骨架。
+8. 回到 `ABP_Unarmed` → Class Defaults：绑定三个 `Slide Exit ... Database`，`Slide Pose History Name` 为 `SlidePoseHistory`，`Slide Exit Blend Profile Name` 为 `FastFeet_FastRoot`。`Slide Exit Blend In Time` 设 **0.5**，`Slide Exit Run Blend In Time` 设 **0.2**。旧蓝图可能保存了 0.3，需要手动改正。Compile、Save。
+
+## 验证状态
+
+基线 `d0b11cf2` 加本批代码；2026-11-18 规定的 UE 5.8 工程生成与 Development Editor 构建成功。首次构建发现测试夹具的两处 API 用法问题，修正后构建通过。原生 MCP 运行移动 Automation **7／7 通过，0 错误、0 警告**；新用例在临时 AnimBP 中添加 Pose History、建立 Manny 临时索引，实际选中站立 **0.267 秒**和跑动 **0.200 秒**，分别以 **0.5／0.2 秒**混入，并验证后续连续播放与恢复行走。测试没有保存用户资产。
+
+原生 MCP 在单人浮动 PIE 的 `L_NetMovementLab` 通过 Enhanced Input 注入走路、起滑、松键退出和停止；288 帧采样，帧间隔中位数约 16.65 ms，滑铲位移 **816.24 cm**，最终滑铲／蹲姿／动画状态清除、速度为零。已录制连续画面并检查退出采样帧。此时正式 ABP 的数据库仍为空、骨骼尚无混合配置，PIE 使用手动起播 **0.15 秒**；该检查只证明当前配置的运行，不能证明生产姿势匹配或最终起身观感已通过。
+
+[验证记录](references/net-movement/slide-exit-pose-match/validation.json)保留实际范围；原始构建／测试／逐帧／录像位于 `Saved/NetMovement/SourceExitStudy/`。PIE 已停止，输入回调已注销，镜头／帧率／后台节流恢复，未保存资产为空。编辑器留在 `ABP_Unarmed`，接下来由用户配置 Pose History。
+
+资产配置完成后，由 agent 优先通过原生 UE MCP 在 `L_NetMovementLab` 验证：原地滑行后松开、移动滑行后松开、退出中重按 Ctrl、低顶退出；记录所选源时间、混合参数、实际位移、连续画面和最终恢复行走。只有配置完成后的实际 PIE 才能证明生产资产已接入。
+
+USER ACTION REQUIRED — 配置资产后的主观衔接评价（待 agent 完成 PIE 后执行）
+
+- 未完成原因：按用户分工，动画图／数据库／骨骼配置由用户操作；目前只准备 C++ 接口与临时资产回归。原生 MCP 和临时 Automation 不代表用户资产已经配置，也不能代替用户对流畅度的评价。
+- 验证版本：本批提交及用户完成的上述资产配置；地图 `/Game/SlayTheSpireDemo/NetMovement/Maps/L_NetMovementLab`，单人 PIE。
+- 步骤 1：按住 Ctrl 约 1.4 秒后松开，不按方向键；预期从滑行连贯起身。
+- 步骤 2：按住 W，再按住 Ctrl 约 1.4 秒，松开 Ctrl，继续按 W；预期从滑行起身接回跑步，位移持续。
+- 步骤 3：停止 PIE。通过条件为两种退出均无突兀的手脚跳动、额外摆臂和起身后停住行走动画；回复哪一步仍不流畅，必要时提供覆盖松键前后的短录像。

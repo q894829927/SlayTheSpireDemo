@@ -20,6 +20,8 @@ public class SlayTheSpireDemoTests : ModuleRules
 			"Engine",
 			"InputCore",
 			"Json",
+			"PoseSearch",
+			"PoseSearchEditor",
 			"TraceServices",
 			"UMG",
 			"UnrealEd",

@@ -2,8 +2,11 @@
 #include "NMCharacterMovementComponent.h"
 #include "Animation/AnimMontage.h"
 #include "Animation/AnimSequence.h"
+#include "Animation/Skeleton.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "GameFramework/Character.h"
+#include "PoseSearch/PoseSearchDatabase.h"
+#include "PoseSearch/PoseSearchLibrary.h"
 
 namespace
 {
@@ -24,7 +27,8 @@ void UNMAnimInstance::NativeInitializeAnimation()
 	ActiveSlideMontage = nullptr;
 }
 
-void UNMAnimInstance::PlaySlide(UAnimSequence* Sequence, ENMSlideAnimation Phase, float Rate, int32 Loops)
+void UNMAnimInstance::PlaySlide(UAnimSequence* Sequence, ENMSlideAnimation Phase, float Rate, int32 Loops,
+	UPoseSearchDatabase* ExitDatabase)
 {
 	float StartTime = 0.f;
 	float BlendInTime = .2f;
@@ -33,14 +37,37 @@ void UNMAnimInstance::PlaySlide(UAnimSequence* Sequence, ENMSlideAnimation Phase
 		StartTime = SlideEnterStartTime;
 		BlendInTime = SlideEnterBlendInTime;
 	}
-	else if (Phase == ENMSlideAnimation::Exit && !bExitingCrouched)
+	else if (Phase == ENMSlideAnimation::Exit)
 	{
-		// Skip the initial support-hand lift/replant before the actual rise.
-		StartTime = SlideExitStartTime;
-		BlendInTime = SlideExitBlendInTime;
+		StartTime = bExitingCrouched ? 0.f : SlideExitStartTime;
+		BlendInTime = Sequence == SlideExitRun ? SlideExitRunBlendInTime : SlideExitBlendInTime;
+		if (ExitDatabase)
+		{
+			// One search at the transition boundary, using the pose actually displayed
+			// last frame. Do not bias this search toward continuing the sliding clip.
+			FPoseSearchBlueprintResult Match;
+			UPoseSearchLibrary::MotionMatch(this, {ExitDatabase}, SlidePoseHistoryName, {}, {}, Match);
+			if (Match.SelectedAnim == Sequence && !Match.bIsMirrored
+				&& (bExitingCrouched || Match.SelectedTime < ExitToLocomotionTime))
+			{
+				StartTime = Match.SelectedTime;
+			}
+			else
+			{
+				UE_LOG(LogTemp, Warning, TEXT("Slide exit pose match failed for %s. Check Pose History, "
+					"the Manny database, and its entry range. Using manual start %.3f s."), *GetNameSafe(Sequence), StartTime);
+			}
+		}
 	}
-	ActiveSlideMontage = PlaySlotAnimationAsDynamicMontage(
-		Sequence, TEXT("DefaultSlot"), BlendInTime, .15f, Rate, Loops, -1.f, StartTime);
+	FMontageBlendSettings BlendIn(BlendInTime);
+	if (Phase == ENMSlideAnimation::Exit)
+	{
+		// CHT_MoverCharacterAnimations_PoseMatch uses these for FootOut exits.
+		BlendIn.Blend.BlendOption = EAlphaBlendOption::QuadraticInOut;
+		BlendIn.BlendProfile = CurrentSkeleton->GetBlendProfile(SlideExitBlendProfileName);
+	}
+	ActiveSlideMontage = PlaySlotAnimationAsDynamicMontage_WithBlendSettings(
+		Sequence, TEXT("DefaultSlot"), BlendIn, FMontageBlendSettings(.15f), Rate, Loops, -1.f, StartTime);
 	SlideAnimation = ActiveSlideMontage ? Phase : ENMSlideAnimation::None;
 }
 
@@ -104,7 +131,9 @@ void UNMAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 			const bool bMovingExit = !Movement->GetCurrentAcceleration().IsNearlyZero()
 				&& Character->GetVelocity().SizeSquared2D() > FMath::Square(200.f);
 			UAnimSequence* Exit = bExitingCrouched ? SlideExitCrouch : (bMovingExit ? SlideExitRun : SlideExitStand);
-			PlaySlide(Exit, ENMSlideAnimation::Exit, 1.f);
+			UPoseSearchDatabase* Database = bExitingCrouched ? SlideExitCrouchDatabase
+				: (bMovingExit ? SlideExitRunDatabase : SlideExitStandDatabase);
+			PlaySlide(Exit, ENMSlideAnimation::Exit, 1.f, 1, Database);
 		}
 	}
 	// IsActive becomes false at the START of blend-out. Keep foot IK disabled
