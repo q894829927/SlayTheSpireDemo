@@ -27,7 +27,7 @@
 2. Pose Count 设为 **2**，Sampling Interval 为 **0**；Collected Bones 加入 `foot_l`、`foot_r`、`pelvis`、`spine_05`。它记录每帧姿势，供松开 Ctrl 时查询。Compile、Save。
 3. 在 `Content/SlayTheSpireDemo/NetMovement/Characters/Manny/FootOut_Learning` 新建 Pose Search Schema，命名 `PSS_NM_SlideExit`。Skeleton 选择该目录所用 Manny 的 `SK_Mannequin`，Sample Rate 为 **30**。必须使用 Demo 自有骨骼，不能保留源 UEFN 骨骼。
 4. Schema 的 Channels 只保留一个 **Pose Channel**，Input Query Pose 设为 **Use Character Pose**。Sampled Bones 配置四项：`foot_l`、`foot_r` 的 Weight 为 **1**，`pelvis`、`spine_05` 为 **2**；每项 Flags 只选 **Position**。这组数据比较双脚、骨盆和上身位置；本步骤不需要 Trajectory Channel。
-5. 新建三个 Pose Search Database：`PSD_NM_SlideExitStand`、`PSD_NM_SlideExitRun`、`PSD_NM_SlideExitCrouch`。Schema 都指向上一步；Pose Search Mode 选 **Brute Force**，每个数据库仅加入对应的 Manny 退出动画，Mirror Option 为 **Unmirrored Only**。
+5. 新建三个 Pose Search Database：`PSD_NM_SlideExitStand`、`PSD_NM_SlideExitRun`、`PSD_NM_SlideExitCrouch`。创建时在 Pick Schema 中选择上一步的 Schema；Pose Search Mode 选 **Brute Force**，每个数据库仅加入对应的 Manny 退出动画。UE 5.8 的 Mirror Option 界面名称为 **Original Only**，对应代码枚举 `UnmirroredOnly`。
 6. 数据库中这条动画的 Sampling Range 分别设为：Stand **0.25–0.64**、Run **0.18–0.40**、Crouch **0.06–0.29** 秒。它只限制可选起播点，不裁剪动画；播放仍会继续到区间之外。范围依据源通知向内取整，避免选到素材前导或后续已经起身的帧。保存并等待索引完成。
 7. 打开 Demo Manny 的 Skeleton，创建名为 `FastFeet_FastRoot` 的 **Blend Profile (Time)**。root 设为 **0.5**；左右 thigh、calf、foot、ball、thigh_twist_01、calf_twist_01、calf_twist_02，以及 `ik_foot_root`、`ik_foot_l`、`ik_foot_r` 设为 **0.75**；其余保持 **1**。这是源配置的骨骼列表，不能把 root 的 0.5 递归应用到整个骨架。
 8. 回到 `ABP_Unarmed` → Class Defaults：绑定三个 `Slide Exit ... Database`，`Slide Pose History Name` 为 `SlidePoseHistory`，`Slide Exit Blend Profile Name` 为 `FastFeet_FastRoot`。`Slide Exit Blend In Time` 设 **0.5**，`Slide Exit Run Blend In Time` 设 **0.2**。旧蓝图可能保存了 0.3，需要手动改正。Compile、Save。
