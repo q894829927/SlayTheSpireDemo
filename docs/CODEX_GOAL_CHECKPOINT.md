@@ -1,12 +1,15 @@
-# Checkpoint — FootOut 退出姿势匹配代码已验证，待用户配置资产
+# Checkpoint — FootOut 混合配置已保存，待完成绑定及生产 PIE
 
 日期：2026-11-18。实现基线 HEAD：`d0b11cf289ee17aaafb5865a00afe0d4292172dd`。本文件随本批提交；用 `git log -1 --format=%H -- Source/SlayTheSpireDemo/NetMovement/NMAnimInstance.cpp` 定位交付提交。
+
+当前资产配置批次的修改前 HEAD：`6c4c11b3`；代码交付提交为 `8bd7a5fa`。本次保存骨骼的提交可用 `git log -1 --format=%H -- Content/SlayTheSpireDemo/NetMovement/Characters/Manny/Meshes/SK_Mannequin.uasset` 定位。
 
 ## 授权与范围
 
 - 只调整滑铲退出，保留完整 FootOut 动画、CMC 和 SavedMove。
 - 用户已确认“接入姿势匹配，并采用示例的混合设置”，授权 UE 原生 Pose Search 插件／模块接入。
 - C++ 和编译由 agent 完成；用户自己操作动画图、数据库、骨骼资产，agent 逐步指导并解释原因。
+- 最新授权例外：用户将 `FastFeet_FastRoot` 的逐骨骼数值填写交给 agent，范围仅为这一配置。
 
 ## 已完成
 
@@ -15,16 +18,18 @@
 - 规定工程生成、Editor 构建成功。首次测试夹具两处 API 编译错误已修正；最终构建成功。
 - 原生 MCP 移动 Automation 7／7 通过，0 错误、0 警告。新增临时动画图／数据库测试实际选中站立约 0.267 秒、跑动 0.200 秒，验证混合、连续播放、恢复行走。
 - MCP 单人实际实验场回归：288 帧、帧间隔中位数 16.65 ms，走路起滑位移 816.24 cm，松键后恢复行走，最终状态清除。连续录像已录制并检查退出采样帧。
-- 正式 ABP 数据库仍为 None、Manny 尚无 FastFeet_FastRoot，真实 PIE 实际使用手动 0.15 秒起播；不能据此签收生产姿势匹配或最终观感。
+- 上述 PIE 执行时正式 ABP 数据库为 None、Manny 尚无 FastFeet_FastRoot，实际使用手动 0.15 秒起播；不能据此签收生产姿势匹配或最终观感。
 - PIE 停止、输入回调清除、镜头／帧率／后台节流恢复，未保存内容／地图为空。
-- 任务自有编辑器 PID 56384 留在实验场，已通过 MCP 打开 ABP_Unarmed 给用户继续操作。旧两个编辑器均已正常退出。
+- 用户已确认 Pose History 保存成功，Schema 和三个退出数据库已创建。其完整配置和生产 PIE 尚未重新验证。
+- 已在当前用户编辑器中完成并保存 Demo Manny 的 `FastFeet_FastRoot`：TimeFactor，root 0.5、17 个指定腿／脚部骨骼 0.75、其余默认 1。UE 导出内容与源配置逐项一致，保存成功且包 dirty 为 false；ABP 中的配置名已核对一致。
+- 额外验证编辑器 PID 56384 已退出，当前只使用用户的 Demo 编辑器 PID 49964。用户执行 `ModelContextProtocol.StartServer` 后，8000 端口恢复连接；本次没有启动第二个编辑器，原生 Slate 观察器已注销。
 - 接入和验收依据：[NetMovementSlidePoseMatch.md](NetMovementSlidePoseMatch.md)、[validation.json](references/net-movement/slide-exit-pose-match/validation.json)。原始日志、采样与录像位于 `Saved/NetMovement/SourceExitStudy/`。
 
 ## 下一步
 
-1. 先指导用户在 ABP_Unarmed 顶层 AnimGraph 最终输出前插入 Pose History，Tag 为 SlidePoseHistory、Pose Count 2、Sampling Interval 0、Collected Bones 为 foot_l／foot_r／pelvis／spine_05。由用户 Compile／Save。
-2. 按接入文档逐步指导创建 Manny Schema、三个退出数据库及 FastFeet_FastRoot，并绑定 Class Defaults。不要代为保存用户资产，也不要未经确认扩展整套 Mover 或运动匹配系统。
-3. 用户完成后，通过当前 UE MCP／Python mailbox 读回配置，再执行真实 PIE：站立退出、跑动退出、退出重按、低顶。记录实际选帧、混合、位移、连续画面；最后收取用户对起身流畅度的反馈。
+1. 继续由用户完成 ABP_Unarmed 的三个退出数据库绑定和混入时间设置；骨骼配置已完成，无须重填。按接入文档核对 Pose History、Schema 和数据库的实际值。
+2. 用户完成后，通过当前 UE MCP 读回配置，再执行真实 PIE：站立退出、跑动退出、退出重按、低顶。记录实际选帧、混合、位移、连续画面；最后收取用户对起身流畅度的反馈。
+3. 如需 Python mailbox，应在当前编辑器内启动；旧验证进程中的 mailbox 已不再运行。
 4. 已通过的 C++ 构建和 Automation 在未受影响前复用，后续只补新资产／真实 PIE 门槛。不重跑无关卡牌、平台、网络矩阵。
 
 ## 工作区保护

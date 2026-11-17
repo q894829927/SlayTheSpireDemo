@@ -34,6 +34,8 @@
 
 ## 验证状态
 
+2026-11-18，用户将第 7 步的骨骼数值填写交给 agent。已在用户当前编辑器中，通过原生 UE MCP 的 Skeleton Tree 编辑并保存 Demo 自有 `SK_Mannequin` 的 `FastFeet_FastRoot`。UE 导出配置核对为 `TimeFactor`，root 为 0.5、上述 17 个指定骨骼为 0.75，没有其他骨骼覆盖值（默认 1）；保存日志成功，包的 dirty 状态为 false。只读核对 `ABP_Unarmed.SlideExitBlendProfileName` 已为 `FastFeet_FastRoot`。本次未改变 C++、动画图或数据库，也未执行新的 PIE；生产姿势匹配和衔接观感仍需完成绑定后的验证。
+
 基线 `d0b11cf2` 加本批代码；2026-11-18 规定的 UE 5.8 工程生成与 Development Editor 构建成功。首次构建发现测试夹具的两处 API 用法问题，修正后构建通过。原生 MCP 运行移动 Automation **7／7 通过，0 错误、0 警告**；新用例在临时 AnimBP 中添加 Pose History、建立 Manny 临时索引，实际选中站立 **0.267 秒**和跑动 **0.200 秒**，分别以 **0.5／0.2 秒**混入，并验证后续连续播放与恢复行走。测试没有保存用户资产。
 
 原生 MCP 在单人浮动 PIE 的 `L_NetMovementLab` 通过 Enhanced Input 注入走路、起滑、松键退出和停止；288 帧采样，帧间隔中位数约 16.65 ms，滑铲位移 **816.24 cm**，最终滑铲／蹲姿／动画状态清除、速度为零。已录制连续画面并检查退出采样帧。此时正式 ABP 的数据库仍为空、骨骼尚无混合配置，PIE 使用手动起播 **0.15 秒**；该检查只证明当前配置的运行，不能证明生产姿势匹配或最终起身观感已通过。
