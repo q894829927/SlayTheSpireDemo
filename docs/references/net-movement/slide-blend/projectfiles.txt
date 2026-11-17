@@ -1,0 +1,50 @@
+Log file: C:\Users\zhang\AppData\Local\UnrealBuildTool\Log_GPF.txt
+Project file formats specified via the command line will be ignored when generating
+project files from the editor and other engine tools.
+
+Consider setting your desired IDE from the editor preferences window, or modify your
+BuildConfiguration.xml file with:
+
+<?xml version="1.0" encoding="utf-8" ?>
+<Configuration xmlns="https://www.unrealengine.com/BuildConfiguration">
+  <ProjectFileGenerator>
+    <Format>VisualStudio2022</Format>
+  </ProjectFileGenerator>
+</Configuration>
+
+
+Generating VisualStudio2022 project files:
+Discovering modules, targets and source code for project...
+Visual Studio 2022 does not support .NET 10.0 C# projects, these projects will not be added to the generated solution.
+Please generate the Visual Studio 2026 solution if .NET 10.0 C# project support is required.
+Visual Studio 2022 does not support .NET 10.0 C# projects, and the current dotnet runtime version is '.NET 10.0.7'. Compiling with an older dotnet SDK from Visual Studio can cause errors.
+The Automation_SlayTheSpireDemo solution will be generated for Visual Studio 2026.
+Writing 'E:\UE_DEMO\SlayTheSpireDemo\Automation_SlayTheSpireDemo.sln'...
+Writing 'E:\UE_DEMO\SlayTheSpireDemo\Automation_SlayTheSpireDemo.slnx'...
+Writing automation project files took 0.17s
+Adding projects for all targets...
+Adding projects for all targets took 0.47s
+Adding projects for all game projects took 0.00s
+Adding projects for all modules took 0.12s
+Compiling Rules Assemblies 100%
+Creating Build Targets 100%
+Binding IntelliSense data...
+Creating Build Targets took 0.67s
+Binding IntelliSense data... 100%
+Binding IntelliSense data took 1.17s
+Writing project files...
+Writing 'E:\UE_DEMO\SlayTheSpireDemo\SlayTheSpireDemo.sln'...
+Writing 'E:\UE_DEMO\SlayTheSpireDemo\SlayTheSpireDemo.slnx'...
+Writing project files... 100%
+Writing solution file took 0.03s
+Writing project files took 1.59s
+Compiling Rules Assemblies
+
+Generating QueryTargets data for editor...
+Compiling Rules Assemblies 100%
+Writing Query Target Info 100%
+Generating QueryTargets data for editor took 0.02s
+
+Result: Succeeded
+Total execution time: 7.27 seconds
+Trace written to file C:\Users\zhang\AppData\Local\UnrealBuildTool\Trace.uba with size 130.9kb

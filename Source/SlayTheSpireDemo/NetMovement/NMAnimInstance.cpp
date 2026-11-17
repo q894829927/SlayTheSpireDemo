@@ -9,7 +9,8 @@ namespace
 {
 // The complete FootOut assets contain long sliding/idle tails. These are pose
 // handoff times in the source clips, not cropped assets or movement deadlines.
-constexpr float EnterToLoopTime = 1.05f;
+// The pelvis is low by 1.05 s, but the hands and feet settle later.
+constexpr float EnterToLoopTime = 1.7f;
 constexpr float EnterLoweringTime = .65f;
 constexpr float ExitToLocomotionTime = 1.1f;
 }
@@ -25,7 +26,7 @@ void UNMAnimInstance::NativeInitializeAnimation()
 
 void UNMAnimInstance::PlaySlide(UAnimSequence* Sequence, ENMSlideAnimation Phase, float Rate, int32 Loops)
 {
-	ActiveSlideMontage = PlaySlotAnimationAsDynamicMontage(Sequence, TEXT("DefaultSlot"), .1f, .15f, Rate, Loops);
+	ActiveSlideMontage = PlaySlotAnimationAsDynamicMontage(Sequence, TEXT("DefaultSlot"), .2f, .15f, Rate, Loops);
 	SlideAnimation = ActiveSlideMontage ? Phase : ENMSlideAnimation::None;
 }
 
@@ -85,7 +86,7 @@ void UNMAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 			const bool bMovingExit = !Movement->GetCurrentAcceleration().IsNearlyZero()
 				&& Character->GetVelocity().SizeSquared2D() > FMath::Square(200.f);
 			UAnimSequence* Exit = bExitingCrouched ? SlideExitCrouch : (bMovingExit ? SlideExitRun : SlideExitStand);
-			PlaySlide(Exit, ENMSlideAnimation::Exit, 2.f);
+			PlaySlide(Exit, ENMSlideAnimation::Exit, 1.f);
 		}
 	}
 	// IsActive becomes false at the START of blend-out. Keep foot IK disabled

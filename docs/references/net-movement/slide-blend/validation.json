@@ -1,0 +1,123 @@
+{
+  "date": "2026-11-17",
+  "base_head": "159ba213",
+  "changes": "Enter 到 Loop 从源时间 1.05 改为 1.7 秒；动态蒙太奇混入 0.1 改为 0.2 秒；退出恢复 1 倍速。素材、蓝图和 CMC 未修改。",
+  "cause": "过早切换时身体已蹲低，但手脚尚未收稳；0.1 秒的短混合及退出 2 倍速放大摆动。完整权重下运行时姿势匹配单独采样的 FootOut，没有额外第三段动作贡献。",
+  "source_runtime_pose_errors": {
+    "M_Relaxed_Slide_FootOut_Into_Sprint_Lfoot_Manny": {
+      "samples": 94,
+      "max_hand_error_cm": 0.0737
+    },
+    "M_Relaxed_Slide_FootOut_Loop_Manny": {
+      "samples": 53,
+      "max_hand_error_cm": 0.0064
+    },
+    "M_Relaxed_Slide_FootOut_Out_Idle_Stand_Manny": {
+      "samples": 27,
+      "max_hand_error_cm": 0.0041
+    },
+    "M_Relaxed_Slide_FootOut_Out_Moving_Run_Manny": {
+      "samples": 27,
+      "max_hand_error_cm": 0.004
+    }
+  },
+  "raw_preview": "raw-preview.mp4 为 SingleNode 原速素材预览，片段间硬切用于诊断，不作为游戏衔接验收。",
+  "engine": "UE 5.8.4",
+  "build": {
+    "projectfiles": "Succeeded",
+    "editor": "Succeeded",
+    "editor_seconds": 11.0
+  },
+  "automation": "automation.json: 6 passed, 0 failed, 0 warnings; 30/60/120 FPS",
+  "pie": {
+    "map": "/Game/SlayTheSpireDemo/NetMovement/Maps/L_NetMovementLab",
+    "mode": "Standalone rendered floating PIE, D3D SM6",
+    "input": "Enhanced Input 注入，真实按下／松开；未写入权威移动状态",
+    "metrics": {
+      "baseline": {
+        "frames": 642,
+        "median_dt_seconds": 0.01668729819357395,
+        "max_hand_speed_cm_s": {
+          "ENTER": {
+            "hand_l": 1122.138,
+            "hand_r": 989.8
+          },
+          "LOOP": {
+            "hand_l": 315.946,
+            "hand_r": 460.252
+          },
+          "EXIT": {
+            "hand_l": 883.626,
+            "hand_r": 867.723
+          }
+        },
+        "walk_input_to_slot_release_seconds": 0.5504,
+        "slide_distance_cm": 1007.534,
+        "final": {
+          "phase": "<NMSlideAnimation.NONE: 0>",
+          "active": false,
+          "sliding": false,
+          "crouched": false,
+          "speed": 0.0
+        }
+      },
+      "after": {
+        "frames": 642,
+        "median_dt_seconds": 0.016695698723196983,
+        "max_hand_speed_cm_s": {
+          "ENTER": {
+            "hand_l": 949.949,
+            "hand_r": 677.654
+          },
+          "LOOP": {
+            "hand_l": 71.197,
+            "hand_r": 74.984
+          },
+          "EXIT": {
+            "hand_l": 513.639,
+            "hand_r": 445.753
+          }
+        },
+        "walk_input_to_slot_release_seconds": 1.10019,
+        "slide_distance_cm": 1007.338,
+        "final": {
+          "phase": "<NMSlideAnimation.NONE: 0>",
+          "active": false,
+          "sliding": false,
+          "crouched": false,
+          "speed": 0.0
+        }
+      }
+    },
+    "observed": "连续录像与连续帧检查进入收势、接循环、站起及走路起滑后提前松键的退出；切换突变减小，起身后步态恢复。保留素材本身的摆臂和撑地动作。"
+  },
+  "cleanup": {
+    "map": "/Game/SlayTheSpireDemo/NetMovement/Maps/UEDPIE_0_L_NetMovementLab.L_NetMovementLab",
+    "transition_callback_remaining": false,
+    "mapped_slide_keys": [
+      "<Struct 'Key' (0x000002C1A6F0E420) {}>"
+    ],
+    "max_fps": 0.0,
+    "background_throttle": true,
+    "camera_control_rotation": true,
+    "camera_arm": 380.0,
+    "slide_active": false,
+    "crouched": false,
+    "speed": 0.0,
+    "dirty_content": [],
+    "dirty_maps": []
+  },
+  "pie_running_at_end": false,
+  "raw_data": "Saved/NetMovement/SlideBlendDiagnosis/",
+  "scope": "单人滑铲动画；未重跑联网矩阵，既有高延迟连按校正精度缺口保留。",
+  "handoff_hand_gaps_cm": {
+    "1.05": {
+      "hand_l": 21.701,
+      "hand_r": 31.484
+    },
+    "1.7": {
+      "hand_l": 6.181,
+      "hand_r": 7.163
+    }
+  }
+}
