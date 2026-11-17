@@ -28,6 +28,12 @@ public:
 	UPROPERTY(EditDefaultsOnly, Category="Slide") TObjectPtr<UAnimSequence> SlideExitStand;
 	UPROPERTY(EditDefaultsOnly, Category="Slide") TObjectPtr<UAnimSequence> SlideExitRun;
 	UPROPERTY(EditDefaultsOnly, Category="Slide") TObjectPtr<UAnimSequence> SlideExitCrouch;
+	/** Source start time for standing/running exits; crouched exits keep their full lead-in. */
+	UPROPERTY(EditDefaultsOnly, Category="Slide", meta=(ClampMin="0.0", Units="s"))
+	float SlideExitStartTime = .15f;
+	/** Blend from the sliding pose into a standing/running exit. */
+	UPROPERTY(EditDefaultsOnly, Category="Slide", meta=(ClampMin="0.0", Units="s"))
+	float SlideExitBlendInTime = .3f;
 	UPROPERTY(BlueprintReadOnly, Transient, Category="Slide") ENMSlideAnimation SlideAnimation = ENMSlideAnimation::None;
 	UPROPERTY(BlueprintReadOnly, Transient, Category="Slide") bool bSlideAnimationActive = false;
 	UPROPERTY(BlueprintReadOnly, Transient, Category="Slide") bool bUseCrouchPose = false;

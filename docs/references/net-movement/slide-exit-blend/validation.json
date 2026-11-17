@@ -1,0 +1,96 @@
+{
+  "baseline_commit": "8d92e806",
+  "scope": "仅站立／跑步退出的起播位置与混入时长；编辑器资产由用户调整",
+  "build": "规定工程生成与 Development Editor 构建通过",
+  "defaults": {
+    "SlideExitStartTime": 0.15,
+    "SlideExitBlendInTime": 0.3
+  },
+  "automation": {
+    "tests": [
+      {
+        "name": "SlayTheSpireDemo.NetMovement.RepeatedSlidePresentation",
+        "state": "Success",
+        "duration": 9.560148239135742,
+        "errors": [],
+        "warnings": [
+          "LogHttp: HTTP request timed out after 3.00 seconds URL=https://www.google.com/generate_204"
+        ]
+      },
+      {
+        "name": "SlayTheSpireDemo.NetMovement.SavedMoveIntentReplay",
+        "state": "Success",
+        "duration": 0.1857004016637802,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "name": "SlayTheSpireDemo.NetMovement.SlideCollisionAndFalling",
+        "state": "Success",
+        "duration": 0.14271730184555054,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "name": "SlayTheSpireDemo.NetMovement.SlideFromRestAndWalk",
+        "state": "Success",
+        "duration": 1.2670278549194336,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "name": "SlayTheSpireDemo.NetMovement.SlideTransitionPlayback",
+        "state": "Success",
+        "duration": 1.3103595972061157,
+        "errors": [],
+        "warnings": []
+      },
+      {
+        "name": "SlayTheSpireDemo.NetMovement.SprintSlideAndLowCeiling",
+        "state": "Success",
+        "duration": 0.31812021136283875,
+        "errors": [],
+        "warnings": []
+      }
+    ],
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "total": 6,
+    "duration": 12.784073829650879
+  },
+  "standing_exit": {
+    "window_seconds": 0.35,
+    "support_hand_drop_cm_before": 9.4409,
+    "support_hand_drop_cm_after": 0.07779999999999987,
+    "median_frame_seconds_after": 0.016658000648021698,
+    "final_state": {
+      "phase": "<NMSlideAnimation.NONE: 0>",
+      "active": false,
+      "sliding": false,
+      "crouched": false,
+      "speed": 0.0
+    }
+  },
+  "running_exit": {
+    "source_phase": "<NMSlideAnimation.LOOP: 2>",
+    "exit_clip": "M_Relaxed_Slide_FootOut_Out_Moving_Run_Manny",
+    "exit_source_time": 0.15000000596046448,
+    "support_hand_drop_cm": 3.6612,
+    "median_frame_seconds": 0.01668515056371689,
+    "final_state": {
+      "phase": "<NMSlideAnimation.NONE: 0>",
+      "active": false,
+      "sliding": false,
+      "crouched": false,
+      "speed": 0.0
+    }
+  },
+  "visual_evidence": {
+    "standing_and_early_moving_exit": "Saved/NetMovement/SlideExitBlend/after.mp4",
+    "loop_to_running_exit": "Saved/NetMovement/SlideExitBlend/loop-run.mp4",
+    "observation": "已核对连续采样画面中的滑行→起身→移动，最终观感仍待用户反馈"
+  },
+  "excluded_capture": "start025.mp4 同时运行两个编辑器时显存超预算、采样过稀，未作为验证依据",
+  "asset_changes": "未修改或代为提交动画资产与动画蓝图"
+}

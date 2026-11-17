@@ -26,9 +26,19 @@ void UNMAnimInstance::NativeInitializeAnimation()
 
 void UNMAnimInstance::PlaySlide(UAnimSequence* Sequence, ENMSlideAnimation Phase, float Rate, int32 Loops)
 {
-	const bool bEntering = Phase == ENMSlideAnimation::Enter;
-	const float StartTime = bEntering ? SlideEnterStartTime : 0.f;
-	const float BlendInTime = bEntering ? SlideEnterBlendInTime : .2f;
+	float StartTime = 0.f;
+	float BlendInTime = .2f;
+	if (Phase == ENMSlideAnimation::Enter)
+	{
+		StartTime = SlideEnterStartTime;
+		BlendInTime = SlideEnterBlendInTime;
+	}
+	else if (Phase == ENMSlideAnimation::Exit && !bExitingCrouched)
+	{
+		// Skip the initial support-hand lift/replant before the actual rise.
+		StartTime = SlideExitStartTime;
+		BlendInTime = SlideExitBlendInTime;
+	}
 	ActiveSlideMontage = PlaySlotAnimationAsDynamicMontage(
 		Sequence, TEXT("DefaultSlot"), BlendInTime, .15f, Rate, Loops, -1.f, StartTime);
 	SlideAnimation = ActiveSlideMontage ? Phase : ENMSlideAnimation::None;

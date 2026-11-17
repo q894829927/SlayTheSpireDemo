@@ -49,7 +49,13 @@ FootOut 临时重定向副本将 `Blend to Source` 中 `LeftLeg`／`RightLeg` �
 | AS_NMFootOut_ExitRun | Out_Moving_Run | 3.767 秒 | 接回移动 |
 | AS_NMFootOut_ExitCrouch | Out_Idle_Crouch | 7.500 秒 | 低顶内退出 |
 
-按用户要求保留全部动画帧和资产时长。进入、循环及退出均按原速播放；进入段可在 `ABP_Unarmed` 的 Class Defaults → Slide 中配置 `Slide Enter Start Time`（默认源时间 0.9 秒）及 `Slide Enter Blend In Time`（默认 0.3 秒）。这两个参数只影响进入段，运行时通过动态 Montage 播放，不裁剪资产。进入段仍到源时间 1.7 秒、手脚收稳后衔接 Loop，因此默认进入播放约 0.8 秒。站立／跑步退出到源时间 1.1 秒后，用 0.15 秒混回当前移动姿势，避免站起后的静止尾段继续覆盖走路。低顶使用蹲姿退出，空间恢复后可中断对应动作。使用现有 `DefaultSlot`，循环／退出混入保持 0.20 秒；进入段在开始俯身或完成混入前松键直接混回普通移动，离地时中断滑铲。动画衔接不驱动物理模式，CMC 与 SavedMove 保持独立。
+按用户要求保留全部动画帧和资产时长。进入、循环及退出均按原速播放；进入段可在 `ABP_Unarmed` 的 Class Defaults → Slide 中配置 `Slide Enter Start Time`（默认源时间 0.9 秒）及 `Slide Enter Blend In Time`（默认 0.3 秒）。这两个参数只影响进入段，运行时通过动态 Montage 播放，不裁剪资产。进入段仍到源时间 1.7 秒、手脚收稳后衔接 Loop，因此默认进入播放约 0.8 秒。站立／跑步退出使用 `Slide Exit Start Time`（默认 0.15 秒）和 `Slide Exit Blend In Time`（默认 0.3 秒），减少开头撑地手抬起又落回的准备动作；到源时间 1.1 秒后，用 0.15 秒混回当前移动姿势，避免站起后的静止尾段继续覆盖走路。低顶使用蹲姿退出，空间恢复后可中断对应动作。使用现有 `DefaultSlot`，循环／蹲姿退出仍从第 0 秒开始、混入 0.20 秒；进入段在开始俯身或完成混入前松键直接混回普通移动，离地时中断滑铲。动画衔接不驱动物理模式，CMC 与 SavedMove 保持独立。
+
+### 滑行接起身的衔接
+
+用户确认不流畅发生于“刚松开 Ctrl、开始起身”。基线 `8d92e806` 的实际 PIE 中，站立退出开始后撑地手从约 4.7 cm 抬到约 16 cm，又在约 0.2 秒时回落到约 7 cm，随后才继续起身；同阶段 Root 高度稳定，未发现胶囊恢复造成的根位置跳变。原退出素材包含这次抬手／重新撑地的准备动作。代码将站立／跑步退出的起播位置和混入时长独立开放给编辑器调整，默认 0.15／0.3 秒；低顶蹲姿退出、已有进入参数和起身后的交接点保持原设置。
+
+规定工程生成与 Development Editor 构建通过，移动 Automation **6／6 通过、0 错误**，有 1 条无关的外部联网探测超时警告。`SlideTransitionPlayback` 在 30／60／120 FPS 下检查退出起播位置、混入时长及站立起身初段的撑地手回落。实际单人 PIE 中，站立退出前 0.35 秒的撑地手最大回落由 **9.44 cm 降至 0.08 cm**；另覆盖完整 Loop 接跑步退出，最终恢复正常移动并清除滑铲状态。已观察连续采样画面，录像、逐帧数据位于 `Saved/NetMovement/SlideExitBlend/`；[验证记录](references/net-movement/slide-exit-blend/validation.json)保留明细。测试输入、镜头、帧率和后台节流已恢复，PIE 停止。动画资产与 AnimBP 未修改；编辑器调节及最终观感仍待用户反馈。
 
 ### 进入起播位置与混入参数
 

@@ -182,6 +182,8 @@ bool FNMSlideTransitionPlayback::RunTest(const FString& Parameters)
 			auto* Anim = CastChecked<UNMAnimInstance>(Mesh->GetAnimInstance());
 			Anim->SlideEnterStartTime = StartTime;
 			Anim->SlideEnterBlendInTime = StartTime > 0.f ? .3f : .2f;
+			Anim->SlideExitStartTime = StartTime > 0.f ? .15f : 0.f;
+			Anim->SlideExitBlendInTime = StartTime > 0.f ? .3f : .2f;
 			Lab.Movement->SetSlideIntent(true);
 			FVector PreviousHand = Mesh->GetSocketLocation(TEXT("hand_r")) - Mesh->GetSocketLocation(TEXT("root"));
 			float MaxHandSpeed = 0.f;
@@ -217,8 +219,33 @@ bool FNMSlideTransitionPlayback::RunTest(const FString& Parameters)
 			TestTrue(TEXT("进入循环时身体仍保持低位"),
 				(Mesh->GetSocketLocation(TEXT("pelvis")) - Mesh->GetSocketLocation(TEXT("root"))).Z < 30.f);
 			Lab.Movement->SetSlideIntent(false);
-			Lab.Advance(.3f, FPS);
+			bool bSawExit = false;
+			float SupportHandPeak = (Mesh->GetSocketLocation(TEXT("hand_r")) - Mesh->GetSocketLocation(TEXT("root"))).Z;
+			float SupportHandDrop = 0.f;
+			for (int32 Frame = 0; Frame < FMath::RoundToInt(.45f * FPS); ++Frame)
+			{
+				Lab.Advance(1.f / FPS, FPS);
+				if (Anim->SlideAnimation != ENMSlideAnimation::Exit) { continue; }
+				const UAnimMontage* Exit = Anim->GetCurrentActiveMontage();
+				if (!bSawExit)
+				{
+					bSawExit = true;
+					if (TestNotNull(TEXT("松键后创建起身蒙太奇"), Exit))
+					{
+						TestTrue(TEXT("起身段从配置的源时间起播"),
+							FMath::IsNearlyEqual(Anim->Montage_GetPosition(Exit), Anim->SlideExitStartTime, 2.f / FPS));
+						TestEqual(TEXT("起身蒙太奇使用独立混入时长"), Exit->BlendIn.GetBlendTime(), Anim->SlideExitBlendInTime);
+					}
+				}
+				const float Height = (Mesh->GetSocketLocation(TEXT("hand_r")) - Mesh->GetSocketLocation(TEXT("root"))).Z;
+				SupportHandPeak = FMath::Max(SupportHandPeak, Height);
+				SupportHandDrop = FMath::Max(SupportHandDrop, SupportHandPeak - Height);
+			}
 			TestTrue(TEXT("松开后先播放起身过程"), Anim->SlideAnimation == ENMSlideAnimation::Exit);
+			if (StartTime > 0.f)
+			{
+				TestTrue(TEXT("开始起身时撑地手不先抬起再大幅落回"), SupportHandDrop < 3.f);
+			}
 			Lab.Advance(1.1f, FPS, FVector::ForwardVector);
 			TestTrue(TEXT("起身期间重新移动会实际前进"), Lab.Movement->Velocity.Size2D() > 200.f);
 			TestFalse(TEXT("起身完成后释放 Slot，走路不再被站立尾段覆盖"), Anim->bSlideAnimationActive);
