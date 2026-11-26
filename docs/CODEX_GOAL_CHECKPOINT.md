@@ -1,6 +1,6 @@
-# Checkpoint — FootOut 生产姿势匹配已验证，待用户评价衔接
+# Checkpoint — FootOut 脚位覆盖已定位，待用户修正 Control Rig 接线
 
-日期：2026-11-26。本次验证开始时 HEAD：`de661e3ca85e985035b4a9c26c0bb86694f0cd6c`；代码交付提交为 `8bd7a5fa`，骨骼混合配置提交为 `de661e3c`。本文件随本次验证记录提交，可用 `git log -1 --format=%H -- docs/NetMovementSlidePoseMatch.md` 定位。
+日期：2026-11-26。本次问题诊断开始时 HEAD：`df11da9f`；代码交付提交为 `8bd7a5fa`，骨骼混合配置提交为 `de661e3c`。本文件随本次诊断记录提交，可用 `git log -1 --format=%H -- docs/NetMovementSlidePoseMatch.md` 定位。
 
 ## 授权与范围
 
@@ -19,11 +19,13 @@
 - 四组连续录像和逐帧数据已保存并抽查。低顶相机碰撞使全身画面不完整，低顶视觉质量未签收；最终起身观感由用户确认。
 - 已停止本次 PIE、输入回调、mailbox 和 Slate 观察器；相机／帧率／后台节流已恢复，dirty 内容及地图为空。只使用当前用户编辑器，没有启动或关闭其他编辑器。
 - 接入和验收依据：[NetMovementSlidePoseMatch.md](NetMovementSlidePoseMatch.md)、[validation.json](references/net-movement/slide-exit-pose-match/validation.json)。本次原始证据位于 `Saved/NetMovement/SourceExitStudy/Production20261126/`。
+- 用户报告两种退出末尾双脚从并排复位为前后站姿。已定位正式 Control Rig 的 Alpha 固定为 1，`NOT Slide Animation Active` 只关闭了 `ShouldDoIKTrace`；FootOut 的 IK 辅助骨骼未跟随实际脚骨骼，运行时脚位被求解器覆盖。
+- 只读比较动画原始脚位、原 PIE 和临时绕过 Control Rig 的两组真实 PIE；绕过后恢复素材脚位。连续录像及采样在 `Saved/NetMovement/SourceExitStudy/Handoff20261126/`。临时 CVar 已恢复为 0，PIE／输入／mailbox／观察器已停止，dirty 资产为空。正式动画图和 C++ 均未改动，最终修复尚待接线。
 
 ## 下一步
 
-1. 用户在当前配置体验站立、移动两种退出，反馈松开 Ctrl 时是否仍有手脚突跳、额外摆臂或起身后行走停住；具体步骤见接入文档。
-2. 只有发现明确问题时才修改对应起播／混合或播放逻辑。已通过的配置及运行检查复用，不重跑无关卡牌、平台或网络矩阵。
+1. 用户将 `CR_Mannequin_FootIK` 的 Alpha Input Type 改为 Bool，`NOT Slide Animation Active` 接到 bEnabled；节点的 Blend In／Out 各 0.1 秒。保留原 ShouldDoIKTrace 接线，Compile、Save。详细原因和操作见接入文档。
+2. Agent 读回正式接线并验证站立／移动退出，收取用户对末尾衔接的反馈。暂不修改 1.1 秒交接点或 0.15 秒混出；本轮先解决已证实的脚位覆盖。其余有效检查复用。
 3. 如需继续工具检查，重新核实当前编辑器与 8000 MCP 连接；本次 Python mailbox 已停止。
 
 ## 工作区保护

@@ -108,7 +108,8 @@
     "image": "Saved/NetMovement/SourceExitStudy/map-smoke-frames.png"
   },
   "pending": [
-    "USER ACTION REQUIRED：用户在当前配置评价站立、移动退出的起身衔接；具体操作和通过条件见 NetMovementSlidePoseMatch.md",
+    "USER ACTION REQUIRED：用户按分工完成 Control Rig 启用条件接线、编译保存；具体操作见 NetMovementSlidePoseMatch.md",
+    "正式接线完成后由 agent 验证两种退出，再由用户评价起身末尾衔接",
     "低顶录像受相机碰撞影响，全身视觉质量尚未签收"
   ],
   "network_matrix": "本批未重跑；旧高延迟连按校正精度问题仍待处理",
@@ -186,5 +187,32 @@
       "unobserve": true
     },
     "artifacts_directory": "Saved/NetMovement/SourceExitStudy/Production20261126"
+  },
+  "foot_ik_investigation": {
+    "date": "2026-11-26",
+    "baseline": "df11da9f",
+    "user_report": "站立、移动退出末尾均出现双脚从并排突然复位为前后站姿",
+    "finding": "Control Rig Alpha 固定为 1；NOT Slide Animation Active 只参与 ShouldDoIKTrace。FootOut 的脚部 IK 辅助骨骼保留参考位置，脚骨骼被仍启用的求解器覆盖。",
+    "experiment": "实际地图单人 PIE，两种退出；临时使用 ControlRig.DisableExecutionInAnimNode=1，未修改或保存生产资产",
+    "result": "绕过 Control Rig 后恢复动画原始脚位；不能据此签收尚未修改的正式动画图或最终流畅度",
+    "run_exit_source_1_1s_left_foot_forward_cm": {
+      "raw_clip": -79.66,
+      "original_pie": -0.98,
+      "rig_bypassed_pie": -79.26
+    },
+    "cleanup": {
+      "control_rig_disable_execution": 0,
+      "input_callback_removed": true,
+      "fps": 0.0,
+      "background_throttle": true,
+      "dirty_content": [],
+      "dirty_maps": [],
+      "mailbox_stopped": true,
+      "pie_running": false,
+      "unobserve": true
+    },
+    "artifacts_directory": "Saved/NetMovement/SourceExitStudy/Handoff20261126",
+    "next_edit": "用户将 Control Rig Alpha Input Type 设为 Bool，NOT Slide Animation Active 接 bEnabled，节点 Blend In/Out 各 0.1 秒；保留 ShouldDoIKTrace，编译保存后由 agent 验证",
+    "production_fix_applied": false
   }
 }

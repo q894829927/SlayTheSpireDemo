@@ -57,10 +57,23 @@
 
 本次无需重编 C++ 或重跑未受影响的 Automation。原始证据位于 `Saved/NetMovement/SourceExitStudy/Production20261126/`；[验证记录](references/net-movement/slide-exit-pose-match/validation.json) 中的 `production_pie` 为本次结果，旧 `pie` 保留历史配置。测试结束后 PIE、输入回调、Python mailbox 和 Slate 观察器均已停止，临时相机／帧率／后台节流已恢复，未保存资产为空。
 
-USER ACTION REQUIRED — 主观衔接评价
+## 起身末尾双脚复位问题
 
-- 未完成原因：生产资产接入和四种退出的运行结果已通过原生 UE MCP、逐帧采样及录像抽查验证；最终起身流畅度仍需用户体验确认。
-- 验证版本：`de661e3c` 加用户已保存的 ABP／FootOut_Learning 工作区资产；地图 `/Game/SlayTheSpireDemo/NetMovement/Maps/L_NetMovementLab`，单人 PIE，当前参数保持不变。
+2026-11-26，用户反馈站立、移动两种退出末尾均出现双脚从并排突然恢复前后站姿。检查正式 AnimGraph 发现：`NOT bSlideAnimationActive` 仅参与 `ShouldDoIKTrace`，Control Rig 的 Alpha 仍固定为 1。关闭地面检测没有关闭腿部求解；导出的 FootOut 动画里 `foot_l/r` 正常运动，但 `ik_foot_l/r` 保留参考位置，求解器因此把脚拉回固定位置。
+
+原始 PIE 在退出源时间约 1.1 秒时，双脚前后坐标都约为 -1 cm；同一跑动退出动画原始左脚此时在 -79.66 cm。通过原生 MCP 重新运行两种退出，仅临时设置 `ControlRig.DisableExecutionInAnimNode=1`，运行时左脚恢复到约 -79.26 cm，站立退出也恢复素材脚位。已记录逐帧数据、连续录像并检查采样帧，证据位于 `Saved/NetMovement/SourceExitStudy/Handoff20261126/`。该实验确认了 Control Rig 对动画脚位的覆盖；正式资产尚未修改，不能将实验结果当作最终接线修复完成。
+
+代码中的源时间 1.1 秒／0.15 秒混出暂时保留，先修复实际覆盖脚位的节点。按用户分工，下一步由用户调整 `ABP_Unarmed` 顶层 AnimGraph：
+
+1. 选择 `DefaultSlot` 后、`Pose History` 前的 `CR_Mannequin_FootIK` Control Rig 节点，在 Details 将 **Alpha Input Type** 改为 **Bool**。
+2. 将现有 `Slide Animation Active → NOT` 的输出接到该节点的 **bEnabled**。保留原有 `Should Do IK Trace` 连线。这样滑铲及其混出期间关闭整个节点，而不仅关闭地面检测。
+3. 将该节点 **Blend Settings** 下 **Blend In Time／Blend Out Time** 都设为 **0.1 秒**，曲线使用 Linear，让脚部修正平滑关闭和恢复。这是 Control Rig 权重混合，不是 Class Defaults 中的退出动画混合时间。
+4. Compile、Save；由 agent 读回并验证正式配置下的退出过程。该步骤不需要改 C++ 或重新导出动画。
+
+USER ACTION REQUIRED — 编辑器接线与主观衔接评价
+
+- 未完成原因：已通过原生 UE MCP、原始骨骼采样及临时绕过 Control Rig 的真实 PIE 确认覆盖脚位问题。遵照用户“编辑器由我修改”的分工，正式接线由用户完成；完成后 agent 再验证，最终观感由用户评价。
+- 验证版本：诊断基线 `df11da9f` 加用户已保存的 ABP／FootOut_Learning 工作区资产；地图 `/Game/SlayTheSpireDemo/NetMovement/Maps/L_NetMovementLab`，单人 PIE。先完成上面的四项编辑器操作，其他参数保持不变。
 - 步骤 1：按住 Ctrl 约 1.4 秒后松开，不按方向键；预期从滑行连贯起身。
 - 步骤 2：按住 W，再按住 Ctrl 约 1.4 秒，松开 Ctrl，继续按 W；预期从滑行起身接回跑步，位移持续。
 - 步骤 3：停止 PIE。通过条件为两种退出均无突兀的手脚跳动、额外摆臂和起身后停住行走动画；回复哪一步仍不流畅，必要时提供覆盖松键前后的短录像。
