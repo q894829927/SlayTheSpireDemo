@@ -108,8 +108,83 @@
     "image": "Saved/NetMovement/SourceExitStudy/map-smoke-frames.png"
   },
   "pending": [
-    "用户按接入文档配置 Pose History、Manny 数据库与 Blend Profile",
-    "配置后由 agent 通过 MCP 验证实际姿势匹配 PIE，再由用户评价起身观感"
+    "USER ACTION REQUIRED：用户在当前配置评价站立、移动退出的起身衔接；具体操作和通过条件见 NetMovementSlidePoseMatch.md",
+    "低顶录像受相机碰撞影响，全身视觉质量尚未签收"
   ],
-  "network_matrix": "本批未重跑；旧高延迟连按校正精度问题仍待处理"
+  "network_matrix": "本批未重跑；旧高延迟连按校正精度问题仍待处理",
+  "production_pie": {
+    "date": "2026-11-26",
+    "baseline": "de661e3ca85e985035b4a9c26c0bb86694f0cd6c",
+    "asset_version": "用户已保存、未提交的正式 ABP_Unarmed 和 FootOut_Learning 工作区资产；本次只读检查，未修改或保存",
+    "map": "/Game/SlayTheSpireDemo/NetMovement/Maps/L_NetMovementLab",
+    "mode": "单人浮动 PIE，Enhanced Input 注入，原生 UE MCP 控制",
+    "configuration": "正式 ABP、最终输出前 Pose History、Manny Schema、三个数据库的动画与候选区间、混合配置均已读回核对",
+    "cases": [
+      {
+        "name": "原地起滑后松开",
+        "frames": 294,
+        "median_frame_interval_seconds": 0.016659250482916832,
+        "first_observed_exit_source_seconds": [
+          0.2666666805744171
+        ],
+        "blend_seconds": 0.5,
+        "checks_passed": true,
+        "artifact_prefix": "stand"
+      },
+      {
+        "name": "移动起滑后松开",
+        "frames": 270,
+        "median_frame_interval_seconds": 0.016766050830483437,
+        "first_observed_exit_source_seconds": [
+          0.20000000298023224
+        ],
+        "blend_seconds": 0.20000000298023224,
+        "checks_passed": true,
+        "artifact_prefix": "run"
+      },
+      {
+        "name": "退出中重按 Ctrl",
+        "frames": 300,
+        "median_frame_interval_seconds": 0.016675051301717758,
+        "first_observed_exit_source_seconds": [
+          0.20000000298023224,
+          0.20000000298023224
+        ],
+        "blend_seconds": 0.20000000298023224,
+        "checks_passed": true,
+        "artifact_prefix": "repress"
+      },
+      {
+        "name": "低顶退出",
+        "frames": 399,
+        "median_frame_interval_seconds": 0.01670530065894127,
+        "first_observed_exit_source_seconds": [
+          0.06666667014360428
+        ],
+        "blend_seconds": 0.5,
+        "checks_passed": true,
+        "artifact_prefix": "crouch"
+      }
+    ],
+    "blend_curve": "QuadraticInOut",
+    "blend_profile": "/Game/SlayTheSpireDemo/NetMovement/Characters/Manny/Meshes/SK_Mannequin.SK_Mannequin:FastFeet_FastRoot",
+    "stand_slide_displacement_cm": 816.3,
+    "run_slide_displacement_cm": 816.33,
+    "repress_behavior": "退出→循环→退出；未重新播放进入段",
+    "low_ceiling_head_max_z_cm": 108.77401805183746,
+    "final_state": "四组均恢复行走；结束时滑铲／蹲姿／动画状态清除、速度为零；全程未使用 Root Motion",
+    "pose_match_failure_warnings": 0,
+    "visual_evidence": "四组连续录像已录制、退出采样帧已抽查；低顶相机碰撞导致全身画面不完整；主观衔接评价待用户确认",
+    "cleanup": {
+      "input_callback_removed": true,
+      "fps": 0.0,
+      "background_throttle": true,
+      "dirty_content": [],
+      "dirty_maps": [],
+      "mailbox_stopped": true,
+      "pie_running": false,
+      "unobserve": true
+    },
+    "artifacts_directory": "Saved/NetMovement/SourceExitStudy/Production20261126"
+  }
 }

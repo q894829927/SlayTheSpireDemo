@@ -42,12 +42,25 @@
 
 [验证记录](references/net-movement/slide-exit-pose-match/validation.json)保留实际范围；原始构建／测试／逐帧／录像位于 `Saved/NetMovement/SourceExitStudy/`。PIE 已停止，输入回调已注销，镜头／帧率／后台节流恢复，未保存资产为空。编辑器留在 `ABP_Unarmed`，接下来由用户配置 Pose History。
 
-资产配置完成后，由 agent 优先通过原生 UE MCP 在 `L_NetMovementLab` 验证：原地滑行后松开、移动滑行后松开、退出中重按 Ctrl、低顶退出；记录所选源时间、混合参数、实际位移、连续画面和最终恢复行走。只有配置完成后的实际 PIE 才能证明生产资产已接入。
+2026-11-26，基线 `de661e3c` 加用户已保存、尚未提交的 ABP／FootOut_Learning 资产，在当前编辑器中只读核对了实际配置：Pose History 位于最终输出前，Tag 和四个采样骨骼正确；Schema 使用 Demo Manny 骨骼；三个数据库各包含对应退出动画，起播候选区间与上述步骤一致；正式 ABP 已绑定三个数据库和混合配置。本次没有修改或保存生产资产。
 
-USER ACTION REQUIRED — 配置资产后的主观衔接评价（待 agent 完成 PIE 后执行）
+通过原生 UE MCP 在实际 `L_NetMovementLab` 执行单人浮动 PIE，Enhanced Input 驱动以下四种情况并录制连续画面：
 
-- 未完成原因：按用户分工，动画图／数据库／骨骼配置由用户操作；目前只准备 C++ 接口与临时资产回归。原生 MCP 和临时 Automation 不代表用户资产已经配置，也不能代替用户对流畅度的评价。
-- 验证版本：本批提交及用户完成的上述资产配置；地图 `/Game/SlayTheSpireDemo/NetMovement/Maps/L_NetMovementLab`，单人 PIE。
+| 情况 | 首次观察到的退出源时间 | 混入时间 | 结果 |
+| --- | --- | --- | --- |
+| 原地起滑后松开 | 0.267 秒 | 0.5 秒 | 进入、循环、退出后清除动画状态，可重新行走 |
+| 移动起滑后松开 | 0.200 秒 | 0.2 秒 | 起身后继续行走 |
+| 退出中重按 Ctrl | 两次退出均为 0.200 秒 | 0.2 秒 | 从退出接回循环，没有重播进入段，最终恢复行走 |
+| 低顶退出 | 0.067 秒 | 0.5 秒 | 顶下保持蹲姿，离开后恢复站立行走 |
+
+四组实际 Montage 均使用 `QuadraticInOut` 和 Demo 骨骼的 `FastFeet_FastRoot`；未出现姿势匹配失败／缺少历史节点的日志。原地与移动两组滑行位移约 816 cm，Root Motion 均未开启，最终滑铲、蹲姿和动画状态清除。逐帧采样与退出画面抽查已完成；低顶录像受相机碰撞影响，四肢全貌不可持续观察，不能据此签收低顶视觉质量。低顶期间头部采样点最高 Z 为 108.77 cm，低于顶棚下沿 120 cm。
+
+本次无需重编 C++ 或重跑未受影响的 Automation。原始证据位于 `Saved/NetMovement/SourceExitStudy/Production20261126/`；[验证记录](references/net-movement/slide-exit-pose-match/validation.json) 中的 `production_pie` 为本次结果，旧 `pie` 保留历史配置。测试结束后 PIE、输入回调、Python mailbox 和 Slate 观察器均已停止，临时相机／帧率／后台节流已恢复，未保存资产为空。
+
+USER ACTION REQUIRED — 主观衔接评价
+
+- 未完成原因：生产资产接入和四种退出的运行结果已通过原生 UE MCP、逐帧采样及录像抽查验证；最终起身流畅度仍需用户体验确认。
+- 验证版本：`de661e3c` 加用户已保存的 ABP／FootOut_Learning 工作区资产；地图 `/Game/SlayTheSpireDemo/NetMovement/Maps/L_NetMovementLab`，单人 PIE，当前参数保持不变。
 - 步骤 1：按住 Ctrl 约 1.4 秒后松开，不按方向键；预期从滑行连贯起身。
 - 步骤 2：按住 W，再按住 Ctrl 约 1.4 秒，松开 Ctrl，继续按 W；预期从滑行起身接回跑步，位移持续。
 - 步骤 3：停止 PIE。通过条件为两种退出均无突兀的手脚跳动、额外摆臂和起身后停住行走动画；回复哪一步仍不流畅，必要时提供覆盖松键前后的短录像。
