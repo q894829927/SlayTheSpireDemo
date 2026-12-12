@@ -1,0 +1,945 @@
+{
+  "stage": "M1 revision 2 visual correction",
+  "revision": 2,
+  "prefix": "CatB2_",
+  "scene": "CatB_M1_Blockout_v2",
+  "blend": "Content\\SlayTheSpireDemo\\Metroidvania\\Characters\\CatB\\Source\\CatB_M1_Blockout_v2.blend",
+  "blender": "5.2.3 LTS",
+  "engine": "BLENDER_EEVEE",
+  "original_file_path": "",
+  "original_scenes_preserved": [
+    "CatB_M1_Blockout",
+    "Scene"
+  ],
+  "original_objects_preserved": true,
+  "only_project_scene_written": true,
+  "object_count": 129,
+  "mesh_count": 99,
+  "collections": [
+    "CatB2_01_Base_Body",
+    "CatB2_02_Common_Pants_Boots_Gloves",
+    "CatB2_03_Top_01_Jacket",
+    "CatB2_04_Top_02_Vest",
+    "CatB2_05_ShoulderArmor_R_Detachable",
+    "CatB2_06_Sword_01"
+  ],
+  "tail_centerline_length_m": 0.700000058748247,
+  "sword_centerline_length_m": 0.85,
+  "head_source_z_m": [
+    1.37,
+    1.61
+  ],
+  "ear_tip_source_z_m": 1.74,
+  "waist_center_z_m": 0.9,
+  "rig_created": false,
+  "animations_created": false,
+  "ue_imported": false,
+  "default_top": 1,
+  "default_shoulder_enabled": true,
+  "scene_inventory": [
+    {
+      "name": "CatB2_Root",
+      "type": "EMPTY",
+      "collection": [
+        "CatB2_CatB_M1_Model"
+      ]
+    },
+    {
+      "name": "CatB2_Body_Torso",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Body_Arm_R",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Body_Leg_R",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Body_Foot_R",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Body_Palm_R",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Body_Finger_R0",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Body_Finger_R1",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Body_Finger_R2",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Body_Finger_R3",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Body_Thumb_R",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Body_Arm_L",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Body_Leg_L",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Body_Foot_L",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Body_Palm_L",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Body_Finger_L0",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Body_Finger_L1",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Body_Finger_L2",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Body_Finger_L3",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Body_Thumb_L",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Body_Tail",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Head",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Ear_R",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Eye_Rim_R",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Eye_White_R",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Eye_Iris_R",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Eye_Pupil_R",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Eye_Glint_R",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Upper_Eyelid_R",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Eye_Outer_Wing_R",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Cheek_Stripe_R0",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Cheek_Stripe_R1",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Forehead_Mark_R",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Cheek_Upper_R",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Cheek_Lower_R",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Forelock_Side_R",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Forelock_Outer_R",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Ear_L",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Eye_Rim_L",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Eye_White_L",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Eye_Iris_L",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Eye_Pupil_L",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Eye_Glint_L",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Upper_Eyelid_L",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Eye_Outer_Wing_L",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Cheek_Stripe_L0",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Cheek_Stripe_L1",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Forehead_Mark_L",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Cheek_Upper_L",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Cheek_Lower_L",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Forelock_Side_L",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Forelock_Outer_L",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Forelock_Centre",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Nose",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Philtrum",
+      "type": "CURVE",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Mouth_R",
+      "type": "CURVE",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Mouth_L",
+      "type": "CURVE",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Forelock_Crown",
+      "type": "MESH",
+      "collection": [
+        "CatB2_01_Base_Body"
+      ]
+    },
+    {
+      "name": "CatB2_Pants_Common",
+      "type": "MESH",
+      "collection": [
+        "CatB2_02_Common_Pants_Boots_Gloves"
+      ]
+    },
+    {
+      "name": "CatB2_Boot_Shaft_R",
+      "type": "MESH",
+      "collection": [
+        "CatB2_02_Common_Pants_Boots_Gloves"
+      ]
+    },
+    {
+      "name": "CatB2_Boot_Cuff_R",
+      "type": "MESH",
+      "collection": [
+        "CatB2_02_Common_Pants_Boots_Gloves"
+      ]
+    },
+    {
+      "name": "CatB2_Boot_Toe_R",
+      "type": "MESH",
+      "collection": [
+        "CatB2_02_Common_Pants_Boots_Gloves"
+      ]
+    },
+    {
+      "name": "CatB2_Boot_Sole_R",
+      "type": "MESH",
+      "collection": [
+        "CatB2_02_Common_Pants_Boots_Gloves"
+      ]
+    },
+    {
+      "name": "CatB2_Boot_Buckle_R",
+      "type": "MESH",
+      "collection": [
+        "CatB2_02_Common_Pants_Boots_Gloves"
+      ]
+    },
+    {
+      "name": "CatB2_Glove_Wrist_R",
+      "type": "MESH",
+      "collection": [
+        "CatB2_02_Common_Pants_Boots_Gloves"
+      ]
+    },
+    {
+      "name": "CatB2_Glove_Palm_R",
+      "type": "MESH",
+      "collection": [
+        "CatB2_02_Common_Pants_Boots_Gloves"
+      ]
+    },
+    {
+      "name": "CatB2_Boot_Shaft_L",
+      "type": "MESH",
+      "collection": [
+        "CatB2_02_Common_Pants_Boots_Gloves"
+      ]
+    },
+    {
+      "name": "CatB2_Boot_Cuff_L",
+      "type": "MESH",
+      "collection": [
+        "CatB2_02_Common_Pants_Boots_Gloves"
+      ]
+    },
+    {
+      "name": "CatB2_Boot_Toe_L",
+      "type": "MESH",
+      "collection": [
+        "CatB2_02_Common_Pants_Boots_Gloves"
+      ]
+    },
+    {
+      "name": "CatB2_Boot_Sole_L",
+      "type": "MESH",
+      "collection": [
+        "CatB2_02_Common_Pants_Boots_Gloves"
+      ]
+    },
+    {
+      "name": "CatB2_Boot_Buckle_L",
+      "type": "MESH",
+      "collection": [
+        "CatB2_02_Common_Pants_Boots_Gloves"
+      ]
+    },
+    {
+      "name": "CatB2_Glove_Wrist_L",
+      "type": "MESH",
+      "collection": [
+        "CatB2_02_Common_Pants_Boots_Gloves"
+      ]
+    },
+    {
+      "name": "CatB2_Glove_Palm_L",
+      "type": "MESH",
+      "collection": [
+        "CatB2_02_Common_Pants_Boots_Gloves"
+      ]
+    },
+    {
+      "name": "CatB2_Waist_Belt",
+      "type": "MESH",
+      "collection": [
+        "CatB2_02_Common_Pants_Boots_Gloves"
+      ]
+    },
+    {
+      "name": "CatB2_Belt_Buckle",
+      "type": "MESH",
+      "collection": [
+        "CatB2_02_Common_Pants_Boots_Gloves"
+      ]
+    },
+    {
+      "name": "CatB2_Belt_Pouch",
+      "type": "MESH",
+      "collection": [
+        "CatB2_02_Common_Pants_Boots_Gloves"
+      ]
+    },
+    {
+      "name": "CatB2_Chest_Strapping",
+      "type": "MESH",
+      "collection": [
+        "CatB2_02_Common_Pants_Boots_Gloves"
+      ]
+    },
+    {
+      "name": "CatB2_Strap_Edge_-1",
+      "type": "CURVE",
+      "collection": [
+        "CatB2_02_Common_Pants_Boots_Gloves"
+      ]
+    },
+    {
+      "name": "CatB2_Strap_Edge_1",
+      "type": "CURVE",
+      "collection": [
+        "CatB2_02_Common_Pants_Boots_Gloves"
+      ]
+    },
+    {
+      "name": "CatB2_Chest_Buckle",
+      "type": "MESH",
+      "collection": [
+        "CatB2_02_Common_Pants_Boots_Gloves"
+      ]
+    },
+    {
+      "name": "CatB2_Scarf_Neck",
+      "type": "MESH",
+      "collection": [
+        "CatB2_02_Common_Pants_Boots_Gloves"
+      ]
+    },
+    {
+      "name": "CatB2_Scarf_FrontFold",
+      "type": "MESH",
+      "collection": [
+        "CatB2_02_Common_Pants_Boots_Gloves"
+      ]
+    },
+    {
+      "name": "CatB2_Scarf_DrapeFold",
+      "type": "CURVE",
+      "collection": [
+        "CatB2_02_Common_Pants_Boots_Gloves"
+      ]
+    },
+    {
+      "name": "CatB2_Scarf_Tail_-1",
+      "type": "MESH",
+      "collection": [
+        "CatB2_02_Common_Pants_Boots_Gloves"
+      ]
+    },
+    {
+      "name": "CatB2_Scarf_Tail_1",
+      "type": "MESH",
+      "collection": [
+        "CatB2_02_Common_Pants_Boots_Gloves"
+      ]
+    },
+    {
+      "name": "CatB2_Top01_Shirt",
+      "type": "MESH",
+      "collection": [
+        "CatB2_03_Top_01_Jacket"
+      ]
+    },
+    {
+      "name": "CatB2_Top01_Outer",
+      "type": "MESH",
+      "collection": [
+        "CatB2_03_Top_01_Jacket"
+      ]
+    },
+    {
+      "name": "CatB2_Top01_RolledCuff_R",
+      "type": "MESH",
+      "collection": [
+        "CatB2_03_Top_01_Jacket"
+      ]
+    },
+    {
+      "name": "CatB2_Top01_FrontEdge_R",
+      "type": "CURVE",
+      "collection": [
+        "CatB2_03_Top_01_Jacket"
+      ]
+    },
+    {
+      "name": "CatB2_Top01_RolledCuff_L",
+      "type": "MESH",
+      "collection": [
+        "CatB2_03_Top_01_Jacket"
+      ]
+    },
+    {
+      "name": "CatB2_Top01_FrontEdge_L",
+      "type": "CURVE",
+      "collection": [
+        "CatB2_03_Top_01_Jacket"
+      ]
+    },
+    {
+      "name": "CatB2_Top01_Collar_R",
+      "type": "MESH",
+      "collection": [
+        "CatB2_03_Top_01_Jacket"
+      ]
+    },
+    {
+      "name": "CatB2_Top01_CollarEdge_R",
+      "type": "CURVE",
+      "collection": [
+        "CatB2_03_Top_01_Jacket"
+      ]
+    },
+    {
+      "name": "CatB2_Top01_Collar_L",
+      "type": "MESH",
+      "collection": [
+        "CatB2_03_Top_01_Jacket"
+      ]
+    },
+    {
+      "name": "CatB2_Top01_CollarEdge_L",
+      "type": "CURVE",
+      "collection": [
+        "CatB2_03_Top_01_Jacket"
+      ]
+    },
+    {
+      "name": "CatB2_Top01_HemEdge",
+      "type": "CURVE",
+      "collection": [
+        "CatB2_03_Top_01_Jacket"
+      ]
+    },
+    {
+      "name": "CatB2_Top02_Shirt",
+      "type": "MESH",
+      "collection": [
+        "CatB2_04_Top_02_Vest"
+      ]
+    },
+    {
+      "name": "CatB2_Top02_Outer",
+      "type": "MESH",
+      "collection": [
+        "CatB2_04_Top_02_Vest"
+      ]
+    },
+    {
+      "name": "CatB2_Top02_RolledCuff_R",
+      "type": "MESH",
+      "collection": [
+        "CatB2_04_Top_02_Vest"
+      ]
+    },
+    {
+      "name": "CatB2_Top02_FrontEdge_R",
+      "type": "CURVE",
+      "collection": [
+        "CatB2_04_Top_02_Vest"
+      ]
+    },
+    {
+      "name": "CatB2_Top02_RolledCuff_L",
+      "type": "MESH",
+      "collection": [
+        "CatB2_04_Top_02_Vest"
+      ]
+    },
+    {
+      "name": "CatB2_Top02_FrontEdge_L",
+      "type": "CURVE",
+      "collection": [
+        "CatB2_04_Top_02_Vest"
+      ]
+    },
+    {
+      "name": "CatB2_Top02_Fastener_1.04",
+      "type": "MESH",
+      "collection": [
+        "CatB2_04_Top_02_Vest"
+      ]
+    },
+    {
+      "name": "CatB2_Top02_Fastener_1.11",
+      "type": "MESH",
+      "collection": [
+        "CatB2_04_Top_02_Vest"
+      ]
+    },
+    {
+      "name": "CatB2_Top02_Fastener_1.18",
+      "type": "MESH",
+      "collection": [
+        "CatB2_04_Top_02_Vest"
+      ]
+    },
+    {
+      "name": "CatB2_ShoulderArmor_R",
+      "type": "MESH",
+      "collection": [
+        "CatB2_05_ShoulderArmor_R_Detachable"
+      ]
+    },
+    {
+      "name": "CatB2_ShoulderArmor_R_Rim",
+      "type": "CURVE",
+      "collection": [
+        "CatB2_05_ShoulderArmor_R_Detachable"
+      ]
+    },
+    {
+      "name": "CatB2_Shoulder_Rivet_0",
+      "type": "MESH",
+      "collection": [
+        "CatB2_05_ShoulderArmor_R_Detachable"
+      ]
+    },
+    {
+      "name": "CatB2_Shoulder_Rivet_1",
+      "type": "MESH",
+      "collection": [
+        "CatB2_05_ShoulderArmor_R_Detachable"
+      ]
+    },
+    {
+      "name": "CatB2_Sword_Grip_R",
+      "type": "EMPTY",
+      "collection": [
+        "CatB2_06_Sword_01"
+      ]
+    },
+    {
+      "name": "CatB2_Sword_Blade",
+      "type": "MESH",
+      "collection": [
+        "CatB2_06_Sword_01"
+      ]
+    },
+    {
+      "name": "CatB2_Sword_Guard",
+      "type": "MESH",
+      "collection": [
+        "CatB2_06_Sword_01"
+      ]
+    },
+    {
+      "name": "CatB2_Sword_Grip",
+      "type": "MESH",
+      "collection": [
+        "CatB2_06_Sword_01"
+      ]
+    },
+    {
+      "name": "CatB2_Sword_Pommel",
+      "type": "MESH",
+      "collection": [
+        "CatB2_06_Sword_01"
+      ]
+    },
+    {
+      "name": "CatB2_Guide_174cm",
+      "type": "CURVE",
+      "collection": [
+        "CatB2_CatB_M1_Guides"
+      ]
+    },
+    {
+      "name": "CatB2_Guide_Height_0",
+      "type": "CURVE",
+      "collection": [
+        "CatB2_CatB_M1_Guides"
+      ]
+    },
+    {
+      "name": "CatB2_Guide_Height_0.002",
+      "type": "CURVE",
+      "collection": [
+        "CatB2_CatB_M1_Guides"
+      ]
+    },
+    {
+      "name": "CatB2_Guide_Height_1.001",
+      "type": "CURVE",
+      "collection": [
+        "CatB2_CatB_M1_Guides"
+      ]
+    },
+    {
+      "name": "CatB2_Guide_Height_1.002",
+      "type": "CURVE",
+      "collection": [
+        "CatB2_CatB_M1_Guides"
+      ]
+    },
+    {
+      "name": "CatB2_Guide_Capsule_0.001",
+      "type": "CURVE",
+      "collection": [
+        "CatB2_CatB_M1_Guides"
+      ]
+    },
+    {
+      "name": "CatB2_Guide_Capsule_1.5707963267948966.001",
+      "type": "CURVE",
+      "collection": [
+        "CatB2_CatB_M1_Guides"
+      ]
+    },
+    {
+      "name": "CatB2_CatB_Camera_Front",
+      "type": "CAMERA",
+      "collection": [
+        "CatB2_CatB_M1_Presentation"
+      ]
+    },
+    {
+      "name": "CatB2_CatB_Camera_Profile_R",
+      "type": "CAMERA",
+      "collection": [
+        "CatB2_CatB_M1_Presentation"
+      ]
+    },
+    {
+      "name": "CatB2_CatB_Camera_Back",
+      "type": "CAMERA",
+      "collection": [
+        "CatB2_CatB_M1_Presentation"
+      ]
+    },
+    {
+      "name": "CatB2_CatB_Camera_ThreeQuarter",
+      "type": "CAMERA",
+      "collection": [
+        "CatB2_CatB_M1_Presentation"
+      ]
+    },
+    {
+      "name": "CatB2_Presentation_Ground",
+      "type": "MESH",
+      "collection": [
+        "CatB2_CatB_M1_Presentation"
+      ]
+    },
+    {
+      "name": "CatB_Key.001",
+      "type": "LIGHT",
+      "collection": [
+        "CatB2_CatB_M1_Presentation"
+      ]
+    },
+    {
+      "name": "CatB_Fill.001",
+      "type": "LIGHT",
+      "collection": [
+        "CatB2_CatB_M1_Presentation"
+      ]
+    },
+    {
+      "name": "CatB_Rim.001",
+      "type": "LIGHT",
+      "collection": [
+        "CatB2_CatB_M1_Presentation"
+      ]
+    }
+  ],
+  "final_live_snapshot": true
+}

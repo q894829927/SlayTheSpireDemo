@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "current_scene": "CatB_M1_Blockout_v2",
+  "original_scene": "Scene",
+  "original_object_types_and_matrices_unchanged": true,
+  "original_filepath_unchanged": true,
+  "original_filepath": "",
+  "original_objects": [
+    "Camera",
+    "Cube",
+    "Light"
+  ],
+  "scene_names": [
+    "CatB_M1_Blockout",
+    "CatB_M1_Blockout_v2",
+    "Scene"
+  ],
+  "view_3d_count": 1,
+  "v1_source_sha256_unchanged": "41cefb7865c702b34079d4391e1e374e3cbfec4728b562cff959f0d055739147",
+  "v1_visual_acceptance": "USER_REPORTED_FAIL: 完全不像呀",
+  "v2_visual_acceptance": "USER ACTION REQUIRED: V2实际造型待用户查看"
+}
